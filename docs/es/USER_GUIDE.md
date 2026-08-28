@@ -9,7 +9,7 @@ alias de compatibilidad.
 Consulta la [guía de instalación](./INSTALL.md). La URL p2 es:
 
 ```text
-https://plortinus.github.io/model2blockly/update-site/
+https://plortinus.github.io/m2b/update-site/
 ```
 
 El complemento aporta:

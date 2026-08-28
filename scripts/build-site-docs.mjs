@@ -8,8 +8,8 @@ import { fileURLToPath } from 'node:url';
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outputDir = path.resolve(repoRoot, optionValue('--out') || '_site');
 const sourceDir = path.resolve(repoRoot, '.cache/site-docs-vitepress');
-const docsBase = optionValue('--base') || process.env.MODEL2BLOCKLY_DOCS_BASE || '/model2blockly/';
-const repoUrl = 'https://github.com/Plortinus/model2blockly';
+const docsBase = optionValue('--base') || process.env.MODEL2BLOCKLY_DOCS_BASE || '/m2b/';
+const repoUrl = 'https://github.com/Plortinus/m2b';
 
 const pages = [
   { source: 'docs/README.md', output: 'index.md' },
@@ -347,7 +347,7 @@ function writeVitePressConfig() {
 const base = process.env.MODEL2BLOCKLY_DOCS_BASE || ${JSON.stringify(docsBase)};
 
 const repoUrl = ${JSON.stringify(repoUrl)};
-const appMakerDemo = 'https://plortinus.github.io/model2blockly/app_maker_ecore/Appmaker_standalone.html';
+const appMakerDemo = 'https://plortinus.github.io/m2b/app_maker_ecore/Appmaker_standalone.html';
 
 const enSidebar = [
   {

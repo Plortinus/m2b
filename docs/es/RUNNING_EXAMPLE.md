@@ -22,8 +22,8 @@ las dos formas de autoría.
 Demo pública:
 
 ```text
-https://plortinus.github.io/model2blockly/app_maker_ecore/Appmaker_standalone.html
-https://plortinus.github.io/model2blockly/app_maker_dsl/Appmaker_standalone.html
+https://plortinus.github.io/m2b/app_maker_ecore/Appmaker_standalone.html
+https://plortinus.github.io/m2b/app_maker_dsl/Appmaker_standalone.html
 ```
 
 ## Regenerar el ejemplo

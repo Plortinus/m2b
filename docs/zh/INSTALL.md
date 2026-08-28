@@ -7,7 +7,7 @@
 5. `Location` 填写：
 
    ```text
-   https://plortinus.github.io/model2blockly/update-site/
+   https://plortinus.github.io/m2b/update-site/
    ```
 
 6. 点击 `Add`。

@@ -192,10 +192,10 @@ toolbox 分类、block types、验证规则、workspace 选项、代码导出语
 
 | 路径 | 作用 |
 | --- | --- |
-| `/model2blockly/` | VitePress 文档首页。 |
-| `/model2blockly/app_maker_ecore/` | AppMaker Ecore route 生成编辑器演示。 |
-| `/model2blockly/app_maker_dsl/` | AppMaker DSL route 生成编辑器演示。 |
-| `/model2blockly/update-site/` | Eclipse 插件安装用 p2 endpoint。 |
+| `/m2b/` | VitePress 文档首页。 |
+| `/m2b/app_maker_ecore/` | AppMaker Ecore route 生成编辑器演示。 |
+| `/m2b/app_maker_dsl/` | AppMaker DSL route 生成编辑器演示。 |
+| `/m2b/update-site/` | Eclipse 插件安装用 p2 endpoint。 |
 
 ## 验证脚本
 

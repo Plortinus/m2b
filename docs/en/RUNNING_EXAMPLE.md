@@ -22,8 +22,8 @@ the two authoring styles can be inspected side by side.
 The public demo paths are:
 
 ```text
-https://plortinus.github.io/model2blockly/app_maker_ecore/Appmaker_standalone.html
-https://plortinus.github.io/model2blockly/app_maker_dsl/Appmaker_standalone.html
+https://plortinus.github.io/m2b/app_maker_ecore/Appmaker_standalone.html
+https://plortinus.github.io/m2b/app_maker_dsl/Appmaker_standalone.html
 ```
 
 ## Rebuild the Example

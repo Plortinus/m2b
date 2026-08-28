@@ -116,7 +116,7 @@ Playwright smoke test and by the domain-XMI verification script.
 GitHub Pages now publishes VitePress as the site root:
 
 ```text
-https://plortinus.github.io/model2blockly/
+https://plortinus.github.io/m2b/
 ```
 
 The workflow still copies functional artifacts after the VitePress build:

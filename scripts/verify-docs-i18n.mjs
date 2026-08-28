@@ -144,7 +144,7 @@ for (const entry of featureExamples) {
   assertNotIncludes(generatedReport, 'href="README.md"', `feature report ${entry.slug} has no broken README link`);
   assertIncludes(
     generatedReport,
-    `/model2blockly/en/ecore-to-blockly-mapping.html#feature-${entry.slug}`,
+    `/m2b/en/ecore-to-blockly-mapping.html#feature-${entry.slug}`,
     `feature report ${entry.slug} links back to its documentation anchor`,
   );
 }
@@ -174,16 +174,16 @@ const generatedZhCase = readGeneratedDoc('zh/running-example.html');
 const generatedZhEvaluation = readGeneratedDoc('zh/evaluation.html');
 
 assertIncludes(generatedRootIndex, 'Opening the English documentation', 'root page redirects to the English locale');
-assertIncludes(generatedRootIndex, '/model2blockly/es/', 'root page links to the Spanish locale');
-assertIncludes(generatedRootIndex, '/model2blockly/zh/', 'root page links to the Chinese locale');
-assertNotIncludes(generatedRootIndex, '/model2blockly/docs/', 'root page no longer publishes under /docs/');
+assertIncludes(generatedRootIndex, '/m2b/es/', 'root page links to the Spanish locale');
+assertIncludes(generatedRootIndex, '/m2b/zh/', 'root page links to the Chinese locale');
+assertNotIncludes(generatedRootIndex, '/m2b/docs/', 'root page no longer publishes under /docs/');
 
 assertIncludes(generatedEnIndex, 'Two input routes, one generator', 'English home explains the dual-input pipeline');
 assertIncludes(generatedEnIndex, 'Evaluated against existing editors', 'English home links the external evaluation');
 assertIncludes(generatedEnIndex, 'Español', 'English pages expose the Spanish language option');
 assertIncludes(generatedEnIndex, '中文', 'English pages expose the Chinese language option');
 assertIncludes(generatedInstall, 'Install the Eclipse Plugin', 'install page is generated');
-assertIncludes(generatedInstall, 'https://plortinus.github.io/model2blockly/update-site/', 'install page includes the update-site URL');
+assertIncludes(generatedInstall, 'https://plortinus.github.io/m2b/update-site/', 'install page includes the update-site URL');
 assertIncludes(generatedInstall, 'Group items by category', 'install page includes the empty-list troubleshooting step');
 assertIncludes(generatedUserGuide, 'EcoreToBlocklyMain.java', 'user guide names the current Ecore standalone entry point');
 assertIncludes(generatedUserGuide, 'Model2BlocklyToBlocklyMain.java', 'user guide names the current textual standalone entry point');

@@ -10,7 +10,7 @@ head:
 import { onMounted } from 'vue'
 
 onMounted(() => {
-  const base = import.meta.env.BASE_URL || '/model2blockly/'
+  const base = import.meta.env.BASE_URL || '/m2b/'
   window.location.replace(`${base}en/`)
 })
 </script>

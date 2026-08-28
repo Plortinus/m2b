@@ -9,7 +9,7 @@ not a separate documentation site.
 Use this URL in Eclipse:
 
 ```text
-https://plortinus.github.io/model2blockly/update-site/
+https://plortinus.github.io/m2b/update-site/
 ```
 
 The page at that URL also exposes the p2 metadata files:
@@ -41,7 +41,7 @@ target Eclipse installation.
 5. Paste the update-site URL:
 
    ```text
-   https://plortinus.github.io/model2blockly/update-site/
+   https://plortinus.github.io/m2b/update-site/
    ```
 
 6. Select the Model2Blockly feature.

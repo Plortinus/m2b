@@ -10,7 +10,7 @@ Follow the [install guide](./INSTALL.md) for the full Eclipse update-site
 workflow. The p2 repository URL is:
 
 ```text
-https://plortinus.github.io/model2blockly/update-site/
+https://plortinus.github.io/m2b/update-site/
 ```
 
 The plugin contributes:

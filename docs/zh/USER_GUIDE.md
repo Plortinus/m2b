@@ -6,7 +6,7 @@
 Eclipse p2 安装地址为：
 
 ```text
-https://plortinus.github.io/model2blockly/update-site/
+https://plortinus.github.io/m2b/update-site/
 ```
 
 ## 选择输入文件

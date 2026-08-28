@@ -15,7 +15,7 @@ Settings -> Pages -> Build and deployment -> Source -> GitHub Actions
 The workflow builds VitePress directly into `_site`, so the public root is:
 
 ```text
-https://plortinus.github.io/model2blockly/
+https://plortinus.github.io/m2b/
 ```
 
 The old custom `site/index.html` page is not copied to Pages anymore.
@@ -25,7 +25,7 @@ The old custom `site/index.html` page is not copied to Pages anymore.
 Use this update site:
 
 ```text
-https://plortinus.github.io/model2blockly/update-site/
+https://plortinus.github.io/m2b/update-site/
 ```
 
 If Eclipse does not show the feature:

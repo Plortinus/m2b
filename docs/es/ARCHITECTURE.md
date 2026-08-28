@@ -96,7 +96,7 @@ Las claves de anotación están en el [mapeo de Ecore a Blockly](./ECORE_TO_BLOC
 GitHub Pages publica VitePress en:
 
 ```text
-https://plortinus.github.io/model2blockly/
+https://plortinus.github.io/m2b/
 ```
 
 Después del build de VitePress, el workflow copia:

@@ -31,7 +31,7 @@ Para instalar desde Eclipse use:
 
 ```text
 Help -> Install New Software... -> Add...
-https://plortinus.github.io/model2blockly/update-site/
+https://plortinus.github.io/m2b/update-site/
 ```
 
 Si el diálogo de instalación aparece vacío, revise
@@ -78,7 +78,7 @@ En el editor:
 También puede abrir los ejemplos publicados:
 
 ```text
-https://plortinus.github.io/model2blockly/
+https://plortinus.github.io/m2b/
 ```
 
 Estos ejemplos ya generados viven en `examples/generated/...` para que sean

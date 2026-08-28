@@ -11,7 +11,7 @@ Settings -> Pages -> Build and deployment -> Source -> GitHub Actions
 El workflow publica VitePress en la raíz del sitio:
 
 ```text
-https://plortinus.github.io/model2blockly/
+https://plortinus.github.io/m2b/
 ```
 
 ## Eclipse no instala el plugin
@@ -19,7 +19,7 @@ https://plortinus.github.io/model2blockly/
 Usa:
 
 ```text
-https://plortinus.github.io/model2blockly/update-site/
+https://plortinus.github.io/m2b/update-site/
 ```
 
 Si no aparecen elementos, pulsa `Reload`, desactiva `Group items by category` y

@@ -11,7 +11,7 @@ Settings -> Pages -> Build and deployment -> Source -> GitHub Actions
 workflow 会把 VitePress 发布到站点根路径：
 
 ```text
-https://plortinus.github.io/model2blockly/
+https://plortinus.github.io/m2b/
 ```
 
 ## Eclipse 无法安装插件
@@ -19,7 +19,7 @@ https://plortinus.github.io/model2blockly/
 使用：
 
 ```text
-https://plortinus.github.io/model2blockly/update-site/
+https://plortinus.github.io/m2b/update-site/
 ```
 
 如果列表为空，点击 `Reload`，取消 `Group items by category`，并保持依赖解析开启。

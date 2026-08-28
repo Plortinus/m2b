@@ -9,7 +9,7 @@ segunda documentación.
 Usa esta URL en Eclipse:
 
 ```text
-https://plortinus.github.io/model2blockly/update-site/
+https://plortinus.github.io/m2b/update-site/
 ```
 
 Ese endpoint expone los metadatos p2:
@@ -40,7 +40,7 @@ required software` salvo que tu instalación ya tenga todas las dependencias.
 5. Pega la URL del update site:
 
    ```text
-   https://plortinus.github.io/model2blockly/update-site/
+   https://plortinus.github.io/m2b/update-site/
    ```
 
 6. Selecciona la feature de Model2Blockly.

@@ -28,7 +28,7 @@ io.github.plortinus.model2blockly.updatesite
 
 ```text
 Help -> Install New Software... -> Add...
-https://plortinus.github.io/model2blockly/update-site/
+https://plortinus.github.io/m2b/update-site/
 ```
 
 如果安装列表是空的，看 [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)。
@@ -71,7 +71,7 @@ examples/generated/app_maker_ecore/html/Appmaker_standalone.html
 也可以直接打开公开示例：
 
 ```text
-https://plortinus.github.io/model2blockly/
+https://plortinus.github.io/m2b/
 ```
 
 这些仓库内置示例放在 `examples/generated/...`，方便文档和 GitHub Pages 稳定引用。

@@ -23,8 +23,8 @@ App、Page、DataSource、Component、Action 和 Expression 模型。
 ## 生成效果
 
 完整 AppMaker 演示：
-[Ecore route 编辑器](https://plortinus.github.io/model2blockly/app_maker_ecore/Appmaker_standalone.html)；
-[DSL route 编辑器](https://plortinus.github.io/model2blockly/app_maker_dsl/Appmaker_standalone.html)
+[Ecore route 编辑器](https://plortinus.github.io/m2b/app_maker_ecore/Appmaker_standalone.html)；
+[DSL route 编辑器](https://plortinus.github.io/m2b/app_maker_dsl/Appmaker_standalone.html)
 
 ![生成的 AppMaker 编辑器](../assets/screenshots/appmaker-editor.png)
 
