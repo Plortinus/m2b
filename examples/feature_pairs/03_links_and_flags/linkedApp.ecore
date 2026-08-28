@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ecore:EPackage xmi:version="2.0"
+    xmlns:xmi="http://www.omg.org/XMI"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ecore="http://www.eclipse.org/emf/2002/Ecore"
+    name="linkedApp"
+    nsURI="http://www.example.org/linkedapp"
+    nsPrefix="linkedapp">
+
+  <!-- Boundary / OE5: code language only; not the structural focus of this example. -->
+  <eAnnotations source="code">
+    <details key="language" value="javascript"/>
+    <details key="fileExtension" value="js"/>
+  </eAnnotations>
+  <eAnnotations source="blockly">
+    <details key="workspace.grid.spacing" value="24"/>
+    <details key="workspace.grid.snap" value="true"/>
+    <details key="workspace.zoom.controls" value="true"/>
+    <details key="workspace.trashcan" value="true"/>
+  </eAnnotations>
+
+  <eClassifiers xsi:type="ecore:EClass" name="App">
+    <eAnnotations source="blockly">
+      <details key="colour" value="210"/>
+      <details key="category" value="Application"/>
+      <details key="label" value="Application"/>
+      <details key="tooltip" value="Application root with pages and keyword tags."/>
+      <details key="inputsInline" value="false"/>
+    </eAnnotations>
+    <eAnnotations source="code">
+      <details key="template" value="app('{{name}}', () =&gt; { {{statements:pages}} });"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="name" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        defaultValueLiteral="Welcome App"/>
+    <!-- Multi-valued + unique: duplicate entries in one field → UNIQUE warning -->
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="keywords" upperBound="5"
+        unique="true"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString">
+      <eAnnotations source="blockly">
+        <details key="initialValues" value="demo,welcome"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+    <!-- EMF-only: transient → adapter skips; absent from .m2b and from generated block -->
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="runtimeNonce"
+        transient="true"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        defaultValueLiteral="do-not-edit"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="pages"
+        lowerBound="1" upperBound="5" eType="#//Page" containment="true"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="Page">
+    <eAnnotations source="blockly">
+      <details key="colour" value="160"/>
+      <details key="category" value="Pages"/>
+      <details key="label" value="Page"/>
+      <details key="tooltip" value="A page with optional next/previous links."/>
+      <details key="inputsInline" value="false"/>
+    </eAnnotations>
+    <eAnnotations source="code">
+      <details key="template" value="page('{{title}}', () =&gt; { {{statements:components}} });"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="id" lowerBound="1" iD="true"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        defaultValueLiteral="home"/>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="title" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        defaultValueLiteral="Home"/>
+    <!-- EMF-only: derived/volatile/non-changeable → skipped -->
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="componentCount"
+        transient="true" volatile="true" derived="true" changeable="false"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EInt"
+        defaultValueLiteral="0"/>
+    <!-- Bidirectional non-containment eOpposite -->
+    <eStructuralFeatures xsi:type="ecore:EReference" name="next"
+        eType="#//Page" eOpposite="#//Page/previous"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="previous"
+        eType="#//Page" eOpposite="#//Page/next"/>
+    <eStructuralFeatures xsi:type="ecore:EReference" name="components"
+        upperBound="10" eType="#//Component" containment="true"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="Component" abstract="true">
+    <eAnnotations source="blockly">
+      <details key="inputsInline" value="false"/>
+    </eAnnotations>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="Label" eSuperTypes="#//Component">
+    <eAnnotations source="blockly">
+      <details key="colour" value="290"/>
+      <details key="category" value="Components"/>
+      <details key="label" value="Label"/>
+      <details key="inputsInline" value="false"/>
+    </eAnnotations>
+    <eAnnotations source="code">
+      <details key="template" value="label('{{text}}');"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        defaultValueLiteral="Welcome"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="Button" eSuperTypes="#//Component">
+    <eAnnotations source="blockly">
+      <details key="colour" value="20"/>
+      <details key="category" value="Components"/>
+      <details key="label" value="Button"/>
+      <details key="tooltip" value="Button; enabledWhen shows annotation boundary (value input)."/>
+      <details key="inputsInline" value="false"/>
+    </eAnnotations>
+    <eAnnotations source="code">
+      <details key="template" value="button('{{text}}', {{value:enabledWhen}});"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="text" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        defaultValueLiteral="Continue"/>
+    <!-- Boundary: containment alone does not pick value vs statement; annotation required -->
+    <eStructuralFeatures xsi:type="ecore:EReference" name="enabledWhen"
+        eType="#//Expression" containment="true">
+      <eAnnotations source="blockly">
+        <details key="type" value="input_value"/>
+        <details key="shadow" value="BoolLiteral"/>
+      </eAnnotations>
+    </eStructuralFeatures>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="Image" eSuperTypes="#//Component">
+    <eAnnotations source="blockly">
+      <details key="colour" value="65"/>
+      <details key="category" value="Components"/>
+      <details key="label" value="Image"/>
+      <details key="inputsInline" value="false"/>
+    </eAnnotations>
+    <eAnnotations source="code">
+      <details key="template" value="image('{{url}}');"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="url" lowerBound="1"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EString"
+        defaultValueLiteral="https://example.org/welcome.png"/>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="Expression" abstract="true">
+    <eAnnotations source="blockly">
+      <details key="output" value="true"/>
+      <details key="inputsInline" value="false"/>
+    </eAnnotations>
+  </eClassifiers>
+
+  <eClassifiers xsi:type="ecore:EClass" name="BoolLiteral" eSuperTypes="#//Expression">
+    <eAnnotations source="blockly">
+      <details key="colour" value="230"/>
+      <details key="category" value="Expressions"/>
+      <details key="label" value="Boolean"/>
+      <details key="output" value="true"/>
+      <details key="inputsInline" value="false"/>
+    </eAnnotations>
+    <eAnnotations source="code">
+      <details key="template" value="{{literal}}"/>
+    </eAnnotations>
+    <eStructuralFeatures xsi:type="ecore:EAttribute" name="literal"
+        eType="ecore:EDataType http://www.eclipse.org/emf/2002/Ecore#//EBoolean"
+        defaultValueLiteral="true"/>
+  </eClassifiers>
+
+</ecore:EPackage>

@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="LinkedApp" nsURI="http://www.example.org/linkedapp" nsPrefix="linkedapp" codeLanguage="javascript" codeFileExtension="js">
+  <categories name="Application" label="Application" colour="210"/>
+  <categories name="Pages" label="Pages" colour="160"/>
+  <categories name="Components" label="Components" colour="290"/>
+  <categories name="Expressions" label="Expressions" colour="230"/>
+  <blockTypes typeName="App" label="Application" colour="210" categoryName="Application" connectionType="NONE" inputsInline="false" tooltip="Application root with pages and keyword tags." codeTemplate="app('{{name}}', () => { {{statements:pages}} });">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>keywords</orderedInputNames>
+    <orderedInputNames>pages</orderedInputNames>
+    <fields name="name" defaultValue="Welcome App" required="true" lowerBound="1"/>
+    <fields name="keywords" defaultValue="demo,welcome" upperBound="5"/>
+    <statementInputs name="pages" checkType="Page" lowerBound="1" upperBound="5"/>
+  </blockTypes>
+  <blockTypes typeName="Page" label="Page" colour="160" categoryName="Pages" connectionType="TYPED" connectionTypeName="Page" inputsInline="false" tooltip="A page with optional next/previous links." codeTemplate="page('{{title}}', () => { {{statements:components}} });" idFieldName="id">
+    <orderedInputNames>id</orderedInputNames>
+    <orderedInputNames>title</orderedInputNames>
+    <orderedInputNames>next</orderedInputNames>
+    <orderedInputNames>previous</orderedInputNames>
+    <orderedInputNames>components</orderedInputNames>
+    <fields name="id" defaultValue="home" required="true" lowerBound="1" id="true"/>
+    <fields name="title" defaultValue="Home" required="true" lowerBound="1"/>
+    <statementInputs name="components" checkType="Component" upperBound="10"/>
+    <referenceFields name="next" targetTypeName="Page" oppositeName="previous" referenceLabelField="id"/>
+    <referenceFields name="previous" targetTypeName="Page" oppositeName="next" referenceLabelField="id"/>
+  </blockTypes>
+  <blockTypes typeName="Component" label="Component" abstract="true" connectionType="TYPED" connectionTypeName="Component" inputsInline="false"/>
+  <blockTypes typeName="Label" label="Label" colour="290" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" codeTemplate="label('{{text}}');">
+    <orderedInputNames>text</orderedInputNames>
+    <fields name="text" defaultValue="Welcome" required="true" lowerBound="1"/>
+  </blockTypes>
+  <blockTypes typeName="Button" label="Button" colour="20" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" tooltip="Button; enabledWhen shows annotation boundary (value input)." codeTemplate="button('{{text}}', {{value:enabledWhen}});">
+    <orderedInputNames>text</orderedInputNames>
+    <orderedInputNames>enabledWhen</orderedInputNames>
+    <fields name="text" defaultValue="Continue" required="true" lowerBound="1"/>
+    <valueInputs name="enabledWhen" checkType="Expression" shadowBlockType="BoolLiteral"/>
+  </blockTypes>
+  <blockTypes typeName="Image" label="Image" colour="65" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" codeTemplate="image('{{url}}');">
+    <orderedInputNames>url</orderedInputNames>
+    <fields name="url" defaultValue="https://example.org/welcome.png" required="true" lowerBound="1"/>
+  </blockTypes>
+  <blockTypes typeName="Expression" label="Expression" abstract="true" connectionType="OUTPUT" outputType="Expression" inputsInline="false"/>
+  <blockTypes typeName="BoolLiteral" label="Boolean" colour="230" categoryName="Expressions" superTypeName="Expression" connectionType="OUTPUT_TYPED" outputType="Expression" inputsInline="false" codeTemplate="{{literal}}">
+    <orderedInputNames>literal</orderedInputNames>
+    <fields name="literal" fieldType="BOOLEAN" defaultValue="true"/>
+  </blockTypes>
+  <validations type="CARDINALITY" name="App_pages" ownerType="App" containmentName="pages" lowerBound="1" upperBound="5">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="App"/>
+      <fields name="INPUT" value="pages"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="5"/>
+    </visualBlock>
+    <visualExpression operator="AND">
+      <children kind="LOGIC_COMPARE" operator="GTE">
+        <children kind="INPUT_COUNT" fieldName="pages"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+      <children kind="LOGIC_COMPARE" operator="LTE">
+        <children kind="INPUT_COUNT" fieldName="pages"/>
+        <children kind="NUMBER_LITERAL" literal="5"/>
+      </children>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="Page_components" ownerType="Page" containmentName="components" upperBound="10">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="Page"/>
+      <fields name="INPUT" value="components"/>
+      <fields name="MIN" value="0"/>
+      <fields name="MAX" value="10"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="LTE">
+      <children kind="INPUT_COUNT" fieldName="components"/>
+      <children kind="NUMBER_LITERAL" literal="10"/>
+    </visualExpression>
+  </validations>
+  <validations type="REQUIRED" name="App_name_required" ownerType="App" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="App"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="Page_id_required" ownerType="Page" fieldName="id" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Page"/>
+      <fields name="FIELD" value="id"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="id"/>
+  </validations>
+  <validations type="REQUIRED" name="Page_title_required" ownerType="Page" fieldName="title" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Page"/>
+      <fields name="FIELD" value="title"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="title"/>
+  </validations>
+  <validations type="REQUIRED" name="Label_text_required" ownerType="Label" fieldName="text" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Label"/>
+      <fields name="FIELD" value="text"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="text"/>
+  </validations>
+  <validations type="REQUIRED" name="Button_text_required" ownerType="Button" fieldName="text" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Button"/>
+      <fields name="FIELD" value="text"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="text"/>
+  </validations>
+  <validations type="REQUIRED" name="Image_url_required" ownerType="Image" fieldName="url" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Image"/>
+      <fields name="FIELD" value="url"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="url"/>
+  </validations>
+  <validations type="FIELD_CARDINALITY" name="App_keywords_cardinality" ownerType="App" upperBound="5" fieldName="keywords" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_field_cardinality">
+      <fields name="TYPE" value="App"/>
+      <fields name="FIELD" value="keywords"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+      <fields name="MIN" value="0"/>
+      <fields name="MAX" value="5"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="LTE">
+      <children kind="FIELD_COUNT" fieldName="keywords"/>
+      <children kind="NUMBER_LITERAL" literal="5"/>
+    </visualExpression>
+  </validations>
+  <validations type="UNIQUE" name="App_keywords_unique" ownerType="App" fieldName="keywords" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="App"/>
+      <fields name="FIELD" value="keywords"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="keywords"/>
+  </validations>
+  <validations type="UNIQUE" name="Page_id_unique" ownerType="Page" fieldName="id" fieldKind="id">
+    <visualBlock blocklyBlockType="validation_type_field_unique">
+      <fields name="TYPE" value="Page"/>
+      <fields name="FIELD" value="id"/>
+    </visualBlock>
+    <visualExpression kind="TYPE_FIELD_UNIQUE" fieldName="id" typeName="Page"/>
+  </validations>
+  <workspaceOptions key="grid" valueType="OBJECT">
+    <children key="spacing" value="24" valueType="INTEGER"/>
+    <children key="snap" value="true" valueType="BOOLEAN"/>
+  </workspaceOptions>
+  <workspaceOptions key="zoom" valueType="OBJECT">
+    <children key="controls" value="true" valueType="BOOLEAN"/>
+  </workspaceOptions>
+  <workspaceOptions key="trashcan" value="true" valueType="BOOLEAN"/>
+</blocklyspec:EditorSpec>

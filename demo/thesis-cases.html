@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model2Blockly — ejemplos de la memoria</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172033;
+      --muted: #5e6b7a;
+      --line: #dce3ec;
+      --surface: #ffffff;
+      --soft: #f4f7fb;
+      --blue: #1959b8;
+      --blue-dark: #10478f;
+      --green: #157347;
+      --orange: #9a5b00;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--soft);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    header {
+      color: white;
+      background: linear-gradient(125deg, #123b73 0%, #1d64c8 62%, #3387d8 100%);
+      padding: 42px clamp(20px, 5vw, 72px) 74px;
+    }
+    header h1 { margin: 0 0 8px; font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.05; }
+    header p { max-width: 900px; margin: 0; font-size: 1.05rem; opacity: .94; }
+    main { width: min(1180px, calc(100% - 32px)); margin: 0 auto 56px; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin: -44px 0 28px;
+    }
+    .metric, .case, .demo-order, .precision-note {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 10px 30px rgba(23, 32, 51, .08);
+    }
+    .metric { padding: 18px; }
+    .metric strong { display: block; color: var(--blue-dark); font-size: 1.65rem; line-height: 1.1; }
+    .metric span { display: block; color: var(--muted); margin-top: 5px; font-size: .9rem; }
+    .precision-note { padding: 18px 22px; margin-bottom: 22px; border-left: 5px solid #e1a12c; }
+    .precision-note strong { color: #744400; }
+    .precision-note p { margin: 4px 0 0; color: var(--muted); }
+    .case { padding: clamp(20px, 3vw, 32px); margin-bottom: 22px; }
+    .case-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; }
+    .case h2 { margin: 0 0 5px; font-size: 1.65rem; }
+    .case p { margin: 0; color: var(--muted); max-width: 860px; }
+    .tag {
+      flex: 0 0 auto;
+      border-radius: 999px;
+      padding: 6px 10px;
+      font-size: .8rem;
+      font-weight: 750;
+      color: var(--green);
+      background: #eaf8f1;
+      border: 1px solid #bfe8d1;
+    }
+    .case-metrics { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
+    .case-metrics span {
+      background: #f6f8fb;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: .85rem;
+      font-weight: 650;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .actions a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 9px 13px;
+      color: var(--blue-dark);
+      background: white;
+      border: 1px solid #a9bfdb;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 720;
+    }
+    .actions a.primary { color: white; background: var(--blue); border-color: var(--blue); }
+    .actions a:hover { background: #edf4ff; }
+    .actions a.primary:hover { background: var(--blue-dark); }
+    .evidence {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .evidence.single { grid-template-columns: minmax(0, 1fr); max-width: 570px; }
+    figure { margin: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: #fafcff; }
+    figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; display: block; border-radius: 6px; background: white; }
+    figcaption { padding: 8px 2px 0; text-align: center; color: var(--muted); font-size: .85rem; }
+    .demo-order { padding: 24px 28px; }
+    .demo-order h2 { margin: 0 0 10px; }
+    .demo-order ol { margin: 0; padding-left: 22px; }
+    .demo-order li + li { margin-top: 7px; }
+    .scope-note { margin: 18px 0 0; color: var(--orange); font-weight: 650; }
+    code { padding: 2px 6px; background: #edf1f7; border-radius: 5px; }
+    @media (max-width: 780px) {
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .evidence { grid-template-columns: 1fr; }
+      .case-head { display: block; }
+      .tag { display: inline-block; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Model2Blockly: ejemplos de la memoria</h1>
+    <p>Los ejemplos utilizados en la memoria para demostrar la cobertura funcional y la equivalencia entre las rutas Ecore y <code>.m2b</code>.</p>
+  </header>
+
+  <main>
+    <section class="metrics" aria-label="Resumen de la suite">
+      <div class="metric"><strong>4</strong><span>Pares Ecore–.m2b</span></div>
+      <div class="metric"><strong>8</strong><span>Editores equivalentes por pares</span></div>
+      <div class="metric"><strong>2</strong><span>Rutas de entrada</span></div>
+    </section>
+
+    <aside class="precision-note">
+      <strong>Alcance de OCL</strong>
+      <p>El sistema traduce un subconjunto práctico de OCL —por ejemplo, <code>size()</code>, <code>notEmpty()</code>, comparaciones y operadores booleanos— a validaciones ejecutables en el editor. No incorpora un motor OCL completo.</p>
+    </aside>
+
+    <section class="case" id="basic-structure">
+      <div class="case-head">
+        <div>
+          <h2>1. Estructura básica</h2>
+          <p>Modelo de dominio, clases concretas y abstractas, herencia, composición y categorías inferidas automáticamente.</p>
+        </div>
+        <span class="tag">Par equivalente</span>
+      </div>
+      <div class="case-metrics"><span>EClass / class</span><span>Herencia</span><span>Containment</span><span>Categorías automáticas</span></div>
+      <div class="actions">
+        <a class="primary" href="/examples/feature_pairs/01_basic_structure/generated/ecore/html/BasicStructure_standalone.html">Abrir editor Ecore</a>
+        <a href="/examples/feature_pairs/01_basic_structure/generated/dsl/html/BasicStructure_standalone.html">Abrir editor .m2b</a>
+        <a href="/examples/feature_pairs/01_basic_structure/basicStructure.ecore">Fuente Ecore</a>
+        <a href="/examples/feature_pairs/01_basic_structure/basicStructure.m2b">Fuente .m2b</a>
+      </div>
+      <div class="evidence">
+        <figure><img src="/examples/feature_pairs/01_basic_structure/screenshots/ecore.png" alt="Estructura básica generada desde Ecore"><figcaption>Ruta Ecore</figcaption></figure>
+        <figure><img src="/examples/feature_pairs/01_basic_structure/screenshots/dsl.png" alt="Estructura básica generada desde M2B"><figcaption>Ruta .m2b</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="case" id="interactive-app">
+      <div class="case-head">
+        <div>
+          <h2>2. App Maker interactivo</h2>
+          <p>Identificadores de modelo, contención recursiva, acciones y referencias entre páginas.</p>
+        </div>
+        <span class="tag">Par equivalente</span>
+      </div>
+      <div class="case-metrics"><span>Model id</span><span>Recursive containment</span><span>Actions</span><span>References</span></div>
+      <div class="actions">
+        <a class="primary" href="/examples/feature_pairs/02_enhanced_app/generated/ecore/html/InteractiveApp_standalone.html">Abrir editor Ecore</a>
+        <a href="/examples/feature_pairs/02_enhanced_app/generated/dsl/html/InteractiveApp_standalone.html">Abrir editor .m2b</a>
+        <a href="/examples/feature_pairs/02_enhanced_app/enhancedApp.ecore">Fuente Ecore</a>
+        <a href="/examples/feature_pairs/02_enhanced_app/enhancedApp.m2b">Fuente .m2b</a>
+      </div>
+      <div class="evidence">
+        <figure><img src="/examples/feature_pairs/02_enhanced_app/screenshots/advanced_structure.png" alt="Estructura avanzada del App Maker"><figcaption>Estructura avanzada</figcaption></figure>
+        <figure><img src="/examples/feature_pairs/02_enhanced_app/screenshots/actions_toolbox_2x.png" alt="Caja de herramientas de acciones"><figcaption>Acciones</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="case" id="links-and-flags">
+      <div class="case-head">
+        <div>
+          <h2>3. Referencias opuestas y flags Ecore</h2>
+          <p>eOpposite bidireccional, unique en atributos multivaluados, omisión de derived/transient; value input y plantillas de código solo como frontera.</p>
+        </div>
+        <span class="tag">Par equivalente</span>
+      </div>
+      <div class="case-metrics"><span>eOpposite</span><span>unique</span><span>derived/transient skip</span><span>Boundary annotations</span></div>
+      <div class="actions">
+        <a class="primary" href="/examples/feature_pairs/03_links_and_flags/generated/ecore/html/LinkedApp_standalone.html">Abrir editor Ecore</a>
+        <a href="/examples/feature_pairs/03_links_and_flags/generated/dsl/html/LinkedApp_standalone.html">Abrir editor .m2b</a>
+        <a href="/examples/feature_pairs/03_links_and_flags/linkedApp.ecore">Fuente Ecore</a>
+        <a href="/examples/feature_pairs/03_links_and_flags/linkedApp.m2b">Fuente .m2b</a>
+      </div>
+      <div class="evidence">
+        <figure><img src="/examples/feature_pairs/03_links_and_flags/screenshots/page_opposite.png" alt="eOpposite next/previous"><figcaption>eOpposite</figcaption></figure>
+        <figure><img src="/examples/feature_pairs/03_links_and_flags/screenshots/keywords_unique.png" alt="UNIQUE keywords"><figcaption>unique</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="case" id="constraint-subset">
+      <div class="case-head">
+        <div>
+          <h2>4. Subconjunto de restricciones</h2>
+          <p>Tres reglas entre atributos que demuestran el subconjunto de restricciones traducido al editor, no un motor OCL completo.</p>
+        </div>
+        <span class="tag">Par equivalente</span>
+      </div>
+      <div class="case-metrics"><span>Cross-feature rules</span><span>Issues view</span><span>OCL-like subset</span></div>
+      <div class="actions">
+        <a class="primary" href="/examples/feature_pairs/04_constraint_subset/generated/ecore/html/ValidatedApp_standalone.html">Abrir editor Ecore</a>
+        <a href="/examples/feature_pairs/04_constraint_subset/generated/dsl/html/ValidatedApp_standalone.html">Abrir editor .m2b</a>
+        <a href="/examples/feature_pairs/04_constraint_subset/validatedApp.ecore">Fuente Ecore</a>
+        <a href="/examples/feature_pairs/04_constraint_subset/validatedApp.m2b">Fuente .m2b</a>
+      </div>
+      <div class="evidence">
+        <figure><img src="/examples/feature_pairs/04_constraint_subset/screenshots/issues_violations.png" alt="Incidencias por reglas incumplidas"><figcaption>Incidencias</figcaption></figure>
+        <figure><img src="/examples/feature_pairs/04_constraint_subset/screenshots/issues_cleared.png" alt="Incidencias resueltas"><figcaption>Tras corregir</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="demo-order">
+      <h2>Orden recomendado para la defensa</h2>
+      <ol>
+        <li><strong>Ejemplos 1–2:</strong> estructura del metamodelo y App Maker interactivo (30–40 s por ejemplo).</li>
+        <li><strong>Ejemplo 3:</strong> expresiones, sombras y código generado (45–60 s).</li>
+        <li><strong>Ejemplo 4:</strong> provocar una incidencia y explicar el subconjunto de restricciones (60–90 s).</li>
+      </ol>
+      <p class="scope-note">Resultado verificado: 4/4 pares producen artefactos canónicos equivalentes entre las rutas Ecore y <code>.m2b</code>.</p>
+    </section>
+  </main>
+</body>
+</html>

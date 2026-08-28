@@ -1,0 +1,44 @@
+[
+  {
+    "id": "mindmap",
+    "overview": "mindmap_overview.png",
+    "issues": null,
+    "toolbox": "mindmap_toolbox.png"
+  },
+  {
+    "id": "wizards",
+    "overview": "wizards_overview.png",
+    "issues": null,
+    "toolbox": null
+  },
+  {
+    "id": "securitypolicy",
+    "overview": "securitypolicy_overview.png",
+    "issues": null,
+    "toolbox": null
+  },
+  {
+    "id": "statemachines",
+    "overview": "statemachines_overview.png",
+    "issues": null,
+    "toolbox": null
+  },
+  {
+    "id": "logiccircuit",
+    "overview": "logiccircuit_overview.png",
+    "issues": "logiccircuit_issues.png",
+    "toolbox": null
+  },
+  {
+    "id": "simplebpmn",
+    "overview": "simplebpmn_overview.png",
+    "issues": null,
+    "toolbox": "simplebpmn_toolbox.png"
+  },
+  {
+    "id": "umldiagram",
+    "overview": "umldiagram_overview.png",
+    "issues": null,
+    "toolbox": "umldiagram_toolbox.png"
+  }
+]

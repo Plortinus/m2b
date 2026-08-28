@@ -1,0 +1,67 @@
+domain LinkedApp
+codeLanguage "javascript"
+codeFileExtension "js"
+
+workspace {
+  grid: { spacing: 24  snap: true }
+  zoom: { controls: true }
+  trashcan: true
+}
+
+category Application colour 210
+category Pages colour 160
+category Components colour 290
+category Expressions colour 230
+
+class App category Application colour 210 label "Application"
+  tooltip "Application root with pages and keyword tags." inputsInline false
+  code "app('{{name}}', () => { {{statements:pages}} });" {
+  attribute name : string [1..1] default "Welcome App"
+  // Multi-valued unique → duplicate values in one field warn UNIQUE
+  attribute keywords : string [0..5] default "demo,welcome" unique
+  contains Page pages [1..5]
+}
+
+class Page category Pages colour 160 label "Page"
+  tooltip "A page with optional next/previous links." inputsInline false
+  code "page('{{title}}', () => { {{statements:components}} });" {
+  attribute id : string [1..1] default "home" modelId
+  attribute title : string [1..1] default "Home"
+  // Bidirectional non-containment opposites
+  reference Page next [0..1] opposite previous
+  reference Page previous [0..1] opposite next
+  contains Component components [0..10]
+}
+
+abstract class Component inputsInline false {
+}
+
+class Label extends Component category Components colour 290 label "Label"
+  inputsInline false
+  code "label('{{text}}');" {
+  attribute ^text : string [1..1] default "Welcome"
+}
+
+class Button extends Component category Components colour 20 label "Button"
+  tooltip "Button; enabledWhen shows annotation boundary (value input)."
+  inputsInline false
+  code "button('{{text}}', {{value:enabledWhen}});" {
+  attribute ^text : string [1..1] default "Continue"
+  // Boundary: value input + shadow (not inferred from containment alone)
+  value Expression enabledWhen shadow BoolLiteral
+}
+
+class Image extends Component category Components colour 65 label "Image"
+  inputsInline false
+  code "image('{{url}}');" {
+  attribute url : string [1..1] default "https://example.org/welcome.png"
+}
+
+abstract output class Expression inputsInline false {
+}
+
+output class BoolLiteral extends Expression category Expressions colour 230 label "Boolean"
+  inputsInline false
+  code "{{literal}}" {
+  attribute literal : boolean [0..1] default "true"
+}

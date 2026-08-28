@@ -1,0 +1,43 @@
+[
+  {
+    "_type": "App",
+    "_blockId": "sample_App_1",
+    "name": "Welcome App",
+    "keywords": [
+      "demo",
+      "welcome"
+    ],
+    "pages": [
+      {
+        "_type": "Page",
+        "_blockId": "sample_Page_1",
+        "id": "home",
+        "title": "Home",
+        "next": "",
+        "previous": "",
+        "components": [
+          {
+            "_type": "Label",
+            "_blockId": "sample_Label_1",
+            "text": "Welcome"
+          },
+          {
+            "_type": "Button",
+            "_blockId": "sample_Button_1",
+            "text": "Continue",
+            "enabledWhen": {
+              "_type": "BoolLiteral",
+              "_blockId": "sample_BoolLiteral_1",
+              "literal": "true"
+            }
+          },
+          {
+            "_type": "Image",
+            "_blockId": "sample_Image_1",
+            "url": "https://example.org/welcome.png"
+          }
+        ]
+      }
+    ]
+  }
+]
