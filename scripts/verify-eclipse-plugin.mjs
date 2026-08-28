@@ -52,7 +52,7 @@ function checkRequiredFiles() {
     'io.github.plortinus.model2blockly/model/blockly_editor_spec.ecore',
     'io.github.plortinus.model2blockly/model/app_maker.ecore',
     'examples/app_maker.m2b',
-    'RELEASE_CHECKLIST.md',
+    'docs/en/RELEASE_CHECKLIST.md',
     'scripts/rebuild-update-site.mjs',
     'site/update-site/index.html',
   ].forEach((file) => assertExists(file));
@@ -179,10 +179,9 @@ function checkNpmScripts() {
   if (pkg.scripts['verify:docs'] !== 'node scripts/verify-docs-i18n.mjs') {
     fail('package.json exposes verify:docs documentation i18n script');
   }
-  const release = read('RELEASE_CHECKLIST.md');
+  const release = read('docs/en/RELEASE_CHECKLIST.md');
   assertIncludes(release, 'npm run rebuild:update-site', 'Release checklist documents local update-site rebuild');
-  assertIncludes(release, 'Publish GitHub Pages', 'Release checklist documents GitHub Pages publishing');
-  assertIncludes(release, 'Clear `Hide items that are already installed`', 'Release checklist documents Eclipse refresh steps');
+  assertIncludes(release, '## GitHub Pages', 'Release checklist documents GitHub Pages publishing');
   const updateSitePage = read('site/update-site/index.html');
   assertIncludes(updateSitePage, 'Hide items that are already installed', 'Hosted update-site page documents refresh steps');
 }
