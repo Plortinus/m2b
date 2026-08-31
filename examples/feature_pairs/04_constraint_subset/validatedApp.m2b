@@ -1,10 +1,10 @@
 domain ValidatedApp
 
-category Application colour 210
-category Pages colour 160
-category Components colour 290
+category Application colour blue
+category Pages colour teal
+category Components colour magenta
 
-class App category Application colour 210 label "Application"
+class App category Application colour blue label "Application"
   tooltip "Configure the application and add its pages." inputsInline false {
   attribute name : string [1..1] default "Welcome App"
 
@@ -20,7 +20,7 @@ class App category Application colour 210 label "Application"
 
   contains Page pages [1..5]
 }
-class Page category Pages colour 160 label "Page"
+class Page category Pages colour teal label "Page"
   tooltip "Configure one page and the components shown on it." inputsInline false {
   attribute title : string [1..1] default "Home"
 
@@ -35,7 +35,7 @@ class Page category Pages colour 160 label "Page"
 }
 abstract class Component inputsInline false {
 }
-class Label extends Component category Components colour 290 label "Label"
+class Label extends Component category Components colour magenta label "Label"
   tooltip "Display text on a page." inputsInline false {
   attribute ^text : string [1..1] default "Welcome"
 
@@ -43,7 +43,7 @@ class Label extends Component category Components colour 290 label "Label"
 
   attribute textColor : colour [0..1] default "#202124"
 }
-class Button extends Component category Components colour 20 label "Button"
+class Button extends Component category Components colour orange label "Button"
   tooltip "Display a button that can later receive an action." inputsInline false {
   attribute ^text : string [1..1] default "Continue"
 
@@ -53,7 +53,7 @@ class Button extends Component category Components colour 20 label "Button"
 
   attribute backgroundColor : colour [0..1] default "#1a73e8"
 }
-class Image extends Component category Components colour 65 label "Image"
+class Image extends Component category Components colour yellow label "Image"
   tooltip "Display an image from a URL." inputsInline false {
   attribute url : string [1..1] default "https://example.org/welcome.png"
 

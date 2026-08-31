@@ -8,12 +8,12 @@ workspace {
   trashcan: true
 }
 
-category Application colour 210
-category Pages colour 160
-category Components colour 290
-category Expressions colour 230
+category Application colour blue
+category Pages colour teal
+category Components colour magenta
+category Expressions colour navy
 
-class App category Application colour 210 label "Application"
+class App category Application colour blue label "Application"
   tooltip "Application root with pages and keyword tags." inputsInline false
   code "app('{{name}}', () => { {{statements:pages}} });" {
   attribute name : string [1..1] default "Welcome App"
@@ -22,7 +22,7 @@ class App category Application colour 210 label "Application"
   contains Page pages [1..5]
 }
 
-class Page category Pages colour 160 label "Page"
+class Page category Pages colour teal label "Page"
   tooltip "A page with optional next/previous links." inputsInline false
   code "page('{{title}}', () => { {{statements:components}} });" {
   attribute id : string [1..1] default "home" modelId
@@ -36,13 +36,13 @@ class Page category Pages colour 160 label "Page"
 abstract class Component inputsInline false {
 }
 
-class Label extends Component category Components colour 290 label "Label"
+class Label extends Component category Components colour magenta label "Label"
   inputsInline false
   code "label('{{text}}');" {
   attribute ^text : string [1..1] default "Welcome"
 }
 
-class Button extends Component category Components colour 20 label "Button"
+class Button extends Component category Components colour orange label "Button"
   tooltip "Button; enabledWhen shows annotation boundary (value input)."
   inputsInline false
   code "button('{{text}}', {{value:enabledWhen}});" {
@@ -51,7 +51,7 @@ class Button extends Component category Components colour 20 label "Button"
   value Expression enabledWhen shadow BoolLiteral
 }
 
-class Image extends Component category Components colour 65 label "Image"
+class Image extends Component category Components colour yellow label "Image"
   inputsInline false
   code "image('{{url}}');" {
   attribute url : string [1..1] default "https://example.org/welcome.png"
@@ -60,7 +60,7 @@ class Image extends Component category Components colour 65 label "Image"
 abstract output class Expression inputsInline false {
 }
 
-output class BoolLiteral extends Expression category Expressions colour 230 label "Boolean"
+output class BoolLiteral extends Expression category Expressions colour navy label "Boolean"
   inputsInline false
   code "{{literal}}" {
   attribute literal : boolean [0..1] default "true"
