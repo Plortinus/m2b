@@ -55,6 +55,13 @@ README_ZH.md
 /tmp/
 /output/
 
+# Local thesis submission bundles
+/Model2Blockly_TFM_*/
+/Model2Blockly_TFM_*.zip
+
+# Locally generated feature-pair editors
+/examples/feature_pairs/**/*_generated/
+
 # Locally generated class diagrams
 /examples/feature_pairs/**/*_class_diagram.pdf
 /examples/feature_pairs/**/*_class_diagram.puml
