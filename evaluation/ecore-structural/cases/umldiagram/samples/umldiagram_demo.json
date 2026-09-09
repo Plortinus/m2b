@@ -1,0 +1,91 @@
+[
+  {
+    "_type": "UMLDiagram",
+    "_blockId": "uml_1",
+    "classdiagram": [
+      {
+        "_type": "ClassDiagram",
+        "_blockId": "cd_1",
+        "classes": [
+          {
+            "_type": "Class",
+            "_blockId": "cls_person",
+            "name": "Person",
+            "public": "TRUE",
+            "abstract": "FALSE",
+            "type": "",
+            "nestedIn": "",
+            "nested": [],
+            "superclass": "",
+            "subclasses": ["cls_employee"],
+            "ownedAttributes": [
+              {
+                "_type": "Attribute",
+                "_blockId": "attr_name",
+                "name": "fullName",
+                "public": "TRUE",
+                "type": "dt_string"
+              }
+            ],
+            "ownedOperations": [
+              {
+                "_type": "Operation",
+                "_blockId": "op_greet",
+                "name": "greet",
+                "public": "TRUE",
+                "type": "",
+                "parameterTypes": []
+              }
+            ]
+          },
+          {
+            "_type": "Class",
+            "_blockId": "cls_employee",
+            "name": "Employee",
+            "public": "TRUE",
+            "abstract": "FALSE",
+            "type": "",
+            "nestedIn": "",
+            "nested": [],
+            "superclass": "cls_person",
+            "subclasses": [],
+            "ownedAttributes": [
+              {
+                "_type": "Attribute",
+                "_blockId": "attr_id",
+                "name": "empId",
+                "public": "TRUE",
+                "type": "dt_string"
+              }
+            ],
+            "ownedOperations": []
+          }
+        ],
+        "dependencies": [],
+        "associations": [
+          {
+            "_type": "ClassAssociation",
+            "_blockId": "assoc_works",
+            "name": "worksFor",
+            "multiplicitySource": "0..*",
+            "multiplicityTarget": "1",
+            "source": "cls_employee",
+            "target": "cls_person"
+          }
+        ],
+        "datatypes": [
+          {
+            "_type": "DataType",
+            "_blockId": "dt_string",
+            "name": "String",
+            "public": "TRUE",
+            "type": ""
+          }
+        ],
+        "compositions": [],
+        "aggregations": []
+      }
+    ],
+    "objectdiagram": []
+  }
+]

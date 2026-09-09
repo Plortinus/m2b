@@ -1,0 +1,79 @@
+[
+  {
+    "_type": "LogicCircuit",
+    "_blockId": "lc_1",
+    "gates": [
+      {
+        "_type": "AND",
+        "_blockId": "gate_and",
+        "name": "AndGate",
+        "inputValue": ["iv_a", "iv_b"],
+        "outputValue": "",
+        "output": [
+          {
+            "_type": "OutputPin",
+            "_blockId": "and_out",
+            "name": "andOut",
+            "tar": "not_in"
+          }
+        ],
+        "input": [
+          {
+            "_type": "InputPin",
+            "_blockId": "and_in1",
+            "name": "in1",
+            "src": ""
+          },
+          {
+            "_type": "InputPin",
+            "_blockId": "and_in2",
+            "name": "in2",
+            "src": ""
+          }
+        ]
+      },
+      {
+        "_type": "NOT",
+        "_blockId": "gate_not",
+        "name": "NotGate",
+        "inputValue": [],
+        "outputValue": "ov_y",
+        "output": [
+          {
+            "_type": "OutputPin",
+            "_blockId": "not_out",
+            "name": "notOut",
+            "tar": ""
+          }
+        ],
+        "input": [
+          {
+            "_type": "InputPin",
+            "_blockId": "not_in",
+            "name": "in",
+            "src": "and_out"
+          }
+        ]
+      }
+    ],
+    "inputValues": [
+      {
+        "_type": "InputValue",
+        "_blockId": "iv_a",
+        "name": "A"
+      },
+      {
+        "_type": "InputValue",
+        "_blockId": "iv_b",
+        "name": "B"
+      }
+    ],
+    "outputValues": [
+      {
+        "_type": "OutputValue",
+        "_blockId": "ov_y",
+        "name": "Y"
+      }
+    ]
+  }
+]

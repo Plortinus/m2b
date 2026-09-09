@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="HierarchicalStateMachine" nsURI="http://statemachines/0.1" nsPrefix="hsm" codeLanguage="text" codeFileExtension="txt">
+  <categories name="StateMachine" label="StateMachine" colour="0"/>
+  <categories name="State" label="State" colour="60"/>
+  <categories name="Transition" label="Transition" colour="120"/>
+  <categories name="Event" label="Event" colour="180"/>
+  <categories name="Action" label="Action" colour="240"/>
+  <categories name="Guard" label="Guard" colour="300"/>
+  <blockTypes typeName="StateMachine" label="StateMachine" categoryName="StateMachine" connectionType="NONE">
+    <orderedInputNames>states</orderedInputNames>
+    <orderedInputNames>transitions</orderedInputNames>
+    <orderedInputNames>description</orderedInputNames>
+    <fields name="description"/>
+    <statementInputs name="states" checkType="State"/>
+    <statementInputs name="transitions" checkType="Transition"/>
+  </blockTypes>
+  <blockTypes typeName="State" label="State" connectionType="TYPED" connectionTypeName="State">
+    <orderedInputNames>isInitial</orderedInputNames>
+    <orderedInputNames>isFinal</orderedInputNames>
+    <orderedInputNames>name</orderedInputNames>
+    <fields name="isInitial" fieldType="BOOLEAN"/>
+    <fields name="isFinal" fieldType="BOOLEAN"/>
+    <fields name="name"/>
+  </blockTypes>
+  <blockTypes typeName="Transition" label="Transition" categoryName="Transition" connectionType="TYPED" connectionTypeName="Transition">
+    <orderedInputNames>from</orderedInputNames>
+    <orderedInputNames>to</orderedInputNames>
+    <orderedInputNames>event</orderedInputNames>
+    <orderedInputNames>action</orderedInputNames>
+    <orderedInputNames>guard</orderedInputNames>
+    <statementInputs name="event" checkType="Event" upperBound="1"/>
+    <statementInputs name="action" checkType="Action" upperBound="1"/>
+    <statementInputs name="guard" checkType="Guard" upperBound="1"/>
+    <referenceFields name="from" targetTypeName="State" required="true" lowerBound="1" referenceLabelField="name"/>
+    <referenceFields name="to" targetTypeName="State" required="true" lowerBound="1" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="Event" label="Event" connectionType="TYPED" connectionTypeName="Event">
+    <orderedInputNames>name</orderedInputNames>
+    <fields name="name"/>
+  </blockTypes>
+  <blockTypes typeName="CompositeState" label="CompositeState" categoryName="State" superTypeName="State" connectionType="TYPED" connectionTypeName="State">
+    <orderedInputNames>isInitial</orderedInputNames>
+    <orderedInputNames>isFinal</orderedInputNames>
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>states</orderedInputNames>
+    <orderedInputNames>transitions</orderedInputNames>
+    <orderedInputNames>description</orderedInputNames>
+    <fields name="isInitial" fieldType="BOOLEAN"/>
+    <fields name="isFinal" fieldType="BOOLEAN"/>
+    <fields name="name"/>
+    <fields name="description"/>
+    <statementInputs name="states" checkType="State"/>
+    <statementInputs name="transitions" checkType="Transition"/>
+  </blockTypes>
+  <blockTypes typeName="Action" label="Action" categoryName="Action" connectionType="TYPED" connectionTypeName="Action">
+    <orderedInputNames>code</orderedInputNames>
+    <fields name="code"/>
+  </blockTypes>
+  <blockTypes typeName="Guard" label="Guard" categoryName="Guard" connectionType="TYPED" connectionTypeName="Guard">
+    <orderedInputNames>condition</orderedInputNames>
+    <fields name="condition"/>
+  </blockTypes>
+  <blockTypes typeName="TimeEvent" label="TimeEvent" categoryName="Event" superTypeName="Event" connectionType="TYPED" connectionTypeName="Event">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>time</orderedInputNames>
+    <fields name="name"/>
+    <fields name="time" fieldType="FLOAT"/>
+  </blockTypes>
+  <validations type="CARDINALITY" name="Transition_event" ownerType="Transition" containmentName="event" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="Transition"/>
+      <fields name="INPUT" value="event"/>
+      <fields name="MIN" value="0"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="LTE">
+      <children kind="INPUT_COUNT" fieldName="event"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="Transition_action" ownerType="Transition" containmentName="action" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="Transition"/>
+      <fields name="INPUT" value="action"/>
+      <fields name="MIN" value="0"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="LTE">
+      <children kind="INPUT_COUNT" fieldName="action"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="Transition_guard" ownerType="Transition" containmentName="guard" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="Transition"/>
+      <fields name="INPUT" value="guard"/>
+      <fields name="MIN" value="0"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="LTE">
+      <children kind="INPUT_COUNT" fieldName="guard"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="REQUIRED" name="Transition_from_required" ownerType="Transition" fieldName="from" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Transition"/>
+      <fields name="FIELD" value="from"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="from"/>
+  </validations>
+  <validations type="REQUIRED" name="Transition_to_required" ownerType="Transition" fieldName="to" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Transition"/>
+      <fields name="FIELD" value="to"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="to"/>
+  </validations>
+</blocklyspec:EditorSpec>

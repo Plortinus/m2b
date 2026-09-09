@@ -1,0 +1,162 @@
+[
+  {
+    "_type": "UMLDiagram",
+    "_blockId": "sample_UMLDiagram_1",
+    "classdiagram": [
+      {
+        "_type": "ClassDiagram",
+        "_blockId": "sample_ClassDiagram_1",
+        "classes": [
+          {
+            "_type": "Class",
+            "_blockId": "sample_Class_1",
+            "name": "Sample name 1",
+            "public": "TRUE",
+            "abstract": "TRUE",
+            "type": "sample_Attribute_1",
+            "nestedIn": "",
+            "nested": [],
+            "superclass": "",
+            "subclasses": [],
+            "ownedAttributes": [
+              {
+                "_type": "Attribute",
+                "_blockId": "sample_Attribute_1",
+                "name": "Sample name 1",
+                "public": "TRUE",
+                "type": "sample_Operation_1"
+              }
+            ],
+            "ownedOperations": [
+              {
+                "_type": "Operation",
+                "_blockId": "sample_Operation_1",
+                "name": "Sample name 1",
+                "public": "TRUE",
+                "type": "sample_Attribute_1",
+                "parameterTypes": [
+                  "sample_Class_1"
+                ]
+              }
+            ]
+          }
+        ],
+        "dependencies": [
+          {
+            "_type": "ClassDependency",
+            "_blockId": "sample_ClassDependency_1",
+            "dependee": "sample_Class_1",
+            "depender": "sample_Class_1"
+          }
+        ],
+        "associations": [
+          {
+            "_type": "ClassAssociation",
+            "_blockId": "sample_ClassAssociation_1",
+            "name": "Sample name 1",
+            "multiplicitySource": "Sample multiplicitySource 1",
+            "multiplicityTarget": "Sample multiplicityTarget 1",
+            "source": "sample_Class_1",
+            "target": "sample_Class_1"
+          }
+        ],
+        "datatypes": [
+          {
+            "_type": "DataType",
+            "_blockId": "sample_DataType_1",
+            "name": "Sample name 1",
+            "public": "TRUE",
+            "type": "sample_Attribute_1"
+          }
+        ],
+        "compositions": [
+          {
+            "_type": "ClassComposition",
+            "_blockId": "sample_ClassComposition_1",
+            "name": "Sample name 1",
+            "multiplicitySource": "Sample multiplicitySource 1",
+            "multiplicityTarget": "Sample multiplicityTarget 1",
+            "constituent": "sample_Class_1",
+            "composite": "sample_Class_1"
+          }
+        ],
+        "aggregations": [
+          {
+            "_type": "ClassAggregation",
+            "_blockId": "sample_ClassAggregation_1",
+            "name": "Sample name 1",
+            "multiplicitySource": "Sample multiplicitySource 1",
+            "multiplicityTarget": "Sample multiplicityTarget 1",
+            "source": "sample_Class_1",
+            "target": "sample_Class_1"
+          }
+        ]
+      }
+    ],
+    "objectdiagram": [
+      {
+        "_type": "ObjectDiagram",
+        "_blockId": "sample_ObjectDiagram_1",
+        "objects": [
+          {
+            "_type": "Object",
+            "_blockId": "sample_Object_1",
+            "name": "Sample name 1",
+            "public": "TRUE",
+            "ownedAttributeValues": [
+              "Sample ownedAttributeValues 1",
+              "Sample ownedAttributeValues 2"
+            ],
+            "ownedOperationValues": [
+              "Sample ownedOperationValues 1",
+              "Sample ownedOperationValues 2"
+            ],
+            "type": "sample_Attribute_1",
+            "nestedIn": "",
+            "nested": [],
+            "class": "sample_Class_1"
+          }
+        ],
+        "dependencies": [
+          {
+            "_type": "ObjectDependency",
+            "_blockId": "sample_ObjectDependency_1",
+            "dependee": "sample_Object_1",
+            "depender": "sample_Object_1"
+          }
+        ],
+        "associations": [
+          {
+            "_type": "ObjectAssociation",
+            "_blockId": "sample_ObjectAssociation_1",
+            "name": "Sample name 1",
+            "multiplicitySource": "Sample multiplicitySource 1",
+            "multiplicityTarget": "Sample multiplicityTarget 1",
+            "source": "sample_Object_1",
+            "target": "sample_Object_1"
+          }
+        ],
+        "datatypes": [
+          {
+            "_type": "DataType",
+            "_blockId": "sample_DataType_2",
+            "name": "Sample name 2",
+            "public": "TRUE",
+            "type": "sample_Attribute_1"
+          }
+        ],
+        "compositions": [
+          {
+            "_type": "ObjectComposition",
+            "_blockId": "sample_ObjectComposition_1",
+            "name": "Sample name 1",
+            "multiplicitySource": "Sample multiplicitySource 1",
+            "multiplicityTarget": "Sample multiplicityTarget 1",
+            "constituent": "sample_Object_1",
+            "composite": "sample_Object_1"
+          }
+        ]
+      }
+    ]
+  }
+]

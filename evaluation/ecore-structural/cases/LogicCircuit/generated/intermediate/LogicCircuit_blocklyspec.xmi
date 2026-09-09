@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="LogicCircuit" nsURI="http://lc/1.0" nsPrefix="logiccircuit" codeLanguage="text" codeFileExtension="txt">
+  <categories name="LogicCircuit" label="LogicCircuit" colour="0"/>
+  <categories name="NamedItem" label="NamedItem" colour="180">
+    <children name="Gate" label="Gate" colour="180"/>
+  </categories>
+  <blockTypes typeName="LogicCircuit" label="LogicCircuit" categoryName="LogicCircuit" connectionType="NONE">
+    <orderedInputNames>gates</orderedInputNames>
+    <orderedInputNames>inputValues</orderedInputNames>
+    <orderedInputNames>outputValues</orderedInputNames>
+    <statementInputs name="gates" checkType="Gate"/>
+    <statementInputs name="inputValues" checkType="InputValue"/>
+    <statementInputs name="outputValues" checkType="OutputValue"/>
+  </blockTypes>
+  <blockTypes typeName="NamedItem" label="NamedItem" abstract="true">
+    <orderedInputNames>name</orderedInputNames>
+    <fields name="name"/>
+  </blockTypes>
+  <blockTypes typeName="Gate" label="Gate" abstract="true" superTypeName="NamedItem" connectionType="TYPED" connectionTypeName="Gate">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>output</orderedInputNames>
+    <orderedInputNames>input</orderedInputNames>
+    <orderedInputNames>inputValue</orderedInputNames>
+    <orderedInputNames>outputValue</orderedInputNames>
+    <fields name="name"/>
+    <statementInputs name="output" checkType="OutputPin" lowerBound="1" upperBound="1"/>
+    <statementInputs name="input" checkType="InputPin" lowerBound="1" upperBound="2"/>
+    <referenceFields name="inputValue" targetTypeName="InputValue" upperBound="0" referenceLabelField="name"/>
+    <referenceFields name="outputValue" targetTypeName="OutputValue" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="InputPin" label="InputPin" categoryName="NamedItem" superTypeName="NamedItem" connectionType="TYPED" connectionTypeName="InputPin">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>src</orderedInputNames>
+    <fields name="name"/>
+    <referenceFields name="src" targetTypeName="OutputPin" oppositeName="tar" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="OutputPin" label="OutputPin" categoryName="NamedItem" superTypeName="NamedItem" connectionType="TYPED" connectionTypeName="OutputPin">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>tar</orderedInputNames>
+    <fields name="name"/>
+    <referenceFields name="tar" targetTypeName="InputPin" oppositeName="src" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="OR" label="OR" categoryName="Gate" superTypeName="Gate" connectionType="TYPED" connectionTypeName="Gate">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>output</orderedInputNames>
+    <orderedInputNames>input</orderedInputNames>
+    <orderedInputNames>inputValue</orderedInputNames>
+    <orderedInputNames>outputValue</orderedInputNames>
+    <fields name="name"/>
+    <statementInputs name="output" checkType="OutputPin" lowerBound="1" upperBound="1"/>
+    <statementInputs name="input" checkType="InputPin" lowerBound="1" upperBound="2"/>
+    <referenceFields name="inputValue" targetTypeName="InputValue" upperBound="0" referenceLabelField="name"/>
+    <referenceFields name="outputValue" targetTypeName="OutputValue" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="AND" label="AND" categoryName="Gate" superTypeName="Gate" connectionType="TYPED" connectionTypeName="Gate">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>output</orderedInputNames>
+    <orderedInputNames>input</orderedInputNames>
+    <orderedInputNames>inputValue</orderedInputNames>
+    <orderedInputNames>outputValue</orderedInputNames>
+    <fields name="name"/>
+    <statementInputs name="output" checkType="OutputPin" lowerBound="1" upperBound="1"/>
+    <statementInputs name="input" checkType="InputPin" lowerBound="1" upperBound="2"/>
+    <referenceFields name="inputValue" targetTypeName="InputValue" upperBound="0" referenceLabelField="name"/>
+    <referenceFields name="outputValue" targetTypeName="OutputValue" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="NOT" label="NOT" categoryName="Gate" superTypeName="Gate" connectionType="TYPED" connectionTypeName="Gate">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>output</orderedInputNames>
+    <orderedInputNames>input</orderedInputNames>
+    <orderedInputNames>inputValue</orderedInputNames>
+    <orderedInputNames>outputValue</orderedInputNames>
+    <fields name="name"/>
+    <statementInputs name="output" checkType="OutputPin" lowerBound="1" upperBound="1"/>
+    <statementInputs name="input" checkType="InputPin" lowerBound="1" upperBound="2"/>
+    <referenceFields name="inputValue" targetTypeName="InputValue" upperBound="0" referenceLabelField="name"/>
+    <referenceFields name="outputValue" targetTypeName="OutputValue" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="InputValue" label="InputValue" categoryName="NamedItem" superTypeName="NamedItem" connectionType="TYPED" connectionTypeName="InputValue">
+    <orderedInputNames>name</orderedInputNames>
+    <fields name="name"/>
+  </blockTypes>
+  <blockTypes typeName="OutputValue" label="OutputValue" categoryName="NamedItem" superTypeName="NamedItem" connectionType="TYPED" connectionTypeName="OutputValue">
+    <orderedInputNames>name</orderedInputNames>
+    <fields name="name"/>
+  </blockTypes>
+  <validations type="EXPRESSION" name="OR_or_two_input_pins" ownerType="OR" expression="size(&quot;input&quot;) === 2" message="Constraint &quot;or_two_input_pins&quot; is violated on OR.">
+    <visualBlock blocklyBlockType="validation_expression_rule">
+      <fields name="TYPE" value="OR"/>
+      <fields name="EXPRESSION" value="size(&quot;input&quot;) === 2"/>
+      <inputs name="CONDITION">
+        <expression kind="LOGIC_COMPARE" operator="EQ">
+          <children kind="INPUT_COUNT" fieldName="input"/>
+          <children kind="NUMBER_LITERAL" literal="2"/>
+        </expression>
+      </inputs>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="EQ">
+      <children kind="INPUT_COUNT" fieldName="input"/>
+      <children kind="NUMBER_LITERAL" literal="2"/>
+    </visualExpression>
+  </validations>
+  <validations type="EXPRESSION" name="AND_and_two_input_pins" ownerType="AND" expression="size(&quot;input&quot;) === 2" message="Constraint &quot;and_two_input_pins&quot; is violated on AND.">
+    <visualBlock blocklyBlockType="validation_expression_rule">
+      <fields name="TYPE" value="AND"/>
+      <fields name="EXPRESSION" value="size(&quot;input&quot;) === 2"/>
+      <inputs name="CONDITION">
+        <expression kind="LOGIC_COMPARE" operator="EQ">
+          <children kind="INPUT_COUNT" fieldName="input"/>
+          <children kind="NUMBER_LITERAL" literal="2"/>
+        </expression>
+      </inputs>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="EQ">
+      <children kind="INPUT_COUNT" fieldName="input"/>
+      <children kind="NUMBER_LITERAL" literal="2"/>
+    </visualExpression>
+  </validations>
+  <validations type="EXPRESSION" name="NOT_not_one_input_pin" ownerType="NOT" expression="size(&quot;input&quot;) === 1" message="Constraint &quot;not_one_input_pin&quot; is violated on NOT.">
+    <visualBlock blocklyBlockType="validation_expression_rule">
+      <fields name="TYPE" value="NOT"/>
+      <fields name="EXPRESSION" value="size(&quot;input&quot;) === 1"/>
+      <inputs name="CONDITION">
+        <expression kind="LOGIC_COMPARE" operator="EQ">
+          <children kind="INPUT_COUNT" fieldName="input"/>
+          <children kind="NUMBER_LITERAL" literal="1"/>
+        </expression>
+      </inputs>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="EQ">
+      <children kind="INPUT_COUNT" fieldName="input"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="Gate_output" ownerType="Gate" containmentName="output" lowerBound="1" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="Gate"/>
+      <fields name="INPUT" value="output"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression operator="AND">
+      <children kind="LOGIC_COMPARE" operator="GTE">
+        <children kind="INPUT_COUNT" fieldName="output"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+      <children kind="LOGIC_COMPARE" operator="LTE">
+        <children kind="INPUT_COUNT" fieldName="output"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="Gate_input" ownerType="Gate" containmentName="input" lowerBound="1" upperBound="2">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="Gate"/>
+      <fields name="INPUT" value="input"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="2"/>
+    </visualBlock>
+    <visualExpression operator="AND">
+      <children kind="LOGIC_COMPARE" operator="GTE">
+        <children kind="INPUT_COUNT" fieldName="input"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+      <children kind="LOGIC_COMPARE" operator="LTE">
+        <children kind="INPUT_COUNT" fieldName="input"/>
+        <children kind="NUMBER_LITERAL" literal="2"/>
+      </children>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="OR_output" ownerType="OR" containmentName="output" lowerBound="1" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="OR"/>
+      <fields name="INPUT" value="output"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression operator="AND">
+      <children kind="LOGIC_COMPARE" operator="GTE">
+        <children kind="INPUT_COUNT" fieldName="output"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+      <children kind="LOGIC_COMPARE" operator="LTE">
+        <children kind="INPUT_COUNT" fieldName="output"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="OR_input" ownerType="OR" containmentName="input" lowerBound="1" upperBound="2">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="OR"/>
+      <fields name="INPUT" value="input"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="2"/>
+    </visualBlock>
+    <visualExpression operator="AND">
+      <children kind="LOGIC_COMPARE" operator="GTE">
+        <children kind="INPUT_COUNT" fieldName="input"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+      <children kind="LOGIC_COMPARE" operator="LTE">
+        <children kind="INPUT_COUNT" fieldName="input"/>
+        <children kind="NUMBER_LITERAL" literal="2"/>
+      </children>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="AND_output" ownerType="AND" containmentName="output" lowerBound="1" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="AND"/>
+      <fields name="INPUT" value="output"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression operator="AND">
+      <children kind="LOGIC_COMPARE" operator="GTE">
+        <children kind="INPUT_COUNT" fieldName="output"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+      <children kind="LOGIC_COMPARE" operator="LTE">
+        <children kind="INPUT_COUNT" fieldName="output"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="AND_input" ownerType="AND" containmentName="input" lowerBound="1" upperBound="2">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="AND"/>
+      <fields name="INPUT" value="input"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="2"/>
+    </visualBlock>
+    <visualExpression operator="AND">
+      <children kind="LOGIC_COMPARE" operator="GTE">
+        <children kind="INPUT_COUNT" fieldName="input"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+      <children kind="LOGIC_COMPARE" operator="LTE">
+        <children kind="INPUT_COUNT" fieldName="input"/>
+        <children kind="NUMBER_LITERAL" literal="2"/>
+      </children>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="NOT_output" ownerType="NOT" containmentName="output" lowerBound="1" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="NOT"/>
+      <fields name="INPUT" value="output"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression operator="AND">
+      <children kind="LOGIC_COMPARE" operator="GTE">
+        <children kind="INPUT_COUNT" fieldName="output"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+      <children kind="LOGIC_COMPARE" operator="LTE">
+        <children kind="INPUT_COUNT" fieldName="output"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="NOT_input" ownerType="NOT" containmentName="input" lowerBound="1" upperBound="2">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="NOT"/>
+      <fields name="INPUT" value="input"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="2"/>
+    </visualBlock>
+    <visualExpression operator="AND">
+      <children kind="LOGIC_COMPARE" operator="GTE">
+        <children kind="INPUT_COUNT" fieldName="input"/>
+        <children kind="NUMBER_LITERAL" literal="1"/>
+      </children>
+      <children kind="LOGIC_COMPARE" operator="LTE">
+        <children kind="INPUT_COUNT" fieldName="input"/>
+        <children kind="NUMBER_LITERAL" literal="2"/>
+      </children>
+    </visualExpression>
+  </validations>
+  <validations type="UNIQUE" name="OR_inputValue_unique" ownerType="OR" fieldName="inputValue" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="OR"/>
+      <fields name="FIELD" value="inputValue"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="inputValue"/>
+  </validations>
+  <validations type="UNIQUE" name="AND_inputValue_unique" ownerType="AND" fieldName="inputValue" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="AND"/>
+      <fields name="FIELD" value="inputValue"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="inputValue"/>
+  </validations>
+  <validations type="UNIQUE" name="NOT_inputValue_unique" ownerType="NOT" fieldName="inputValue" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="NOT"/>
+      <fields name="FIELD" value="inputValue"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="inputValue"/>
+  </validations>
+</blocklyspec:EditorSpec>

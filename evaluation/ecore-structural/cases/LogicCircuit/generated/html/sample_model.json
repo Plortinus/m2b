@@ -1,0 +1,97 @@
+[
+  {
+    "_type": "LogicCircuit",
+    "_blockId": "sample_LogicCircuit_1",
+    "gates": [
+      {
+        "_type": "OR",
+        "_blockId": "sample_OR_1",
+        "name": "Sample name 1",
+        "inputValue": [
+          "sample_InputValue_1"
+        ],
+        "outputValue": "sample_OutputValue_1",
+        "output": [
+          {
+            "_type": "OutputPin",
+            "_blockId": "sample_OutputPin_1",
+            "name": "Sample name 1",
+            "tar": "sample_InputPin_1"
+          }
+        ],
+        "input": [
+          {
+            "_type": "InputPin",
+            "_blockId": "sample_InputPin_1",
+            "name": "Sample name 1",
+            "src": "sample_OutputPin_1"
+          }
+        ]
+      },
+      {
+        "_type": "AND",
+        "_blockId": "sample_AND_1",
+        "name": "Sample name 1",
+        "inputValue": [
+          "sample_InputValue_1"
+        ],
+        "outputValue": "sample_OutputValue_1",
+        "output": [
+          {
+            "_type": "OutputPin",
+            "_blockId": "sample_OutputPin_2",
+            "name": "Sample name 2",
+            "tar": "sample_InputPin_1"
+          }
+        ],
+        "input": [
+          {
+            "_type": "InputPin",
+            "_blockId": "sample_InputPin_2",
+            "name": "Sample name 2",
+            "src": "sample_OutputPin_1"
+          }
+        ]
+      },
+      {
+        "_type": "NOT",
+        "_blockId": "sample_NOT_1",
+        "name": "Sample name 1",
+        "inputValue": [
+          "sample_InputValue_1"
+        ],
+        "outputValue": "sample_OutputValue_1",
+        "output": [
+          {
+            "_type": "OutputPin",
+            "_blockId": "sample_OutputPin_3",
+            "name": "Sample name 3",
+            "tar": "sample_InputPin_1"
+          }
+        ],
+        "input": [
+          {
+            "_type": "InputPin",
+            "_blockId": "sample_InputPin_3",
+            "name": "Sample name 3",
+            "src": "sample_OutputPin_1"
+          }
+        ]
+      }
+    ],
+    "inputValues": [
+      {
+        "_type": "InputValue",
+        "_blockId": "sample_InputValue_1",
+        "name": "Sample name 1"
+      }
+    ],
+    "outputValues": [
+      {
+        "_type": "OutputValue",
+        "_blockId": "sample_OutputValue_1",
+        "name": "Sample name 1"
+      }
+    ]
+  }
+]

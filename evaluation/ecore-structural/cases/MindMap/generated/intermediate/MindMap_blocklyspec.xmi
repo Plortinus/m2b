@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="MindMap" nsURI="http://mindmap/0.1" nsPrefix="map" codeLanguage="text" codeFileExtension="txt">
+  <categories name="Map" label="Map" colour="0"/>
+  <categories name="Concept" label="Concept" colour="180"/>
+  <blockTypes typeName="Map" label="Map" categoryName="Map" connectionType="NONE">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>description</orderedInputNames>
+    <orderedInputNames>root</orderedInputNames>
+    <fields name="name"/>
+    <fields name="description"/>
+    <statementInputs name="root" checkType="Concept" upperBound="1"/>
+  </blockTypes>
+  <blockTypes typeName="Concept" label="Concept" categoryName="Concept" connectionType="TYPED" connectionTypeName="Concept">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>subConcepts</orderedInputNames>
+    <orderedInputNames>parent</orderedInputNames>
+    <orderedInputNames>description</orderedInputNames>
+    <orderedInputNames>relatedTo</orderedInputNames>
+    <fields name="name"/>
+    <fields name="description"/>
+    <statementInputs name="subConcepts" checkType="Concept"/>
+    <referenceFields name="parent" targetTypeName="Concept" oppositeName="subConcepts" referenceLabelField="name"/>
+    <referenceFields name="relatedTo" targetTypeName="Concept" upperBound="0" referenceLabelField="name"/>
+  </blockTypes>
+  <validations type="CARDINALITY" name="Map_root" ownerType="Map" containmentName="root" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="Map"/>
+      <fields name="INPUT" value="root"/>
+      <fields name="MIN" value="0"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="LTE">
+      <children kind="INPUT_COUNT" fieldName="root"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="UNIQUE" name="Concept_relatedTo_unique" ownerType="Concept" fieldName="relatedTo" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="Concept"/>
+      <fields name="FIELD" value="relatedTo"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="relatedTo"/>
+  </validations>
+</blocklyspec:EditorSpec>

@@ -1,0 +1,59 @@
+[
+  {
+    "_type": "SecurityPolicy",
+    "_blockId": "sample_SecurityPolicy_1",
+    "policyTypes": [
+      {
+        "_type": "PolicyType",
+        "_blockId": "sample_PolicyType_1",
+        "name": "Sample name 1",
+        "ruleTypes": [
+          {
+            "_type": "RuleType",
+            "_blockId": "sample_RuleType_1",
+            "name": "Sample name 1",
+            "parameters": [
+              "sample_ElementType_1"
+            ]
+          }
+        ],
+        "elementTypes": [
+          {
+            "_type": "ElementType",
+            "_blockId": "sample_ElementType_1",
+            "name": "Sample name 1",
+            "hierarchy": "TRUE"
+          }
+        ]
+      }
+    ],
+    "policies": [
+      {
+        "_type": "Policy",
+        "_blockId": "sample_Policy_1",
+        "name": "Sample name 1",
+        "type": "sample_PolicyType_1",
+        "rules": [
+          {
+            "_type": "Rule",
+            "_blockId": "sample_Rule_1",
+            "name": "Sample name 1",
+            "parameters": [
+              "sample_Parameter_1"
+            ],
+            "type": "sample_RuleType_1"
+          }
+        ],
+        "elements": [
+          {
+            "_type": "Parameter",
+            "_blockId": "sample_Parameter_1",
+            "name": "Sample name 1",
+            "type": "sample_ElementType_1",
+            "children": []
+          }
+        ]
+      }
+    ]
+  }
+]

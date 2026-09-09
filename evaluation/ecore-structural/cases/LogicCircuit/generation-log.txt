@@ -1,0 +1,26 @@
+Loaded EPackage: LogicCircuit (http://lc/1.0)
+WARNING: Skipping unsupported OCL 'diff_names' on LogicCircuit. Supported subset: self.<feature>, size(), notEmpty(), isEmpty(), oclIsUndefined(), comparisons, and/or/not. Expression: NamedItem.allInstances()->asSet()->forAll(n1, n2 | n1 <> n2 implies n1.name <> n2.name)
+Transformed to intermediate EditorSpec: 8 concrete block types, 2 categories
+Reloaded intermediate XMI for HTML generation.
+  -> html/LogicCircuit_blocks.js
+  -> html/LogicCircuit_toolbox.js
+  -> html/LogicCircuit_generators.js
+  -> html/LogicCircuit_validations.js
+  -> html/LogicCircuit_editor.html
+  -> html/LogicCircuit_standalone.html
+  -> html/validation_workspace.html
+  -> html/validation_blocks.json
+  -> html/validation_runtime.js
+  -> html/sample_model.json
+  -> intermediate/LogicCircuit_blocklyspec.xmi
+  -> README.md
+  -> generation_report.html
+
+Generation complete.
+Output directory: /Users/wxy/model2blockly/.cache/pruebas-eval/out/LogicCircuit
+Report: /Users/wxy/model2blockly/.cache/pruebas-eval/out/LogicCircuit/generation_report.html
+Editor: /Users/wxy/model2blockly/.cache/pruebas-eval/out/LogicCircuit/html/LogicCircuit_standalone.html
+Intermediate EMF/XMI: /Users/wxy/model2blockly/.cache/pruebas-eval/out/LogicCircuit/intermediate/LogicCircuit_blocklyspec.xmi
+Validation workspace: /Users/wxy/model2blockly/.cache/pruebas-eval/out/LogicCircuit/html/validation_workspace.html
+Next step: open generation_report.html, then open the standalone editor or validation workspace.
+Files generated: 13

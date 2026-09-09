@@ -1,0 +1,48 @@
+[
+  {
+    "_type": "Map",
+    "_blockId": "map_1",
+    "name": "Research map",
+    "description": "External MindMap sample",
+    "root": [
+      {
+        "_type": "Concept",
+        "_blockId": "c_root",
+        "name": "Root topic",
+        "description": "Map.root",
+        "parent": "",
+        "relatedTo": ["c_b"],
+        "subConcepts": [
+          {
+            "_type": "Concept",
+            "_blockId": "c_a",
+            "name": "Branch A",
+            "description": "subConcepts child",
+            "parent": "c_root",
+            "relatedTo": ["c_b"],
+            "subConcepts": [
+              {
+                "_type": "Concept",
+                "_blockId": "c_a1",
+                "name": "Leaf A1",
+                "description": "recursive nest",
+                "parent": "c_a",
+                "relatedTo": [],
+                "subConcepts": []
+              }
+            ]
+          },
+          {
+            "_type": "Concept",
+            "_blockId": "c_b",
+            "name": "Branch B",
+            "description": "sibling + relatedTo",
+            "parent": "c_root",
+            "relatedTo": ["c_a"],
+            "subConcepts": []
+          }
+        ]
+      }
+    ]
+  }
+]

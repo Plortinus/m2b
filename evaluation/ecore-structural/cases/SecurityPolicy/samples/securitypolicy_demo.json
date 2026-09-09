@@ -1,0 +1,69 @@
+[
+  {
+    "_type": "SecurityPolicy",
+    "_blockId": "sp_1",
+    "policyTypes": [
+      {
+        "_type": "PolicyType",
+        "_blockId": "pt_access",
+        "name": "AccessControl",
+        "ruleTypes": [
+          {
+            "_type": "RuleType",
+            "_blockId": "rt_allow",
+            "name": "Allow",
+            "parameters": ["et_user"]
+          }
+        ],
+        "elementTypes": [
+          {
+            "_type": "ElementType",
+            "_blockId": "et_user",
+            "name": "User",
+            "hierarchy": "TRUE"
+          },
+          {
+            "_type": "ElementType",
+            "_blockId": "et_role",
+            "name": "Role",
+            "hierarchy": "FALSE"
+          }
+        ]
+      }
+    ],
+    "policies": [
+      {
+        "_type": "Policy",
+        "_blockId": "pol_1",
+        "name": "DefaultPolicy",
+        "type": "pt_access",
+        "rules": [
+          {
+            "_type": "Rule",
+            "_blockId": "rule_1",
+            "name": "AllowUser",
+            "parameters": ["param_user"],
+            "type": "rt_allow"
+          }
+        ],
+        "elements": [
+          {
+            "_type": "Parameter",
+            "_blockId": "param_user",
+            "name": "subject",
+            "type": "et_user",
+            "children": [
+              {
+                "_type": "Parameter",
+                "_blockId": "param_role",
+                "name": "role",
+                "type": "et_role",
+                "children": []
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

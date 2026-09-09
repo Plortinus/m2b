@@ -1,0 +1,19 @@
+[
+  {
+    "_type": "Map",
+    "_blockId": "sample_Map_1",
+    "name": "Sample name 1",
+    "description": "Sample description 1",
+    "root": [
+      {
+        "_type": "Concept",
+        "_blockId": "sample_Concept_1",
+        "name": "Sample name 1",
+        "description": "Sample description 1",
+        "parent": "",
+        "relatedTo": [],
+        "subConcepts": []
+      }
+    ]
+  }
+]

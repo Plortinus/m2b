@@ -1,0 +1,561 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="Umldiagram" nsURI="http://UMLDiagram/1.0" nsPrefix="umldiagram" codeLanguage="text" codeFileExtension="txt">
+  <categories name="UMLDiagram" label="UMLDiagram" colour="0"/>
+  <categories name="NamedElement" label="NamedElement" colour="60">
+    <children name="TypedElement" label="TypedElement" colour="60">
+      <children name="Instantiable" label="Instantiable" colour="60"/>
+    </children>
+  </categories>
+  <categories name="ClassDiagram" label="ClassDiagram" colour="120"/>
+  <categories name="ClassDependency" label="ClassDependency" colour="180"/>
+  <categories name="ObjectDiagram" label="ObjectDiagram" colour="240"/>
+  <categories name="ObjectDependency" label="ObjectDependency" colour="300"/>
+  <blockTypes typeName="UMLDiagram" label="UMLDiagram" categoryName="UMLDiagram" connectionType="NONE">
+    <orderedInputNames>classdiagram</orderedInputNames>
+    <orderedInputNames>objectdiagram</orderedInputNames>
+    <statementInputs name="classdiagram" checkType="ClassDiagram" upperBound="1"/>
+    <statementInputs name="objectdiagram" checkType="ObjectDiagram" upperBound="1"/>
+  </blockTypes>
+  <blockTypes typeName="Attribute" label="Attribute" categoryName="TypedElement" superTypeName="TypedElement" connectionType="TYPED" connectionTypeName="Attribute">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>type</orderedInputNames>
+    <orderedInputNames>public</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="public" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+    <referenceFields name="type" targetTypeName="TypedElement" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="NamedElement" label="NamedElement" abstract="true">
+    <orderedInputNames>name</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+  </blockTypes>
+  <blockTypes typeName="Connection" label="Connection" categoryName="NamedElement" superTypeName="NamedElement" connectionType="TYPED" connectionTypeName="NamedElement">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>multiplicitySource</orderedInputNames>
+    <orderedInputNames>multiplicityTarget</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="multiplicitySource" defaultValue=""/>
+    <fields name="multiplicityTarget" defaultValue=""/>
+  </blockTypes>
+  <blockTypes typeName="Operation" label="Operation" categoryName="TypedElement" superTypeName="TypedElement" connectionType="TYPED" connectionTypeName="Operation">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>type</orderedInputNames>
+    <orderedInputNames>public</orderedInputNames>
+    <orderedInputNames>parameterTypes</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="public" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+    <referenceFields name="type" targetTypeName="TypedElement" referenceLabelField="name"/>
+    <referenceFields name="parameterTypes" targetTypeName="Instantiable" upperBound="0" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="TypedElement" label="TypedElement" abstract="true" superTypeName="NamedElement" connectionType="TYPED" connectionTypeName="NamedElement">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>type</orderedInputNames>
+    <orderedInputNames>public</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="public" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+    <referenceFields name="type" targetTypeName="TypedElement" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="Instantiable" label="Instantiable" abstract="true" superTypeName="TypedElement" connectionType="TYPED" connectionTypeName="NamedElement">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>type</orderedInputNames>
+    <orderedInputNames>public</orderedInputNames>
+    <orderedInputNames>abstract</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="public" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+    <fields name="abstract" fieldType="BOOLEAN"/>
+    <referenceFields name="type" targetTypeName="TypedElement" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="DataType" label="DataType" categoryName="TypedElement" superTypeName="TypedElement" connectionType="TYPED" connectionTypeName="DataType">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>type</orderedInputNames>
+    <orderedInputNames>public</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="public" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+    <referenceFields name="type" targetTypeName="TypedElement" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="ClassDiagram" label="ClassDiagram" categoryName="ClassDiagram" connectionType="TYPED" connectionTypeName="ClassDiagram">
+    <orderedInputNames>classes</orderedInputNames>
+    <orderedInputNames>dependencies</orderedInputNames>
+    <orderedInputNames>associations</orderedInputNames>
+    <orderedInputNames>datatypes</orderedInputNames>
+    <orderedInputNames>compositions</orderedInputNames>
+    <orderedInputNames>aggregations</orderedInputNames>
+    <statementInputs name="classes" checkType="Class"/>
+    <statementInputs name="dependencies" checkType="ClassDependency"/>
+    <statementInputs name="associations" checkType="ClassAssociation"/>
+    <statementInputs name="datatypes" checkType="DataType"/>
+    <statementInputs name="compositions" checkType="ClassComposition"/>
+    <statementInputs name="aggregations" checkType="ClassAggregation"/>
+  </blockTypes>
+  <blockTypes typeName="Class" label="Class" categoryName="Instantiable" superTypeName="Instantiable" connectionType="TYPED" connectionTypeName="Class">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>type</orderedInputNames>
+    <orderedInputNames>public</orderedInputNames>
+    <orderedInputNames>abstract</orderedInputNames>
+    <orderedInputNames>ownedAttributes</orderedInputNames>
+    <orderedInputNames>ownedOperations</orderedInputNames>
+    <orderedInputNames>nestedIn</orderedInputNames>
+    <orderedInputNames>nested</orderedInputNames>
+    <orderedInputNames>superclass</orderedInputNames>
+    <orderedInputNames>subclasses</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="public" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+    <fields name="abstract" fieldType="BOOLEAN"/>
+    <statementInputs name="ownedAttributes" checkType="Attribute"/>
+    <statementInputs name="ownedOperations" checkType="Operation"/>
+    <referenceFields name="type" targetTypeName="TypedElement" referenceLabelField="name"/>
+    <referenceFields name="nestedIn" targetTypeName="Class" oppositeName="nested" referenceLabelField="name"/>
+    <referenceFields name="nested" targetTypeName="Class" upperBound="0" oppositeName="nestedIn" referenceLabelField="name"/>
+    <referenceFields name="superclass" targetTypeName="Class" oppositeName="subclasses" referenceLabelField="name"/>
+    <referenceFields name="subclasses" targetTypeName="Class" upperBound="0" oppositeName="superclass" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="ClassDependency" label="ClassDependency" categoryName="ClassDependency" connectionType="TYPED" connectionTypeName="ClassDependency">
+    <orderedInputNames>dependee</orderedInputNames>
+    <orderedInputNames>depender</orderedInputNames>
+    <referenceFields name="dependee" targetTypeName="Class" required="true" lowerBound="1" referenceLabelField="name"/>
+    <referenceFields name="depender" targetTypeName="Class" required="true" lowerBound="1" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="ClassAssociation" label="ClassAssociation" superTypeName="Connection" connectionType="TYPED" connectionTypeName="ClassAssociation">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>multiplicitySource</orderedInputNames>
+    <orderedInputNames>multiplicityTarget</orderedInputNames>
+    <orderedInputNames>source</orderedInputNames>
+    <orderedInputNames>target</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="multiplicitySource" defaultValue=""/>
+    <fields name="multiplicityTarget" defaultValue=""/>
+    <referenceFields name="source" targetTypeName="Class" required="true" lowerBound="1" referenceLabelField="name"/>
+    <referenceFields name="target" targetTypeName="Class" required="true" lowerBound="1" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="ClassComposition" label="ClassComposition" superTypeName="Connection" connectionType="TYPED" connectionTypeName="ClassComposition">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>multiplicitySource</orderedInputNames>
+    <orderedInputNames>multiplicityTarget</orderedInputNames>
+    <orderedInputNames>constituent</orderedInputNames>
+    <orderedInputNames>composite</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="multiplicitySource" defaultValue=""/>
+    <fields name="multiplicityTarget" defaultValue=""/>
+    <referenceFields name="constituent" targetTypeName="Class" required="true" lowerBound="1" referenceLabelField="name"/>
+    <referenceFields name="composite" targetTypeName="Class" required="true" lowerBound="1" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="ClassAggregation" label="ClassAggregation" superTypeName="Connection" connectionType="TYPED" connectionTypeName="ClassAggregation">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>multiplicitySource</orderedInputNames>
+    <orderedInputNames>multiplicityTarget</orderedInputNames>
+    <orderedInputNames>source</orderedInputNames>
+    <orderedInputNames>target</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="multiplicitySource" defaultValue=""/>
+    <fields name="multiplicityTarget" defaultValue=""/>
+    <referenceFields name="source" targetTypeName="Class" required="true" lowerBound="1" referenceLabelField="name"/>
+    <referenceFields name="target" targetTypeName="Class" required="true" lowerBound="1" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="ObjectDiagram" label="ObjectDiagram" categoryName="ObjectDiagram" connectionType="TYPED" connectionTypeName="ObjectDiagram">
+    <orderedInputNames>objects</orderedInputNames>
+    <orderedInputNames>dependencies</orderedInputNames>
+    <orderedInputNames>associations</orderedInputNames>
+    <orderedInputNames>datatypes</orderedInputNames>
+    <orderedInputNames>compositions</orderedInputNames>
+    <statementInputs name="objects" checkType="Object"/>
+    <statementInputs name="dependencies" checkType="ObjectDependency"/>
+    <statementInputs name="associations" checkType="ObjectAssociation"/>
+    <statementInputs name="datatypes" checkType="DataType"/>
+    <statementInputs name="compositions" checkType="ObjectComposition"/>
+  </blockTypes>
+  <blockTypes typeName="Object" label="Object" categoryName="TypedElement" superTypeName="TypedElement" connectionType="TYPED" connectionTypeName="Object">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>type</orderedInputNames>
+    <orderedInputNames>public</orderedInputNames>
+    <orderedInputNames>ownedAttributeValues</orderedInputNames>
+    <orderedInputNames>ownedOperationValues</orderedInputNames>
+    <orderedInputNames>nestedIn</orderedInputNames>
+    <orderedInputNames>nested</orderedInputNames>
+    <orderedInputNames>class</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="public" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+    <fields name="ownedAttributeValues" upperBound="0"/>
+    <fields name="ownedOperationValues" upperBound="0"/>
+    <referenceFields name="type" targetTypeName="TypedElement" referenceLabelField="name"/>
+    <referenceFields name="nestedIn" targetTypeName="Object" oppositeName="nested" referenceLabelField="name"/>
+    <referenceFields name="nested" targetTypeName="Object" upperBound="0" oppositeName="nestedIn" referenceLabelField="name"/>
+    <referenceFields name="class" targetTypeName="Class" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="ObjectDependency" label="ObjectDependency" categoryName="ObjectDependency" connectionType="TYPED" connectionTypeName="ObjectDependency">
+    <orderedInputNames>dependee</orderedInputNames>
+    <orderedInputNames>depender</orderedInputNames>
+    <referenceFields name="dependee" targetTypeName="Object" required="true" lowerBound="1" referenceLabelField="name"/>
+    <referenceFields name="depender" targetTypeName="Object" required="true" lowerBound="1" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="ObjectAssociation" label="ObjectAssociation" superTypeName="Connection" connectionType="TYPED" connectionTypeName="ObjectAssociation">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>multiplicitySource</orderedInputNames>
+    <orderedInputNames>multiplicityTarget</orderedInputNames>
+    <orderedInputNames>source</orderedInputNames>
+    <orderedInputNames>target</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="multiplicitySource" defaultValue=""/>
+    <fields name="multiplicityTarget" defaultValue=""/>
+    <referenceFields name="source" targetTypeName="Object" required="true" lowerBound="1" referenceLabelField="name"/>
+    <referenceFields name="target" targetTypeName="Object" required="true" lowerBound="1" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="ObjectComposition" label="ObjectComposition" superTypeName="Connection" connectionType="TYPED" connectionTypeName="ObjectComposition">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>multiplicitySource</orderedInputNames>
+    <orderedInputNames>multiplicityTarget</orderedInputNames>
+    <orderedInputNames>constituent</orderedInputNames>
+    <orderedInputNames>composite</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="multiplicitySource" defaultValue=""/>
+    <fields name="multiplicityTarget" defaultValue=""/>
+    <referenceFields name="constituent" targetTypeName="Object" required="true" lowerBound="1" referenceLabelField="name"/>
+    <referenceFields name="composite" targetTypeName="Object" required="true" lowerBound="1" referenceLabelField="name"/>
+  </blockTypes>
+  <blockTypes typeName="ObjectAggregation" label="ObjectAggregation" superTypeName="Connection" connectionType="TYPED" connectionTypeName="NamedElement">
+    <orderedInputNames>name</orderedInputNames>
+    <orderedInputNames>multiplicitySource</orderedInputNames>
+    <orderedInputNames>multiplicityTarget</orderedInputNames>
+    <orderedInputNames>source</orderedInputNames>
+    <orderedInputNames>target</orderedInputNames>
+    <fields name="name" required="true" lowerBound="1"/>
+    <fields name="multiplicitySource" defaultValue=""/>
+    <fields name="multiplicityTarget" defaultValue=""/>
+    <referenceFields name="source" targetTypeName="Object" required="true" lowerBound="1" referenceLabelField="name"/>
+    <referenceFields name="target" targetTypeName="Object" required="true" lowerBound="1" referenceLabelField="name"/>
+  </blockTypes>
+  <validations type="CARDINALITY" name="UMLDiagram_classdiagram" ownerType="UMLDiagram" containmentName="classdiagram" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="UMLDiagram"/>
+      <fields name="INPUT" value="classdiagram"/>
+      <fields name="MIN" value="0"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="LTE">
+      <children kind="INPUT_COUNT" fieldName="classdiagram"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="UMLDiagram_objectdiagram" ownerType="UMLDiagram" containmentName="objectdiagram" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="UMLDiagram"/>
+      <fields name="INPUT" value="objectdiagram"/>
+      <fields name="MIN" value="0"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="LTE">
+      <children kind="INPUT_COUNT" fieldName="objectdiagram"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="REQUIRED" name="Attribute_name_required" ownerType="Attribute" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Attribute"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="Attribute_public_required" ownerType="Attribute" fieldName="public" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Attribute"/>
+      <fields name="FIELD" value="public"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="public"/>
+  </validations>
+  <validations type="REQUIRED" name="Connection_name_required" ownerType="Connection" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Connection"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="Operation_name_required" ownerType="Operation" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Operation"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="Operation_public_required" ownerType="Operation" fieldName="public" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Operation"/>
+      <fields name="FIELD" value="public"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="public"/>
+  </validations>
+  <validations type="REQUIRED" name="DataType_name_required" ownerType="DataType" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="DataType"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="DataType_public_required" ownerType="DataType" fieldName="public" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="DataType"/>
+      <fields name="FIELD" value="public"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="public"/>
+  </validations>
+  <validations type="REQUIRED" name="Class_name_required" ownerType="Class" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Class"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="Class_public_required" ownerType="Class" fieldName="public" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Class"/>
+      <fields name="FIELD" value="public"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="public"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassDependency_dependee_required" ownerType="ClassDependency" fieldName="dependee" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassDependency"/>
+      <fields name="FIELD" value="dependee"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="dependee"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassDependency_depender_required" ownerType="ClassDependency" fieldName="depender" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassDependency"/>
+      <fields name="FIELD" value="depender"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="depender"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassAssociation_name_required" ownerType="ClassAssociation" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassAssociation"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassAssociation_source_required" ownerType="ClassAssociation" fieldName="source" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassAssociation"/>
+      <fields name="FIELD" value="source"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="source"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassAssociation_target_required" ownerType="ClassAssociation" fieldName="target" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassAssociation"/>
+      <fields name="FIELD" value="target"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="target"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassComposition_name_required" ownerType="ClassComposition" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassComposition"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassComposition_constituent_required" ownerType="ClassComposition" fieldName="constituent" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassComposition"/>
+      <fields name="FIELD" value="constituent"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="constituent"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassComposition_composite_required" ownerType="ClassComposition" fieldName="composite" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassComposition"/>
+      <fields name="FIELD" value="composite"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="composite"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassAggregation_name_required" ownerType="ClassAggregation" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassAggregation"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassAggregation_source_required" ownerType="ClassAggregation" fieldName="source" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassAggregation"/>
+      <fields name="FIELD" value="source"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="source"/>
+  </validations>
+  <validations type="REQUIRED" name="ClassAggregation_target_required" ownerType="ClassAggregation" fieldName="target" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ClassAggregation"/>
+      <fields name="FIELD" value="target"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="target"/>
+  </validations>
+  <validations type="REQUIRED" name="Object_name_required" ownerType="Object" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Object"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="Object_public_required" ownerType="Object" fieldName="public" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Object"/>
+      <fields name="FIELD" value="public"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="public"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectDependency_dependee_required" ownerType="ObjectDependency" fieldName="dependee" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectDependency"/>
+      <fields name="FIELD" value="dependee"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="dependee"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectDependency_depender_required" ownerType="ObjectDependency" fieldName="depender" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectDependency"/>
+      <fields name="FIELD" value="depender"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="depender"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectAssociation_name_required" ownerType="ObjectAssociation" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectAssociation"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectAssociation_source_required" ownerType="ObjectAssociation" fieldName="source" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectAssociation"/>
+      <fields name="FIELD" value="source"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="source"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectAssociation_target_required" ownerType="ObjectAssociation" fieldName="target" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectAssociation"/>
+      <fields name="FIELD" value="target"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="target"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectComposition_name_required" ownerType="ObjectComposition" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectComposition"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectComposition_constituent_required" ownerType="ObjectComposition" fieldName="constituent" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectComposition"/>
+      <fields name="FIELD" value="constituent"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="constituent"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectComposition_composite_required" ownerType="ObjectComposition" fieldName="composite" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectComposition"/>
+      <fields name="FIELD" value="composite"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="composite"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectAggregation_name_required" ownerType="ObjectAggregation" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectAggregation"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectAggregation_source_required" ownerType="ObjectAggregation" fieldName="source" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectAggregation"/>
+      <fields name="FIELD" value="source"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="source"/>
+  </validations>
+  <validations type="REQUIRED" name="ObjectAggregation_target_required" ownerType="ObjectAggregation" fieldName="target" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ObjectAggregation"/>
+      <fields name="FIELD" value="target"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="target"/>
+  </validations>
+  <validations type="UNIQUE" name="Operation_parameterTypes_unique" ownerType="Operation" fieldName="parameterTypes" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="Operation"/>
+      <fields name="FIELD" value="parameterTypes"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="parameterTypes"/>
+  </validations>
+  <validations type="UNIQUE" name="Class_nested_unique" ownerType="Class" fieldName="nested" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="Class"/>
+      <fields name="FIELD" value="nested"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="nested"/>
+  </validations>
+  <validations type="UNIQUE" name="Class_subclasses_unique" ownerType="Class" fieldName="subclasses" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="Class"/>
+      <fields name="FIELD" value="subclasses"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="subclasses"/>
+  </validations>
+  <validations type="UNIQUE" name="Object_ownedAttributeValues_unique" ownerType="Object" fieldName="ownedAttributeValues" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="Object"/>
+      <fields name="FIELD" value="ownedAttributeValues"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="ownedAttributeValues"/>
+  </validations>
+  <validations type="UNIQUE" name="Object_ownedOperationValues_unique" ownerType="Object" fieldName="ownedOperationValues" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="Object"/>
+      <fields name="FIELD" value="ownedOperationValues"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="ownedOperationValues"/>
+  </validations>
+  <validations type="UNIQUE" name="Object_nested_unique" ownerType="Object" fieldName="nested" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="Object"/>
+      <fields name="FIELD" value="nested"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="nested"/>
+  </validations>
+</blocklyspec:EditorSpec>

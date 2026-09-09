@@ -1,0 +1,59 @@
+[
+  {
+    "_type": "Wizard",
+    "_blockId": "sample_Wizard_1",
+    "title": "Sample title 1",
+    "initialPage": "sample_Page_1",
+    "pages": [
+      {
+        "_type": "Page",
+        "_blockId": "sample_Page_1",
+        "name": "Sample name 1",
+        "wizard": "sample_Wizard_1",
+        "fields": [
+          {
+            "_type": "Field",
+            "_blockId": "sample_Field_1",
+            "label": "Sample label 1",
+            "minLength": 1,
+            "maxLength": 1,
+            "anyLength": "TRUE",
+            "isPassword": "TRUE"
+          }
+        ],
+        "buttons": [
+          {
+            "_type": "NavigateButton",
+            "_blockId": "sample_NavigateButton_1",
+            "label": "Sample label 1",
+            "toPage": "sample_Page_1"
+          },
+          {
+            "_type": "BackButton",
+            "_blockId": "sample_BackButton_1",
+            "label": "Sample label 1"
+          },
+          {
+            "_type": "ShowMessageButton",
+            "_blockId": "sample_ShowMessageButton_1",
+            "label": "Sample label 1",
+            "messageText": "Sample messageText 1"
+          },
+          {
+            "_type": "CloseWizardButton",
+            "_blockId": "sample_CloseWizardButton_1",
+            "label": "Sample label 1"
+          }
+        ],
+        "checkbox": [
+          {
+            "_type": "Checkbox",
+            "_blockId": "sample_Checkbox_1",
+            "checked": "TRUE",
+            "label": "Sample label 1"
+          }
+        ]
+      }
+    ]
+  }
+]

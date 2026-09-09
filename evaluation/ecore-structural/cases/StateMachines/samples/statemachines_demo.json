@@ -1,0 +1,109 @@
+[
+  {
+    "_type": "StateMachine",
+    "_blockId": "sm_1",
+    "description": "Door controller",
+    "states": [
+      {
+        "_type": "State",
+        "_blockId": "st_idle",
+        "isInitial": "TRUE",
+        "isFinal": "FALSE",
+        "name": "Idle"
+      },
+      {
+        "_type": "CompositeState",
+        "_blockId": "st_open",
+        "isInitial": "FALSE",
+        "isFinal": "FALSE",
+        "name": "Open",
+        "description": "Composite open region",
+        "states": [
+          {
+            "_type": "State",
+            "_blockId": "st_ajar",
+            "isInitial": "TRUE",
+            "isFinal": "FALSE",
+            "name": "Ajar"
+          },
+          {
+            "_type": "State",
+            "_blockId": "st_wide",
+            "isInitial": "FALSE",
+            "isFinal": "TRUE",
+            "name": "Wide"
+          }
+        ],
+        "transitions": [
+          {
+            "_type": "Transition",
+            "_blockId": "tr_inner",
+            "from": "st_ajar",
+            "to": "st_wide",
+            "event": [
+              {
+                "_type": "Event",
+                "_blockId": "ev_push",
+                "name": "push"
+              }
+            ],
+            "action": [],
+            "guard": []
+          }
+        ]
+      },
+      {
+        "_type": "State",
+        "_blockId": "st_closed",
+        "isInitial": "FALSE",
+        "isFinal": "TRUE",
+        "name": "Closed"
+      }
+    ],
+    "transitions": [
+      {
+        "_type": "Transition",
+        "_blockId": "tr_open",
+        "from": "st_idle",
+        "to": "st_open",
+        "event": [
+          {
+            "_type": "TimeEvent",
+            "_blockId": "ev_timeout",
+            "name": "timeout",
+            "time": 1.5
+          }
+        ],
+        "action": [
+          {
+            "_type": "Action",
+            "_blockId": "act_unlock",
+            "code": "unlock()"
+          }
+        ],
+        "guard": [
+          {
+            "_type": "Guard",
+            "_blockId": "gd_safe",
+            "condition": "safe == true"
+          }
+        ]
+      },
+      {
+        "_type": "Transition",
+        "_blockId": "tr_close",
+        "from": "st_open",
+        "to": "st_closed",
+        "event": [
+          {
+            "_type": "Event",
+            "_blockId": "ev_close",
+            "name": "close"
+          }
+        ],
+        "action": [],
+        "guard": []
+      }
+    ]
+  }
+]

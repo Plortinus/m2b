@@ -1,0 +1,91 @@
+[
+  {
+    "_type": "StateMachine",
+    "_blockId": "sample_StateMachine_1",
+    "description": "Sample description 1",
+    "states": [
+      {
+        "_type": "State",
+        "_blockId": "sample_State_1",
+        "isInitial": "TRUE",
+        "isFinal": "TRUE",
+        "name": "Sample name 1"
+      },
+      {
+        "_type": "CompositeState",
+        "_blockId": "sample_CompositeState_1",
+        "isInitial": "TRUE",
+        "isFinal": "TRUE",
+        "name": "Sample name 1",
+        "description": "Sample description 1",
+        "states": [
+          {
+            "_type": "State",
+            "_blockId": "sample_State_2",
+            "isInitial": "TRUE",
+            "isFinal": "TRUE",
+            "name": "Sample name 2"
+          }
+        ],
+        "transitions": [
+          {
+            "_type": "Transition",
+            "_blockId": "sample_Transition_1",
+            "from": "sample_State_1",
+            "to": "sample_State_1",
+            "event": [
+              {
+                "_type": "Event",
+                "_blockId": "sample_Event_1",
+                "name": "Sample name 1"
+              }
+            ],
+            "action": [
+              {
+                "_type": "Action",
+                "_blockId": "sample_Action_1",
+                "code": "Sample code 1"
+              }
+            ],
+            "guard": [
+              {
+                "_type": "Guard",
+                "_blockId": "sample_Guard_1",
+                "condition": "Sample condition 1"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "transitions": [
+      {
+        "_type": "Transition",
+        "_blockId": "sample_Transition_2",
+        "from": "sample_State_1",
+        "to": "sample_State_1",
+        "event": [
+          {
+            "_type": "Event",
+            "_blockId": "sample_Event_2",
+            "name": "Sample name 2"
+          }
+        ],
+        "action": [
+          {
+            "_type": "Action",
+            "_blockId": "sample_Action_2",
+            "code": "Sample code 2"
+          }
+        ],
+        "guard": [
+          {
+            "_type": "Guard",
+            "_blockId": "sample_Guard_2",
+            "condition": "Sample condition 2"
+          }
+        ]
+      }
+    ]
+  }
+]

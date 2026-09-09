@@ -1,0 +1,1900 @@
+{
+  "format": "model2blockly.validationBlocks.v1",
+  "domain": "Umldiagram",
+  "customBlockTypes": [
+    { "type": "validation_rule", "label": "Validation rule wrapper", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "wrapper", "expressionTemplate": "" } },
+    { "type": "validation_required_field", "label": "Validation rule: required field/reference", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "requiredField", "expressionTemplate": "has(\"${FIELD}\")" } },
+    { "type": "validation_statement_cardinality", "label": "Validation rule: statement input cardinality", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "statementCardinality", "expressionTemplate": "inputCount(\"${INPUT}\") within ${MIN}..${MAX}" } },
+    { "type": "validation_field_cardinality", "label": "Validation rule: multi-valued field/reference cardinality", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "fieldCardinality", "expressionTemplate": "fieldCount(\"${FIELD}\") within ${MIN}..${MAX}" } },
+    { "type": "validation_expression_rule", "label": "Validation rule: custom semantic expression", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "semanticExpression", "expressionTemplate": "${EXPRESSION}" } },
+    { "type": "validation_field_exists", "label": "Domain accessor: field/reference has a value", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "expressionNode", "expressionTemplate": "has(\"${FIELD}\")" } },
+    { "type": "validation_field_value", "label": "Domain accessor: field/reference value as text", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "expressionNode", "expressionTemplate": "value(\"${FIELD}\")" } },
+    { "type": "validation_field_number", "label": "Domain accessor: field value as number", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "expressionNode", "expressionTemplate": "number(\"${FIELD}\")" } },
+    { "type": "validation_field_count", "label": "Domain accessor: multi-valued field/reference count", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "expressionNode", "expressionTemplate": "fieldCount(\"${FIELD}\")" } },
+    { "type": "validation_field_unique", "label": "Domain accessor: multi-valued field/reference values are unique", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "fieldUnique", "expressionTemplate": "fieldUnique(\"${FIELD}\")" } },
+    { "type": "validation_type_field_unique", "label": "Domain accessor: field values are unique across a block type", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "typeFieldUnique", "expressionTemplate": "typeFieldUnique(\"${TYPE}\", \"${FIELD}\")" } },
+    { "type": "validation_input_count", "label": "Domain accessor: statement input child count", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "expressionNode", "expressionTemplate": "inputCount(\"${INPUT}\")" } },
+    { "type": "validation_previous_block_is", "label": "Domain accessor: previous block type", "generator": { "format": "model2blockly.validationGenerator.v1", "runtimeCheck": "previousBlockIs", "expressionTemplate": "previousBlockIs(\"${TYPE}\")" } }
+  ],
+  "blockDefinitions": [
+    {
+      "type": "validation_rule",
+      "message0": "rule %1",
+      "args0": [{"type": "field_input", "name": "NAME", "text": "validation"}],
+      "message1": "target %1 type %2",
+      "args1": [
+        {"type": "field_input", "name": "TARGET", "text": "-"},
+        {"type": "field_input", "name": "VALIDATION_TYPE", "text": "-"}
+      ],
+      "message2": "message %1",
+      "args2": [{"type": "field_input", "name": "MESSAGE", "text": ""}],
+      "message3": "condition %1",
+      "args3": [{"type": "input_value", "name": "CONDITION", "check": "Boolean"}],
+      "colour": 20,
+      "tooltip": "Generated validation rule",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_required_field",
+      "message0": "%1.%2 is required",
+      "args0": [
+        {"type": "field_input", "name": "TYPE", "text": "Type"},
+        {"type": "field_input", "name": "FIELD", "text": "field"}
+      ],
+      "message1": "kind %1",
+      "args1": [{"type": "field_input", "name": "FIELD_KIND", "text": "field"}],
+      "output": "Boolean",
+      "colour": 145,
+      "tooltip": "Checks that a required field or reference has a value",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_statement_cardinality",
+      "message0": "%1.%2 children count",
+      "args0": [
+        {"type": "field_input", "name": "TYPE", "text": "Type"},
+        {"type": "field_input", "name": "INPUT", "text": "children"}
+      ],
+      "message1": "min %1 max %2",
+      "args1": [
+        {"type": "field_input", "name": "MIN", "text": "0"},
+        {"type": "field_input", "name": "MAX", "text": "unbounded"}
+      ],
+      "output": "Boolean",
+      "colour": 260,
+      "tooltip": "Checks the number of child blocks in a statement input",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_field_cardinality",
+      "message0": "%1.%2 value count",
+      "args0": [
+        {"type": "field_input", "name": "TYPE", "text": "Type"},
+        {"type": "field_input", "name": "FIELD", "text": "field"}
+      ],
+      "message1": "kind %1 min %2 max %3",
+      "args1": [
+        {"type": "field_input", "name": "FIELD_KIND", "text": "field"},
+        {"type": "field_input", "name": "MIN", "text": "0"},
+        {"type": "field_input", "name": "MAX", "text": "unbounded"}
+      ],
+      "output": "Boolean",
+      "colour": 260,
+      "tooltip": "Checks the number of values in a multi-valued field or reference",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_expression_rule",
+      "message0": "%1 expression %2",
+      "args0": [
+        {"type": "field_input", "name": "TYPE", "text": "Type"},
+        {"type": "field_input", "name": "EXPRESSION", "text": "true"}
+      ],
+      "message1": "expanded %1",
+      "args1": [{"type": "input_value", "name": "CONDITION", "check": "Boolean"}],
+      "output": "Boolean",
+      "colour": 0,
+      "tooltip": "Semantic expression validation, optionally expanded into lower-level blocks",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_field_exists",
+      "message0": "field %1 exists",
+      "args0": [{"type": "field_input", "name": "FIELD", "text": "field"}],
+      "output": "Boolean",
+      "colour": 145,
+      "tooltip": "Checks whether a field or reference has a value",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_field_value",
+      "message0": "field %1 text",
+      "args0": [{"type": "field_input", "name": "FIELD", "text": "field"}],
+      "output": "String",
+      "colour": 160,
+      "tooltip": "Reads a field value as text",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_field_number",
+      "message0": "field %1 number",
+      "args0": [{"type": "field_input", "name": "FIELD", "text": "field"}],
+      "output": "Number",
+      "colour": 230,
+      "tooltip": "Reads a field value as a number",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_field_count",
+      "message0": "field %1 count",
+      "args0": [{"type": "field_input", "name": "FIELD", "text": "field"}],
+      "output": "Number",
+      "colour": 260,
+      "tooltip": "Counts values in a multi-valued field or reference",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_field_unique",
+      "message0": "%1.%2 values unique",
+      "args0": [
+        {"type": "field_input", "name": "TYPE", "text": "Type"},
+        {"type": "field_input", "name": "FIELD", "text": "field"}
+      ],
+      "message1": "kind %1",
+      "args1": [{"type": "field_input", "name": "FIELD_KIND", "text": "field"}],
+      "output": "Boolean",
+      "colour": 145,
+      "tooltip": "Checks that values inside a multi-valued field or reference are unique",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_type_field_unique",
+      "message0": "all %1 field %2 unique",
+      "args0": [
+        {"type": "field_input", "name": "TYPE", "text": "Type"},
+        {"type": "field_input", "name": "FIELD", "text": "field"}
+      ],
+      "output": "Boolean",
+      "colour": 145,
+      "tooltip": "Checks that field values are unique across all blocks of a type",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_input_count",
+      "message0": "input %1 count",
+      "args0": [{"type": "field_input", "name": "INPUT", "text": "children"}],
+      "output": "Number",
+      "colour": 260,
+      "tooltip": "Counts child blocks in a statement input",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_previous_block_is",
+      "message0": "%1 previous block is %2",
+      "args0": [
+        {"type": "field_input", "name": "TARGET", "text": "target"},
+        {"type": "field_input", "name": "TYPE", "text": "Type"}
+      ],
+      "output": "Boolean",
+      "colour": 35,
+      "tooltip": "Checks the previous connected block type",
+      "helpUrl": ""
+    },
+    {
+      "type": "validation_custom",
+      "message0": "custom check %1",
+      "args0": [{"type": "field_input", "name": "VALUE", "text": ""}],
+      "output": "Boolean",
+      "colour": 0,
+      "tooltip": "Custom validation check",
+      "helpUrl": ""
+    }
+  ],
+  "rules": [
+    {
+      "name": "UMLDiagram_classdiagram",
+      "validationType": "CARDINALITY",
+      "targetType": "UMLDiagram",
+      "message": "UMLDiagram.classdiagram has invalid cardinality.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "UMLDiagram_classdiagram",
+          "TARGET": "UMLDiagram",
+          "VALIDATION_TYPE": "CARDINALITY",
+          "MESSAGE": "UMLDiagram.classdiagram has invalid cardinality."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_statement_cardinality",
+            "fields": {
+              "TYPE": "UMLDiagram",
+              "INPUT": "classdiagram",
+              "MIN": "0",
+              "MAX": "1"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "logic_compare",
+        "fields": { "OP": "LTE" },
+        "inputs": {
+          "A": {
+            "type": "validation_input_count",
+            "fields": { "INPUT": "classdiagram" }
+          },
+          "B": {
+            "type": "math_number",
+            "fields": { "NUM": "1" }
+          }
+        }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_statement_cardinality",
+        "runtimeCheck": "statementCardinality",
+        "runtimeExpression": "inputCount(\"classdiagram\") <= 1",
+        "parameters": {
+          "TYPE": "UMLDiagram",
+          "INPUT": "classdiagram",
+          "MIN": "0",
+          "MAX": "1"
+        }
+      }
+    },
+    {
+      "name": "UMLDiagram_objectdiagram",
+      "validationType": "CARDINALITY",
+      "targetType": "UMLDiagram",
+      "message": "UMLDiagram.objectdiagram has invalid cardinality.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "UMLDiagram_objectdiagram",
+          "TARGET": "UMLDiagram",
+          "VALIDATION_TYPE": "CARDINALITY",
+          "MESSAGE": "UMLDiagram.objectdiagram has invalid cardinality."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_statement_cardinality",
+            "fields": {
+              "TYPE": "UMLDiagram",
+              "INPUT": "objectdiagram",
+              "MIN": "0",
+              "MAX": "1"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "logic_compare",
+        "fields": { "OP": "LTE" },
+        "inputs": {
+          "A": {
+            "type": "validation_input_count",
+            "fields": { "INPUT": "objectdiagram" }
+          },
+          "B": {
+            "type": "math_number",
+            "fields": { "NUM": "1" }
+          }
+        }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_statement_cardinality",
+        "runtimeCheck": "statementCardinality",
+        "runtimeExpression": "inputCount(\"objectdiagram\") <= 1",
+        "parameters": {
+          "TYPE": "UMLDiagram",
+          "INPUT": "objectdiagram",
+          "MIN": "0",
+          "MAX": "1"
+        }
+      }
+    },
+    {
+      "name": "Attribute_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "Attribute",
+      "message": "Attribute.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Attribute_name_required",
+          "TARGET": "Attribute",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "Attribute.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "Attribute",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "Attribute",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "Attribute_public_required",
+      "validationType": "REQUIRED",
+      "targetType": "Attribute",
+      "message": "Attribute.public is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Attribute_public_required",
+          "TARGET": "Attribute",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "Attribute.public is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "Attribute",
+              "FIELD": "public",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "public" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"public\")",
+        "parameters": {
+          "TYPE": "Attribute",
+          "FIELD": "public",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "Connection_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "Connection",
+      "message": "Connection.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Connection_name_required",
+          "TARGET": "Connection",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "Connection.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "Connection",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "Connection",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "Operation_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "Operation",
+      "message": "Operation.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Operation_name_required",
+          "TARGET": "Operation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "Operation.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "Operation",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "Operation",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "Operation_public_required",
+      "validationType": "REQUIRED",
+      "targetType": "Operation",
+      "message": "Operation.public is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Operation_public_required",
+          "TARGET": "Operation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "Operation.public is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "Operation",
+              "FIELD": "public",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "public" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"public\")",
+        "parameters": {
+          "TYPE": "Operation",
+          "FIELD": "public",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "DataType_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "DataType",
+      "message": "DataType.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "DataType_name_required",
+          "TARGET": "DataType",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "DataType.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "DataType",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "DataType",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "DataType_public_required",
+      "validationType": "REQUIRED",
+      "targetType": "DataType",
+      "message": "DataType.public is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "DataType_public_required",
+          "TARGET": "DataType",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "DataType.public is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "DataType",
+              "FIELD": "public",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "public" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"public\")",
+        "parameters": {
+          "TYPE": "DataType",
+          "FIELD": "public",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "Class_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "Class",
+      "message": "Class.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Class_name_required",
+          "TARGET": "Class",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "Class.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "Class",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "Class",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "Class_public_required",
+      "validationType": "REQUIRED",
+      "targetType": "Class",
+      "message": "Class.public is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Class_public_required",
+          "TARGET": "Class",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "Class.public is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "Class",
+              "FIELD": "public",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "public" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"public\")",
+        "parameters": {
+          "TYPE": "Class",
+          "FIELD": "public",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "ClassDependency_dependee_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassDependency",
+      "message": "ClassDependency.dependee is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassDependency_dependee_required",
+          "TARGET": "ClassDependency",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassDependency.dependee is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassDependency",
+              "FIELD": "dependee",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "dependee" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"dependee\")",
+        "parameters": {
+          "TYPE": "ClassDependency",
+          "FIELD": "dependee",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ClassDependency_depender_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassDependency",
+      "message": "ClassDependency.depender is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassDependency_depender_required",
+          "TARGET": "ClassDependency",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassDependency.depender is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassDependency",
+              "FIELD": "depender",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "depender" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"depender\")",
+        "parameters": {
+          "TYPE": "ClassDependency",
+          "FIELD": "depender",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ClassAssociation_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassAssociation",
+      "message": "ClassAssociation.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassAssociation_name_required",
+          "TARGET": "ClassAssociation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassAssociation.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassAssociation",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "ClassAssociation",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "ClassAssociation_source_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassAssociation",
+      "message": "ClassAssociation.source is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassAssociation_source_required",
+          "TARGET": "ClassAssociation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassAssociation.source is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassAssociation",
+              "FIELD": "source",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "source" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"source\")",
+        "parameters": {
+          "TYPE": "ClassAssociation",
+          "FIELD": "source",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ClassAssociation_target_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassAssociation",
+      "message": "ClassAssociation.target is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassAssociation_target_required",
+          "TARGET": "ClassAssociation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassAssociation.target is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassAssociation",
+              "FIELD": "target",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "target" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"target\")",
+        "parameters": {
+          "TYPE": "ClassAssociation",
+          "FIELD": "target",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ClassComposition_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassComposition",
+      "message": "ClassComposition.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassComposition_name_required",
+          "TARGET": "ClassComposition",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassComposition.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassComposition",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "ClassComposition",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "ClassComposition_constituent_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassComposition",
+      "message": "ClassComposition.constituent is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassComposition_constituent_required",
+          "TARGET": "ClassComposition",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassComposition.constituent is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassComposition",
+              "FIELD": "constituent",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "constituent" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"constituent\")",
+        "parameters": {
+          "TYPE": "ClassComposition",
+          "FIELD": "constituent",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ClassComposition_composite_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassComposition",
+      "message": "ClassComposition.composite is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassComposition_composite_required",
+          "TARGET": "ClassComposition",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassComposition.composite is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassComposition",
+              "FIELD": "composite",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "composite" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"composite\")",
+        "parameters": {
+          "TYPE": "ClassComposition",
+          "FIELD": "composite",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ClassAggregation_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassAggregation",
+      "message": "ClassAggregation.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassAggregation_name_required",
+          "TARGET": "ClassAggregation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassAggregation.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassAggregation",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "ClassAggregation",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "ClassAggregation_source_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassAggregation",
+      "message": "ClassAggregation.source is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassAggregation_source_required",
+          "TARGET": "ClassAggregation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassAggregation.source is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassAggregation",
+              "FIELD": "source",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "source" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"source\")",
+        "parameters": {
+          "TYPE": "ClassAggregation",
+          "FIELD": "source",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ClassAggregation_target_required",
+      "validationType": "REQUIRED",
+      "targetType": "ClassAggregation",
+      "message": "ClassAggregation.target is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ClassAggregation_target_required",
+          "TARGET": "ClassAggregation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ClassAggregation.target is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ClassAggregation",
+              "FIELD": "target",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "target" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"target\")",
+        "parameters": {
+          "TYPE": "ClassAggregation",
+          "FIELD": "target",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "Object_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "Object",
+      "message": "Object.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Object_name_required",
+          "TARGET": "Object",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "Object.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "Object",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "Object",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "Object_public_required",
+      "validationType": "REQUIRED",
+      "targetType": "Object",
+      "message": "Object.public is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Object_public_required",
+          "TARGET": "Object",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "Object.public is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "Object",
+              "FIELD": "public",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "public" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"public\")",
+        "parameters": {
+          "TYPE": "Object",
+          "FIELD": "public",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "ObjectDependency_dependee_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectDependency",
+      "message": "ObjectDependency.dependee is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectDependency_dependee_required",
+          "TARGET": "ObjectDependency",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectDependency.dependee is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectDependency",
+              "FIELD": "dependee",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "dependee" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"dependee\")",
+        "parameters": {
+          "TYPE": "ObjectDependency",
+          "FIELD": "dependee",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ObjectDependency_depender_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectDependency",
+      "message": "ObjectDependency.depender is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectDependency_depender_required",
+          "TARGET": "ObjectDependency",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectDependency.depender is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectDependency",
+              "FIELD": "depender",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "depender" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"depender\")",
+        "parameters": {
+          "TYPE": "ObjectDependency",
+          "FIELD": "depender",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ObjectAssociation_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectAssociation",
+      "message": "ObjectAssociation.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectAssociation_name_required",
+          "TARGET": "ObjectAssociation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectAssociation.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectAssociation",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "ObjectAssociation",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "ObjectAssociation_source_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectAssociation",
+      "message": "ObjectAssociation.source is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectAssociation_source_required",
+          "TARGET": "ObjectAssociation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectAssociation.source is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectAssociation",
+              "FIELD": "source",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "source" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"source\")",
+        "parameters": {
+          "TYPE": "ObjectAssociation",
+          "FIELD": "source",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ObjectAssociation_target_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectAssociation",
+      "message": "ObjectAssociation.target is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectAssociation_target_required",
+          "TARGET": "ObjectAssociation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectAssociation.target is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectAssociation",
+              "FIELD": "target",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "target" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"target\")",
+        "parameters": {
+          "TYPE": "ObjectAssociation",
+          "FIELD": "target",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ObjectComposition_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectComposition",
+      "message": "ObjectComposition.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectComposition_name_required",
+          "TARGET": "ObjectComposition",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectComposition.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectComposition",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "ObjectComposition",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "ObjectComposition_constituent_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectComposition",
+      "message": "ObjectComposition.constituent is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectComposition_constituent_required",
+          "TARGET": "ObjectComposition",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectComposition.constituent is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectComposition",
+              "FIELD": "constituent",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "constituent" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"constituent\")",
+        "parameters": {
+          "TYPE": "ObjectComposition",
+          "FIELD": "constituent",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ObjectComposition_composite_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectComposition",
+      "message": "ObjectComposition.composite is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectComposition_composite_required",
+          "TARGET": "ObjectComposition",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectComposition.composite is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectComposition",
+              "FIELD": "composite",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "composite" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"composite\")",
+        "parameters": {
+          "TYPE": "ObjectComposition",
+          "FIELD": "composite",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ObjectAggregation_name_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectAggregation",
+      "message": "ObjectAggregation.name is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectAggregation_name_required",
+          "TARGET": "ObjectAggregation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectAggregation.name is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectAggregation",
+              "FIELD": "name",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "name" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"name\")",
+        "parameters": {
+          "TYPE": "ObjectAggregation",
+          "FIELD": "name",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "ObjectAggregation_source_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectAggregation",
+      "message": "ObjectAggregation.source is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectAggregation_source_required",
+          "TARGET": "ObjectAggregation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectAggregation.source is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectAggregation",
+              "FIELD": "source",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "source" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"source\")",
+        "parameters": {
+          "TYPE": "ObjectAggregation",
+          "FIELD": "source",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "ObjectAggregation_target_required",
+      "validationType": "REQUIRED",
+      "targetType": "ObjectAggregation",
+      "message": "ObjectAggregation.target is required.",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "ObjectAggregation_target_required",
+          "TARGET": "ObjectAggregation",
+          "VALIDATION_TYPE": "REQUIRED",
+          "MESSAGE": "ObjectAggregation.target is required."
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_required_field",
+            "fields": {
+              "TYPE": "ObjectAggregation",
+              "FIELD": "target",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_exists",
+        "fields": { "FIELD": "target" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_required_field",
+        "runtimeCheck": "requiredField",
+        "runtimeExpression": "has(\"target\")",
+        "parameters": {
+          "TYPE": "ObjectAggregation",
+          "FIELD": "target",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "Operation_parameterTypes_unique",
+      "validationType": "UNIQUE",
+      "targetType": "Operation",
+      "message": "UNIQUE",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Operation_parameterTypes_unique",
+          "TARGET": "Operation",
+          "VALIDATION_TYPE": "UNIQUE",
+          "MESSAGE": "UNIQUE"
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_field_unique",
+            "fields": {
+              "TYPE": "Operation",
+              "FIELD": "parameterTypes",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_unique",
+        "fields": { "FIELD": "parameterTypes" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_field_unique",
+        "runtimeCheck": "fieldUnique",
+        "runtimeExpression": "fieldUnique(\"parameterTypes\")",
+        "parameters": {
+          "TYPE": "Operation",
+          "FIELD": "parameterTypes",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "Class_nested_unique",
+      "validationType": "UNIQUE",
+      "targetType": "Class",
+      "message": "UNIQUE",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Class_nested_unique",
+          "TARGET": "Class",
+          "VALIDATION_TYPE": "UNIQUE",
+          "MESSAGE": "UNIQUE"
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_field_unique",
+            "fields": {
+              "TYPE": "Class",
+              "FIELD": "nested",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_unique",
+        "fields": { "FIELD": "nested" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_field_unique",
+        "runtimeCheck": "fieldUnique",
+        "runtimeExpression": "fieldUnique(\"nested\")",
+        "parameters": {
+          "TYPE": "Class",
+          "FIELD": "nested",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "Class_subclasses_unique",
+      "validationType": "UNIQUE",
+      "targetType": "Class",
+      "message": "UNIQUE",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Class_subclasses_unique",
+          "TARGET": "Class",
+          "VALIDATION_TYPE": "UNIQUE",
+          "MESSAGE": "UNIQUE"
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_field_unique",
+            "fields": {
+              "TYPE": "Class",
+              "FIELD": "subclasses",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_unique",
+        "fields": { "FIELD": "subclasses" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_field_unique",
+        "runtimeCheck": "fieldUnique",
+        "runtimeExpression": "fieldUnique(\"subclasses\")",
+        "parameters": {
+          "TYPE": "Class",
+          "FIELD": "subclasses",
+          "FIELD_KIND": "reference"
+        }
+      }
+    },
+    {
+      "name": "Object_ownedAttributeValues_unique",
+      "validationType": "UNIQUE",
+      "targetType": "Object",
+      "message": "UNIQUE",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Object_ownedAttributeValues_unique",
+          "TARGET": "Object",
+          "VALIDATION_TYPE": "UNIQUE",
+          "MESSAGE": "UNIQUE"
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_field_unique",
+            "fields": {
+              "TYPE": "Object",
+              "FIELD": "ownedAttributeValues",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_unique",
+        "fields": { "FIELD": "ownedAttributeValues" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_field_unique",
+        "runtimeCheck": "fieldUnique",
+        "runtimeExpression": "fieldUnique(\"ownedAttributeValues\")",
+        "parameters": {
+          "TYPE": "Object",
+          "FIELD": "ownedAttributeValues",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "Object_ownedOperationValues_unique",
+      "validationType": "UNIQUE",
+      "targetType": "Object",
+      "message": "UNIQUE",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Object_ownedOperationValues_unique",
+          "TARGET": "Object",
+          "VALIDATION_TYPE": "UNIQUE",
+          "MESSAGE": "UNIQUE"
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_field_unique",
+            "fields": {
+              "TYPE": "Object",
+              "FIELD": "ownedOperationValues",
+              "FIELD_KIND": "attribute"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_unique",
+        "fields": { "FIELD": "ownedOperationValues" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_field_unique",
+        "runtimeCheck": "fieldUnique",
+        "runtimeExpression": "fieldUnique(\"ownedOperationValues\")",
+        "parameters": {
+          "TYPE": "Object",
+          "FIELD": "ownedOperationValues",
+          "FIELD_KIND": "attribute"
+        }
+      }
+    },
+    {
+      "name": "Object_nested_unique",
+      "validationType": "UNIQUE",
+      "targetType": "Object",
+      "message": "UNIQUE",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Object_nested_unique",
+          "TARGET": "Object",
+          "VALIDATION_TYPE": "UNIQUE",
+          "MESSAGE": "UNIQUE"
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_field_unique",
+            "fields": {
+              "TYPE": "Object",
+              "FIELD": "nested",
+              "FIELD_KIND": "reference"
+            }
+          }
+        }
+      },
+      "expandedExpression": {
+        "type": "validation_field_unique",
+        "fields": { "FIELD": "nested" }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_field_unique",
+        "runtimeCheck": "fieldUnique",
+        "runtimeExpression": "fieldUnique(\"nested\")",
+        "parameters": {
+          "TYPE": "Object",
+          "FIELD": "nested",
+          "FIELD_KIND": "reference"
+        }
+      }
+    }
+  ]
+}
