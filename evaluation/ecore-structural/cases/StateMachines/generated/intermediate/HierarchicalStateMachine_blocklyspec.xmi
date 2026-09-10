@@ -1,71 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="HierarchicalStateMachine" nsURI="http://statemachines/0.1" nsPrefix="hsm" codeLanguage="text" codeFileExtension="txt">
-  <categories name="StateMachine" label="StateMachine" colour="0"/>
-  <categories name="State" label="State" colour="60"/>
-  <categories name="Transition" label="Transition" colour="120"/>
-  <categories name="Event" label="Event" colour="180"/>
-  <categories name="Action" label="Action" colour="240"/>
-  <categories name="Guard" label="Guard" colour="300"/>
-  <blockTypes typeName="StateMachine" label="StateMachine" categoryName="StateMachine" connectionType="NONE">
-    <orderedInputNames>states</orderedInputNames>
-    <orderedInputNames>transitions</orderedInputNames>
-    <orderedInputNames>description</orderedInputNames>
-    <fields name="description"/>
-    <statementInputs name="states" checkType="State"/>
-    <statementInputs name="transitions" checkType="Transition"/>
-  </blockTypes>
-  <blockTypes typeName="State" label="State" connectionType="TYPED" connectionTypeName="State">
-    <orderedInputNames>isInitial</orderedInputNames>
-    <orderedInputNames>isFinal</orderedInputNames>
-    <orderedInputNames>name</orderedInputNames>
-    <fields name="isInitial" fieldType="BOOLEAN"/>
-    <fields name="isFinal" fieldType="BOOLEAN"/>
-    <fields name="name"/>
-  </blockTypes>
-  <blockTypes typeName="Transition" label="Transition" categoryName="Transition" connectionType="TYPED" connectionTypeName="Transition">
-    <orderedInputNames>from</orderedInputNames>
-    <orderedInputNames>to</orderedInputNames>
-    <orderedInputNames>event</orderedInputNames>
-    <orderedInputNames>action</orderedInputNames>
-    <orderedInputNames>guard</orderedInputNames>
-    <statementInputs name="event" checkType="Event" upperBound="1"/>
-    <statementInputs name="action" checkType="Action" upperBound="1"/>
-    <statementInputs name="guard" checkType="Guard" upperBound="1"/>
-    <referenceFields name="from" targetTypeName="State" required="true" lowerBound="1" referenceLabelField="name"/>
-    <referenceFields name="to" targetTypeName="State" required="true" lowerBound="1" referenceLabelField="name"/>
-  </blockTypes>
-  <blockTypes typeName="Event" label="Event" connectionType="TYPED" connectionTypeName="Event">
-    <orderedInputNames>name</orderedInputNames>
-    <fields name="name"/>
-  </blockTypes>
-  <blockTypes typeName="CompositeState" label="CompositeState" categoryName="State" superTypeName="State" connectionType="TYPED" connectionTypeName="State">
-    <orderedInputNames>isInitial</orderedInputNames>
-    <orderedInputNames>isFinal</orderedInputNames>
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>states</orderedInputNames>
-    <orderedInputNames>transitions</orderedInputNames>
-    <orderedInputNames>description</orderedInputNames>
-    <fields name="isInitial" fieldType="BOOLEAN"/>
-    <fields name="isFinal" fieldType="BOOLEAN"/>
-    <fields name="name"/>
-    <fields name="description"/>
-    <statementInputs name="states" checkType="State"/>
-    <statementInputs name="transitions" checkType="Transition"/>
-  </blockTypes>
-  <blockTypes typeName="Action" label="Action" categoryName="Action" connectionType="TYPED" connectionTypeName="Action">
-    <orderedInputNames>code</orderedInputNames>
-    <fields name="code"/>
-  </blockTypes>
-  <blockTypes typeName="Guard" label="Guard" categoryName="Guard" connectionType="TYPED" connectionTypeName="Guard">
-    <orderedInputNames>condition</orderedInputNames>
-    <fields name="condition"/>
-  </blockTypes>
-  <blockTypes typeName="TimeEvent" label="TimeEvent" categoryName="Event" superTypeName="Event" connectionType="TYPED" connectionTypeName="Event">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>time</orderedInputNames>
-    <fields name="name"/>
-    <fields name="time" fieldType="FLOAT"/>
-  </blockTypes>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="https://plortinus.github.io/model2blockly/ns/blockly-editor-spec" domainName="HierarchicalStateMachine" nsURI="http://statemachines/0.1" nsPrefix="hsm" codeLanguage="text" codeFileExtension="txt">
+  <categories name="StateMachine" label="StateMachine" colour="0">
+    <blockTypes typeName="StateMachine" label="StateMachine" connectionType="NONE">
+      <orderedInputNames>states</orderedInputNames>
+      <orderedInputNames>transitions</orderedInputNames>
+      <orderedInputNames>description</orderedInputNames>
+      <fields name="description"/>
+      <statementInputs name="states" checkType="State"/>
+      <statementInputs name="transitions" checkType="Transition"/>
+    </blockTypes>
+  </categories>
+  <categories name="State" label="State" colour="60">
+    <blockTypes typeName="State" label="State" connectionType="TYPED" connectionTypeName="State">
+      <orderedInputNames>isInitial</orderedInputNames>
+      <orderedInputNames>isFinal</orderedInputNames>
+      <orderedInputNames>name</orderedInputNames>
+      <fields name="isInitial" fieldType="BOOLEAN"/>
+      <fields name="isFinal" fieldType="BOOLEAN"/>
+      <fields name="name"/>
+    </blockTypes>
+    <blockTypes typeName="CompositeState" label="CompositeState" superTypeName="State" connectionType="TYPED" connectionTypeName="State">
+      <orderedInputNames>isInitial</orderedInputNames>
+      <orderedInputNames>isFinal</orderedInputNames>
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>states</orderedInputNames>
+      <orderedInputNames>transitions</orderedInputNames>
+      <orderedInputNames>description</orderedInputNames>
+      <fields name="isInitial" fieldType="BOOLEAN"/>
+      <fields name="isFinal" fieldType="BOOLEAN"/>
+      <fields name="name"/>
+      <fields name="description"/>
+      <statementInputs name="states" checkType="State"/>
+      <statementInputs name="transitions" checkType="Transition"/>
+    </blockTypes>
+  </categories>
+  <categories name="Transition" label="Transition" colour="120">
+    <blockTypes typeName="Transition" label="Transition" connectionType="TYPED" connectionTypeName="Transition">
+      <orderedInputNames>from</orderedInputNames>
+      <orderedInputNames>to</orderedInputNames>
+      <orderedInputNames>event</orderedInputNames>
+      <orderedInputNames>action</orderedInputNames>
+      <orderedInputNames>guard</orderedInputNames>
+      <statementInputs name="event" checkType="Event" upperBound="1"/>
+      <statementInputs name="action" checkType="Action" upperBound="1"/>
+      <statementInputs name="guard" checkType="Guard" upperBound="1"/>
+      <referenceFields name="from" targetType="//@categories.1/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+      <referenceFields name="to" targetType="//@categories.1/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <categories name="Event" label="Event" colour="180">
+    <blockTypes typeName="Event" label="Event" connectionType="TYPED" connectionTypeName="Event">
+      <orderedInputNames>name</orderedInputNames>
+      <fields name="name"/>
+    </blockTypes>
+    <blockTypes typeName="TimeEvent" label="TimeEvent" superTypeName="Event" connectionType="TYPED" connectionTypeName="Event">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>time</orderedInputNames>
+      <fields name="name"/>
+      <fields name="time" fieldType="FLOAT"/>
+    </blockTypes>
+  </categories>
+  <categories name="Action" label="Action" colour="240">
+    <blockTypes typeName="Action" label="Action" connectionType="TYPED" connectionTypeName="Action">
+      <orderedInputNames>code</orderedInputNames>
+      <fields name="code"/>
+    </blockTypes>
+  </categories>
+  <categories name="Guard" label="Guard" colour="300">
+    <blockTypes typeName="Guard" label="Guard" connectionType="TYPED" connectionTypeName="Guard">
+      <orderedInputNames>condition</orderedInputNames>
+      <fields name="condition"/>
+    </blockTypes>
+  </categories>
   <validations type="CARDINALITY" name="Transition_event" ownerType="Transition" containmentName="event" upperBound="1">
     <visualBlock blocklyBlockType="validation_statement_cardinality">
       <fields name="TYPE" value="Transition"/>

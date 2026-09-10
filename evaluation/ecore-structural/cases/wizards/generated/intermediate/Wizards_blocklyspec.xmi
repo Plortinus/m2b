@@ -1,72 +1,77 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="Wizards" nsURI="http://example.com/wizards" nsPrefix="Wiz" codeLanguage="text" codeFileExtension="txt">
-  <categories name="Wizard" label="Wizard" colour="0"/>
-  <categories name="Page" label="Page" colour="72"/>
-  <categories name="Field" label="Field" colour="144"/>
-  <categories name="Checkbox" label="Checkbox" colour="216"/>
-  <categories name="Button" label="Button" colour="288"/>
-  <blockTypes typeName="Wizard" label="Wizard" categoryName="Wizard" connectionType="NONE">
-    <orderedInputNames>title</orderedInputNames>
-    <orderedInputNames>pages</orderedInputNames>
-    <orderedInputNames>initialPage</orderedInputNames>
-    <fields name="title" required="true" lowerBound="1"/>
-    <statementInputs name="pages" checkType="Page" lowerBound="1"/>
-    <referenceFields name="initialPage" targetTypeName="Page" required="true" lowerBound="1" referenceLabelField="name"/>
-  </blockTypes>
-  <blockTypes typeName="Page" label="Page" categoryName="Page" connectionType="TYPED" connectionTypeName="Page">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>wizard</orderedInputNames>
-    <orderedInputNames>fields</orderedInputNames>
-    <orderedInputNames>buttons</orderedInputNames>
-    <orderedInputNames>checkbox</orderedInputNames>
-    <fields name="name" required="true" lowerBound="1"/>
-    <statementInputs name="fields" checkType="Field"/>
-    <statementInputs name="buttons" checkType="Button" lowerBound="1"/>
-    <statementInputs name="checkbox" checkType="Checkbox" upperBound="1"/>
-    <referenceFields name="wizard" targetTypeName="Wizard" required="true" lowerBound="1" oppositeName="pages" referenceLabelField="title"/>
-  </blockTypes>
-  <blockTypes typeName="Field" label="Field" categoryName="Field" connectionType="TYPED" connectionTypeName="Field">
-    <orderedInputNames>label</orderedInputNames>
-    <orderedInputNames>minLength</orderedInputNames>
-    <orderedInputNames>maxLength</orderedInputNames>
-    <orderedInputNames>anyLength</orderedInputNames>
-    <orderedInputNames>isPassword</orderedInputNames>
-    <fields name="label" required="true" lowerBound="1"/>
-    <fields name="minLength" fieldType="INTEGER" required="true" lowerBound="1"/>
-    <fields name="maxLength" fieldType="INTEGER" required="true" lowerBound="1"/>
-    <fields name="anyLength" fieldType="BOOLEAN"/>
-    <fields name="isPassword" fieldType="BOOLEAN"/>
-  </blockTypes>
-  <blockTypes typeName="Checkbox" label="Checkbox" categoryName="Checkbox" connectionType="TYPED" connectionTypeName="Checkbox">
-    <orderedInputNames>checked</orderedInputNames>
-    <orderedInputNames>label</orderedInputNames>
-    <fields name="checked" fieldType="BOOLEAN" required="true" lowerBound="1"/>
-    <fields name="label" required="true" lowerBound="1"/>
-  </blockTypes>
-  <blockTypes typeName="Button" label="Button" abstract="true" connectionType="TYPED" connectionTypeName="Button">
-    <orderedInputNames>label</orderedInputNames>
-    <fields name="label" required="true" lowerBound="1"/>
-  </blockTypes>
-  <blockTypes typeName="NavigateButton" label="NavigateButton" categoryName="Button" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
-    <orderedInputNames>label</orderedInputNames>
-    <orderedInputNames>toPage</orderedInputNames>
-    <fields name="label" required="true" lowerBound="1"/>
-    <referenceFields name="toPage" targetTypeName="Page" required="true" lowerBound="1" referenceLabelField="name"/>
-  </blockTypes>
-  <blockTypes typeName="BackButton" label="BackButton" categoryName="Button" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
-    <orderedInputNames>label</orderedInputNames>
-    <fields name="label" required="true" lowerBound="1"/>
-  </blockTypes>
-  <blockTypes typeName="ShowMessageButton" label="ShowMessageButton" categoryName="Button" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
-    <orderedInputNames>label</orderedInputNames>
-    <orderedInputNames>messageText</orderedInputNames>
-    <fields name="label" required="true" lowerBound="1"/>
-    <fields name="messageText" required="true" lowerBound="1"/>
-  </blockTypes>
-  <blockTypes typeName="CloseWizardButton" label="CloseWizardButton" categoryName="Button" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
-    <orderedInputNames>label</orderedInputNames>
-    <fields name="label" required="true" lowerBound="1"/>
-  </blockTypes>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="https://plortinus.github.io/model2blockly/ns/blockly-editor-spec" domainName="Wizards" nsURI="http://example.com/wizards" nsPrefix="Wiz" codeLanguage="text" codeFileExtension="txt">
+  <categories name="Wizard" label="Wizard" colour="0">
+    <blockTypes typeName="Wizard" label="Wizard" connectionType="NONE">
+      <orderedInputNames>title</orderedInputNames>
+      <orderedInputNames>pages</orderedInputNames>
+      <orderedInputNames>initialPage</orderedInputNames>
+      <fields name="title" required="true" lowerBound="1"/>
+      <statementInputs name="pages" checkType="Page" lowerBound="1"/>
+      <referenceFields name="initialPage" targetType="//@categories.1/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <categories name="Page" label="Page" colour="72">
+    <blockTypes typeName="Page" label="Page" connectionType="TYPED" connectionTypeName="Page">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>wizard</orderedInputNames>
+      <orderedInputNames>fields</orderedInputNames>
+      <orderedInputNames>buttons</orderedInputNames>
+      <orderedInputNames>checkbox</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <statementInputs name="fields" checkType="Field"/>
+      <statementInputs name="buttons" checkType="Button" lowerBound="1"/>
+      <statementInputs name="checkbox" checkType="Checkbox" upperBound="1"/>
+      <referenceFields name="wizard" targetType="//@categories.0/@blockTypes.0" required="true" lowerBound="1" oppositeName="pages" referenceLabelField="title"/>
+    </blockTypes>
+  </categories>
+  <categories name="Field" label="Field" colour="144">
+    <blockTypes typeName="Field" label="Field" connectionType="TYPED" connectionTypeName="Field">
+      <orderedInputNames>label</orderedInputNames>
+      <orderedInputNames>minLength</orderedInputNames>
+      <orderedInputNames>maxLength</orderedInputNames>
+      <orderedInputNames>anyLength</orderedInputNames>
+      <orderedInputNames>isPassword</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+      <fields name="minLength" fieldType="INTEGER" required="true" lowerBound="1"/>
+      <fields name="maxLength" fieldType="INTEGER" required="true" lowerBound="1"/>
+      <fields name="anyLength" fieldType="BOOLEAN"/>
+      <fields name="isPassword" fieldType="BOOLEAN"/>
+    </blockTypes>
+  </categories>
+  <categories name="Checkbox" label="Checkbox" colour="216">
+    <blockTypes typeName="Checkbox" label="Checkbox" connectionType="TYPED" connectionTypeName="Checkbox">
+      <orderedInputNames>checked</orderedInputNames>
+      <orderedInputNames>label</orderedInputNames>
+      <fields name="checked" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+      <fields name="label" required="true" lowerBound="1"/>
+    </blockTypes>
+  </categories>
+  <categories name="Button" label="Button" colour="288">
+    <blockTypes typeName="Button" label="Button" abstract="true" connectionType="TYPED" connectionTypeName="Button">
+      <orderedInputNames>label</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+    </blockTypes>
+    <blockTypes typeName="NavigateButton" label="NavigateButton" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
+      <orderedInputNames>label</orderedInputNames>
+      <orderedInputNames>toPage</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+      <referenceFields name="toPage" targetType="//@categories.1/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+    <blockTypes typeName="BackButton" label="BackButton" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
+      <orderedInputNames>label</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+    </blockTypes>
+    <blockTypes typeName="ShowMessageButton" label="ShowMessageButton" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
+      <orderedInputNames>label</orderedInputNames>
+      <orderedInputNames>messageText</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+      <fields name="messageText" required="true" lowerBound="1"/>
+    </blockTypes>
+    <blockTypes typeName="CloseWizardButton" label="CloseWizardButton" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
+      <orderedInputNames>label</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+    </blockTypes>
+  </categories>
   <validations type="CARDINALITY" name="Wizard_pages" ownerType="Wizard" containmentName="pages" lowerBound="1">
     <visualBlock blocklyBlockType="validation_statement_cardinality">
       <fields name="TYPE" value="Wizard"/>

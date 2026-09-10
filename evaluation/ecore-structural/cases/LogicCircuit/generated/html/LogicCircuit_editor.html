@@ -3,8 +3,12 @@
 <head>
 	<meta charset="UTF-8">
 	<title>LogicCircuit — Blockly Editor</title>
-	<script src="https://unpkg.com/blockly/blockly.min.js"></script>
-	<script src="https://unpkg.com/blockly/javascript_compressed.js"></script>
+		<script src="https://unpkg.com/blockly@13.1.1/blockly.min.js"></script>
+		<script src="https://unpkg.com/blockly@13.1.1/javascript_compressed.js"></script>
+		<script src="https://unpkg.com/blockly@13.1.1/python_compressed.js"></script>
+		<script src="https://unpkg.com/blockly@13.1.1/lua_compressed.js"></script>
+		<script src="https://unpkg.com/blockly@13.1.1/php_compressed.js"></script>
+		<script src="https://unpkg.com/blockly@13.1.1/dart_compressed.js"></script>
 	<style>
 		:root{color-scheme:light;--bg:#f4f6f8;--surface:#fff;--panel:#fbfcfe;--text:#17202a;--muted:#5d6875;--line:#d9dee7;--accent:#1f6feb;--accent-strong:#174ea6;--success:#15803d;--warning:#8a5a00;--danger:#b42318}
 		*{box-sizing:border-box}
@@ -58,7 +62,12 @@
 		.tab-content{flex:1;display:none;margin:0 10px 10px;padding:10px;overflow:auto;font-size:.85em;border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;min-height:0}
 		.tab-content.active{display:block}
 		#modelView{background:#fff;font-family:Arial,sans-serif}
-		#codeView{background:#172033;color:#d4d4d4;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em;white-space:pre-wrap;tab-size:2}
+			#codeView{padding:0;background:#172033;color:#d4d4d4;font-size:.82em;overflow:hidden}
+			.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid #33405a;background:#202b42;color:#e6edf7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+			.code-toolbar label{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:650}
+			.code-toolbar select{border:1px solid #52627e;border-radius:5px;background:#172033;color:#fff;padding:5px 28px 5px 8px}
+			.code-toolbar button{padding:5px 9px;background:#2b3a58;border-color:#52627e;color:#fff}
+			#codeOutput{height:calc(100% - 46px);min-height:220px;margin:0;padding:12px;overflow:auto;color:#d4d4d4;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;tab-size:2}
 		#jsonView{background:#f5f5f5;font-family:monospace;white-space:pre-wrap}
 		#runtimeView{background:#172033;color:#d4d4d4;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em;white-space:pre-wrap}
 		.model-node{margin:4px 0;padding:8px 12px;border-radius:6px;border-left:4px solid #4285f4}
@@ -247,7 +256,21 @@
 			<button data-tab="runtime" data-developer-only="true" onclick="switchTab('runtime')">Runtime</button>
 		</div>
 		<div id="modelView" class="tab-content active"></div>
-		<div id="codeView" class="tab-content"></div>
+			<div id="codeView" class="tab-content">
+				<div class="code-toolbar">
+					<label for="codeLanguageSelect">Format
+						<select id="codeLanguageSelect" onchange="setCodeLanguage(this.value)">
+							<option value="javascript">JavaScript</option>
+							<option value="python">Python</option>
+							<option value="lua">Lua</option>
+							<option value="php">PHP</option>
+							<option value="dart">Dart</option>
+						</select>
+					</label>
+					<button type="button" onclick="exportCode()">Export</button>
+				</div>
+				<pre id="codeOutput"></pre>
+			</div>
 			<div id="jsonView" class="tab-content"></div>
 			<div id="issuesView" class="tab-content"></div>
 			<div id="validationBlocksView" class="tab-content"><iframe title="Visual validation Blockly workspace" src="validation_workspace.html"></iframe></div>
@@ -513,8 +536,17 @@
 			}
 		});
 		/* ── Tab switching ── */
-		var DEVELOPER_TABS = { json: true, validationBlocks: true, runtime: true };
-		var currentEditorTab = 'model';
+			var DEVELOPER_TABS = { json: true, validationBlocks: true, runtime: true };
+			var currentEditorTab = 'model';
+			var selectedCodeLanguage = configuredCodeLanguage();
+		
+			function setCodeLanguage(language) {
+				if (!window.BLOCKLY_CODE_TARGETS[language]) return;
+				selectedCodeLanguage = language;
+				var selector = document.getElementById('codeLanguageSelect');
+				if (selector && selector.value !== language) selector.value = language;
+				updateOutput();
+			}
 		
 		function showEditorMessage(message, type) {
 			var toast = document.getElementById('editorToast');
@@ -668,20 +700,20 @@
 		
 		/* ── Extract model JSON from workspace ── */
 		function getModelJSON() {
-			var gen = javascript.javascriptGenerator;
-			gen.init(workspace);
-			var pieces = [];
-			workspace.getTopBlocks(true).forEach(function(top) {
-				// Detached value blocks (e.g. bumped out of an occupied
-				// value input) are not part of the model tree.
-				if (top.outputConnection) return;
-				var line = gen.blockToCode(top);
-				if (Array.isArray(line)) line = line[0];
-				if (line) pieces.push(line);
-			});
-			var code = gen.finish(pieces.join('\n'));
-			if (!code || !code.trim()) return null;
 			try {
+				var gen = modelJsonGenerator;
+				gen.init(workspace);
+				var pieces = [];
+				workspace.getTopBlocks(true).forEach(function(top) {
+					// Official Blockly blocks have no domain-model JSON mapping.
+					// They still participate in target-language code generation.
+					if (top.outputConnection || typeof gen.forBlock[top.type] !== 'function') return;
+					var line = gen.blockToCode(top);
+					if (Array.isArray(line)) line = line[0];
+					if (line) pieces.push(line);
+				});
+				var code = gen.finish(pieces.join('\n'));
+				if (!code || !code.trim()) return null;
 				var wrapped = '[' + code.replace(/,\s*$/, '') + ']';
 				wrapped = wrapped.replace(/,\s*\]/g, ']');
 				return JSON.parse(wrapped);
@@ -728,26 +760,35 @@
 		function updateOutput() {
 			var model = getModelJSON();
 			var modelView = document.getElementById('modelView');
-			var codeView = document.getElementById('codeView');
+			var codeOutput = document.getElementById('codeOutput');
 			var jsonView = document.getElementById('jsonView');
-			if (!model || model.length === 0) {
+			var workspaceEmpty = workspace.getAllBlocks(false).length === 0;
+			if (workspaceEmpty) {
 				modelView.innerHTML = '<p style="color:#999;text-align:center;margin-top:40px">Drag blocks to build your model</p>';
-				codeView.textContent = '// Empty workspace';
+				codeOutput.textContent = '// Empty workspace';
 				jsonView.textContent = '// Empty workspace';
 				if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview([]);
 				return;
 			}
-			var html = '';
-			model.forEach(function(node) { html += renderModelNode(node); });
-			modelView.innerHTML = html;
-			var generatedCode = typeof generateDomainCode === 'function'
-				? generateDomainCode(workspace)
-				: '';
-			codeView.textContent = generatedCode && generatedCode.trim()
-				? generatedCode
-				: '// No code generated for the current model';
-			jsonView.textContent = JSON.stringify(model, null, 2);
-			if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview(model);
+			try {
+				var generatedCode = generateCodeForTarget(workspace, selectedCodeLanguage);
+				codeOutput.textContent = generatedCode && generatedCode.trim()
+					? generatedCode
+					: '// No code generated for the current workspace';
+			} catch (error) {
+				codeOutput.textContent = '// ' + error.message;
+			}
+			if (model && model.length) {
+				var html = '';
+				model.forEach(function(node) { html += renderModelNode(node); });
+				modelView.innerHTML = html;
+				jsonView.textContent = JSON.stringify(model, null, 2);
+				if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview(model);
+			} else {
+				modelView.innerHTML = '<p style="color:#999;text-align:center;margin-top:40px">No domain-model blocks in the workspace</p>';
+				jsonView.textContent = '// No domain-model JSON for official Blockly-only blocks';
+				if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview([]);
+			}
 		}
 		
 		/* ── Save workspace state ── */
@@ -998,10 +1039,16 @@
 			/* ── Export generated domain code ── */
 			function exportCode() {
 				if (!confirmExportIfInvalid(workspace)) return;
-				var code = generateDomainCode(workspace);
+				var code;
+				try {
+					code = generateCodeForTarget(workspace, selectedCodeLanguage);
+				} catch (error) {
+					showEditorMessage(error.message, 'error');
+					return;
+				}
 				if (!code || !code.trim()) { showEditorMessage('Workspace is empty.', 'warning'); return; }
-				var config = window.BLOCKLY_DOMAIN_CODEGEN || {};
-				var ext = config.fileExtension || 'txt';
+				var target = window.BLOCKLY_CODE_TARGETS[selectedCodeLanguage] || {};
+				var ext = target.extension || 'txt';
 				var blob = new Blob([code], {type: 'text/plain'});
 				var a = document.createElement('a');
 				a.href = URL.createObjectURL(blob);
@@ -1121,6 +1168,8 @@
 		workspace.addChangeListener(function(e) {
 			if (e.type !== Blockly.Events.UI) updateOutput();
 		});
+		var codeLanguageSelect = document.getElementById('codeLanguageSelect');
+		if (codeLanguageSelect) codeLanguageSelect.value = selectedCodeLanguage;
 		setEditorMode('build', true);
 		updateOutput();
 		/* ═══ GENERIC AST RUNTIME ═══ */
@@ -1131,7 +1180,7 @@
 			run: function() {
 				var code;
 				try {
-					code = javascript.javascriptGenerator.workspaceToCode(workspace);
+					code = modelJsonGenerator.workspaceToCode(workspace);
 				} catch(ex) { this.log('Generator error: ' + ex.message, 'err'); return; }
 				if (!code || code.trim().length === 0) { showEditorMessage('Workspace is empty.', 'warning'); return; }
 				var model;

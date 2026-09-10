@@ -1,76 +1,81 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="ValidatedApp" nsURI="http://www.example.org/validatedapp" nsPrefix="validatedapp" codeLanguage="text" codeFileExtension="txt">
-  <categories name="Application" label="Application" colour="210"/>
-  <categories name="Pages" label="Pages" colour="160"/>
-  <categories name="Components" label="Components" colour="290"/>
-  <blockTypes typeName="App" label="Application" colour="210" categoryName="Application" connectionType="NONE" inputsInline="false" tooltip="Configure the application and add its pages.">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>theme</orderedInputNames>
-    <orderedInputNames>published</orderedInputNames>
-    <orderedInputNames>tags</orderedInputNames>
-    <orderedInputNames>previewWidths</orderedInputNames>
-    <orderedInputNames>targetPlatforms</orderedInputNames>
-    <orderedInputNames>pages</orderedInputNames>
-    <fields name="name" defaultValue="Welcome App" required="true" lowerBound="1"/>
-    <fields name="theme" fieldType="DROPDOWN" defaultValue="light">
-      <options value="light" label="light"/>
-      <options value="dark" label="dark"/>
-    </fields>
-    <fields name="published" fieldType="BOOLEAN" defaultValue="false"/>
-    <fields name="tags" defaultValue="demo,welcome" upperBound="3"/>
-    <fields name="previewWidths" fieldType="INTEGER" defaultValue="360,768,1440" min="320" max="1920" required="true" lowerBound="1" upperBound="4"/>
-    <fields name="targetPlatforms" fieldType="DROPDOWN" defaultValue="web,android" required="true" lowerBound="1" upperBound="3">
-      <options value="web" label="web"/>
-      <options value="android" label="android"/>
-      <options value="ios" label="ios"/>
-    </fields>
-    <statementInputs name="pages" checkType="Page" lowerBound="1" upperBound="5"/>
-  </blockTypes>
-  <blockTypes typeName="Page" label="Page" colour="160" categoryName="Pages" connectionType="TYPED" connectionTypeName="Page" inputsInline="false" tooltip="Configure one page and the components shown on it.">
-    <orderedInputNames>title</orderedInputNames>
-    <orderedInputNames>description</orderedInputNames>
-    <orderedInputNames>backgroundColor</orderedInputNames>
-    <orderedInputNames>scrollable</orderedInputNames>
-    <orderedInputNames>alignment</orderedInputNames>
-    <orderedInputNames>components</orderedInputNames>
-    <fields name="title" defaultValue="Home" required="true" lowerBound="1"/>
-    <fields name="description" defaultValue="Main page"/>
-    <fields name="backgroundColor" fieldType="COLOUR" defaultValue="#ffffff"/>
-    <fields name="scrollable" fieldType="BOOLEAN" defaultValue="true"/>
-    <fields name="alignment" fieldType="DROPDOWN" defaultValue="center">
-      <options value="left" label="left"/>
-      <options value="center" label="center"/>
-      <options value="right" label="right"/>
-    </fields>
-    <statementInputs name="components" checkType="Component" upperBound="10"/>
-  </blockTypes>
-  <blockTypes typeName="Component" label="Component" abstract="true" connectionType="TYPED" connectionTypeName="Component" inputsInline="false"/>
-  <blockTypes typeName="Label" label="Label" colour="290" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" tooltip="Display text on a page.">
-    <orderedInputNames>text</orderedInputNames>
-    <orderedInputNames>fontSize</orderedInputNames>
-    <orderedInputNames>textColor</orderedInputNames>
-    <fields name="text" defaultValue="Welcome" required="true" lowerBound="1"/>
-    <fields name="fontSize" fieldType="INTEGER" defaultValue="24" min="8" max="72"/>
-    <fields name="textColor" fieldType="COLOUR" defaultValue="#202124"/>
-  </blockTypes>
-  <blockTypes typeName="Button" label="Button" colour="20" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" tooltip="Display a button that can later receive an action.">
-    <orderedInputNames>text</orderedInputNames>
-    <orderedInputNames>width</orderedInputNames>
-    <orderedInputNames>enabled</orderedInputNames>
-    <orderedInputNames>backgroundColor</orderedInputNames>
-    <fields name="text" defaultValue="Continue" required="true" lowerBound="1"/>
-    <fields name="width" fieldType="INTEGER" defaultValue="160" min="60" max="320"/>
-    <fields name="enabled" fieldType="BOOLEAN" defaultValue="true"/>
-    <fields name="backgroundColor" fieldType="COLOUR" defaultValue="#1a73e8"/>
-  </blockTypes>
-  <blockTypes typeName="Image" label="Image" colour="65" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" tooltip="Display an image from a URL.">
-    <orderedInputNames>url</orderedInputNames>
-    <orderedInputNames>rotation</orderedInputNames>
-    <orderedInputNames>opacity</orderedInputNames>
-    <fields name="url" defaultValue="https://example.org/welcome.png" required="true" lowerBound="1"/>
-    <fields name="rotation" fieldType="ANGLE" defaultValue="0"/>
-    <fields name="opacity" fieldType="FLOAT" defaultValue="1" min="0" max="1"/>
-  </blockTypes>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="https://plortinus.github.io/model2blockly/ns/blockly-editor-spec" domainName="ValidatedApp" nsURI="http://www.example.org/validatedapp" nsPrefix="validatedapp" codeLanguage="text" codeFileExtension="txt">
+  <categories name="Application" label="Application" colour="210">
+    <blockTypes typeName="App" label="Application" colour="210" connectionType="NONE" inputsInline="false" tooltip="Configure the application and add its pages.">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>theme</orderedInputNames>
+      <orderedInputNames>published</orderedInputNames>
+      <orderedInputNames>tags</orderedInputNames>
+      <orderedInputNames>previewWidths</orderedInputNames>
+      <orderedInputNames>targetPlatforms</orderedInputNames>
+      <orderedInputNames>pages</orderedInputNames>
+      <fields name="name" defaultValue="Welcome App" required="true" lowerBound="1"/>
+      <fields name="theme" fieldType="DROPDOWN" defaultValue="light">
+        <options value="light" label="light"/>
+        <options value="dark" label="dark"/>
+      </fields>
+      <fields name="published" fieldType="BOOLEAN" defaultValue="false"/>
+      <fields name="tags" defaultValue="demo,welcome" upperBound="3"/>
+      <fields name="previewWidths" fieldType="INTEGER" defaultValue="360,768,1440" min="320" max="1920" required="true" lowerBound="1" upperBound="4"/>
+      <fields name="targetPlatforms" fieldType="DROPDOWN" defaultValue="web,android" required="true" lowerBound="1" upperBound="3">
+        <options value="web" label="web"/>
+        <options value="android" label="android"/>
+        <options value="ios" label="ios"/>
+      </fields>
+      <statementInputs name="pages" checkType="Page" lowerBound="1" upperBound="5"/>
+    </blockTypes>
+  </categories>
+  <categories name="Pages" label="Pages" colour="160">
+    <blockTypes typeName="Page" label="Page" colour="160" connectionType="TYPED" connectionTypeName="Page" inputsInline="false" tooltip="Configure one page and the components shown on it.">
+      <orderedInputNames>title</orderedInputNames>
+      <orderedInputNames>description</orderedInputNames>
+      <orderedInputNames>backgroundColor</orderedInputNames>
+      <orderedInputNames>scrollable</orderedInputNames>
+      <orderedInputNames>alignment</orderedInputNames>
+      <orderedInputNames>components</orderedInputNames>
+      <fields name="title" defaultValue="Home" required="true" lowerBound="1"/>
+      <fields name="description" defaultValue="Main page"/>
+      <fields name="backgroundColor" fieldType="COLOUR" defaultValue="#ffffff"/>
+      <fields name="scrollable" fieldType="BOOLEAN" defaultValue="true"/>
+      <fields name="alignment" fieldType="DROPDOWN" defaultValue="center">
+        <options value="left" label="left"/>
+        <options value="center" label="center"/>
+        <options value="right" label="right"/>
+      </fields>
+      <statementInputs name="components" checkType="Component" upperBound="10"/>
+    </blockTypes>
+  </categories>
+  <categories name="Components" label="Components" colour="290">
+    <blockTypes typeName="Label" label="Label" colour="290" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" tooltip="Display text on a page.">
+      <orderedInputNames>text</orderedInputNames>
+      <orderedInputNames>fontSize</orderedInputNames>
+      <orderedInputNames>textColor</orderedInputNames>
+      <fields name="text" defaultValue="Welcome" required="true" lowerBound="1"/>
+      <fields name="fontSize" fieldType="INTEGER" defaultValue="24" min="8" max="72"/>
+      <fields name="textColor" fieldType="COLOUR" defaultValue="#202124"/>
+    </blockTypes>
+    <blockTypes typeName="Button" label="Button" colour="20" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" tooltip="Display a button that can later receive an action.">
+      <orderedInputNames>text</orderedInputNames>
+      <orderedInputNames>width</orderedInputNames>
+      <orderedInputNames>enabled</orderedInputNames>
+      <orderedInputNames>backgroundColor</orderedInputNames>
+      <fields name="text" defaultValue="Continue" required="true" lowerBound="1"/>
+      <fields name="width" fieldType="INTEGER" defaultValue="160" min="60" max="320"/>
+      <fields name="enabled" fieldType="BOOLEAN" defaultValue="true"/>
+      <fields name="backgroundColor" fieldType="COLOUR" defaultValue="#1a73e8"/>
+    </blockTypes>
+    <blockTypes typeName="Image" label="Image" colour="65" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" tooltip="Display an image from a URL.">
+      <orderedInputNames>url</orderedInputNames>
+      <orderedInputNames>rotation</orderedInputNames>
+      <orderedInputNames>opacity</orderedInputNames>
+      <fields name="url" defaultValue="https://example.org/welcome.png" required="true" lowerBound="1"/>
+      <fields name="rotation" fieldType="ANGLE" defaultValue="0"/>
+      <fields name="opacity" fieldType="FLOAT" defaultValue="1" min="0" max="1"/>
+    </blockTypes>
+  </categories>
+  <categories name="Component" label="Component">
+    <blockTypes typeName="Component" label="Component" abstract="true" connectionType="TYPED" connectionTypeName="Component" inputsInline="false"/>
+  </categories>
   <validations type="EXPRESSION" name="App_publishedRequiresTags" ownerType="App" expression="! bool(&quot;published&quot;) || has(&quot;tags&quot;)" message="A published app must have at least one tag.">
     <visualBlock blocklyBlockType="validation_expression_rule">
       <fields name="TYPE" value="App"/>

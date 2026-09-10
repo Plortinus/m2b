@@ -3,8 +3,12 @@
 	<head>
 		<meta charset="UTF-8">
 		<title>Appmaker — Blockly Editor</title>
-		<script src="https://unpkg.com/blockly/blockly.min.js"></script>
-		<script src="https://unpkg.com/blockly/javascript_compressed.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/blockly.min.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/javascript_compressed.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/python_compressed.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/lua_compressed.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/php_compressed.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/dart_compressed.js"></script>
 		<style>
 			:root{color-scheme:light;--bg:#f4f6f8;--surface:#fff;--panel:#fbfcfe;--text:#17202a;--muted:#5d6875;--line:#d9dee7;--accent:#1f6feb;--accent-strong:#174ea6;--success:#15803d;--warning:#8a5a00;--danger:#b42318}
 			*{box-sizing:border-box}
@@ -58,6 +62,12 @@
 			.tab-content{flex:1;display:none;margin:0 10px 10px;padding:10px;overflow:auto;font-size:.85em;border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;min-height:0}
 			.tab-content.active{display:block}
 			#modelView{background:#fff;font-family:Arial,sans-serif}
+				#codeView{padding:0;background:#172033;color:#d4d4d4;font-size:.82em;overflow:hidden}
+				.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid #33405a;background:#202b42;color:#e6edf7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+				.code-toolbar label{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:650}
+				.code-toolbar select{border:1px solid #52627e;border-radius:5px;background:#172033;color:#fff;padding:5px 28px 5px 8px}
+				.code-toolbar button{padding:5px 9px;background:#2b3a58;border-color:#52627e;color:#fff}
+				#codeOutput{height:calc(100% - 46px);min-height:220px;margin:0;padding:12px;overflow:auto;color:#d4d4d4;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;tab-size:2}
 			#jsonView{background:#f5f5f5;font-family:monospace;white-space:pre-wrap}
 			#runtimeView{background:#172033;color:#d4d4d4;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em;white-space:pre-wrap}
 			.model-node{margin:4px 0;padding:8px 12px;border-radius:6px;border-left:4px solid #4285f4}
@@ -82,6 +92,14 @@
 			.reference-dialog-row input{margin:0}
 			.reference-dialog-empty{padding:18px 0;color:#777;text-align:center}
 			.reference-dialog-textarea{margin:12px 16px 0;min-height:160px;resize:vertical;border:1px solid #dadce0;border-radius:4px;padding:8px;font:13px/1.4 monospace}
+			.multivalue-list{display:flex;flex-direction:column;gap:6px}
+			.multivalue-row{padding:0}
+			.multivalue-control{box-sizing:border-box;flex:1;min-width:0;border:1px solid #dadce0;border-radius:4px;padding:7px 8px;background:#fff;color:#202124}
+			.multivalue-control[type="color"]{min-height:36px;padding:3px}
+			.multivalue-icon-button{width:32px;height:32px;border:1px solid #dadce0;border-radius:4px;background:#fff;cursor:pointer;font-size:16px;line-height:1}
+			.multivalue-errors{min-height:0;margin:0 16px;color:#b3261e;font-size:.82em;line-height:1.4}
+			.multivalue-errors:not(:empty){padding:8px 0}
+			.multivalue-hint{padding:6px 16px 10px;color:#666;font-size:.8em}
 			.reference-dialog-actions{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid #e0e0e0}
 			.reference-dialog-actions button{border:1px solid #dadce0;background:#fff;border-radius:4px;padding:7px 12px;cursor:pointer;font-weight:bold}
 			.reference-dialog-actions .reference-dialog-primary{background:#1a73e8;border-color:#1a73e8;color:#fff}
@@ -231,6 +249,7 @@
 			</div>
 			<div id="tabs">
 				<button class="active" data-tab="model" onclick="switchTab('model')">Model</button>
+				<button data-tab="code" onclick="switchTab('code')">Code</button>
 				<button data-tab="preview" onclick="switchTab('preview')">Preview</button>
 				<button data-tab="issues" onclick="switchTab('issues')">Issues <span id="issuesBadge"></span></button>
 				<button data-tab="json" data-developer-only="true" onclick="switchTab('json')">JSON</button>
@@ -238,6 +257,21 @@
 				<button data-tab="runtime" data-developer-only="true" onclick="switchTab('runtime')">Runtime</button>
 			</div>
 			<div id="modelView" class="tab-content active"></div>
+				<div id="codeView" class="tab-content">
+					<div class="code-toolbar">
+						<label for="codeLanguageSelect">Format
+							<select id="codeLanguageSelect" onchange="setCodeLanguage(this.value)">
+								<option value="javascript">JavaScript</option>
+								<option value="python">Python</option>
+								<option value="lua">Lua</option>
+								<option value="php">PHP</option>
+								<option value="dart">Dart</option>
+							</select>
+						</label>
+						<button type="button" onclick="exportCode()">Export</button>
+					</div>
+					<pre id="codeOutput"></pre>
+				</div>
 			<div id="previewView" class="tab-content"></div>
 				<div id="jsonView" class="tab-content"></div>
 				<div id="issuesView" class="tab-content"></div>
@@ -255,15 +289,167 @@
 		
 		(function() {
 		  if (typeof Blockly === 'undefined' || !Blockly.FieldTextInput || !Blockly.fieldRegistry) return;
+		
+		  function hasRegisteredField(type) {
+		    return Blockly.fieldRegistry.getClass && Blockly.fieldRegistry.getClass(type);
+		  }
+		
+		  // Blockly distributes colour and angle fields as optional plugins.  Generated
+		  // editors provide small compatible fallbacks so these widgets also work when
+		  // only the core Blockly bundle is loaded.
+		  if (!hasRegisteredField('field_colour')) {
+		    class FieldColourFallback extends Blockly.FieldTextInput {
+		      constructor(value, validator, config) {
+		        super(value || '#ff0000', validator, config);
+		      }
+		      static fromJson(options) {
+		        return new FieldColourFallback(options.colour || '#ff0000', undefined, options);
+		      }
+		      doClassValidation_(value) {
+		        var colour = String(value || '').trim().toLowerCase();
+		        return /^#[0-9a-f]{6}$/.test(colour) ? colour : null;
+		      }
+		      showEditor_() {
+		        var field = this;
+		        var picker = document.createElement('input');
+		        picker.type = 'color';
+		        picker.value = this.getValue();
+		        picker.setAttribute('aria-label', this.name || 'Colour');
+		        picker.style.position = 'fixed';
+		        picker.style.left = '-1000px';
+		        picker.addEventListener('input', function() { field.setValue(picker.value); });
+		        picker.addEventListener('change', function() {
+		          field.setValue(picker.value);
+		          picker.remove();
+		        });
+		        picker.addEventListener('blur', function() {
+		          window.setTimeout(function() { picker.remove(); }, 0);
+		        });
+		        document.body.appendChild(picker);
+		        picker.click();
+		      }
+		    }
+		    Blockly.fieldRegistry.register('field_colour', FieldColourFallback);
+		  }
+		
+		  if (!hasRegisteredField('field_angle') && Blockly.FieldNumber) {
+		    class FieldAngleFallback extends Blockly.FieldNumber {
+		      constructor(value, validator, config) {
+		        super(value === null || value === undefined ? 90 : value, 0, 360, 1, validator, config);
+		      }
+		      static fromJson(options) {
+		        return new FieldAngleFallback(options.angle === undefined ? 90 : options.angle, undefined, options);
+		      }
+		    }
+		    Blockly.fieldRegistry.register('field_angle', FieldAngleFallback);
+		  }
+		
 		  if (Blockly.fieldRegistry.getClass && Blockly.fieldRegistry.getClass('field_reference_multiselect')) return;
 		
 		function parseReferenceMultiValue(value) {
 		    if (Array.isArray(value)) return value;
 		    if (value === null || value === undefined) return [];
-		    return String(value).split(/[,\n]/).map(function(part) { return part.trim(); }).filter(function(part) { return part.length > 0; });
+		    var text = String(value).trim();
+		    if (!text) return [];
+		    if (text.charAt(0) === '[') {
+		      try {
+		        var parsed = JSON.parse(text);
+		        if (Array.isArray(parsed)) return parsed;
+		      } catch (ignored) {}
+		    }
+		    return text.split(/[,\n]/).map(function(part) { return part.trim(); }).filter(function(part) { return part.length > 0; });
 		  }
 		  window.parseReferenceMultiValue = parseReferenceMultiValue;
 		  window.parseBlocklyListField = parseReferenceMultiValue;
+		
+		  function normalizedMultiValueType(type) {
+		    return String(type || 'TEXT').trim().toUpperCase();
+		  }
+		
+		  function coerceMultiValueItem(value, type) {
+		    var itemType = normalizedMultiValueType(type);
+		    if (itemType === 'INTEGER' || itemType === 'ANGLE') {
+		      if (typeof value === 'number' && Number.isInteger(value)) return value;
+		      var integerText = String(value === null || value === undefined ? '' : value).trim();
+		      if (/^[+-]?\d+$/.test(integerText)) return Number(integerText);
+		      return value;
+		    }
+		    if (itemType === 'FLOAT') {
+		      if (typeof value === 'number' && Number.isFinite(value)) return value;
+		      var floatText = String(value === null || value === undefined ? '' : value).trim();
+		      if (floatText !== '' && Number.isFinite(Number(floatText))) return Number(floatText);
+		      return value;
+		    }
+		    if (itemType === 'BOOLEAN') {
+		      if (value === true || value === false) return value;
+		      var booleanText = String(value === null || value === undefined ? '' : value).trim().toLowerCase();
+		      if (booleanText === 'true' || booleanText === '1' || booleanText === 'yes') return true;
+		      if (booleanText === 'false' || booleanText === '0' || booleanText === 'no') return false;
+		      return value;
+		    }
+		    return value === null || value === undefined ? '' : String(value);
+		  }
+		
+		  function parseBlocklyTypedListField(value, type) {
+		    return parseReferenceMultiValue(value).map(function(item) {
+		      return coerceMultiValueItem(item, type);
+		    });
+		  }
+		  window.parseBlocklyTypedListField = parseBlocklyTypedListField;
+		
+		  function multiValueItemLabel(field, value) {
+		    if (normalizedMultiValueType(field.itemTypeName_) === 'DROPDOWN') {
+		      var match = (field.itemOptions_ || []).find(function(option) {
+		        return String(option[1]) === String(value);
+		      });
+		      if (match) return String(match[0]);
+		    }
+		    if (typeof value === 'boolean') return value ? 'true' : 'false';
+		    return String(value);
+		  }
+		
+		  function multiValueValidationErrors(field, values) {
+		    var errors = [];
+		    var type = normalizedMultiValueType(field.itemTypeName_);
+		    var min = field.itemMin_ === '' || field.itemMin_ === null || field.itemMin_ === undefined
+		      ? null : Number(field.itemMin_);
+		    var max = field.itemMax_ === '' || field.itemMax_ === null || field.itemMax_ === undefined
+		      ? null : Number(field.itemMax_);
+		    var lower = Number(field.lowerBound_ || 0);
+		    var upper = Number(field.upperBound_ || 0);
+		    if (values.length < lower) errors.push('At least ' + lower + ' value(s) are required.');
+		    if (upper > 0 && values.length > upper) errors.push('At most ' + upper + ' value(s) are allowed.');
+		    var allowed = (field.itemOptions_ || []).map(function(option) { return String(option[1]); });
+		    values.forEach(function(value, index) {
+		      var label = 'Value ' + (index + 1);
+		      if (type === 'INTEGER' && !(typeof value === 'number' && Number.isInteger(value))) {
+		        errors.push(label + ' must be an integer.');
+		      } else if (type === 'FLOAT' && !(typeof value === 'number' && Number.isFinite(value))) {
+		        errors.push(label + ' must be a number.');
+		      } else if (type === 'BOOLEAN' && typeof value !== 'boolean') {
+		        errors.push(label + ' must be true or false.');
+		      } else if (type === 'DROPDOWN' && allowed.indexOf(String(value)) === -1) {
+		        errors.push(label + ' is not one of the permitted enumeration values.');
+		      } else if (type === 'COLOUR' && !/^#[0-9a-f]{6}$/i.test(String(value))) {
+		        errors.push(label + ' must be a six-digit colour such as #1a73e8.');
+		      } else if (type === 'ANGLE' && !(typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 360)) {
+		        errors.push(label + ' must be an integer from 0 to 360.');
+		      }
+		      if ((type === 'INTEGER' || type === 'FLOAT' || type === 'ANGLE') && typeof value === 'number') {
+		        if (Number.isFinite(min) && value < min) errors.push(label + ' must be at least ' + min + '.');
+		        if (Number.isFinite(max) && value > max) errors.push(label + ' must be at most ' + max + '.');
+		      }
+		    });
+		    if (field.unique_) {
+		      var seen = new Set();
+		      values.forEach(function(value) {
+		        var key = typeof value + ':' + JSON.stringify(value);
+		        if (seen.has(key) && errors.indexOf('Values must be unique.') === -1) errors.push('Values must be unique.');
+		        seen.add(key);
+		      });
+		    }
+		    return errors;
+		  }
 		
 		  function closeMultiValueDialog() {
 		    var existing = document.getElementById('multiValueDialog');
@@ -272,7 +458,7 @@
 		
 		  window.openMultiValueDialog = function(field) {
 		    closeMultiValueDialog();
-		    var values = parseReferenceMultiValue(field.getValue());
+		    var values = parseBlocklyTypedListField(field.getValue(), field.itemTypeName_);
 		    var overlay = document.createElement('div');
 		    overlay.id = 'multiValueDialog';
 		    overlay.className = 'reference-dialog-backdrop';
@@ -280,23 +466,116 @@
 		    panel.className = 'reference-dialog-panel';
 		    var title = document.createElement('div');
 		    title.className = 'reference-dialog-title';
-		    title.textContent = 'Edit ' + (field.name || 'values');
+		    title.textContent = 'Edit ' + (field.label_ || field.name || 'values');
 		    panel.appendChild(title);
-		    var input = document.createElement('textarea');
-		    input.className = 'reference-dialog-textarea';
-		    input.rows = 8;
-		    input.value = values.join('\\n');
-		    panel.appendChild(input);
+		    var list = document.createElement('div');
+		    list.className = 'reference-dialog-list multivalue-list';
+		    panel.appendChild(list);
+		    var errorBox = document.createElement('div');
+		    errorBox.className = 'multivalue-errors';
+		    panel.appendChild(errorBox);
 		    var hint = document.createElement('div');
-		    hint.className = 'reference-dialog-empty';
-		    hint.textContent = 'One value per line. Values are stored as a comma-separated list.';
+		    hint.className = 'multivalue-hint';
+		    var normalizedType = normalizedMultiValueType(field.itemTypeName_);
+		    var typeLabel = normalizedType === 'DROPDOWN' ? 'enum' : normalizedType.toLowerCase();
+		    var bounds = (field.lowerBound_ || 0) + '..' + (field.upperBound_ > 0 ? field.upperBound_ : '*');
+		    var range = field.itemMin_ !== '' || field.itemMax_ !== ''
+		      ? ' Value range: ' + (field.itemMin_ !== '' ? field.itemMin_ : '-∞')
+		        + '..' + (field.itemMax_ !== '' ? field.itemMax_ : '∞') + '.'
+		      : '';
+		    hint.textContent = 'Element type: ' + typeLabel + '. Cardinality: ' + bounds + '.' + range;
 		    panel.appendChild(hint);
+		
+		    function createValueControl(value) {
+		      var type = normalizedMultiValueType(field.itemTypeName_);
+		      var control;
+		      if (type === 'BOOLEAN' || type === 'DROPDOWN') {
+		        control = document.createElement('select');
+		        var options = type === 'BOOLEAN'
+		          ? [['true', 'true'], ['false', 'false']]
+		          : (field.itemOptions_ || []);
+		        options.forEach(function(option) {
+		          var item = document.createElement('option');
+		          item.textContent = String(option[0]);
+		          item.value = String(option[1]);
+		          control.appendChild(item);
+		        });
+		        control.value = typeof value === 'boolean' ? String(value) : String(value === undefined ? '' : value);
+		      } else {
+		        control = document.createElement('input');
+		        control.type = type === 'COLOUR' ? 'color'
+		          : (type === 'INTEGER' || type === 'FLOAT' || type === 'ANGLE' ? 'number' : 'text');
+		        if (type === 'INTEGER') control.step = '1';
+		        if (type === 'FLOAT') control.step = 'any';
+		        if (type === 'ANGLE') {
+		          control.step = '1';
+		          control.min = '0';
+		          control.max = '360';
+		        }
+		        if ((type === 'INTEGER' || type === 'FLOAT') && field.itemMin_ !== '') control.min = field.itemMin_;
+		        if ((type === 'INTEGER' || type === 'FLOAT') && field.itemMax_ !== '') control.max = field.itemMax_;
+		        var nextValue = value === null || value === undefined ? '' : String(value);
+		        if (type === 'COLOUR' && !/^#[0-9a-f]{6}$/i.test(nextValue)) nextValue = '#000000';
+		        control.value = nextValue;
+		      }
+		      control.className = 'multivalue-control';
+		      return control;
+		    }
+		
+		    function addRow(value) {
+		      var row = document.createElement('div');
+		      row.className = 'reference-dialog-row multivalue-row';
+		      var control = createValueControl(value);
+		      row.__multiValueControl = control;
+		      row.appendChild(control);
+		      if (field.ordered_) {
+		        var upBtn = document.createElement('button');
+		        upBtn.type = 'button';
+		        upBtn.className = 'multivalue-icon-button';
+		        upBtn.title = 'Move up';
+		        upBtn.textContent = '↑';
+		        upBtn.addEventListener('click', function() {
+		          if (row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
+		        });
+		        row.appendChild(upBtn);
+		        var downBtn = document.createElement('button');
+		        downBtn.type = 'button';
+		        downBtn.className = 'multivalue-icon-button';
+		        downBtn.title = 'Move down';
+		        downBtn.textContent = '↓';
+		        downBtn.addEventListener('click', function() {
+		          if (row.nextElementSibling) list.insertBefore(row.nextElementSibling, row);
+		        });
+		        row.appendChild(downBtn);
+		      }
+		      var removeBtn = document.createElement('button');
+		      removeBtn.type = 'button';
+		      removeBtn.className = 'multivalue-icon-button';
+		      removeBtn.title = 'Remove';
+		      removeBtn.textContent = '×';
+		      removeBtn.addEventListener('click', function() { row.remove(); });
+		      row.appendChild(removeBtn);
+		      list.appendChild(row);
+		      return control;
+		    }
+		
+		    values.forEach(addRow);
 		    var actions = document.createElement('div');
 		    actions.className = 'reference-dialog-actions';
 		    var clearBtn = document.createElement('button');
 		    clearBtn.type = 'button';
 		    clearBtn.textContent = 'Clear';
-		    clearBtn.addEventListener('click', function() { input.value = ''; });
+		    clearBtn.addEventListener('click', function() {
+		      list.innerHTML = '';
+		      errorBox.textContent = '';
+		    });
+		    var addBtn = document.createElement('button');
+		    addBtn.type = 'button';
+		    addBtn.textContent = 'Add value';
+		    addBtn.addEventListener('click', function() {
+		      var control = addRow(normalizedMultiValueType(field.itemTypeName_) === 'BOOLEAN' ? false : '');
+		      control.focus();
+		    });
 		    var cancelBtn = document.createElement('button');
 		    cancelBtn.type = 'button';
 		    cancelBtn.textContent = 'Cancel';
@@ -306,12 +585,24 @@
 		    applyBtn.className = 'reference-dialog-primary';
 		    applyBtn.textContent = 'Apply';
 		    applyBtn.addEventListener('click', function() {
-		      field.setValue(parseReferenceMultiValue(input.value).join(', '));
+		      var nextValues = Array.from(list.children).map(function(row) {
+		        var control = row.__multiValueControl;
+		        return coerceMultiValueItem(control ? control.value : '', field.itemTypeName_);
+		      }).filter(function(value) {
+		        return !(typeof value === 'string' && value.trim() === '');
+		      });
+		      var errors = multiValueValidationErrors(field, nextValues);
+		      if (errors.length) {
+		        errorBox.textContent = errors.join(' ');
+		        return;
+		      }
+		      field.setValue(JSON.stringify(nextValues));
 		      if (typeof applyValidationWarnings === 'function') applyValidationWarnings(referenceWorkspaceForField(field));
 		      if (typeof updateOutput === 'function') updateOutput();
 		      closeMultiValueDialog();
 		    });
 		    actions.appendChild(clearBtn);
+		    actions.appendChild(addBtn);
 		    actions.appendChild(cancelBtn);
 		    actions.appendChild(applyBtn);
 		    panel.appendChild(actions);
@@ -320,7 +611,8 @@
 		      if (event.target === overlay) closeMultiValueDialog();
 		    });
 		    document.body.appendChild(overlay);
-		    input.focus();
+		    var firstControl = list.querySelector('.multivalue-control');
+		    (firstControl || addBtn).focus();
 		  };
 		
 		  function referenceLabelForBlock(block, labelField) {
@@ -467,23 +759,42 @@
 		
 		  class FieldMultiValue extends Blockly.FieldTextInput {
 		    constructor(value, validator, config) {
-		      super(value || '', validator, config);
+		      super('', validator, config);
+		      config = config || {};
+				      this.itemTypeName_ = config.itemType || 'TEXT';
+				      this.label_ = config.label || '';
+		      this.itemOptions_ = Array.isArray(config.options) ? config.options : [];
+		      this.itemMin_ = config.min === undefined || config.min === null ? '' : config.min;
+		      this.itemMax_ = config.max === undefined || config.max === null ? '' : config.max;
+		      this.lowerBound_ = Number(config.lowerBound || 0);
+		      this.upperBound_ = Number(config.upperBound || 0);
+		      this.unique_ = config.unique !== false;
+		      this.ordered_ = config.ordered !== false;
+		      this.setValue(value || '');
 		    }
 		    static fromJson(options) {
 		      return new FieldMultiValue(options.text || '', undefined, options);
 		    }
 		    doClassValidation_(value) {
-		      if (value === null || value === undefined) return '';
-		      return parseReferenceMultiValue(value).join(', ');
+		      if (value === null || value === undefined || value === '') return '[]';
+		      return JSON.stringify(parseBlocklyTypedListField(value, this.itemTypeName_));
 		    }
 		    getDisplayText_() {
-		      var values = parseReferenceMultiValue(this.getValue());
+		      var values = parseBlocklyTypedListField(this.getValue(), this.itemTypeName_);
 		      if (!values.length) return '(empty)';
-		      if (values.length <= 2) return values.join(', ');
+		      if (values.length <= 2) return values.map(function(value) {
+		        return multiValueItemLabel(this, value);
+		      }, this).join(', ');
 		      return values.length + ' values';
 		    }
 		    showEditor_() {
 		      window.openMultiValueDialog(this);
+		    }
+		    getValidationErrors() {
+		      return multiValueValidationErrors(
+		        this,
+		        parseBlocklyTypedListField(this.getValue(), this.itemTypeName_)
+		      );
 		    }
 		  }
 		  Blockly.fieldRegistry.register('field_multivalue', FieldMultiValue);
@@ -492,26 +803,16 @@
 		{
 			"type": "App",
 			"message0": "App %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "name", "text": "Task Tracker"}, {"type": "field_dropdown", "name": "theme", "options": [["light", "light"], ["dark", "dark"], ["system", "system"]]}, {"type": "input_statement", "name": "dataSources", "check": "DataSource"}, {"type": "input_statement", "name": "pages", "check": "Page"}],
+							"args0": [{"type": "field_input", "name": "name", "text": "Task Tracker"}, {"type": "field_dropdown", "name": "theme", "options": [["light", "light"], ["dark", "dark"], ["system", "system"]]}, {"type": "input_statement", "name": "dataSources", "check": "DataSource"}, {"type": "input_statement", "name": "pages", "check": "Page"}],
 			"inputsInline": true,
 			"colour": 260,
 			"tooltip": "Root low-code app model containing data sources and pages.",
 			"helpUrl": ""
 		},
 		{
-			"type": "DataSource",
-			"message0": "Data source %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "name", "text": "tasks"}, {"type": "field_input", "name": "url", "text": "https://example.com/api/tasks"}, {"type": "field_dropdown", "name": "method", "options": [["get", "get"], ["post", "post"], ["put", "put"], ["delete", "delete"]]}, {"type": "field_checkbox", "name": "cacheEnabled", "checked": true}],
-			"previousStatement": "DataSource", "nextStatement": "DataSource",
-			"inputsInline": true,
-			"colour": 210,
-			"tooltip": "HTTP data source that components and actions can reference.",
-			"helpUrl": ""
-		},
-		{
 			"type": "Page",
 			"message0": "Page %1 %2 %3 %4 %5 %6 %7 %8",
-			"args0": [{"type": "field_input", "name": "title", "text": "Home"}, {"type": "field_input", "name": "route", "text": "/home"}, {"type": "field_dropdown", "name": "layout", "options": [["column", "column"], ["row", "row"], ["grid", "grid"], ["tabs", "tabs"]]}, {"type": "field_dropdown", "name": "navigationStyle", "options": [["standard", "standard"], ["none", "none"], ["bottomTabs", "bottomTabs"], ["drawer", "drawer"]]}, {"type": "field_colour", "name": "backgroundColor", "colour": "#ffffff"}, {"type": "field_checkbox", "name": "scrollable", "checked": true}, {"type": "input_statement", "name": "components", "check": "Component"}, {"type": "input_statement", "name": "onEnter", "check": "Action"}],
+							"args0": [{"type": "field_input", "name": "title", "text": "Home"}, {"type": "field_input", "name": "route", "text": "/home"}, {"type": "field_dropdown", "name": "layout", "options": [["column", "column"], ["row", "row"], ["grid", "grid"], ["tabs", "tabs"]]}, {"type": "field_dropdown", "name": "navigationStyle", "options": [["standard", "standard"], ["none", "none"], ["bottomTabs", "bottomTabs"], ["drawer", "drawer"]]}, {"type": "field_colour", "name": "backgroundColor", "colour": "#ffffff"}, {"type": "field_checkbox", "name": "scrollable", "checked": true}, {"type": "input_statement", "name": "components", "check": "Component"}, {"type": "input_statement", "name": "onEnter", "check": "Action"}],
 			"previousStatement": "Page", "nextStatement": "Page",
 			"inputsInline": true,
 			"colour": 260,
@@ -519,9 +820,19 @@
 			"helpUrl": ""
 		},
 		{
+			"type": "DataSource",
+			"message0": "Data source %1 %2 %3 %4",
+							"args0": [{"type": "field_input", "name": "name", "text": "tasks"}, {"type": "field_input", "name": "url", "text": "https://example.com/api/tasks"}, {"type": "field_dropdown", "name": "method", "options": [["get", "get"], ["post", "post"], ["put", "put"], ["delete", "delete"]]}, {"type": "field_checkbox", "name": "cacheEnabled", "checked": true}],
+			"previousStatement": "DataSource", "nextStatement": "DataSource",
+			"inputsInline": true,
+			"colour": 210,
+			"tooltip": "HTTP data source that components and actions can reference.",
+			"helpUrl": ""
+		},
+		{
 			"type": "TextLabel",
 			"message0": "Text %1 %2 %3",
-			"args0": [{"type": "input_value", "name": "content", "check": "TextExpression"}, {"type": "field_dropdown", "name": "textStyle", "options": [["title", "title"], ["subtitle", "subtitle"], ["body", "body"], ["caption", "caption"]]}, {"type": "field_dropdown", "name": "alignment", "options": [["start", "start"], ["center", "center"], ["end", "end"]]}],
+							"args0": [{"type": "input_value", "name": "content", "check": "TextExpression"}, {"type": "field_dropdown", "name": "textStyle", "options": [["title", "title"], ["subtitle", "subtitle"], ["body", "body"], ["caption", "caption"]]}, {"type": "field_dropdown", "name": "alignment", "options": [["start", "start"], ["center", "center"], ["end", "end"]]}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 160,
@@ -531,7 +842,7 @@
 		{
 			"type": "Button",
 			"message0": "Button %1 %2 %3",
-			"args0": [{"type": "field_input", "name": "labelText", "text": "Save"}, {"type": "field_dropdown", "name": "style", "options": [["primary", "primary"], ["secondary", "secondary"], ["danger", "danger"], ["ghost", "ghost"]]}, {"type": "input_statement", "name": "onClick", "check": "Action"}],
+							"args0": [{"type": "field_input", "name": "labelText", "text": "Save"}, {"type": "field_dropdown", "name": "style", "options": [["primary", "primary"], ["secondary", "secondary"], ["danger", "danger"], ["ghost", "ghost"]]}, {"type": "input_statement", "name": "onClick", "check": "Action"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 160,
@@ -541,7 +852,7 @@
 		{
 			"type": "TextInput",
 			"message0": "Text input %1 %2 %3 %4 %5",
-			"args0": [{"type": "field_input", "name": "name", "text": "taskTitle"}, {"type": "field_input", "name": "labelText", "text": "Task title"}, {"type": "field_input", "name": "hint", "text": "Write a task"}, {"type": "field_dropdown", "name": "inputType", "options": [["plainText", "plainText"], ["email", "email"], ["password", "password"], ["numeric", "numeric"]]}, {"type": "field_checkbox", "name": "mandatory", "checked": false}],
+							"args0": [{"type": "field_input", "name": "name", "text": "taskTitle"}, {"type": "field_input", "name": "labelText", "text": "Task title"}, {"type": "field_input", "name": "hint", "text": "Write a task"}, {"type": "field_dropdown", "name": "inputType", "options": [["plainText", "plainText"], ["email", "email"], ["password", "password"], ["numeric", "numeric"]]}, {"type": "field_checkbox", "name": "mandatory", "checked": false}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 160,
@@ -551,7 +862,7 @@
 		{
 			"type": "ImageView",
 			"message0": "Image %1 %2 %3",
-			"args0": [{"type": "input_value", "name": "url", "check": "TextExpression"}, {"type": "field_input", "name": "altText", "text": "Image"}, {"type": "field_dropdown", "name": "fit", "options": [["cover", "cover"], ["contain", "contain"], ["fill", "fill"]]}],
+							"args0": [{"type": "input_value", "name": "url", "check": "TextExpression"}, {"type": "field_input", "name": "altText", "text": "Image"}, {"type": "field_dropdown", "name": "fit", "options": [["cover", "cover"], ["contain", "contain"], ["fill", "fill"]]}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 160,
@@ -561,7 +872,7 @@
 		{
 			"type": "ListView",
 			"message0": "List %1 %2 %3",
-			"args0": [{"type": "field_dropdown", "name": "source", "options": [["(none)", ""]]}, {"type": "input_value", "name": "itemTitle", "check": "TextExpression"}, {"type": "field_input", "name": "emptyText", "text": "No items"}],
+							"args0": [{"type": "field_dropdown", "name": "source", "options": [["(none)", ""]]}, {"type": "input_value", "name": "itemTitle", "check": "TextExpression"}, {"type": "field_input", "name": "emptyText", "text": "No items"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 160,
@@ -571,7 +882,7 @@
 		{
 			"type": "Container",
 			"message0": "Container %1 %2 %3 %4",
-			"args0": [{"type": "field_dropdown", "name": "layout", "options": [["column", "column"], ["row", "row"], ["wrap", "wrap"]]}, {"type": "field_number", "name": "gap", "value": 12, "precision": 1, "min": 0, "max": 64}, {"type": "field_number", "name": "padding", "value": 16, "precision": 1, "min": 0, "max": 96}, {"type": "input_statement", "name": "children", "check": "Component"}],
+							"args0": [{"type": "field_dropdown", "name": "layout", "options": [["column", "column"], ["row", "row"], ["wrap", "wrap"]]}, {"type": "field_number", "name": "gap", "value": 12, "precision": 1, "min": 0, "max": 64}, {"type": "field_number", "name": "padding", "value": 16, "precision": 1, "min": 0, "max": 96}, {"type": "input_statement", "name": "children", "check": "Component"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 120,
@@ -581,7 +892,7 @@
 		{
 			"type": "Form",
 			"message0": "Form %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "title", "text": "New task"}, {"type": "field_dropdown", "name": "endpoint", "options": [["(none)", ""]]}, {"type": "input_statement", "name": "children", "check": "Component"}, {"type": "input_statement", "name": "onSubmit", "check": "Action"}],
+							"args0": [{"type": "field_input", "name": "title", "text": "New task"}, {"type": "field_dropdown", "name": "endpoint", "options": [["(none)", ""]]}, {"type": "input_statement", "name": "children", "check": "Component"}, {"type": "input_statement", "name": "onSubmit", "check": "Action"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 120,
@@ -591,7 +902,7 @@
 		{
 			"type": "Navigate",
 			"message0": "Navigate %1",
-			"args0": [{"type": "field_dropdown", "name": "target", "options": [["(none)", ""]]}],
+							"args0": [{"type": "field_dropdown", "name": "target", "options": [["(none)", ""]]}],
 			"previousStatement": "Action", "nextStatement": "Action",
 			"inputsInline": true,
 			"colour": 20,
@@ -601,7 +912,7 @@
 		{
 			"type": "Alert",
 			"message0": "Alert %1",
-			"args0": [{"type": "input_value", "name": "message", "check": "TextExpression"}],
+							"args0": [{"type": "input_value", "name": "message", "check": "TextExpression"}],
 			"previousStatement": "Action", "nextStatement": "Action",
 			"inputsInline": true,
 			"colour": 20,
@@ -611,7 +922,7 @@
 		{
 			"type": "SubmitForm",
 			"message0": "Submit form %1 %2",
-			"args0": [{"type": "field_dropdown", "name": "endpoint", "options": [["(none)", ""]]}, {"type": "field_dropdown", "name": "successTarget", "options": [["(none)", ""]]}],
+							"args0": [{"type": "field_dropdown", "name": "endpoint", "options": [["(none)", ""]]}, {"type": "field_dropdown", "name": "successTarget", "options": [["(none)", ""]]}],
 			"previousStatement": "Action", "nextStatement": "Action",
 			"inputsInline": true,
 			"colour": 20,
@@ -621,7 +932,7 @@
 		{
 			"type": "TextLiteral",
 			"message0": "Text literal %1",
-			"args0": [{"type": "field_input", "name": "content", "text": "Hello"}],
+							"args0": [{"type": "field_input", "name": "content", "text": "Hello"}],
 			"output": "TextExpression",
 			"inputsInline": true,
 			"colour": 45,
@@ -631,7 +942,7 @@
 		{
 			"type": "InputValue",
 			"message0": "Input value %1",
-			"args0": [{"type": "field_dropdown", "name": "input", "options": [["(none)", ""]]}],
+							"args0": [{"type": "field_dropdown", "name": "input", "options": [["(none)", ""]]}],
 			"output": "TextExpression",
 			"inputsInline": true,
 			"colour": 45,
@@ -641,7 +952,7 @@
 		{
 			"type": "DataField",
 			"message0": "Data field %1",
-			"args0": [{"type": "field_input", "name": "fieldName", "text": "title"}],
+							"args0": [{"type": "field_input", "name": "fieldName", "text": "title"}],
 			"output": "TextExpression",
 			"inputsInline": true,
 			"colour": 45,
@@ -651,7 +962,7 @@
 		{
 			"type": "JoinText",
 			"message0": "Join text %1 %2",
-			"args0": [{"type": "input_value", "name": "left", "check": "TextExpression"}, {"type": "input_value", "name": "right", "check": "TextExpression"}],
+							"args0": [{"type": "input_value", "name": "left", "check": "TextExpression"}, {"type": "input_value", "name": "right", "check": "TextExpression"}],
 			"output": "TextExpression",
 			"inputsInline": true,
 			"colour": 45,
@@ -837,124 +1148,45 @@
 		function parseBlocklyListField(value) {
 		  if (Array.isArray(value)) return value;
 		  if (value === null || value === undefined) return [];
-		  return String(value).split(/[,\n]/).map(function(part) { return part.trim(); }).filter(function(part) { return part.length > 0; });
+		  var text = String(value).trim();
+		  if (!text) return [];
+		  if (text.charAt(0) === '[') {
+		    try {
+		      var parsed = JSON.parse(text);
+		      if (Array.isArray(parsed)) return parsed;
+		    } catch (ignored) {}
+		  }
+		  return text.split(/[,\n]/).map(function(part) { return part.trim(); }).filter(function(part) { return part.length > 0; });
 		}
 		window.parseBlocklyListField = parseBlocklyListField;
 		
-		javascript.javascriptGenerator.forBlock['App'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var theme = block.getFieldValue('theme');
-		  var dataSources_code = javascript.javascriptGenerator.statementToCode(block, 'dataSources');
-		  var dataSources_stmt = (dataSources_code || '').trim().replace(/,\\s*$/, '');
-		  var pages_code = javascript.javascriptGenerator.statementToCode(block, 'pages');
-		  var pages_stmt = (pages_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "App", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "theme": ' + JSON.stringify(theme) +   ', "dataSources": ' + (dataSources_stmt ? '[' + dataSources_stmt + ']' : '[]') +   ', "pages": ' + (pages_stmt ? '[' + pages_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['DataSource'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var url = block.getFieldValue('url');
-		  var method = block.getFieldValue('method');
-		  var cacheEnabled = block.getFieldValue('cacheEnabled');
-		  return '{' +   '"_type": "DataSource", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "url": ' + JSON.stringify(url) +  ', "method": ' + JSON.stringify(method) +  ', "cacheEnabled": ' + JSON.stringify(cacheEnabled) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Page'] = function(block) {
-		  var title = block.getFieldValue('title');
-		  var route = block.getFieldValue('route');
-		  var layout = block.getFieldValue('layout');
-		  var navigationStyle = block.getFieldValue('navigationStyle');
-		  var backgroundColor = block.getFieldValue('backgroundColor');
-		  var scrollable = block.getFieldValue('scrollable');
-		  var components_code = javascript.javascriptGenerator.statementToCode(block, 'components');
-		  var components_stmt = (components_code || '').trim().replace(/,\\s*$/, '');
-		  var onEnter_code = javascript.javascriptGenerator.statementToCode(block, 'onEnter');
-		  var onEnter_stmt = (onEnter_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "Page", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +  ', "route": ' + JSON.stringify(route) +  ', "layout": ' + JSON.stringify(layout) +  ', "navigationStyle": ' + JSON.stringify(navigationStyle) +  ', "backgroundColor": ' + JSON.stringify(backgroundColor) +  ', "scrollable": ' + JSON.stringify(scrollable) +   ', "components": ' + (components_stmt ? '[' + components_stmt + ']' : '[]') +   ', "onEnter": ' + (onEnter_stmt ? '[' + onEnter_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TextLabel'] = function(block) {
-		  var textStyle = block.getFieldValue('textStyle');
-		  var alignment = block.getFieldValue('alignment');
-		  var content_code = javascript.javascriptGenerator.valueToCode(block, 'content', 0) || 'null';
-		  return '{' +   '"_type": "TextLabel", "_blockId": ' + JSON.stringify(block.id) +  ', "textStyle": ' + JSON.stringify(textStyle) +  ', "alignment": ' + JSON.stringify(alignment) +  ', "content": ' + content_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Button'] = function(block) {
-		  var labelText = block.getFieldValue('labelText');
-		  var style = block.getFieldValue('style');
-		  var onClick_code = javascript.javascriptGenerator.statementToCode(block, 'onClick');
-		  var onClick_stmt = (onClick_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "Button", "_blockId": ' + JSON.stringify(block.id) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "style": ' + JSON.stringify(style) +   ', "onClick": ' + (onClick_stmt ? '[' + onClick_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TextInput'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var hint = block.getFieldValue('hint');
-		  var inputType = block.getFieldValue('inputType');
-		  var mandatory = block.getFieldValue('mandatory');
-		  return '{' +   '"_type": "TextInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "hint": ' + JSON.stringify(hint) +  ', "inputType": ' + JSON.stringify(inputType) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['ImageView'] = function(block) {
-		  var altText = block.getFieldValue('altText');
-		  var fit = block.getFieldValue('fit');
-		  var url_code = javascript.javascriptGenerator.valueToCode(block, 'url', 0) || 'null';
-		  return '{' +   '"_type": "ImageView", "_blockId": ' + JSON.stringify(block.id) +  ', "altText": ' + JSON.stringify(altText) +  ', "fit": ' + JSON.stringify(fit) +  ', "url": ' + url_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['ListView'] = function(block) {
-		  var emptyText = block.getFieldValue('emptyText');
-		  var source = block.getFieldValue('source');
-		  var itemTitle_code = javascript.javascriptGenerator.valueToCode(block, 'itemTitle', 0) || 'null';
-		  return '{' +   '"_type": "ListView", "_blockId": ' + JSON.stringify(block.id) +  ', "emptyText": ' + JSON.stringify(emptyText) +  ', "source": ' + JSON.stringify(source) +  ', "itemTitle": ' + itemTitle_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Container'] = function(block) {
-		  var layout = block.getFieldValue('layout');
-		  var gap = block.getFieldValue('gap');
-		  var padding = block.getFieldValue('padding');
-		  var children_code = javascript.javascriptGenerator.statementToCode(block, 'children');
-		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "Container", "_blockId": ' + JSON.stringify(block.id) +  ', "layout": ' + JSON.stringify(layout) +  ', "gap": ' + JSON.stringify(gap) +  ', "padding": ' + JSON.stringify(padding) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Form'] = function(block) {
-		  var title = block.getFieldValue('title');
-		  var endpoint = block.getFieldValue('endpoint');
-		  var children_code = javascript.javascriptGenerator.statementToCode(block, 'children');
-		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
-		  var onSubmit_code = javascript.javascriptGenerator.statementToCode(block, 'onSubmit');
-		  var onSubmit_stmt = (onSubmit_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "Form", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +  ', "endpoint": ' + JSON.stringify(endpoint) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') +   ', "onSubmit": ' + (onSubmit_stmt ? '[' + onSubmit_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Navigate'] = function(block) {
-		  var target = block.getFieldValue('target');
-		  return '{' +   '"_type": "Navigate", "_blockId": ' + JSON.stringify(block.id) +  ', "target": ' + JSON.stringify(target) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Alert'] = function(block) {
-		  var message_code = javascript.javascriptGenerator.valueToCode(block, 'message', 0) || 'null';
-		  return '{' +   '"_type": "Alert", "_blockId": ' + JSON.stringify(block.id) +  ', "message": ' + message_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['SubmitForm'] = function(block) {
-		  var endpoint = block.getFieldValue('endpoint');
-		  var successTarget = block.getFieldValue('successTarget');
-		  return '{' +   '"_type": "SubmitForm", "_blockId": ' + JSON.stringify(block.id) +  ', "endpoint": ' + JSON.stringify(endpoint) +  ', "successTarget": ' + JSON.stringify(successTarget) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TextLiteral'] = function(block) {
-		  var content = block.getFieldValue('content');
-		  var code = '{' +   '"_type": "TextLiteral", "_blockId": ' + JSON.stringify(block.id) +  ', "content": ' + JSON.stringify(content) + ' }';
-		  return [code, 0];
-		};
-		javascript.javascriptGenerator.forBlock['InputValue'] = function(block) {
-		  var input = block.getFieldValue('input');
-		  var code = '{' +   '"_type": "InputValue", "_blockId": ' + JSON.stringify(block.id) +  ', "input": ' + JSON.stringify(input) + ' }';
-		  return [code, 0];
-		};
-		javascript.javascriptGenerator.forBlock['DataField'] = function(block) {
-		  var fieldName = block.getFieldValue('fieldName');
-		  var code = '{' +   '"_type": "DataField", "_blockId": ' + JSON.stringify(block.id) +  ', "fieldName": ' + JSON.stringify(fieldName) + ' }';
-		  return [code, 0];
-		};
-		javascript.javascriptGenerator.forBlock['JoinText'] = function(block) {
-		  var left_code = javascript.javascriptGenerator.valueToCode(block, 'left', 0) || 'null';
-		  var right_code = javascript.javascriptGenerator.valueToCode(block, 'right', 0) || 'null';
-		  var code = '{' +   '"_type": "JoinText", "_blockId": ' + JSON.stringify(block.id) +  ', "left": ' + left_code +  ', "right": ' + right_code + ' }';
-		  return [code, 0];
-		};
-		/* ── Built-in block generators (JSON AST output) ── */
+		function parseBlocklyTypedListField(value, type) {
+		  var itemType = String(type || 'TEXT').toUpperCase();
+		  return parseBlocklyListField(value).map(function(item) {
+		    if (itemType === 'INTEGER' || itemType === 'ANGLE') {
+		      if (typeof item === 'number' && Number.isInteger(item)) return item;
+		      var integerText = String(item).trim();
+		      return /^[+-]?\d+$/.test(integerText) ? Number(integerText) : item;
+		    }
+		    if (itemType === 'FLOAT') {
+		      if (typeof item === 'number' && Number.isFinite(item)) return item;
+		      var floatText = String(item).trim();
+		      return floatText !== '' && Number.isFinite(Number(floatText)) ? Number(floatText) : item;
+		    }
+		    if (itemType === 'BOOLEAN') {
+		      if (item === true || item === false) return item;
+		      var booleanText = String(item).trim().toLowerCase();
+		      if (booleanText === 'true' || booleanText === '1' || booleanText === 'yes') return true;
+		      if (booleanText === 'false' || booleanText === '0' || booleanText === 'no') return false;
+		    }
+		    return item === null || item === undefined ? '' : String(item);
+		  });
+		}
+		window.parseBlocklyTypedListField = parseBlocklyTypedListField;
+		var modelJsonGenerator = new Blockly.Generator('MODEL_JSON');
+		
+			/* ── Built-in block generators (JSON AST output) ── */
+			(function(javascript) {
 		
 		/* --- Logic --- */
 		javascript.javascriptGenerator.forBlock['controls_if'] = function(block) {
@@ -1202,247 +1434,375 @@
 		      };
 		    }
 		  });
-		})();
-		/* ── Domain code generation (template based) ── */
+			})();
+			})({ javascriptGenerator: modelJsonGenerator });
+			modelJsonGenerator.forBlock['App'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var theme = block.getFieldValue('theme');
+		  var dataSources_code = modelJsonGenerator.statementToCode(block, 'dataSources');
+		  var dataSources_stmt = (dataSources_code || '').trim().replace(/,\\s*$/, '');
+		  var pages_code = modelJsonGenerator.statementToCode(block, 'pages');
+		  var pages_stmt = (pages_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "App", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "theme": ' + JSON.stringify(theme) +   ', "dataSources": ' + (dataSources_stmt ? '[' + dataSources_stmt + ']' : '[]') +   ', "pages": ' + (pages_stmt ? '[' + pages_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Page'] = function(block) {
+		  var title = block.getFieldValue('title');
+		  var route = block.getFieldValue('route');
+		  var layout = block.getFieldValue('layout');
+		  var navigationStyle = block.getFieldValue('navigationStyle');
+		  var backgroundColor = block.getFieldValue('backgroundColor');
+		  var scrollable = block.getFieldValue('scrollable');
+		  var components_code = modelJsonGenerator.statementToCode(block, 'components');
+		  var components_stmt = (components_code || '').trim().replace(/,\\s*$/, '');
+		  var onEnter_code = modelJsonGenerator.statementToCode(block, 'onEnter');
+		  var onEnter_stmt = (onEnter_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "Page", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +  ', "route": ' + JSON.stringify(route) +  ', "layout": ' + JSON.stringify(layout) +  ', "navigationStyle": ' + JSON.stringify(navigationStyle) +  ', "backgroundColor": ' + JSON.stringify(backgroundColor) +  ', "scrollable": ' + JSON.stringify(scrollable) +   ', "components": ' + (components_stmt ? '[' + components_stmt + ']' : '[]') +   ', "onEnter": ' + (onEnter_stmt ? '[' + onEnter_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['DataSource'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var url = block.getFieldValue('url');
+		  var method = block.getFieldValue('method');
+		  var cacheEnabled = block.getFieldValue('cacheEnabled');
+		  return '{' +   '"_type": "DataSource", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "url": ' + JSON.stringify(url) +  ', "method": ' + JSON.stringify(method) +  ', "cacheEnabled": ' + JSON.stringify(cacheEnabled) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TextLabel'] = function(block) {
+		  var textStyle = block.getFieldValue('textStyle');
+		  var alignment = block.getFieldValue('alignment');
+		  var content_code = modelJsonGenerator.valueToCode(block, 'content', 0) || 'null';
+		  return '{' +   '"_type": "TextLabel", "_blockId": ' + JSON.stringify(block.id) +  ', "textStyle": ' + JSON.stringify(textStyle) +  ', "alignment": ' + JSON.stringify(alignment) +  ', "content": ' + content_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Button'] = function(block) {
+		  var labelText = block.getFieldValue('labelText');
+		  var style = block.getFieldValue('style');
+		  var onClick_code = modelJsonGenerator.statementToCode(block, 'onClick');
+		  var onClick_stmt = (onClick_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "Button", "_blockId": ' + JSON.stringify(block.id) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "style": ' + JSON.stringify(style) +   ', "onClick": ' + (onClick_stmt ? '[' + onClick_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TextInput'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var hint = block.getFieldValue('hint');
+		  var inputType = block.getFieldValue('inputType');
+		  var mandatory = block.getFieldValue('mandatory');
+		  return '{' +   '"_type": "TextInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "hint": ' + JSON.stringify(hint) +  ', "inputType": ' + JSON.stringify(inputType) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['ImageView'] = function(block) {
+		  var altText = block.getFieldValue('altText');
+		  var fit = block.getFieldValue('fit');
+		  var url_code = modelJsonGenerator.valueToCode(block, 'url', 0) || 'null';
+		  return '{' +   '"_type": "ImageView", "_blockId": ' + JSON.stringify(block.id) +  ', "altText": ' + JSON.stringify(altText) +  ', "fit": ' + JSON.stringify(fit) +  ', "url": ' + url_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['ListView'] = function(block) {
+		  var emptyText = block.getFieldValue('emptyText');
+		  var source = block.getFieldValue('source');
+		  var itemTitle_code = modelJsonGenerator.valueToCode(block, 'itemTitle', 0) || 'null';
+		  return '{' +   '"_type": "ListView", "_blockId": ' + JSON.stringify(block.id) +  ', "emptyText": ' + JSON.stringify(emptyText) +  ', "source": ' + JSON.stringify(source) +  ', "itemTitle": ' + itemTitle_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Container'] = function(block) {
+		  var layout = block.getFieldValue('layout');
+		  var gap = block.getFieldValue('gap');
+		  var padding = block.getFieldValue('padding');
+		  var children_code = modelJsonGenerator.statementToCode(block, 'children');
+		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "Container", "_blockId": ' + JSON.stringify(block.id) +  ', "layout": ' + JSON.stringify(layout) +  ', "gap": ' + JSON.stringify(gap) +  ', "padding": ' + JSON.stringify(padding) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Form'] = function(block) {
+		  var title = block.getFieldValue('title');
+		  var endpoint = block.getFieldValue('endpoint');
+		  var children_code = modelJsonGenerator.statementToCode(block, 'children');
+		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
+		  var onSubmit_code = modelJsonGenerator.statementToCode(block, 'onSubmit');
+		  var onSubmit_stmt = (onSubmit_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "Form", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +  ', "endpoint": ' + JSON.stringify(endpoint) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') +   ', "onSubmit": ' + (onSubmit_stmt ? '[' + onSubmit_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Navigate'] = function(block) {
+		  var target = block.getFieldValue('target');
+		  return '{' +   '"_type": "Navigate", "_blockId": ' + JSON.stringify(block.id) +  ', "target": ' + JSON.stringify(target) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Alert'] = function(block) {
+		  var message_code = modelJsonGenerator.valueToCode(block, 'message', 0) || 'null';
+		  return '{' +   '"_type": "Alert", "_blockId": ' + JSON.stringify(block.id) +  ', "message": ' + message_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['SubmitForm'] = function(block) {
+		  var endpoint = block.getFieldValue('endpoint');
+		  var successTarget = block.getFieldValue('successTarget');
+		  return '{' +   '"_type": "SubmitForm", "_blockId": ' + JSON.stringify(block.id) +  ', "endpoint": ' + JSON.stringify(endpoint) +  ', "successTarget": ' + JSON.stringify(successTarget) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TextLiteral'] = function(block) {
+		  var content = block.getFieldValue('content');
+		  var code = '{' +   '"_type": "TextLiteral", "_blockId": ' + JSON.stringify(block.id) +  ', "content": ' + JSON.stringify(content) + ' }';
+		  return [code, 0];
+		};
+			modelJsonGenerator.forBlock['InputValue'] = function(block) {
+		  var input = block.getFieldValue('input');
+		  var code = '{' +   '"_type": "InputValue", "_blockId": ' + JSON.stringify(block.id) +  ', "input": ' + JSON.stringify(input) + ' }';
+		  return [code, 0];
+		};
+			modelJsonGenerator.forBlock['DataField'] = function(block) {
+		  var fieldName = block.getFieldValue('fieldName');
+		  var code = '{' +   '"_type": "DataField", "_blockId": ' + JSON.stringify(block.id) +  ', "fieldName": ' + JSON.stringify(fieldName) + ' }';
+		  return [code, 0];
+		};
+			modelJsonGenerator.forBlock['JoinText'] = function(block) {
+		  var left_code = modelJsonGenerator.valueToCode(block, 'left', 0) || 'null';
+		  var right_code = modelJsonGenerator.valueToCode(block, 'right', 0) || 'null';
+		  var code = '{' +   '"_type": "JoinText", "_blockId": ' + JSON.stringify(block.id) +  ', "left": ' + left_code +  ', "right": ' + right_code + ' }';
+		  return [code, 0];
+		};
+		/* ── Target-language code generation ── */
 		window.BLOCKLY_DOMAIN_CODEGEN = {
 		  language: 'javascript',
 		  fileExtension: 'js',
 		  blocks: {
 		'App': {
 		  label: 'App',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: ['name', 'theme'],
 		  fieldTypes: {'name': 'TEXT', 'theme': 'DROPDOWN'},
-		  references: [],
-		  values: [],
-		  statements: ['dataSources', 'pages']
-		},
-		'DataSource': {
-		  label: 'Data source',
-		  template: null,
-		  fields: ['name', 'url', 'method', 'cacheEnabled'],
-		  fieldTypes: {'name': 'TEXT', 'url': 'TEXT', 'method': 'DROPDOWN', 'cacheEnabled': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: ['dataSources', 'pages']
+				    },
 		'Page': {
 		  label: 'Page',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: ['title', 'route', 'layout', 'navigationStyle', 'backgroundColor', 'scrollable'],
 		  fieldTypes: {'title': 'TEXT', 'route': 'TEXT', 'layout': 'DROPDOWN', 'navigationStyle': 'DROPDOWN', 'backgroundColor': 'COLOUR', 'scrollable': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: ['components', 'onEnter']
-		},
+				      references: [],
+				      values: [],
+				      statements: ['components', 'onEnter']
+				    },
+		'DataSource': {
+		  label: 'Data source',
+		  templates: {},
+		  output: false,
+		  fields: ['name', 'url', 'method', 'cacheEnabled'],
+		  fieldTypes: {'name': 'TEXT', 'url': 'TEXT', 'method': 'DROPDOWN', 'cacheEnabled': 'BOOLEAN'},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'TextLabel': {
 		  label: 'Text',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: ['textStyle', 'alignment'],
 		  fieldTypes: {'textStyle': 'DROPDOWN', 'alignment': 'DROPDOWN'},
-		  references: [],
-		  values: ['content'],
-		  statements: []
-		},
+				      references: [],
+				      values: ['content'],
+				      statements: []
+				    },
 		'Button': {
 		  label: 'Button',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: ['labelText', 'style'],
 		  fieldTypes: {'labelText': 'TEXT', 'style': 'DROPDOWN'},
-		  references: [],
-		  values: [],
-		  statements: ['onClick']
-		},
+				      references: [],
+				      values: [],
+				      statements: ['onClick']
+				    },
 		'TextInput': {
 		  label: 'Text input',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: ['name', 'labelText', 'hint', 'inputType', 'mandatory'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'hint': 'TEXT', 'inputType': 'DROPDOWN', 'mandatory': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'ImageView': {
 		  label: 'Image',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: ['altText', 'fit'],
 		  fieldTypes: {'altText': 'TEXT', 'fit': 'DROPDOWN'},
-		  references: [],
-		  values: ['url'],
-		  statements: []
-		},
+				      references: [],
+				      values: ['url'],
+				      statements: []
+				    },
 		'ListView': {
 		  label: 'List',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: ['emptyText'],
 		  fieldTypes: {'emptyText': 'TEXT'},
-		  references: ['source'],
-		  values: ['itemTitle'],
-		  statements: []
-		},
+				      references: ['source'],
+				      values: ['itemTitle'],
+				      statements: []
+				    },
 		'Container': {
 		  label: 'Container',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: ['layout', 'gap', 'padding'],
 		  fieldTypes: {'layout': 'DROPDOWN', 'gap': 'INTEGER', 'padding': 'INTEGER'},
-		  references: [],
-		  values: [],
-		  statements: ['children']
-		},
+				      references: [],
+				      values: [],
+				      statements: ['children']
+				    },
 		'Form': {
 		  label: 'Form',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: ['title'],
 		  fieldTypes: {'title': 'TEXT'},
-		  references: ['endpoint'],
-		  values: [],
-		  statements: ['children', 'onSubmit']
-		},
+				      references: ['endpoint'],
+				      values: [],
+				      statements: ['children', 'onSubmit']
+				    },
 		'Navigate': {
 		  label: 'Navigate',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: [],
 		  fieldTypes: {},
-		  references: ['target'],
-		  values: [],
-		  statements: []
-		},
+				      references: ['target'],
+				      values: [],
+				      statements: []
+				    },
 		'Alert': {
 		  label: 'Alert',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: [],
 		  fieldTypes: {},
-		  references: [],
-		  values: ['message'],
-		  statements: []
-		},
+				      references: [],
+				      values: ['message'],
+				      statements: []
+				    },
 		'SubmitForm': {
 		  label: 'Submit form',
-		  template: null,
+		  templates: {},
+		  output: false,
 		  fields: [],
 		  fieldTypes: {},
-		  references: ['endpoint', 'successTarget'],
-		  values: [],
-		  statements: []
-		},
+				      references: ['endpoint', 'successTarget'],
+				      values: [],
+				      statements: []
+				    },
 		'TextLiteral': {
 		  label: 'Text literal',
-		  template: null,
+		  templates: {},
+		  output: true,
 		  fields: ['content'],
 		  fieldTypes: {'content': 'TEXT'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'InputValue': {
 		  label: 'Input value',
-		  template: null,
+		  templates: {},
+		  output: true,
 		  fields: [],
 		  fieldTypes: {},
-		  references: ['input'],
-		  values: [],
-		  statements: []
-		},
+				      references: ['input'],
+				      values: [],
+				      statements: []
+				    },
 		'DataField': {
 		  label: 'Data field',
-		  template: null,
+		  templates: {},
+		  output: true,
 		  fields: ['fieldName'],
 		  fieldTypes: {'fieldName': 'TEXT'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'JoinText': {
 		  label: 'Join text',
-		  template: null,
+		  templates: {},
+		  output: true,
 		  fields: [],
 		  fieldTypes: {},
-		  references: [],
-		  values: ['left', 'right'],
-		  statements: []
-		}
+				      references: [],
+				      values: ['left', 'right'],
+				      statements: []
+				    }
 		  }
 		};
 		
-		function generateDomainCode(workspace) {
-		  if (!workspace) return '';
-		  var topBlocks = workspace.getTopBlocks(true).filter(function(block) {
-		    return !block.outputConnection;
-		  });
-		  if (topBlocks.length === 0) topBlocks = workspace.getTopBlocks(true);
-		  return topBlocks.map(renderDomainBlock).filter(Boolean).join('\n');
+		window.BLOCKLY_CODE_TARGETS = {
+		  javascript: { label: 'JavaScript', extension: 'js', generator: javascript.javascriptGenerator },
+		  python: { label: 'Python', extension: 'py', generator: python.pythonGenerator },
+		  lua: { label: 'Lua', extension: 'lua', generator: lua.luaGenerator },
+		  php: { label: 'PHP', extension: 'php', generator: php.phpGenerator },
+		  dart: { label: 'Dart', extension: 'dart', generator: dart.dartGenerator }
+		};
+		
+		function configuredCodeLanguage() {
+		  var configured = window.BLOCKLY_DOMAIN_CODEGEN.language;
+		  return window.BLOCKLY_CODE_TARGETS[configured] ? configured : 'javascript';
 		}
 		
-		function renderDomainBlock(block) {
-		  if (!block) return '';
-		  var config = window.BLOCKLY_DOMAIN_CODEGEN.blocks[block.type] || null;
-		  if (!config) return renderFallbackDomainBlock(block);
-		  var template = config.template;
-		  if (!template) return renderFallbackDomainBlock(block, config);
-		  return applyDomainTemplate(block, config, template);
+		function domainTemplateFor(config, language) {
+		  return config && config.templates ? config.templates[language] || null : null;
 		}
 		
-		function applyDomainTemplate(block, config, template) {
+		function applyDomainTemplate(block, config, template, generator, language) {
 		  return template
 		    .replace(/\{\{\s*(value|statement|statements|children):\s*([A-Za-z_][\w-]*)\s*\}\}/g, function(_, kind, name) {
-		      if (kind === 'value') return renderDomainValue(block, name);
-		      return renderDomainStatement(block, name);
+		      if (kind === 'value') return generator.valueToCode(block, name, 0) || '';
+		      return generator.statementToCode(block, name) || '';
 		    })
 		    .replace(/\{\{\s*type\s*\}\}/g, block.type)
 		    .replace(/\{\{\s*([A-Za-z_][\w-]*)\s*\}\}/g, function(_, name) {
-		      return block.getFieldValue(name) || '';
+		      return domainFieldText(block, config, name, language);
 		    });
 		}
 		
-		function renderDomainValue(block, inputName) {
-		  var child = block.getInputTargetBlock(inputName);
-		  return child ? renderDomainBlock(child) : '';
-		}
-		
-		function renderDomainStatement(block, inputName) {
-		  var child = block.getInputTargetBlock(inputName);
-		  var lines = [];
-		  while (child) {
-		    var rendered = renderDomainBlock(child);
-		    if (rendered) lines.push(rendered);
-		    child = child.getNextBlock();
+		function domainFieldText(block, config, name, language) {
+		  var value = block.getFieldValue(name);
+		  if (value === null || value === undefined) return '';
+		  var type = config && config.fieldTypes ? config.fieldTypes[name] : null;
+		  if (type === 'BOOLEAN') {
+		    var truthy = value === true || value === 'TRUE' || value === 'true';
+		    if (language === 'python') return truthy ? 'True' : 'False';
+		    return truthy ? 'true' : 'false';
 		  }
-		  return lines.join('\n');
+		  return String(value);
 		}
 		
-		function renderFallbackDomainBlock(block, config) {
-		  config = config || { fields: [], references: [], values: [], statements: [] };
-		  var parts = [];
-		  (config.fields || []).forEach(function(name) {
-		    var value = block.getFieldValue(name);
-		    if (value !== null && value !== undefined && value !== '') parts.push(name + '=' + JSON.stringify(value));
+		function registerDomainCodeGenerators() {
+		  Object.keys(window.BLOCKLY_CODE_TARGETS).forEach(function(language) {
+		    var target = window.BLOCKLY_CODE_TARGETS[language];
+		    Object.keys(window.BLOCKLY_DOMAIN_CODEGEN.blocks).forEach(function(type) {
+		      var config = window.BLOCKLY_DOMAIN_CODEGEN.blocks[type];
+		      target.generator.forBlock[type] = function(block, generator) {
+		        var template = domainTemplateFor(config, language);
+		        if (!template) {
+		          throw new Error('No ' + target.label + ' code template is configured for custom block "' + type + '".');
+		        }
+		        var code = applyDomainTemplate(block, config, template, generator, language);
+		        if (config.output) return [code, 0];
+		        return code && !code.endsWith('\n') ? code + '\n' : code;
+		      };
+		    });
 		  });
-		  (config.references || []).forEach(function(name) {
-		    var value = block.getFieldValue(name);
-		    if (value !== null && value !== undefined && value !== '') parts.push(name + '=' + JSON.stringify(value));
-		  });
-		  (config.values || []).forEach(function(name) {
-		    var valueCode = renderDomainValue(block, name);
-		    if (valueCode) parts.push(name + '=' + valueCode);
-		  });
-		  (config.statements || []).forEach(function(name) {
-		    var stmtCode = renderDomainStatement(block, name);
-		    if (stmtCode) parts.push(name + '={\n' + indentDomainCode(stmtCode) + '\n}');
-		  });
-		  return block.type + (parts.length ? '(' + parts.join(', ') + ')' : '');
 		}
 		
-		function indentDomainCode(text) {
-		  return String(text || '').split('\n').map(function(line) {
-		    return line ? '  ' + line : line;
-		  }).join('\n');
+		function generateCodeForTarget(workspace, language) {
+		  var target = window.BLOCKLY_CODE_TARGETS[language];
+		  if (!target) throw new Error('Unsupported code language: ' + language);
+		  return target.generator.workspaceToCode(workspace);
 		}
+		
+		function generateDomainCode(workspace) {
+		  return generateCodeForTarget(workspace, configuredCodeLanguage());
+		}
+		
+		registerDomainCodeGenerators();
 
 		/* ═══ 5. VALIDATION BLOCK RUNTIME ═══ */
 		// Validation block runtime for domain "Appmaker".
 		// Auto-generated from EditorSpec.
 		(function(root) {
-		  const VALIDATION_BLOCK_MODEL = JSON.parse("{\n  \"format\": \"model2blockly.validationBlocks.v1\",\n  \"domain\": \"Appmaker\",\n  \"customBlockTypes\": [\n    { \"type\": \"validation_rule\", \"label\": \"Validation rule wrapper\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"wrapper\", \"expressionTemplate\": \"\" } },\n    { \"type\": \"validation_required_field\", \"label\": \"Validation rule: required field/reference\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"requiredField\", \"expressionTemplate\": \"has(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_statement_cardinality\", \"label\": \"Validation rule: statement input cardinality\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"statementCardinality\", \"expressionTemplate\": \"inputCount(\\\"${INPUT}\\\") within ${MIN}..${MAX}\" } },\n    { \"type\": \"validation_field_cardinality\", \"label\": \"Validation rule: multi-valued field/reference cardinality\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"fieldCardinality\", \"expressionTemplate\": \"fieldCount(\\\"${FIELD}\\\") within ${MIN}..${MAX}\" } },\n    { \"type\": \"validation_expression_rule\", \"label\": \"Validation rule: custom semantic expression\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"semanticExpression\", \"expressionTemplate\": \"${EXPRESSION}\" } },\n    { \"type\": \"validation_field_exists\", \"label\": \"Domain accessor: field/reference has a value\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"expressionNode\", \"expressionTemplate\": \"has(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_field_value\", \"label\": \"Domain accessor: field/reference value as text\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"expressionNode\", \"expressionTemplate\": \"value(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_field_number\", \"label\": \"Domain accessor: field value as number\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"expressionNode\", \"expressionTemplate\": \"number(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_field_count\", \"label\": \"Domain accessor: multi-valued field/reference count\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"expressionNode\", \"expressionTemplate\": \"fieldCount(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_field_unique\", \"label\": \"Domain accessor: multi-valued field/reference values are unique\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"fieldUnique\", \"expressionTemplate\": \"fieldUnique(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_type_field_unique\", \"label\": \"Domain accessor: field values are unique across a block type\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"typeFieldUnique\", \"expressionTemplate\": \"typeFieldUnique(\\\"${TYPE}\\\", \\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_input_count\", \"label\": \"Domain accessor: statement input child count\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"expressionNode\", \"expressionTemplate\": \"inputCount(\\\"${INPUT}\\\")\" } },\n    { \"type\": \"validation_previous_block_is\", \"label\": \"Domain accessor: previous block type\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"previousBlockIs\", \"expressionTemplate\": \"previousBlockIs(\\\"${TYPE}\\\")\" } }\n  ],\n  \"blockDefinitions\": [\n    {\n      \"type\": \"validation_rule\",\n      \"message0\": \"rule %1\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"NAME\", \"text\": \"validation\"}],\n      \"message1\": \"target %1 type %2\",\n      \"args1\": [\n        {\"type\": \"field_input\", \"name\": \"TARGET\", \"text\": \"-\"},\n        {\"type\": \"field_input\", \"name\": \"VALIDATION_TYPE\", \"text\": \"-\"}\n      ],\n      \"message2\": \"message %1\",\n      \"args2\": [{\"type\": \"field_input\", \"name\": \"MESSAGE\", \"text\": \"\"}],\n      \"message3\": \"condition %1\",\n      \"args3\": [{\"type\": \"input_value\", \"name\": \"CONDITION\", \"check\": \"Boolean\"}],\n      \"colour\": 20,\n      \"tooltip\": \"Generated validation rule\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_required_field\",\n      \"message0\": \"%1.%2 is required\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}\n      ],\n      \"message1\": \"kind %1\",\n      \"args1\": [{\"type\": \"field_input\", \"name\": \"FIELD_KIND\", \"text\": \"field\"}],\n      \"output\": \"Boolean\",\n      \"colour\": 145,\n      \"tooltip\": \"Checks that a required field or reference has a value\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_statement_cardinality\",\n      \"message0\": \"%1.%2 children count\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"INPUT\", \"text\": \"children\"}\n      ],\n      \"message1\": \"min %1 max %2\",\n      \"args1\": [\n        {\"type\": \"field_input\", \"name\": \"MIN\", \"text\": \"0\"},\n        {\"type\": \"field_input\", \"name\": \"MAX\", \"text\": \"unbounded\"}\n      ],\n      \"output\": \"Boolean\",\n      \"colour\": 260,\n      \"tooltip\": \"Checks the number of child blocks in a statement input\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_cardinality\",\n      \"message0\": \"%1.%2 value count\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}\n      ],\n      \"message1\": \"kind %1 min %2 max %3\",\n      \"args1\": [\n        {\"type\": \"field_input\", \"name\": \"FIELD_KIND\", \"text\": \"field\"},\n        {\"type\": \"field_input\", \"name\": \"MIN\", \"text\": \"0\"},\n        {\"type\": \"field_input\", \"name\": \"MAX\", \"text\": \"unbounded\"}\n      ],\n      \"output\": \"Boolean\",\n      \"colour\": 260,\n      \"tooltip\": \"Checks the number of values in a multi-valued field or reference\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_expression_rule\",\n      \"message0\": \"%1 expression %2\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"EXPRESSION\", \"text\": \"true\"}\n      ],\n      \"message1\": \"expanded %1\",\n      \"args1\": [{\"type\": \"input_value\", \"name\": \"CONDITION\", \"check\": \"Boolean\"}],\n      \"output\": \"Boolean\",\n      \"colour\": 0,\n      \"tooltip\": \"Semantic expression validation, optionally expanded into lower-level blocks\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_exists\",\n      \"message0\": \"field %1 exists\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}],\n      \"output\": \"Boolean\",\n      \"colour\": 145,\n      \"tooltip\": \"Checks whether a field or reference has a value\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_value\",\n      \"message0\": \"field %1 text\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}],\n      \"output\": \"String\",\n      \"colour\": 160,\n      \"tooltip\": \"Reads a field value as text\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_number\",\n      \"message0\": \"field %1 number\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}],\n      \"output\": \"Number\",\n      \"colour\": 230,\n      \"tooltip\": \"Reads a field value as a number\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_count\",\n      \"message0\": \"field %1 count\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}],\n      \"output\": \"Number\",\n      \"colour\": 260,\n      \"tooltip\": \"Counts values in a multi-valued field or reference\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_unique\",\n      \"message0\": \"%1.%2 values unique\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}\n      ],\n      \"message1\": \"kind %1\",\n      \"args1\": [{\"type\": \"field_input\", \"name\": \"FIELD_KIND\", \"text\": \"field\"}],\n      \"output\": \"Boolean\",\n      \"colour\": 145,\n      \"tooltip\": \"Checks that values inside a multi-valued field or reference are unique\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_type_field_unique\",\n      \"message0\": \"all %1 field %2 unique\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}\n      ],\n      \"output\": \"Boolean\",\n      \"colour\": 145,\n      \"tooltip\": \"Checks that field values are unique across all blocks of a type\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_input_count\",\n      \"message0\": \"input %1 count\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"INPUT\", \"text\": \"children\"}],\n      \"output\": \"Number\",\n      \"colour\": 260,\n      \"tooltip\": \"Counts child blocks in a statement input\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_previous_block_is\",\n      \"message0\": \"%1 previous block is %2\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TARGET\", \"text\": \"target\"},\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"}\n      ],\n      \"output\": \"Boolean\",\n      \"colour\": 35,\n      \"tooltip\": \"Checks the previous connected block type\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_custom\",\n      \"message0\": \"custom check %1\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"VALUE\", \"text\": \"\"}],\n      \"output\": \"Boolean\",\n      \"colour\": 0,\n      \"tooltip\": \"Custom validation check\",\n      \"helpUrl\": \"\"\n    }\n  ],\n  \"rules\": [\n    {\n      \"name\": \"buttonAfterText\",\n      \"validationType\": \"MUST_FOLLOW\",\n      \"targetType\": \"Button\",\n      \"message\": \"Button must follow TextLabel.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"buttonAfterText\",\n          \"TARGET\": \"Button\",\n          \"VALIDATION_TYPE\": \"MUST_FOLLOW\",\n          \"MESSAGE\": \"Button must follow TextLabel.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_previous_block_is\",\n            \"fields\": {\n              \"TARGET\": \"Button\",\n              \"TYPE\": \"TextLabel\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_previous_block_is\",\n        \"fields\": { \"TYPE\": \"TextLabel\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_previous_block_is\",\n        \"runtimeCheck\": \"previousBlockIs\",\n        \"runtimeExpression\": \"previousBlockIs(\\\"TextLabel\\\")\",\n        \"parameters\": {\n          \"TARGET\": \"Button\",\n          \"TYPE\": \"TextLabel\"\n        }\n      }\n    },\n    {\n      \"name\": \"Page_pageHasRoute\",\n      \"validationType\": \"EXPRESSION\",\n      \"targetType\": \"Page\",\n      \"message\": \"Page routes must start with /\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Page_pageHasRoute\",\n          \"TARGET\": \"Page\",\n          \"VALIDATION_TYPE\": \"EXPRESSION\",\n          \"MESSAGE\": \"Page routes must start with /\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_expression_rule\",\n            \"fields\": {\n              \"TYPE\": \"Page\",\n              \"EXPRESSION\": \"value('route').startsWith('/')\"\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_expression_rule\",\n        \"runtimeCheck\": \"semanticExpression\",\n        \"runtimeExpression\": \"value('route').startsWith('/')\",\n        \"parameters\": {\n          \"TYPE\": \"Page\",\n          \"EXPRESSION\": \"value('route').startsWith('/')\"\n        }\n      },\n      \"runtimeExpression\": \"value('route').startsWith('/')\"\n    },\n    {\n      \"name\": \"App_dataSources\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"App\",\n      \"message\": \"App.dataSources has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"App_dataSources\",\n          \"TARGET\": \"App\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"App.dataSources has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"App\",\n              \"INPUT\": \"dataSources\",\n              \"MIN\": \"1\",\n              \"MAX\": \"20\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_operation\",\n        \"fields\": { \"OP\": \"AND\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"GTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"dataSources\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"1\" }\n              }\n            }\n          },\n          \"B\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"LTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"dataSources\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"20\" }\n              }\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"dataSources\\\") \u003e= 1 \u0026\u0026 inputCount(\\\"dataSources\\\") \u003c= 20\",\n        \"parameters\": {\n          \"TYPE\": \"App\",\n          \"INPUT\": \"dataSources\",\n          \"MIN\": \"1\",\n          \"MAX\": \"20\"\n        }\n      }\n    },\n    {\n      \"name\": \"App_pages\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"App\",\n      \"message\": \"App.pages has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"App_pages\",\n          \"TARGET\": \"App\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"App.pages has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"App\",\n              \"INPUT\": \"pages\",\n              \"MIN\": \"1\",\n              \"MAX\": \"20\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_operation\",\n        \"fields\": { \"OP\": \"AND\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"GTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"pages\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"1\" }\n              }\n            }\n          },\n          \"B\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"LTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"pages\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"20\" }\n              }\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"pages\\\") \u003e= 1 \u0026\u0026 inputCount(\\\"pages\\\") \u003c= 20\",\n        \"parameters\": {\n          \"TYPE\": \"App\",\n          \"INPUT\": \"pages\",\n          \"MIN\": \"1\",\n          \"MAX\": \"20\"\n        }\n      }\n    },\n    {\n      \"name\": \"Page_components\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Page\",\n      \"message\": \"Page.components has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Page_components\",\n          \"TARGET\": \"Page\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Page.components has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Page\",\n              \"INPUT\": \"components\",\n              \"MIN\": \"1\",\n              \"MAX\": \"40\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_operation\",\n        \"fields\": { \"OP\": \"AND\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"GTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"components\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"1\" }\n              }\n            }\n          },\n          \"B\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"LTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"components\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"40\" }\n              }\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"components\\\") \u003e= 1 \u0026\u0026 inputCount(\\\"components\\\") \u003c= 40\",\n        \"parameters\": {\n          \"TYPE\": \"Page\",\n          \"INPUT\": \"components\",\n          \"MIN\": \"1\",\n          \"MAX\": \"40\"\n        }\n      }\n    },\n    {\n      \"name\": \"Page_onEnter\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Page\",\n      \"message\": \"Page.onEnter has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Page_onEnter\",\n          \"TARGET\": \"Page\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Page.onEnter has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Page\",\n              \"INPUT\": \"onEnter\",\n              \"MIN\": \"0\",\n              \"MAX\": \"10\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_compare\",\n        \"fields\": { \"OP\": \"LTE\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"validation_input_count\",\n            \"fields\": { \"INPUT\": \"onEnter\" }\n          },\n          \"B\": {\n            \"type\": \"math_number\",\n            \"fields\": { \"NUM\": \"10\" }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"onEnter\\\") \u003c= 10\",\n        \"parameters\": {\n          \"TYPE\": \"Page\",\n          \"INPUT\": \"onEnter\",\n          \"MIN\": \"0\",\n          \"MAX\": \"10\"\n        }\n      }\n    },\n    {\n      \"name\": \"Button_onClick\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Button\",\n      \"message\": \"Button.onClick has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Button_onClick\",\n          \"TARGET\": \"Button\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Button.onClick has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Button\",\n              \"INPUT\": \"onClick\",\n              \"MIN\": \"0\",\n              \"MAX\": \"10\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_compare\",\n        \"fields\": { \"OP\": \"LTE\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"validation_input_count\",\n            \"fields\": { \"INPUT\": \"onClick\" }\n          },\n          \"B\": {\n            \"type\": \"math_number\",\n            \"fields\": { \"NUM\": \"10\" }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"onClick\\\") \u003c= 10\",\n        \"parameters\": {\n          \"TYPE\": \"Button\",\n          \"INPUT\": \"onClick\",\n          \"MIN\": \"0\",\n          \"MAX\": \"10\"\n        }\n      }\n    },\n    {\n      \"name\": \"Container_children\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Container\",\n      \"message\": \"Container.children has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Container_children\",\n          \"TARGET\": \"Container\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Container.children has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Container\",\n              \"INPUT\": \"children\",\n              \"MIN\": \"1\",\n              \"MAX\": \"40\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_operation\",\n        \"fields\": { \"OP\": \"AND\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"GTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"children\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"1\" }\n              }\n            }\n          },\n          \"B\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"LTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"children\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"40\" }\n              }\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"children\\\") \u003e= 1 \u0026\u0026 inputCount(\\\"children\\\") \u003c= 40\",\n        \"parameters\": {\n          \"TYPE\": \"Container\",\n          \"INPUT\": \"children\",\n          \"MIN\": \"1\",\n          \"MAX\": \"40\"\n        }\n      }\n    },\n    {\n      \"name\": \"Form_children\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Form\",\n      \"message\": \"Form.children has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Form_children\",\n          \"TARGET\": \"Form\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Form.children has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Form\",\n              \"INPUT\": \"children\",\n              \"MIN\": \"1\",\n              \"MAX\": \"30\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_operation\",\n        \"fields\": { \"OP\": \"AND\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"GTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"children\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"1\" }\n              }\n            }\n          },\n          \"B\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"LTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"children\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"30\" }\n              }\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"children\\\") \u003e= 1 \u0026\u0026 inputCount(\\\"children\\\") \u003c= 30\",\n        \"parameters\": {\n          \"TYPE\": \"Form\",\n          \"INPUT\": \"children\",\n          \"MIN\": \"1\",\n          \"MAX\": \"30\"\n        }\n      }\n    },\n    {\n      \"name\": \"Form_onSubmit\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Form\",\n      \"message\": \"Form.onSubmit has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Form_onSubmit\",\n          \"TARGET\": \"Form\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Form.onSubmit has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Form\",\n              \"INPUT\": \"onSubmit\",\n              \"MIN\": \"0\",\n              \"MAX\": \"10\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_compare\",\n        \"fields\": { \"OP\": \"LTE\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"validation_input_count\",\n            \"fields\": { \"INPUT\": \"onSubmit\" }\n          },\n          \"B\": {\n            \"type\": \"math_number\",\n            \"fields\": { \"NUM\": \"10\" }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"onSubmit\\\") \u003c= 10\",\n        \"parameters\": {\n          \"TYPE\": \"Form\",\n          \"INPUT\": \"onSubmit\",\n          \"MIN\": \"0\",\n          \"MAX\": \"10\"\n        }\n      }\n    },\n    {\n      \"name\": \"App_name_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"App\",\n      \"message\": \"App.name is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"App_name_required\",\n          \"TARGET\": \"App\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"App.name is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"App\",\n              \"FIELD\": \"name\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"name\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"name\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"App\",\n          \"FIELD\": \"name\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"DataSource_name_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"DataSource\",\n      \"message\": \"DataSource.name is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"DataSource_name_required\",\n          \"TARGET\": \"DataSource\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"DataSource.name is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"DataSource\",\n              \"FIELD\": \"name\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"name\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"name\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"DataSource\",\n          \"FIELD\": \"name\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"DataSource_url_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"DataSource\",\n      \"message\": \"DataSource.url is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"DataSource_url_required\",\n          \"TARGET\": \"DataSource\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"DataSource.url is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"DataSource\",\n              \"FIELD\": \"url\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"url\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"url\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"DataSource\",\n          \"FIELD\": \"url\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"Page_title_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"Page\",\n      \"message\": \"Page.title is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Page_title_required\",\n          \"TARGET\": \"Page\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"Page.title is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"Page\",\n              \"FIELD\": \"title\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"title\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"title\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"Page\",\n          \"FIELD\": \"title\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"Page_route_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"Page\",\n      \"message\": \"Page.route is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Page_route_required\",\n          \"TARGET\": \"Page\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"Page.route is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"Page\",\n              \"FIELD\": \"route\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"route\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"route\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"Page\",\n          \"FIELD\": \"route\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"Button_labelText_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"Button\",\n      \"message\": \"Button.labelText is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Button_labelText_required\",\n          \"TARGET\": \"Button\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"Button.labelText is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"Button\",\n              \"FIELD\": \"labelText\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"labelText\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"labelText\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"Button\",\n          \"FIELD\": \"labelText\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"TextInput_name_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"TextInput\",\n      \"message\": \"TextInput.name is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"TextInput_name_required\",\n          \"TARGET\": \"TextInput\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"TextInput.name is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"TextInput\",\n              \"FIELD\": \"name\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"name\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"name\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"TextInput\",\n          \"FIELD\": \"name\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"TextInput_labelText_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"TextInput\",\n      \"message\": \"TextInput.labelText is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"TextInput_labelText_required\",\n          \"TARGET\": \"TextInput\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"TextInput.labelText is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"TextInput\",\n              \"FIELD\": \"labelText\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"labelText\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"labelText\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"TextInput\",\n          \"FIELD\": \"labelText\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"TextInput_hint_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"TextInput\",\n      \"message\": \"TextInput.hint is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"TextInput_hint_required\",\n          \"TARGET\": \"TextInput\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"TextInput.hint is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"TextInput\",\n              \"FIELD\": \"hint\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"hint\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"hint\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"TextInput\",\n          \"FIELD\": \"hint\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"ImageView_altText_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"ImageView\",\n      \"message\": \"ImageView.altText is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"ImageView_altText_required\",\n          \"TARGET\": \"ImageView\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"ImageView.altText is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"ImageView\",\n              \"FIELD\": \"altText\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"altText\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"altText\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"ImageView\",\n          \"FIELD\": \"altText\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"ListView_emptyText_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"ListView\",\n      \"message\": \"ListView.emptyText is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"ListView_emptyText_required\",\n          \"TARGET\": \"ListView\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"ListView.emptyText is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"ListView\",\n              \"FIELD\": \"emptyText\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"emptyText\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"emptyText\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"ListView\",\n          \"FIELD\": \"emptyText\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"ListView_source_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"ListView\",\n      \"message\": \"ListView.source is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"ListView_source_required\",\n          \"TARGET\": \"ListView\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"ListView.source is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"ListView\",\n              \"FIELD\": \"source\",\n              \"FIELD_KIND\": \"reference\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"source\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"source\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"ListView\",\n          \"FIELD\": \"source\",\n          \"FIELD_KIND\": \"reference\"\n        }\n      }\n    },\n    {\n      \"name\": \"Form_title_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"Form\",\n      \"message\": \"Form.title is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Form_title_required\",\n          \"TARGET\": \"Form\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"Form.title is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"Form\",\n              \"FIELD\": \"title\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"title\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"title\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"Form\",\n          \"FIELD\": \"title\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"Navigate_target_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"Navigate\",\n      \"message\": \"Navigate.target is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Navigate_target_required\",\n          \"TARGET\": \"Navigate\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"Navigate.target is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"Navigate\",\n              \"FIELD\": \"target\",\n              \"FIELD_KIND\": \"reference\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"target\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"target\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"Navigate\",\n          \"FIELD\": \"target\",\n          \"FIELD_KIND\": \"reference\"\n        }\n      }\n    },\n    {\n      \"name\": \"SubmitForm_endpoint_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"SubmitForm\",\n      \"message\": \"SubmitForm.endpoint is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"SubmitForm_endpoint_required\",\n          \"TARGET\": \"SubmitForm\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"SubmitForm.endpoint is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"SubmitForm\",\n              \"FIELD\": \"endpoint\",\n              \"FIELD_KIND\": \"reference\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"endpoint\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"endpoint\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"SubmitForm\",\n          \"FIELD\": \"endpoint\",\n          \"FIELD_KIND\": \"reference\"\n        }\n      }\n    },\n    {\n      \"name\": \"TextLiteral_content_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"TextLiteral\",\n      \"message\": \"TextLiteral.content is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"TextLiteral_content_required\",\n          \"TARGET\": \"TextLiteral\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"TextLiteral.content is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"TextLiteral\",\n              \"FIELD\": \"content\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"content\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"content\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"TextLiteral\",\n          \"FIELD\": \"content\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"InputValue_input_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"InputValue\",\n      \"message\": \"InputValue.input is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"InputValue_input_required\",\n          \"TARGET\": \"InputValue\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"InputValue.input is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"InputValue\",\n              \"FIELD\": \"input\",\n              \"FIELD_KIND\": \"reference\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"input\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"input\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"InputValue\",\n          \"FIELD\": \"input\",\n          \"FIELD_KIND\": \"reference\"\n        }\n      }\n    },\n    {\n      \"name\": \"DataField_fieldName_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"DataField\",\n      \"message\": \"DataField.fieldName is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"DataField_fieldName_required\",\n          \"TARGET\": \"DataField\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"DataField.fieldName is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"DataField\",\n              \"FIELD\": \"fieldName\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"fieldName\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"fieldName\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"DataField\",\n          \"FIELD\": \"fieldName\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"DataSource_name_unique\",\n      \"validationType\": \"UNIQUE\",\n      \"targetType\": \"DataSource\",\n      \"message\": \"UNIQUE\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"DataSource_name_unique\",\n          \"TARGET\": \"DataSource\",\n          \"VALIDATION_TYPE\": \"UNIQUE\",\n          \"MESSAGE\": \"UNIQUE\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_type_field_unique\",\n            \"fields\": {\n              \"TYPE\": \"DataSource\",\n              \"FIELD\": \"name\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_type_field_unique\",\n        \"fields\": { \"TYPE\": \"DataSource\", \"FIELD\": \"name\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_type_field_unique\",\n        \"runtimeCheck\": \"typeFieldUnique\",\n        \"runtimeExpression\": \"typeFieldUnique(\\\"DataSource\\\", \\\"name\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"DataSource\",\n          \"FIELD\": \"name\"\n        }\n      }\n    },\n    {\n      \"name\": \"TextInput_name_unique\",\n      \"validationType\": \"UNIQUE\",\n      \"targetType\": \"TextInput\",\n      \"message\": \"UNIQUE\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"TextInput_name_unique\",\n          \"TARGET\": \"TextInput\",\n          \"VALIDATION_TYPE\": \"UNIQUE\",\n          \"MESSAGE\": \"UNIQUE\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_type_field_unique\",\n            \"fields\": {\n              \"TYPE\": \"TextInput\",\n              \"FIELD\": \"name\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_type_field_unique\",\n        \"fields\": { \"TYPE\": \"TextInput\", \"FIELD\": \"name\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_type_field_unique\",\n        \"runtimeCheck\": \"typeFieldUnique\",\n        \"runtimeExpression\": \"typeFieldUnique(\\\"TextInput\\\", \\\"name\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"TextInput\",\n          \"FIELD\": \"name\"\n        }\n      }\n    }\n  ]\n}\n");
+		  const VALIDATION_BLOCK_MODEL = JSON.parse("{\n  \"format\": \"model2blockly.validationBlocks.v1\",\n  \"domain\": \"Appmaker\",\n  \"customBlockTypes\": [\n    { \"type\": \"validation_rule\", \"label\": \"Validation rule wrapper\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"wrapper\", \"expressionTemplate\": \"\" } },\n    { \"type\": \"validation_required_field\", \"label\": \"Validation rule: required field/reference\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"requiredField\", \"expressionTemplate\": \"has(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_statement_cardinality\", \"label\": \"Validation rule: statement input cardinality\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"statementCardinality\", \"expressionTemplate\": \"inputCount(\\\"${INPUT}\\\") within ${MIN}..${MAX}\" } },\n    { \"type\": \"validation_field_cardinality\", \"label\": \"Validation rule: multi-valued field/reference cardinality\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"fieldCardinality\", \"expressionTemplate\": \"fieldCount(\\\"${FIELD}\\\") within ${MIN}..${MAX}\" } },\n    { \"type\": \"validation_expression_rule\", \"label\": \"Validation rule: custom semantic expression\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"semanticExpression\", \"expressionTemplate\": \"${EXPRESSION}\" } },\n    { \"type\": \"validation_field_exists\", \"label\": \"Domain accessor: field/reference has a value\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"expressionNode\", \"expressionTemplate\": \"has(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_field_value\", \"label\": \"Domain accessor: field/reference value as text\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"expressionNode\", \"expressionTemplate\": \"value(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_field_number\", \"label\": \"Domain accessor: field value as number\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"expressionNode\", \"expressionTemplate\": \"number(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_field_count\", \"label\": \"Domain accessor: multi-valued field/reference count\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"expressionNode\", \"expressionTemplate\": \"fieldCount(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_field_unique\", \"label\": \"Domain accessor: multi-valued field/reference values are unique\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"fieldUnique\", \"expressionTemplate\": \"fieldUnique(\\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_type_field_unique\", \"label\": \"Domain accessor: field values are unique across a block type\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"typeFieldUnique\", \"expressionTemplate\": \"typeFieldUnique(\\\"${TYPE}\\\", \\\"${FIELD}\\\")\" } },\n    { \"type\": \"validation_input_count\", \"label\": \"Domain accessor: statement input child count\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"expressionNode\", \"expressionTemplate\": \"inputCount(\\\"${INPUT}\\\")\" } },\n    { \"type\": \"validation_previous_block_is\", \"label\": \"Domain accessor: previous block type\", \"generator\": { \"format\": \"model2blockly.validationGenerator.v1\", \"runtimeCheck\": \"previousBlockIs\", \"expressionTemplate\": \"previousBlockIs(\\\"${TYPE}\\\")\" } }\n  ],\n  \"blockDefinitions\": [\n    {\n      \"type\": \"validation_rule\",\n      \"message0\": \"rule %1\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"NAME\", \"text\": \"validation\"}],\n      \"message1\": \"target %1 type %2\",\n      \"args1\": [\n        {\"type\": \"field_input\", \"name\": \"TARGET\", \"text\": \"-\"},\n        {\"type\": \"field_input\", \"name\": \"VALIDATION_TYPE\", \"text\": \"-\"}\n      ],\n      \"message2\": \"message %1\",\n      \"args2\": [{\"type\": \"field_input\", \"name\": \"MESSAGE\", \"text\": \"\"}],\n      \"message3\": \"condition %1\",\n      \"args3\": [{\"type\": \"input_value\", \"name\": \"CONDITION\", \"check\": \"Boolean\"}],\n      \"colour\": 20,\n      \"tooltip\": \"Generated validation rule\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_required_field\",\n      \"message0\": \"%1.%2 is required\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}\n      ],\n      \"message1\": \"kind %1\",\n      \"args1\": [{\"type\": \"field_input\", \"name\": \"FIELD_KIND\", \"text\": \"field\"}],\n      \"output\": \"Boolean\",\n      \"colour\": 145,\n      \"tooltip\": \"Checks that a required field or reference has a value\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_statement_cardinality\",\n      \"message0\": \"%1.%2 children count\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"INPUT\", \"text\": \"children\"}\n      ],\n      \"message1\": \"min %1 max %2\",\n      \"args1\": [\n        {\"type\": \"field_input\", \"name\": \"MIN\", \"text\": \"0\"},\n        {\"type\": \"field_input\", \"name\": \"MAX\", \"text\": \"unbounded\"}\n      ],\n      \"output\": \"Boolean\",\n      \"colour\": 260,\n      \"tooltip\": \"Checks the number of child blocks in a statement input\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_cardinality\",\n      \"message0\": \"%1.%2 value count\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}\n      ],\n      \"message1\": \"kind %1 min %2 max %3\",\n      \"args1\": [\n        {\"type\": \"field_input\", \"name\": \"FIELD_KIND\", \"text\": \"field\"},\n        {\"type\": \"field_input\", \"name\": \"MIN\", \"text\": \"0\"},\n        {\"type\": \"field_input\", \"name\": \"MAX\", \"text\": \"unbounded\"}\n      ],\n      \"output\": \"Boolean\",\n      \"colour\": 260,\n      \"tooltip\": \"Checks the number of values in a multi-valued field or reference\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_expression_rule\",\n      \"message0\": \"%1 expression %2\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"EXPRESSION\", \"text\": \"true\"}\n      ],\n      \"message1\": \"expanded %1\",\n      \"args1\": [{\"type\": \"input_value\", \"name\": \"CONDITION\", \"check\": \"Boolean\"}],\n      \"output\": \"Boolean\",\n      \"colour\": 0,\n      \"tooltip\": \"Semantic expression validation, optionally expanded into lower-level blocks\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_exists\",\n      \"message0\": \"field %1 exists\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}],\n      \"output\": \"Boolean\",\n      \"colour\": 145,\n      \"tooltip\": \"Checks whether a field or reference has a value\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_value\",\n      \"message0\": \"field %1 text\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}],\n      \"output\": \"String\",\n      \"colour\": 160,\n      \"tooltip\": \"Reads a field value as text\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_number\",\n      \"message0\": \"field %1 number\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}],\n      \"output\": \"Number\",\n      \"colour\": 230,\n      \"tooltip\": \"Reads a field value as a number\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_count\",\n      \"message0\": \"field %1 count\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}],\n      \"output\": \"Number\",\n      \"colour\": 260,\n      \"tooltip\": \"Counts values in a multi-valued field or reference\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_field_unique\",\n      \"message0\": \"%1.%2 values unique\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}\n      ],\n      \"message1\": \"kind %1\",\n      \"args1\": [{\"type\": \"field_input\", \"name\": \"FIELD_KIND\", \"text\": \"field\"}],\n      \"output\": \"Boolean\",\n      \"colour\": 145,\n      \"tooltip\": \"Checks that values inside a multi-valued field or reference are unique\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_type_field_unique\",\n      \"message0\": \"all %1 field %2 unique\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"},\n        {\"type\": \"field_input\", \"name\": \"FIELD\", \"text\": \"field\"}\n      ],\n      \"output\": \"Boolean\",\n      \"colour\": 145,\n      \"tooltip\": \"Checks that field values are unique across all blocks of a type\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_input_count\",\n      \"message0\": \"input %1 count\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"INPUT\", \"text\": \"children\"}],\n      \"output\": \"Number\",\n      \"colour\": 260,\n      \"tooltip\": \"Counts child blocks in a statement input\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_previous_block_is\",\n      \"message0\": \"%1 previous block is %2\",\n      \"args0\": [\n        {\"type\": \"field_input\", \"name\": \"TARGET\", \"text\": \"target\"},\n        {\"type\": \"field_input\", \"name\": \"TYPE\", \"text\": \"Type\"}\n      ],\n      \"output\": \"Boolean\",\n      \"colour\": 35,\n      \"tooltip\": \"Checks the previous connected block type\",\n      \"helpUrl\": \"\"\n    },\n    {\n      \"type\": \"validation_custom\",\n      \"message0\": \"custom check %1\",\n      \"args0\": [{\"type\": \"field_input\", \"name\": \"VALUE\", \"text\": \"\"}],\n      \"output\": \"Boolean\",\n      \"colour\": 0,\n      \"tooltip\": \"Custom validation check\",\n      \"helpUrl\": \"\"\n    }\n  ],\n  \"rules\": [\n    {\n      \"name\": \"Page_pageHasRoute\",\n      \"validationType\": \"EXPRESSION\",\n      \"targetType\": \"Page\",\n      \"message\": \"Page routes must start with /\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Page_pageHasRoute\",\n          \"TARGET\": \"Page\",\n          \"VALIDATION_TYPE\": \"EXPRESSION\",\n          \"MESSAGE\": \"Page routes must start with /\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_expression_rule\",\n            \"fields\": {\n              \"TYPE\": \"Page\",\n              \"EXPRESSION\": \"value('route').startsWith('/')\"\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_expression_rule\",\n        \"runtimeCheck\": \"semanticExpression\",\n        \"runtimeExpression\": \"value('route').startsWith('/')\",\n        \"parameters\": {\n          \"TYPE\": \"Page\",\n          \"EXPRESSION\": \"value('route').startsWith('/')\"\n        }\n      },\n      \"runtimeExpression\": \"value('route').startsWith('/')\"\n    },\n    {\n      \"name\": \"buttonAfterText\",\n      \"validationType\": \"MUST_FOLLOW\",\n      \"targetType\": \"Button\",\n      \"message\": \"Button must follow TextLabel.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"buttonAfterText\",\n          \"TARGET\": \"Button\",\n          \"VALIDATION_TYPE\": \"MUST_FOLLOW\",\n          \"MESSAGE\": \"Button must follow TextLabel.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_previous_block_is\",\n            \"fields\": {\n              \"TARGET\": \"Button\",\n              \"TYPE\": \"TextLabel\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_previous_block_is\",\n        \"fields\": { \"TYPE\": \"TextLabel\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_previous_block_is\",\n        \"runtimeCheck\": \"previousBlockIs\",\n        \"runtimeExpression\": \"previousBlockIs(\\\"TextLabel\\\")\",\n        \"parameters\": {\n          \"TARGET\": \"Button\",\n          \"TYPE\": \"TextLabel\"\n        }\n      }\n    },\n    {\n      \"name\": \"App_dataSources\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"App\",\n      \"message\": \"App.dataSources has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"App_dataSources\",\n          \"TARGET\": \"App\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"App.dataSources has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"App\",\n              \"INPUT\": \"dataSources\",\n              \"MIN\": \"1\",\n              \"MAX\": \"20\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_operation\",\n        \"fields\": { \"OP\": \"AND\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"GTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"dataSources\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"1\" }\n              }\n            }\n          },\n          \"B\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"LTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"dataSources\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"20\" }\n              }\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"dataSources\\\") \u003e= 1 \u0026\u0026 inputCount(\\\"dataSources\\\") \u003c= 20\",\n        \"parameters\": {\n          \"TYPE\": \"App\",\n          \"INPUT\": \"dataSources\",\n          \"MIN\": \"1\",\n          \"MAX\": \"20\"\n        }\n      }\n    },\n    {\n      \"name\": \"App_pages\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"App\",\n      \"message\": \"App.pages has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"App_pages\",\n          \"TARGET\": \"App\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"App.pages has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"App\",\n              \"INPUT\": \"pages\",\n              \"MIN\": \"1\",\n              \"MAX\": \"20\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_operation\",\n        \"fields\": { \"OP\": \"AND\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"GTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"pages\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"1\" }\n              }\n            }\n          },\n          \"B\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"LTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"pages\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"20\" }\n              }\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"pages\\\") \u003e= 1 \u0026\u0026 inputCount(\\\"pages\\\") \u003c= 20\",\n        \"parameters\": {\n          \"TYPE\": \"App\",\n          \"INPUT\": \"pages\",\n          \"MIN\": \"1\",\n          \"MAX\": \"20\"\n        }\n      }\n    },\n    {\n      \"name\": \"Page_components\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Page\",\n      \"message\": \"Page.components has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Page_components\",\n          \"TARGET\": \"Page\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Page.components has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Page\",\n              \"INPUT\": \"components\",\n              \"MIN\": \"1\",\n              \"MAX\": \"40\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_operation\",\n        \"fields\": { \"OP\": \"AND\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"GTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"components\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"1\" }\n              }\n            }\n          },\n          \"B\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"LTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"components\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"40\" }\n              }\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"components\\\") \u003e= 1 \u0026\u0026 inputCount(\\\"components\\\") \u003c= 40\",\n        \"parameters\": {\n          \"TYPE\": \"Page\",\n          \"INPUT\": \"components\",\n          \"MIN\": \"1\",\n          \"MAX\": \"40\"\n        }\n      }\n    },\n    {\n      \"name\": \"Page_onEnter\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Page\",\n      \"message\": \"Page.onEnter has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Page_onEnter\",\n          \"TARGET\": \"Page\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Page.onEnter has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Page\",\n              \"INPUT\": \"onEnter\",\n              \"MIN\": \"0\",\n              \"MAX\": \"10\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_compare\",\n        \"fields\": { \"OP\": \"LTE\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"validation_input_count\",\n            \"fields\": { \"INPUT\": \"onEnter\" }\n          },\n          \"B\": {\n            \"type\": \"math_number\",\n            \"fields\": { \"NUM\": \"10\" }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"onEnter\\\") \u003c= 10\",\n        \"parameters\": {\n          \"TYPE\": \"Page\",\n          \"INPUT\": \"onEnter\",\n          \"MIN\": \"0\",\n          \"MAX\": \"10\"\n        }\n      }\n    },\n    {\n      \"name\": \"Button_onClick\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Button\",\n      \"message\": \"Button.onClick has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Button_onClick\",\n          \"TARGET\": \"Button\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Button.onClick has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Button\",\n              \"INPUT\": \"onClick\",\n              \"MIN\": \"0\",\n              \"MAX\": \"10\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_compare\",\n        \"fields\": { \"OP\": \"LTE\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"validation_input_count\",\n            \"fields\": { \"INPUT\": \"onClick\" }\n          },\n          \"B\": {\n            \"type\": \"math_number\",\n            \"fields\": { \"NUM\": \"10\" }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"onClick\\\") \u003c= 10\",\n        \"parameters\": {\n          \"TYPE\": \"Button\",\n          \"INPUT\": \"onClick\",\n          \"MIN\": \"0\",\n          \"MAX\": \"10\"\n        }\n      }\n    },\n    {\n      \"name\": \"Container_children\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Container\",\n      \"message\": \"Container.children has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Container_children\",\n          \"TARGET\": \"Container\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Container.children has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Container\",\n              \"INPUT\": \"children\",\n              \"MIN\": \"1\",\n              \"MAX\": \"40\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_operation\",\n        \"fields\": { \"OP\": \"AND\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"GTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"children\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"1\" }\n              }\n            }\n          },\n          \"B\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"LTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"children\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"40\" }\n              }\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"children\\\") \u003e= 1 \u0026\u0026 inputCount(\\\"children\\\") \u003c= 40\",\n        \"parameters\": {\n          \"TYPE\": \"Container\",\n          \"INPUT\": \"children\",\n          \"MIN\": \"1\",\n          \"MAX\": \"40\"\n        }\n      }\n    },\n    {\n      \"name\": \"Form_children\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Form\",\n      \"message\": \"Form.children has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Form_children\",\n          \"TARGET\": \"Form\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Form.children has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Form\",\n              \"INPUT\": \"children\",\n              \"MIN\": \"1\",\n              \"MAX\": \"30\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_operation\",\n        \"fields\": { \"OP\": \"AND\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"GTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"children\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"1\" }\n              }\n            }\n          },\n          \"B\": {\n            \"type\": \"logic_compare\",\n            \"fields\": { \"OP\": \"LTE\" },\n            \"inputs\": {\n              \"A\": {\n                \"type\": \"validation_input_count\",\n                \"fields\": { \"INPUT\": \"children\" }\n              },\n              \"B\": {\n                \"type\": \"math_number\",\n                \"fields\": { \"NUM\": \"30\" }\n              }\n            }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"children\\\") \u003e= 1 \u0026\u0026 inputCount(\\\"children\\\") \u003c= 30\",\n        \"parameters\": {\n          \"TYPE\": \"Form\",\n          \"INPUT\": \"children\",\n          \"MIN\": \"1\",\n          \"MAX\": \"30\"\n        }\n      }\n    },\n    {\n      \"name\": \"Form_onSubmit\",\n      \"validationType\": \"CARDINALITY\",\n      \"targetType\": \"Form\",\n      \"message\": \"Form.onSubmit has invalid cardinality.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Form_onSubmit\",\n          \"TARGET\": \"Form\",\n          \"VALIDATION_TYPE\": \"CARDINALITY\",\n          \"MESSAGE\": \"Form.onSubmit has invalid cardinality.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_statement_cardinality\",\n            \"fields\": {\n              \"TYPE\": \"Form\",\n              \"INPUT\": \"onSubmit\",\n              \"MIN\": \"0\",\n              \"MAX\": \"10\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"logic_compare\",\n        \"fields\": { \"OP\": \"LTE\" },\n        \"inputs\": {\n          \"A\": {\n            \"type\": \"validation_input_count\",\n            \"fields\": { \"INPUT\": \"onSubmit\" }\n          },\n          \"B\": {\n            \"type\": \"math_number\",\n            \"fields\": { \"NUM\": \"10\" }\n          }\n        }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_statement_cardinality\",\n        \"runtimeCheck\": \"statementCardinality\",\n        \"runtimeExpression\": \"inputCount(\\\"onSubmit\\\") \u003c= 10\",\n        \"parameters\": {\n          \"TYPE\": \"Form\",\n          \"INPUT\": \"onSubmit\",\n          \"MIN\": \"0\",\n          \"MAX\": \"10\"\n        }\n      }\n    },\n    {\n      \"name\": \"App_name_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"App\",\n      \"message\": \"App.name is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"App_name_required\",\n          \"TARGET\": \"App\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"App.name is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"App\",\n              \"FIELD\": \"name\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"name\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"name\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"App\",\n          \"FIELD\": \"name\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"DataSource_name_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"DataSource\",\n      \"message\": \"DataSource.name is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"DataSource_name_required\",\n          \"TARGET\": \"DataSource\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"DataSource.name is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"DataSource\",\n              \"FIELD\": \"name\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"name\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"name\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"DataSource\",\n          \"FIELD\": \"name\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"DataSource_url_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"DataSource\",\n      \"message\": \"DataSource.url is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"DataSource_url_required\",\n          \"TARGET\": \"DataSource\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"DataSource.url is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"DataSource\",\n              \"FIELD\": \"url\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"url\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"url\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"DataSource\",\n          \"FIELD\": \"url\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"Page_title_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"Page\",\n      \"message\": \"Page.title is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Page_title_required\",\n          \"TARGET\": \"Page\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"Page.title is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"Page\",\n              \"FIELD\": \"title\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"title\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"title\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"Page\",\n          \"FIELD\": \"title\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"Page_route_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"Page\",\n      \"message\": \"Page.route is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Page_route_required\",\n          \"TARGET\": \"Page\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"Page.route is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"Page\",\n              \"FIELD\": \"route\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"route\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"route\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"Page\",\n          \"FIELD\": \"route\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"Button_labelText_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"Button\",\n      \"message\": \"Button.labelText is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Button_labelText_required\",\n          \"TARGET\": \"Button\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"Button.labelText is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"Button\",\n              \"FIELD\": \"labelText\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"labelText\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"labelText\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"Button\",\n          \"FIELD\": \"labelText\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"TextInput_name_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"TextInput\",\n      \"message\": \"TextInput.name is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"TextInput_name_required\",\n          \"TARGET\": \"TextInput\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"TextInput.name is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"TextInput\",\n              \"FIELD\": \"name\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"name\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"name\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"TextInput\",\n          \"FIELD\": \"name\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"TextInput_labelText_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"TextInput\",\n      \"message\": \"TextInput.labelText is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"TextInput_labelText_required\",\n          \"TARGET\": \"TextInput\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"TextInput.labelText is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"TextInput\",\n              \"FIELD\": \"labelText\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"labelText\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"labelText\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"TextInput\",\n          \"FIELD\": \"labelText\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"TextInput_hint_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"TextInput\",\n      \"message\": \"TextInput.hint is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"TextInput_hint_required\",\n          \"TARGET\": \"TextInput\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"TextInput.hint is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"TextInput\",\n              \"FIELD\": \"hint\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"hint\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"hint\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"TextInput\",\n          \"FIELD\": \"hint\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"ImageView_altText_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"ImageView\",\n      \"message\": \"ImageView.altText is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"ImageView_altText_required\",\n          \"TARGET\": \"ImageView\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"ImageView.altText is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"ImageView\",\n              \"FIELD\": \"altText\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"altText\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"altText\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"ImageView\",\n          \"FIELD\": \"altText\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"ListView_emptyText_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"ListView\",\n      \"message\": \"ListView.emptyText is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"ListView_emptyText_required\",\n          \"TARGET\": \"ListView\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"ListView.emptyText is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"ListView\",\n              \"FIELD\": \"emptyText\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"emptyText\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"emptyText\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"ListView\",\n          \"FIELD\": \"emptyText\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"ListView_source_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"ListView\",\n      \"message\": \"ListView.source is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"ListView_source_required\",\n          \"TARGET\": \"ListView\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"ListView.source is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"ListView\",\n              \"FIELD\": \"source\",\n              \"FIELD_KIND\": \"reference\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"source\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"source\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"ListView\",\n          \"FIELD\": \"source\",\n          \"FIELD_KIND\": \"reference\"\n        }\n      }\n    },\n    {\n      \"name\": \"Form_title_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"Form\",\n      \"message\": \"Form.title is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Form_title_required\",\n          \"TARGET\": \"Form\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"Form.title is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"Form\",\n              \"FIELD\": \"title\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"title\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"title\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"Form\",\n          \"FIELD\": \"title\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"Navigate_target_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"Navigate\",\n      \"message\": \"Navigate.target is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"Navigate_target_required\",\n          \"TARGET\": \"Navigate\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"Navigate.target is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"Navigate\",\n              \"FIELD\": \"target\",\n              \"FIELD_KIND\": \"reference\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"target\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"target\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"Navigate\",\n          \"FIELD\": \"target\",\n          \"FIELD_KIND\": \"reference\"\n        }\n      }\n    },\n    {\n      \"name\": \"SubmitForm_endpoint_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"SubmitForm\",\n      \"message\": \"SubmitForm.endpoint is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"SubmitForm_endpoint_required\",\n          \"TARGET\": \"SubmitForm\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"SubmitForm.endpoint is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"SubmitForm\",\n              \"FIELD\": \"endpoint\",\n              \"FIELD_KIND\": \"reference\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"endpoint\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"endpoint\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"SubmitForm\",\n          \"FIELD\": \"endpoint\",\n          \"FIELD_KIND\": \"reference\"\n        }\n      }\n    },\n    {\n      \"name\": \"TextLiteral_content_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"TextLiteral\",\n      \"message\": \"TextLiteral.content is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"TextLiteral_content_required\",\n          \"TARGET\": \"TextLiteral\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"TextLiteral.content is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"TextLiteral\",\n              \"FIELD\": \"content\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"content\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"content\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"TextLiteral\",\n          \"FIELD\": \"content\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"InputValue_input_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"InputValue\",\n      \"message\": \"InputValue.input is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"InputValue_input_required\",\n          \"TARGET\": \"InputValue\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"InputValue.input is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"InputValue\",\n              \"FIELD\": \"input\",\n              \"FIELD_KIND\": \"reference\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"input\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"input\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"InputValue\",\n          \"FIELD\": \"input\",\n          \"FIELD_KIND\": \"reference\"\n        }\n      }\n    },\n    {\n      \"name\": \"DataField_fieldName_required\",\n      \"validationType\": \"REQUIRED\",\n      \"targetType\": \"DataField\",\n      \"message\": \"DataField.fieldName is required.\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"DataField_fieldName_required\",\n          \"TARGET\": \"DataField\",\n          \"VALIDATION_TYPE\": \"REQUIRED\",\n          \"MESSAGE\": \"DataField.fieldName is required.\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_required_field\",\n            \"fields\": {\n              \"TYPE\": \"DataField\",\n              \"FIELD\": \"fieldName\",\n              \"FIELD_KIND\": \"attribute\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_field_exists\",\n        \"fields\": { \"FIELD\": \"fieldName\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_required_field\",\n        \"runtimeCheck\": \"requiredField\",\n        \"runtimeExpression\": \"has(\\\"fieldName\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"DataField\",\n          \"FIELD\": \"fieldName\",\n          \"FIELD_KIND\": \"attribute\"\n        }\n      }\n    },\n    {\n      \"name\": \"DataSource_name_unique\",\n      \"validationType\": \"UNIQUE\",\n      \"targetType\": \"DataSource\",\n      \"message\": \"UNIQUE\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"DataSource_name_unique\",\n          \"TARGET\": \"DataSource\",\n          \"VALIDATION_TYPE\": \"UNIQUE\",\n          \"MESSAGE\": \"UNIQUE\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_type_field_unique\",\n            \"fields\": {\n              \"TYPE\": \"DataSource\",\n              \"FIELD\": \"name\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_type_field_unique\",\n        \"fields\": { \"TYPE\": \"DataSource\", \"FIELD\": \"name\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_type_field_unique\",\n        \"runtimeCheck\": \"typeFieldUnique\",\n        \"runtimeExpression\": \"typeFieldUnique(\\\"DataSource\\\", \\\"name\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"DataSource\",\n          \"FIELD\": \"name\"\n        }\n      }\n    },\n    {\n      \"name\": \"TextInput_name_unique\",\n      \"validationType\": \"UNIQUE\",\n      \"targetType\": \"TextInput\",\n      \"message\": \"UNIQUE\",\n      \"blockTree\": {\n        \"type\": \"validation_rule\",\n        \"fields\": {\n          \"NAME\": \"TextInput_name_unique\",\n          \"TARGET\": \"TextInput\",\n          \"VALIDATION_TYPE\": \"UNIQUE\",\n          \"MESSAGE\": \"UNIQUE\"\n        },\n        \"inputs\": {\n          \"CONDITION\": {\n            \"type\": \"validation_type_field_unique\",\n            \"fields\": {\n              \"TYPE\": \"TextInput\",\n              \"FIELD\": \"name\"\n            }\n          }\n        }\n      },\n      \"expandedExpression\": {\n        \"type\": \"validation_type_field_unique\",\n        \"fields\": { \"TYPE\": \"TextInput\", \"FIELD\": \"name\" }\n      },\n      \"generator\": {\n        \"format\": \"model2blockly.validationGenerator.v1\",\n        \"source\": \"visualBlock\",\n        \"blockType\": \"validation_type_field_unique\",\n        \"runtimeCheck\": \"typeFieldUnique\",\n        \"runtimeExpression\": \"typeFieldUnique(\\\"TextInput\\\", \\\"name\\\")\",\n        \"parameters\": {\n          \"TYPE\": \"TextInput\",\n          \"FIELD\": \"name\"\n        }\n      }\n    }\n  ]\n}\n");
 		
 		  function generateValidationRuntimeRules(model = VALIDATION_BLOCK_MODEL) {
 		    const rules = (model && Array.isArray(model.rules)) ? model.rules : [];
@@ -1523,6 +1883,10 @@
 		      if (raw === null || raw === undefined) return '';
 		      return String(raw).trim();
 		    }
+		    function bool(name) {
+		      const text = value(name).toLowerCase();
+		      return text === 'true' || text === '1' || text === 'yes';
+		    }
 		    function number(name) {
 		      const parsed = Number(value(name));
 		      return Number.isFinite(parsed) ? parsed : 0;
@@ -1539,7 +1903,18 @@
 		      }
 		      return count;
 		    }
+		    function size(name) {
+		      const fields = fieldCount(name);
+		      if (fields > 0) return fields;
+		      if (block && block.getField && block.getField(name)) {
+		        return value(name) !== '' ? 1 : 0;
+		      }
+		      return inputCount(name);
+		    }
 		    function has(name) {
+		      if (block && block.getInput && block.getInput(name) && !(block.getField && block.getField(name))) {
+		        return inputCount(name) > 0;
+		      }
 		      return fieldCount(name) > 0 && value(name) !== '';
 		    }
 		    function includes(name, item) {
@@ -1567,6 +1942,7 @@
 		    }
 		    return {
 		      value,
+		      bool,
 		      number,
 		      has,
 		      includes,
@@ -1575,7 +1951,7 @@
 		      fieldUnique,
 		      typeFieldUnique,
 		      previousBlockIs,
-		      size: fieldCount
+		      size
 		    };
 		  }
 		
@@ -1586,6 +1962,7 @@
 		    try {
 		      const fn = new Function(
 		        'value',
+		        'bool',
 		        'number',
 		        'has',
 		        'includes',
@@ -1602,6 +1979,7 @@
 		      return {
 		        ok: Boolean(fn(
 		          accessors.value,
+		          accessors.bool,
 		          accessors.number,
 		          accessors.has,
 		          accessors.includes,
@@ -1696,8 +2074,17 @@
 		  }
 		
 		  function fieldValuesFromRaw(raw) {
+		    if (Array.isArray(raw)) return raw.map(String);
 		    if (raw === null || raw === undefined || raw === '') return [];
-		    return String(raw)
+		    const text = String(raw).trim();
+		    if (!text) return [];
+		    if (text.charAt(0) === '[') {
+		      try {
+		        const parsed = JSON.parse(text);
+		        if (Array.isArray(parsed)) return parsed.map(String);
+		      } catch (ignored) {}
+		    }
+		    return text
 		      .split(/[,\n]/)
 		      .map((part) => part.trim())
 		      .filter((part) => part.length > 0);
@@ -1761,14 +2148,35 @@
 				if (value === null || value === undefined) return '';
 				return String(value).trim();
 			}
+			function validationBool(block, name) {
+				var text = validationValue(block, name).toLowerCase();
+				return text === 'true' || text === '1' || text === 'yes';
+			}
 			function validationNumber(block, name) {
 				var number = Number(validationValue(block, name));
 				return isFinite(number) ? number : 0;
 			}
+			function validationStatementCount(block, name) {
+				var count = 0;
+				var child = block && block.getInputTargetBlock ? block.getInputTargetBlock(name) : null;
+				while (child) {
+					count += 1;
+					child = child.getNextBlock ? child.getNextBlock() : null;
+				}
+				return count;
+			}
 			function validationSize(block, name) {
-				return fieldMultiplicityCount(block && block.getFieldValue ? block.getFieldValue(name) : '');
+				var fieldCount = fieldMultiplicityCount(block && block.getFieldValue ? block.getFieldValue(name) : '');
+				if (fieldCount > 0) return fieldCount;
+				if (block && block.getField && block.getField(name)) {
+					return validationValue(block, name) !== '' ? 1 : 0;
+				}
+				return validationStatementCount(block, name);
 			}
 			function validationHas(block, name) {
+				if (block && block.getInput && block.getInput(name) && !(block.getField && block.getField(name))) {
+					return validationStatementCount(block, name) > 0;
+				}
 				return validationSize(block, name) > 0 && validationValue(block, name) !== '';
 			}
 			function validationIncludes(block, name, item) {
@@ -1776,12 +2184,13 @@
 			}
 			function evaluateValidationExpression(block, expression) {
 				var value = function(name) { return validationValue(block, name); };
+				var bool = function(name) { return validationBool(block, name); };
 				var number = function(name) { return validationNumber(block, name); };
 				var size = function(name) { return validationSize(block, name); };
 				var has = function(name) { return validationHas(block, name); };
 				var includes = function(name, item) { return validationIncludes(block, name, item); };
 				try {
-					return { ok: !!(new Function('value', 'number', 'size', 'has', 'includes', 'block', 'return (' + expression + ');'))(value, number, size, has, includes, block) };
+					return { ok: !!(new Function('value', 'bool', 'number', 'size', 'has', 'includes', 'block', 'return (' + expression + ');'))(value, bool, number, size, has, includes, block) };
 				} catch(e) {
 					return { ok: false, error: e && e.message ? e.message : String(e) };
 				}
@@ -1847,6 +2256,19 @@
 				});
 				return true;
 			}
+			function computeTypedMultiValueWarnings(workspace, queueWarn) {
+				workspace.getAllBlocks(false).forEach(function(block) {
+					(block.inputList || []).forEach(function(input) {
+						(input.fieldRow || []).forEach(function(field) {
+							if (!field || typeof field.getValidationErrors !== 'function') return;
+							field.getValidationErrors().forEach(function(message) {
+								queueWarn(block, '"' + block.type + '.' + (field.name || 'values') + '": ' + message);
+							});
+						});
+					});
+				});
+			}
+			computeTypedMultiValueWarnings(workspace, queueWarn);
 			if (computeRuntimeValidationWarnings(workspace, queueWarn)) return warnings;
 			workspace.getAllBlocks(false).forEach(function(block) {
 				if (block.type === 'Button') {
@@ -2830,8 +3252,17 @@
 		  };
 		})();
 	/* ── Tab switching ── */
-	var DEVELOPER_TABS = { json: true, validationBlocks: true, runtime: true };
-	var currentEditorTab = 'model';
+		var DEVELOPER_TABS = { json: true, validationBlocks: true, runtime: true };
+		var currentEditorTab = 'model';
+		var selectedCodeLanguage = configuredCodeLanguage();
+	
+		function setCodeLanguage(language) {
+			if (!window.BLOCKLY_CODE_TARGETS[language]) return;
+			selectedCodeLanguage = language;
+			var selector = document.getElementById('codeLanguageSelect');
+			if (selector && selector.value !== language) selector.value = language;
+			updateOutput();
+		}
 	
 	function showEditorMessage(message, type) {
 		var toast = document.getElementById('editorToast');
@@ -2863,8 +3294,8 @@
 		var subtitle = document.getElementById('panelSubtitle');
 		if (subtitle) {
 			subtitle.textContent = developer
-				? 'Model, preview, JSON, runtime and validation internals'
-				: 'Model, preview and validation issues';
+				? 'Model, generated code, JSON, runtime and validation internals'
+				: 'Model, generated code and validation issues';
 		}
 		if (!developer && !keepTab && DEVELOPER_TABS[currentEditorTab]) {
 			switchTab(document.querySelector('[data-tab="preview"]') ? 'preview' : 'model');
@@ -3080,9 +3511,20 @@
 	
 	/* ── Extract model JSON from workspace ── */
 	function getModelJSON() {
-		var code = javascript.javascriptGenerator.workspaceToCode(workspace);
-		if (!code || !code.trim()) return null;
 		try {
+			var gen = modelJsonGenerator;
+			gen.init(workspace);
+			var pieces = [];
+			workspace.getTopBlocks(true).forEach(function(top) {
+				// Official Blockly blocks have no domain-model JSON mapping.
+				// They still participate in target-language code generation.
+				if (top.outputConnection || typeof gen.forBlock[top.type] !== 'function') return;
+				var line = gen.blockToCode(top);
+				if (Array.isArray(line)) line = line[0];
+				if (line) pieces.push(line);
+			});
+			var code = gen.finish(pieces.join('\n'));
+			if (!code || !code.trim()) return null;
 			var wrapped = '[' + code.replace(/,\s*$/, '') + ']';
 			wrapped = wrapped.replace(/,\s*\]/g, ']');
 			return JSON.parse(wrapped);
@@ -3129,18 +3571,35 @@
 	function updateOutput() {
 		var model = getModelJSON();
 		var modelView = document.getElementById('modelView');
+		var codeOutput = document.getElementById('codeOutput');
 		var jsonView = document.getElementById('jsonView');
-		if (!model || model.length === 0) {
+		var workspaceEmpty = workspace.getAllBlocks(false).length === 0;
+		if (workspaceEmpty) {
 			modelView.innerHTML = '<p style="color:#999;text-align:center;margin-top:40px">Drag blocks to build your model</p>';
+			codeOutput.textContent = '// Empty workspace';
 			jsonView.textContent = '// Empty workspace';
 			if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview([]);
 			return;
 		}
-		var html = '';
-		model.forEach(function(node) { html += renderModelNode(node); });
-		modelView.innerHTML = html;
-		jsonView.textContent = JSON.stringify(model, null, 2);
-		if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview(model);
+		try {
+			var generatedCode = generateCodeForTarget(workspace, selectedCodeLanguage);
+			codeOutput.textContent = generatedCode && generatedCode.trim()
+				? generatedCode
+				: '// No code generated for the current workspace';
+		} catch (error) {
+			codeOutput.textContent = '// ' + error.message;
+		}
+		if (model && model.length) {
+			var html = '';
+			model.forEach(function(node) { html += renderModelNode(node); });
+			modelView.innerHTML = html;
+			jsonView.textContent = JSON.stringify(model, null, 2);
+			if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview(model);
+		} else {
+			modelView.innerHTML = '<p style="color:#999;text-align:center;margin-top:40px">No domain-model blocks in the workspace</p>';
+			jsonView.textContent = '// No domain-model JSON for official Blockly-only blocks';
+			if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview([]);
+		}
 	}
 	
 	/* ── Save workspace state ── */
@@ -3224,16 +3683,20 @@
 			var pendingReferences = [];
 			var eventsEnabled = Blockly.Events.isEnabled ? Blockly.Events.isEnabled() : true;
 			if (Blockly.Events.disable) Blockly.Events.disable();
-			try {
-				workspace.clear();
-				var x = 40;
-				var y = 40;
-				roots.forEach(function(node) {
-					if (!node || !node._type || !config[node._type]) return;
-					createImportedModelNode(node, x, y, idMap, pendingReferences);
-					x += 300;
-					if (x > 640) { x = 40; y += 170; }
-				});
+		try {
+			workspace.clear();
+			var x = 40;
+			var y = 40;
+			roots.forEach(function(node) {
+				if (!node || !node._type || !config[node._type]) return;
+				var rootBlock = createImportedModelNode(node, x, y, idMap, pendingReferences);
+				var rootHeight = 120;
+				if (rootBlock && rootBlock.getHeightWidth) {
+					var rootSize = rootBlock.getHeightWidth();
+					if (rootSize && typeof rootSize.height === 'number') rootHeight = rootSize.height;
+				}
+				y += Math.max(170, Math.ceil(rootHeight) + 48);
+			});
 			} finally {
 				if (eventsEnabled && Blockly.Events.enable) Blockly.Events.enable();
 			}
@@ -3333,11 +3796,15 @@
 			var field = block.getField(name);
 			var current = field.getValue ? field.getValue() : null;
 			if (Array.isArray(value)) {
-				value = value.map(function(item) {
-					return item === null || item === undefined ? '' : String(item).trim();
-				}).filter(function(item) {
-					return item.length > 0;
-				}).join(', ');
+				if (field.itemTypeName_) {
+					value = JSON.stringify(value);
+				} else {
+					value = value.map(function(item) {
+						return item === null || item === undefined ? '' : String(item).trim();
+					}).filter(function(item) {
+						return item.length > 0;
+					}).join(', ');
+				}
 			}
 			if (typeof value === 'boolean' && (current === 'TRUE' || current === 'FALSE')) {
 				value = value ? 'TRUE' : 'FALSE';
@@ -3383,10 +3850,16 @@
 		/* ── Export generated domain code ── */
 		function exportCode() {
 			if (!confirmExportIfInvalid(workspace)) return;
-			var code = generateDomainCode(workspace);
+			var code;
+			try {
+				code = generateCodeForTarget(workspace, selectedCodeLanguage);
+			} catch (error) {
+				showEditorMessage(error.message, 'error');
+				return;
+			}
 			if (!code || !code.trim()) { showEditorMessage('Workspace is empty.', 'warning'); return; }
-			var config = window.BLOCKLY_DOMAIN_CODEGEN || {};
-			var ext = config.fileExtension || 'txt';
+			var target = window.BLOCKLY_CODE_TARGETS[selectedCodeLanguage] || {};
+			var ext = target.extension || 'txt';
 			var blob = new Blob([code], {type: 'text/plain'});
 			var a = document.createElement('a');
 			a.href = URL.createObjectURL(blob);
@@ -3506,6 +3979,8 @@
 	workspace.addChangeListener(function(e) {
 		if (e.type !== Blockly.Events.UI) updateOutput();
 	});
+	var codeLanguageSelect = document.getElementById('codeLanguageSelect');
+	if (codeLanguageSelect) codeLanguageSelect.value = selectedCodeLanguage;
 	setEditorMode('build', true);
 	updateOutput();
 
@@ -3518,7 +3993,7 @@
 		run: function() {
 			var code;
 			try {
-				code = javascript.javascriptGenerator.workspaceToCode(workspace);
+				code = modelJsonGenerator.workspaceToCode(workspace);
 			} catch(ex) { this.log('Generator error: ' + ex.message, 'err'); return; }
 			if (!code || code.trim().length === 0) { showEditorMessage('Workspace is empty.', 'warning'); return; }
 			var model;

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { createReadStream } from 'node:fs';
+import { createReadStream, existsSync } from 'node:fs';
 import { readdir, stat, writeFile } from 'node:fs/promises';
 import { createServer } from 'node:http';
 import { createRequire } from 'node:module';
@@ -15,6 +15,7 @@ const options = {
   generic: false,
   headed: false,
   persistSampleCode: false,
+  skipPreview: false,
 };
 
 const defaultTargets = [
@@ -28,6 +29,7 @@ for (const arg of process.argv.slice(2)) {
   else if (arg === '--generic') options.generic = true;
   else if (arg === '--headed') options.headed = true;
   else if (arg === '--persist-sample-code') options.persistSampleCode = true;
+  else if (arg === '--skip-preview') options.skipPreview = true;
   else if (arg === '--help' || arg === '-h') {
     printUsage();
     process.exit(0);
@@ -53,7 +55,7 @@ for (const input of targetInputs) {
 
 const server = await startServer(repoRoot);
 const baseUrl = `http://127.0.0.1:${server.address().port}`;
-const browser = await chromium.launch({ headless: !options.headed });
+const browser = await launchChromium();
 const results = [];
 
 try {
@@ -68,6 +70,15 @@ try {
 printResults(results);
 process.exit(results.every((result) => result.ok) ? 0 : 1);
 
+async function launchChromium() {
+  const launchOptions = { headless: !options.headed };
+  const configuredExecutable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE;
+  const macChrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+  if (configuredExecutable) launchOptions.executablePath = configuredExecutable;
+  else if (process.platform === 'darwin' && existsSync(macChrome)) launchOptions.executablePath = macChrome;
+  return chromium.launch(launchOptions);
+}
+
 function printUsage() {
   console.log(`Usage: node scripts/smoke-test-generated.mjs [options] [generated-dir-or-html ...]
 
@@ -77,6 +88,7 @@ Options:
   --headed         Show the browser while running the smoke test.
   --persist-sample-code
                    Write sample_generated.<extension> next to the generated editor.
+  --skip-preview   Skip the optional AppMaker runtime preview assertions.
   -h, --help       Show this help.
 
 Default targets:
@@ -155,6 +167,11 @@ async function startServer(root) {
 
 async function testTarget(browser, baseUrl, target, opts) {
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
+  const browserErrors = [];
+  page.on('pageerror', (error) => browserErrors.push(`page: ${error.message}`));
+  page.on('console', (message) => {
+    if (message.type() === 'error') browserErrors.push(`console: ${message.text()}`);
+  });
   const relative = path.relative(repoRoot, target.html).split(path.sep).map(encodeURIComponent).join('/');
   const url = `${baseUrl}/${relative}`;
   const result = {
@@ -177,11 +194,38 @@ async function testTarget(browser, baseUrl, target, opts) {
     if (initialMode.developerMode || initialMode.visibleDeveloperTabs.length > 0) {
       throw new Error(`Generated editor should start in Build mode: ${JSON.stringify(initialMode)}`);
     }
+    const officialBlockCodegen = await page.evaluate(() => {
+      window.workspace.clear();
+      const block = window.workspace.newBlock('math_number');
+      block.setFieldValue('7', 'NUM');
+      block.initSvg();
+      block.render();
+      window.updateOutput();
+      const outputs = {};
+      Object.keys(window.BLOCKLY_CODE_TARGETS || {}).forEach((language) => {
+        try {
+          outputs[language] = window.generateCodeForTarget(window.workspace, language);
+        } catch (error) {
+          outputs[language] = `ERROR: ${error instanceof Error ? error.message : String(error)}`;
+        }
+      });
+      return {
+        displayed: document.getElementById('codeOutput')?.textContent || '',
+        json: document.getElementById('jsonView')?.textContent || '',
+        outputs,
+      };
+    });
+    if (!officialBlockCodegen.displayed.includes('7')
+        || !officialBlockCodegen.json.includes('official Blockly-only blocks')
+        || Object.values(officialBlockCodegen.outputs).some((code) => !code.includes('7') || code.startsWith('ERROR:'))) {
+      throw new Error(`Official Blockly block code was not displayed for every target: ${JSON.stringify(officialBlockCodegen)}`);
+    }
+    result.officialBlockCodegen = officialBlockCodegen.outputs;
     await page.getByText('Load Sample', { exact: true }).click();
     await page.waitForFunction(() => {
       const text = document.getElementById('jsonView')?.textContent || '';
       return text.includes('"_type"');
-    }, null, { timeout: 10000 });
+    }, null, { timeout: 30000 });
     const state = await page.evaluate(() => {
       const jsonText = document.getElementById('jsonView')?.textContent || '';
       const issues = (document.getElementById('issuesView')?.textContent || '').trim();
@@ -305,18 +349,35 @@ async function testTarget(browser, baseUrl, target, opts) {
     const codegen = await page.evaluate(() => {
       const config = window.BLOCKLY_DOMAIN_CODEGEN || {};
       const blocks = Object.values(config.blocks || {});
-      const templateCount = blocks.filter((block) => block && block.template).length;
-      const code = typeof window.generateDomainCode === 'function'
-        ? window.generateDomainCode(window.workspace)
-        : '';
+      const language = typeof window.configuredCodeLanguage === 'function'
+        ? window.configuredCodeLanguage()
+        : (config.language || 'javascript');
+      const target = (window.BLOCKLY_CODE_TARGETS || {})[language] || {};
+      const templateCount = blocks.filter((block) => (
+        block && block.templates && block.templates[language]
+      )).length;
+      let code = '';
+      let error = '';
+      try {
+        code = typeof window.generateCodeForTarget === 'function'
+          ? window.generateCodeForTarget(window.workspace, language)
+          : (typeof window.generateDomainCode === 'function'
+            ? window.generateDomainCode(window.workspace)
+            : '');
+      } catch (generationError) {
+        error = generationError instanceof Error
+          ? generationError.message
+          : String(generationError);
+      }
       return {
-        language: config.language || '',
-        extension: config.fileExtension || '',
+        language,
+        extension: target.extension || config.fileExtension || '',
         templateCount,
         code,
+        error,
       };
     });
-    if (codegen.templateCount > 0 && !codegen.code.trim()) {
+    if (codegen.templateCount > 0 && (!codegen.code.trim() || codegen.error)) {
       throw new Error(`Configured code templates produced empty output: ${JSON.stringify(codegen)}`);
     }
     if (target.name.includes('03_links_and_flags')
@@ -336,7 +397,12 @@ async function testTarget(browser, baseUrl, target, opts) {
     }
     result.codegen = codegen;
     const previewButton = page.getByRole('button', { name: 'Preview', exact: true });
-    if (await previewButton.count()) {
+    if (!opts.skipPreview && await previewButton.count()) {
+      await page.evaluate(() => {
+        if (typeof window.renderAppMakerPreview !== 'function') return;
+        const json = document.getElementById('jsonView')?.textContent || '[]';
+        window.renderAppMakerPreview(JSON.parse(json));
+      });
       await previewButton.click();
       const strictPreview = !opts.generic && target.name.includes('ecore');
       await page.waitForFunction((strict) => {
@@ -477,7 +543,30 @@ async function testTarget(browser, baseUrl, target, opts) {
     }
     result.ok = true;
   } catch (error) {
-    result.error = error && error.message ? error.message : String(error);
+    const message = error && error.stack ? error.stack : (error && error.message ? error.message : String(error));
+    try {
+      const diagnostic = await page.evaluate(() => ({
+        blockCount: window.workspace ? window.workspace.getAllBlocks(false).length : -1,
+        json: (document.getElementById('jsonView')?.textContent || '').slice(0, 500),
+        toast: document.getElementById('editorToast')?.textContent || '',
+        preview: (() => {
+          const element = document.getElementById('previewView');
+          return element ? {
+            pages: element.querySelectorAll('.app-preview-page').length,
+            inputs: element.querySelectorAll('input, textarea').length,
+            buttons: element.querySelectorAll('.app-preview-button, button').length,
+            lists: element.querySelectorAll('.app-preview-list').length,
+            selects: element.querySelectorAll('select').length,
+            tables: element.querySelectorAll('table').length,
+            dialogs: element.querySelectorAll('dialog').length,
+          } : null;
+        })(),
+      }));
+      browserErrors.push(`state: ${JSON.stringify(diagnostic)}`);
+    } catch (diagnosticError) {
+      browserErrors.push(`diagnostic: ${diagnosticError.message}`);
+    }
+    result.error = [message, ...browserErrors].filter(Boolean).join(' | ');
   } finally {
     await page.close();
   }

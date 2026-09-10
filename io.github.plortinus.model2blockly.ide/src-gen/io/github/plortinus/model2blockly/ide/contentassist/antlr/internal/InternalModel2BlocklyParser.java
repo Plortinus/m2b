@@ -22,7 +22,7 @@ import java.util.ArrayList;
 @SuppressWarnings("all")
 public class InternalModel2BlocklyParser extends AbstractInternalContentAssistParser {
     public static final String[] tokenNames = new String[] {
-        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_ID", "RULE_STRING", "RULE_INT", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'text'", "'textarea'", "'number'", "'slider'", "'switch'", "'checkbox'", "'select'", "'radio'", "'color'", "'angle'", "'image'", "'reference-select'", "'slot'", "'expression-slot'", "'default'", "'compact'", "'prominent'", "'string'", "'int'", "'boolean'", "'float'", "'colour'", "'label'", "'expression'", "'condition'", "'js'", "'ocl'", "'true'", "'false'", "'domain'", "'codeLanguage'", "'codeFileExtension'", "'runtimeKind'", "'category'", "'{'", "'}'", "'class'", "'as'", "'extends'", "'message0'", "'tooltip'", "'helpUrl'", "'inputsInline'", "'code'", "'attribute'", "':'", "'min'", "'max'", "'src'", "'width'", "'height'", "'alt'", "'contains'", "'['", "'..'", "']'", "'reference'", "'opposite'", "'value'", "'shadow'", "'widget'", "'uiLabel'", "'help'", "'placeholder'", "'group'", "'order'", "'variant'", "'referenceLabelField'", "'enum'", "','", "'='", "'constraint'", "'on'", "'must'", "'follow'", "'validation'", "'errorMessage'", "'workspace'", "'abstract'", "'output'", "'inline'", "'required'", "'modelId'", "'unique'", "'nonUnique'", "'ordered'", "'unordered'", "'readonly'", "'hidden'"
+        "<invalid>", "<EOR>", "<DOWN>", "<UP>", "RULE_INT", "RULE_ID", "RULE_STRING", "RULE_ML_COMMENT", "RULE_SL_COMMENT", "RULE_WS", "RULE_ANY_OTHER", "'text'", "'textarea'", "'number'", "'slider'", "'switch'", "'checkbox'", "'select'", "'radio'", "'color'", "'angle'", "'image'", "'reference-select'", "'slot'", "'expression-slot'", "'default'", "'compact'", "'prominent'", "'string'", "'int'", "'boolean'", "'float'", "'colour'", "'label'", "'expression'", "'condition'", "'js'", "'ocl'", "'true'", "'false'", "'domain'", "'codeLanguage'", "'codeFileExtension'", "'runtimeKind'", "'category'", "'{'", "'}'", "'class'", "'as'", "'extends'", "'message0'", "'tooltip'", "'helpUrl'", "'inputsInline'", "'code'", "'attribute'", "':'", "'min'", "'max'", "'src'", "'width'", "'height'", "'alt'", "'contains'", "'['", "'..'", "']'", "'reference'", "'opposite'", "'value'", "'shadow'", "'widget'", "'uiLabel'", "'help'", "'placeholder'", "'group'", "'order'", "'variant'", "'referenceLabelField'", "'enum'", "','", "'='", "'constraint'", "'on'", "'must'", "'follow'", "'validation'", "'errorMessage'", "'workspace'", "'abstract'", "'output'", "'inline'", "'required'", "'modelId'", "'unique'", "'nonUnique'", "'ordered'", "'unordered'", "'readonly'", "'hidden'"
     };
     public static final int T__50=50;
     public static final int T__59=59;
@@ -36,8 +36,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
     public static final int T__54=54;
     public static final int T__60=60;
     public static final int T__61=61;
-    public static final int RULE_ID=4;
-    public static final int RULE_INT=6;
+    public static final int RULE_ID=5;
+    public static final int RULE_INT=4;
     public static final int T__66=66;
     public static final int RULE_ML_COMMENT=7;
     public static final int T__67=67;
@@ -99,7 +99,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
     public static final int T__70=70;
     public static final int T__71=71;
     public static final int T__72=72;
-    public static final int RULE_STRING=5;
+    public static final int RULE_STRING=6;
     public static final int RULE_SL_COMMENT=8;
     public static final int T__77=77;
     public static final int T__78=78;
@@ -1894,22 +1894,99 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
     // $ANTLR end "ruleObjectOption"
 
 
+    // $ANTLR start "entryRuleColourValue"
+    // InternalModel2Blockly.g:610:1: entryRuleColourValue : ruleColourValue EOF ;
+    public final void entryRuleColourValue() throws RecognitionException {
+        try {
+            // InternalModel2Blockly.g:611:1: ( ruleColourValue EOF )
+            // InternalModel2Blockly.g:612:1: ruleColourValue EOF
+            {
+             before(grammarAccess.getColourValueRule()); 
+            pushFollow(FOLLOW_1);
+            ruleColourValue();
+
+            state._fsp--;
+
+             after(grammarAccess.getColourValueRule()); 
+            match(input,EOF,FOLLOW_2); 
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+        }
+        return ;
+    }
+    // $ANTLR end "entryRuleColourValue"
+
+
+    // $ANTLR start "ruleColourValue"
+    // InternalModel2Blockly.g:619:1: ruleColourValue : ( ( rule__ColourValue__Alternatives ) ) ;
+    public final void ruleColourValue() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalModel2Blockly.g:623:2: ( ( ( rule__ColourValue__Alternatives ) ) )
+            // InternalModel2Blockly.g:624:2: ( ( rule__ColourValue__Alternatives ) )
+            {
+            // InternalModel2Blockly.g:624:2: ( ( rule__ColourValue__Alternatives ) )
+            // InternalModel2Blockly.g:625:3: ( rule__ColourValue__Alternatives )
+            {
+             before(grammarAccess.getColourValueAccess().getAlternatives()); 
+            // InternalModel2Blockly.g:626:3: ( rule__ColourValue__Alternatives )
+            // InternalModel2Blockly.g:626:4: rule__ColourValue__Alternatives
+            {
+            pushFollow(FOLLOW_2);
+            rule__ColourValue__Alternatives();
+
+            state._fsp--;
+
+
+            }
+
+             after(grammarAccess.getColourValueAccess().getAlternatives()); 
+
+            }
+
+
+            }
+
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "ruleColourValue"
+
+
     // $ANTLR start "ruleUiWidget"
-    // InternalModel2Blockly.g:610:1: ruleUiWidget : ( ( rule__UiWidget__Alternatives ) ) ;
+    // InternalModel2Blockly.g:635:1: ruleUiWidget : ( ( rule__UiWidget__Alternatives ) ) ;
     public final void ruleUiWidget() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:614:1: ( ( ( rule__UiWidget__Alternatives ) ) )
-            // InternalModel2Blockly.g:615:2: ( ( rule__UiWidget__Alternatives ) )
+            // InternalModel2Blockly.g:639:1: ( ( ( rule__UiWidget__Alternatives ) ) )
+            // InternalModel2Blockly.g:640:2: ( ( rule__UiWidget__Alternatives ) )
             {
-            // InternalModel2Blockly.g:615:2: ( ( rule__UiWidget__Alternatives ) )
-            // InternalModel2Blockly.g:616:3: ( rule__UiWidget__Alternatives )
+            // InternalModel2Blockly.g:640:2: ( ( rule__UiWidget__Alternatives ) )
+            // InternalModel2Blockly.g:641:3: ( rule__UiWidget__Alternatives )
             {
              before(grammarAccess.getUiWidgetAccess().getAlternatives()); 
-            // InternalModel2Blockly.g:617:3: ( rule__UiWidget__Alternatives )
-            // InternalModel2Blockly.g:617:4: rule__UiWidget__Alternatives
+            // InternalModel2Blockly.g:642:3: ( rule__UiWidget__Alternatives )
+            // InternalModel2Blockly.g:642:4: rule__UiWidget__Alternatives
             {
             pushFollow(FOLLOW_2);
             rule__UiWidget__Alternatives();
@@ -1942,21 +2019,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "ruleUiVariant"
-    // InternalModel2Blockly.g:626:1: ruleUiVariant : ( ( rule__UiVariant__Alternatives ) ) ;
+    // InternalModel2Blockly.g:651:1: ruleUiVariant : ( ( rule__UiVariant__Alternatives ) ) ;
     public final void ruleUiVariant() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:630:1: ( ( ( rule__UiVariant__Alternatives ) ) )
-            // InternalModel2Blockly.g:631:2: ( ( rule__UiVariant__Alternatives ) )
+            // InternalModel2Blockly.g:655:1: ( ( ( rule__UiVariant__Alternatives ) ) )
+            // InternalModel2Blockly.g:656:2: ( ( rule__UiVariant__Alternatives ) )
             {
-            // InternalModel2Blockly.g:631:2: ( ( rule__UiVariant__Alternatives ) )
-            // InternalModel2Blockly.g:632:3: ( rule__UiVariant__Alternatives )
+            // InternalModel2Blockly.g:656:2: ( ( rule__UiVariant__Alternatives ) )
+            // InternalModel2Blockly.g:657:3: ( rule__UiVariant__Alternatives )
             {
              before(grammarAccess.getUiVariantAccess().getAlternatives()); 
-            // InternalModel2Blockly.g:633:3: ( rule__UiVariant__Alternatives )
-            // InternalModel2Blockly.g:633:4: rule__UiVariant__Alternatives
+            // InternalModel2Blockly.g:658:3: ( rule__UiVariant__Alternatives )
+            // InternalModel2Blockly.g:658:4: rule__UiVariant__Alternatives
             {
             pushFollow(FOLLOW_2);
             rule__UiVariant__Alternatives();
@@ -1989,21 +2066,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "ruleSimpleTypeName"
-    // InternalModel2Blockly.g:642:1: ruleSimpleTypeName : ( ( rule__SimpleTypeName__Alternatives ) ) ;
+    // InternalModel2Blockly.g:667:1: ruleSimpleTypeName : ( ( rule__SimpleTypeName__Alternatives ) ) ;
     public final void ruleSimpleTypeName() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:646:1: ( ( ( rule__SimpleTypeName__Alternatives ) ) )
-            // InternalModel2Blockly.g:647:2: ( ( rule__SimpleTypeName__Alternatives ) )
+            // InternalModel2Blockly.g:671:1: ( ( ( rule__SimpleTypeName__Alternatives ) ) )
+            // InternalModel2Blockly.g:672:2: ( ( rule__SimpleTypeName__Alternatives ) )
             {
-            // InternalModel2Blockly.g:647:2: ( ( rule__SimpleTypeName__Alternatives ) )
-            // InternalModel2Blockly.g:648:3: ( rule__SimpleTypeName__Alternatives )
+            // InternalModel2Blockly.g:672:2: ( ( rule__SimpleTypeName__Alternatives ) )
+            // InternalModel2Blockly.g:673:3: ( rule__SimpleTypeName__Alternatives )
             {
              before(grammarAccess.getSimpleTypeNameAccess().getAlternatives()); 
-            // InternalModel2Blockly.g:649:3: ( rule__SimpleTypeName__Alternatives )
-            // InternalModel2Blockly.g:649:4: rule__SimpleTypeName__Alternatives
+            // InternalModel2Blockly.g:674:3: ( rule__SimpleTypeName__Alternatives )
+            // InternalModel2Blockly.g:674:4: rule__SimpleTypeName__Alternatives
             {
             pushFollow(FOLLOW_2);
             rule__SimpleTypeName__Alternatives();
@@ -2036,21 +2113,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "ruleValidationKind"
-    // InternalModel2Blockly.g:658:1: ruleValidationKind : ( ( rule__ValidationKind__Alternatives ) ) ;
+    // InternalModel2Blockly.g:683:1: ruleValidationKind : ( ( rule__ValidationKind__Alternatives ) ) ;
     public final void ruleValidationKind() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:662:1: ( ( ( rule__ValidationKind__Alternatives ) ) )
-            // InternalModel2Blockly.g:663:2: ( ( rule__ValidationKind__Alternatives ) )
+            // InternalModel2Blockly.g:687:1: ( ( ( rule__ValidationKind__Alternatives ) ) )
+            // InternalModel2Blockly.g:688:2: ( ( rule__ValidationKind__Alternatives ) )
             {
-            // InternalModel2Blockly.g:663:2: ( ( rule__ValidationKind__Alternatives ) )
-            // InternalModel2Blockly.g:664:3: ( rule__ValidationKind__Alternatives )
+            // InternalModel2Blockly.g:688:2: ( ( rule__ValidationKind__Alternatives ) )
+            // InternalModel2Blockly.g:689:3: ( rule__ValidationKind__Alternatives )
             {
              before(grammarAccess.getValidationKindAccess().getAlternatives()); 
-            // InternalModel2Blockly.g:665:3: ( rule__ValidationKind__Alternatives )
-            // InternalModel2Blockly.g:665:4: rule__ValidationKind__Alternatives
+            // InternalModel2Blockly.g:690:3: ( rule__ValidationKind__Alternatives )
+            // InternalModel2Blockly.g:690:4: rule__ValidationKind__Alternatives
             {
             pushFollow(FOLLOW_2);
             rule__ValidationKind__Alternatives();
@@ -2083,21 +2160,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "ruleBoolVal"
-    // InternalModel2Blockly.g:674:1: ruleBoolVal : ( ( rule__BoolVal__Alternatives ) ) ;
+    // InternalModel2Blockly.g:699:1: ruleBoolVal : ( ( rule__BoolVal__Alternatives ) ) ;
     public final void ruleBoolVal() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:678:1: ( ( ( rule__BoolVal__Alternatives ) ) )
-            // InternalModel2Blockly.g:679:2: ( ( rule__BoolVal__Alternatives ) )
+            // InternalModel2Blockly.g:703:1: ( ( ( rule__BoolVal__Alternatives ) ) )
+            // InternalModel2Blockly.g:704:2: ( ( rule__BoolVal__Alternatives ) )
             {
-            // InternalModel2Blockly.g:679:2: ( ( rule__BoolVal__Alternatives ) )
-            // InternalModel2Blockly.g:680:3: ( rule__BoolVal__Alternatives )
+            // InternalModel2Blockly.g:704:2: ( ( rule__BoolVal__Alternatives ) )
+            // InternalModel2Blockly.g:705:3: ( rule__BoolVal__Alternatives )
             {
              before(grammarAccess.getBoolValAccess().getAlternatives()); 
-            // InternalModel2Blockly.g:681:3: ( rule__BoolVal__Alternatives )
-            // InternalModel2Blockly.g:681:4: rule__BoolVal__Alternatives
+            // InternalModel2Blockly.g:706:3: ( rule__BoolVal__Alternatives )
+            // InternalModel2Blockly.g:706:4: rule__BoolVal__Alternatives
             {
             pushFollow(FOLLOW_2);
             rule__BoolVal__Alternatives();
@@ -2130,13 +2207,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Feature__Alternatives"
-    // InternalModel2Blockly.g:689:1: rule__Feature__Alternatives : ( ( ruleAttribute ) | ( ruleContainment ) | ( ruleReference ) | ( ruleValueInput ) );
+    // InternalModel2Blockly.g:714:1: rule__Feature__Alternatives : ( ( ruleAttribute ) | ( ruleContainment ) | ( ruleReference ) | ( ruleValueInput ) );
     public final void rule__Feature__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:693:1: ( ( ruleAttribute ) | ( ruleContainment ) | ( ruleReference ) | ( ruleValueInput ) )
+            // InternalModel2Blockly.g:718:1: ( ( ruleAttribute ) | ( ruleContainment ) | ( ruleReference ) | ( ruleValueInput ) )
             int alt2=4;
             switch ( input.LA(1) ) {
             case 55:
@@ -2168,10 +2245,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
             switch (alt2) {
                 case 1 :
-                    // InternalModel2Blockly.g:694:2: ( ruleAttribute )
+                    // InternalModel2Blockly.g:719:2: ( ruleAttribute )
                     {
-                    // InternalModel2Blockly.g:694:2: ( ruleAttribute )
-                    // InternalModel2Blockly.g:695:3: ruleAttribute
+                    // InternalModel2Blockly.g:719:2: ( ruleAttribute )
+                    // InternalModel2Blockly.g:720:3: ruleAttribute
                     {
                      before(grammarAccess.getFeatureAccess().getAttributeParserRuleCall_0()); 
                     pushFollow(FOLLOW_2);
@@ -2187,10 +2264,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:700:2: ( ruleContainment )
+                    // InternalModel2Blockly.g:725:2: ( ruleContainment )
                     {
-                    // InternalModel2Blockly.g:700:2: ( ruleContainment )
-                    // InternalModel2Blockly.g:701:3: ruleContainment
+                    // InternalModel2Blockly.g:725:2: ( ruleContainment )
+                    // InternalModel2Blockly.g:726:3: ruleContainment
                     {
                      before(grammarAccess.getFeatureAccess().getContainmentParserRuleCall_1()); 
                     pushFollow(FOLLOW_2);
@@ -2206,10 +2283,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:706:2: ( ruleReference )
+                    // InternalModel2Blockly.g:731:2: ( ruleReference )
                     {
-                    // InternalModel2Blockly.g:706:2: ( ruleReference )
-                    // InternalModel2Blockly.g:707:3: ruleReference
+                    // InternalModel2Blockly.g:731:2: ( ruleReference )
+                    // InternalModel2Blockly.g:732:3: ruleReference
                     {
                      before(grammarAccess.getFeatureAccess().getReferenceParserRuleCall_2()); 
                     pushFollow(FOLLOW_2);
@@ -2225,10 +2302,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:712:2: ( ruleValueInput )
+                    // InternalModel2Blockly.g:737:2: ( ruleValueInput )
                     {
-                    // InternalModel2Blockly.g:712:2: ( ruleValueInput )
-                    // InternalModel2Blockly.g:713:3: ruleValueInput
+                    // InternalModel2Blockly.g:737:2: ( ruleValueInput )
+                    // InternalModel2Blockly.g:738:3: ruleValueInput
                     {
                      before(grammarAccess.getFeatureAccess().getValueInputParserRuleCall_3()); 
                     pushFollow(FOLLOW_2);
@@ -2261,13 +2338,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Alternatives"
-    // InternalModel2Blockly.g:722:1: rule__UiOptions__Alternatives : ( ( ( rule__UiOptions__Group_0__0 ) ) | ( ( rule__UiOptions__Group_1__0 ) ) | ( ( rule__UiOptions__Group_2__0 ) ) | ( ( rule__UiOptions__Group_3__0 ) ) | ( ( rule__UiOptions__Group_4__0 ) ) | ( ( rule__UiOptions__Group_5__0 ) ) | ( ( rule__UiOptions__UiReadonlyAssignment_6 ) ) | ( ( rule__UiOptions__UiHiddenAssignment_7 ) ) | ( ( rule__UiOptions__Group_8__0 ) ) | ( ( rule__UiOptions__Group_9__0 ) ) );
+    // InternalModel2Blockly.g:747:1: rule__UiOptions__Alternatives : ( ( ( rule__UiOptions__Group_0__0 ) ) | ( ( rule__UiOptions__Group_1__0 ) ) | ( ( rule__UiOptions__Group_2__0 ) ) | ( ( rule__UiOptions__Group_3__0 ) ) | ( ( rule__UiOptions__Group_4__0 ) ) | ( ( rule__UiOptions__Group_5__0 ) ) | ( ( rule__UiOptions__UiReadonlyAssignment_6 ) ) | ( ( rule__UiOptions__UiHiddenAssignment_7 ) ) | ( ( rule__UiOptions__Group_8__0 ) ) | ( ( rule__UiOptions__Group_9__0 ) ) );
     public final void rule__UiOptions__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:726:1: ( ( ( rule__UiOptions__Group_0__0 ) ) | ( ( rule__UiOptions__Group_1__0 ) ) | ( ( rule__UiOptions__Group_2__0 ) ) | ( ( rule__UiOptions__Group_3__0 ) ) | ( ( rule__UiOptions__Group_4__0 ) ) | ( ( rule__UiOptions__Group_5__0 ) ) | ( ( rule__UiOptions__UiReadonlyAssignment_6 ) ) | ( ( rule__UiOptions__UiHiddenAssignment_7 ) ) | ( ( rule__UiOptions__Group_8__0 ) ) | ( ( rule__UiOptions__Group_9__0 ) ) )
+            // InternalModel2Blockly.g:751:1: ( ( ( rule__UiOptions__Group_0__0 ) ) | ( ( rule__UiOptions__Group_1__0 ) ) | ( ( rule__UiOptions__Group_2__0 ) ) | ( ( rule__UiOptions__Group_3__0 ) ) | ( ( rule__UiOptions__Group_4__0 ) ) | ( ( rule__UiOptions__Group_5__0 ) ) | ( ( rule__UiOptions__UiReadonlyAssignment_6 ) ) | ( ( rule__UiOptions__UiHiddenAssignment_7 ) ) | ( ( rule__UiOptions__Group_8__0 ) ) | ( ( rule__UiOptions__Group_9__0 ) ) )
             int alt3=10;
             switch ( input.LA(1) ) {
             case 71:
@@ -2329,14 +2406,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
             switch (alt3) {
                 case 1 :
-                    // InternalModel2Blockly.g:727:2: ( ( rule__UiOptions__Group_0__0 ) )
+                    // InternalModel2Blockly.g:752:2: ( ( rule__UiOptions__Group_0__0 ) )
                     {
-                    // InternalModel2Blockly.g:727:2: ( ( rule__UiOptions__Group_0__0 ) )
-                    // InternalModel2Blockly.g:728:3: ( rule__UiOptions__Group_0__0 )
+                    // InternalModel2Blockly.g:752:2: ( ( rule__UiOptions__Group_0__0 ) )
+                    // InternalModel2Blockly.g:753:3: ( rule__UiOptions__Group_0__0 )
                     {
                      before(grammarAccess.getUiOptionsAccess().getGroup_0()); 
-                    // InternalModel2Blockly.g:729:3: ( rule__UiOptions__Group_0__0 )
-                    // InternalModel2Blockly.g:729:4: rule__UiOptions__Group_0__0
+                    // InternalModel2Blockly.g:754:3: ( rule__UiOptions__Group_0__0 )
+                    // InternalModel2Blockly.g:754:4: rule__UiOptions__Group_0__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__UiOptions__Group_0__0();
@@ -2354,14 +2431,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:733:2: ( ( rule__UiOptions__Group_1__0 ) )
+                    // InternalModel2Blockly.g:758:2: ( ( rule__UiOptions__Group_1__0 ) )
                     {
-                    // InternalModel2Blockly.g:733:2: ( ( rule__UiOptions__Group_1__0 ) )
-                    // InternalModel2Blockly.g:734:3: ( rule__UiOptions__Group_1__0 )
+                    // InternalModel2Blockly.g:758:2: ( ( rule__UiOptions__Group_1__0 ) )
+                    // InternalModel2Blockly.g:759:3: ( rule__UiOptions__Group_1__0 )
                     {
                      before(grammarAccess.getUiOptionsAccess().getGroup_1()); 
-                    // InternalModel2Blockly.g:735:3: ( rule__UiOptions__Group_1__0 )
-                    // InternalModel2Blockly.g:735:4: rule__UiOptions__Group_1__0
+                    // InternalModel2Blockly.g:760:3: ( rule__UiOptions__Group_1__0 )
+                    // InternalModel2Blockly.g:760:4: rule__UiOptions__Group_1__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__UiOptions__Group_1__0();
@@ -2379,14 +2456,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:739:2: ( ( rule__UiOptions__Group_2__0 ) )
+                    // InternalModel2Blockly.g:764:2: ( ( rule__UiOptions__Group_2__0 ) )
                     {
-                    // InternalModel2Blockly.g:739:2: ( ( rule__UiOptions__Group_2__0 ) )
-                    // InternalModel2Blockly.g:740:3: ( rule__UiOptions__Group_2__0 )
+                    // InternalModel2Blockly.g:764:2: ( ( rule__UiOptions__Group_2__0 ) )
+                    // InternalModel2Blockly.g:765:3: ( rule__UiOptions__Group_2__0 )
                     {
                      before(grammarAccess.getUiOptionsAccess().getGroup_2()); 
-                    // InternalModel2Blockly.g:741:3: ( rule__UiOptions__Group_2__0 )
-                    // InternalModel2Blockly.g:741:4: rule__UiOptions__Group_2__0
+                    // InternalModel2Blockly.g:766:3: ( rule__UiOptions__Group_2__0 )
+                    // InternalModel2Blockly.g:766:4: rule__UiOptions__Group_2__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__UiOptions__Group_2__0();
@@ -2404,14 +2481,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:745:2: ( ( rule__UiOptions__Group_3__0 ) )
+                    // InternalModel2Blockly.g:770:2: ( ( rule__UiOptions__Group_3__0 ) )
                     {
-                    // InternalModel2Blockly.g:745:2: ( ( rule__UiOptions__Group_3__0 ) )
-                    // InternalModel2Blockly.g:746:3: ( rule__UiOptions__Group_3__0 )
+                    // InternalModel2Blockly.g:770:2: ( ( rule__UiOptions__Group_3__0 ) )
+                    // InternalModel2Blockly.g:771:3: ( rule__UiOptions__Group_3__0 )
                     {
                      before(grammarAccess.getUiOptionsAccess().getGroup_3()); 
-                    // InternalModel2Blockly.g:747:3: ( rule__UiOptions__Group_3__0 )
-                    // InternalModel2Blockly.g:747:4: rule__UiOptions__Group_3__0
+                    // InternalModel2Blockly.g:772:3: ( rule__UiOptions__Group_3__0 )
+                    // InternalModel2Blockly.g:772:4: rule__UiOptions__Group_3__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__UiOptions__Group_3__0();
@@ -2429,14 +2506,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 5 :
-                    // InternalModel2Blockly.g:751:2: ( ( rule__UiOptions__Group_4__0 ) )
+                    // InternalModel2Blockly.g:776:2: ( ( rule__UiOptions__Group_4__0 ) )
                     {
-                    // InternalModel2Blockly.g:751:2: ( ( rule__UiOptions__Group_4__0 ) )
-                    // InternalModel2Blockly.g:752:3: ( rule__UiOptions__Group_4__0 )
+                    // InternalModel2Blockly.g:776:2: ( ( rule__UiOptions__Group_4__0 ) )
+                    // InternalModel2Blockly.g:777:3: ( rule__UiOptions__Group_4__0 )
                     {
                      before(grammarAccess.getUiOptionsAccess().getGroup_4()); 
-                    // InternalModel2Blockly.g:753:3: ( rule__UiOptions__Group_4__0 )
-                    // InternalModel2Blockly.g:753:4: rule__UiOptions__Group_4__0
+                    // InternalModel2Blockly.g:778:3: ( rule__UiOptions__Group_4__0 )
+                    // InternalModel2Blockly.g:778:4: rule__UiOptions__Group_4__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__UiOptions__Group_4__0();
@@ -2454,14 +2531,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 6 :
-                    // InternalModel2Blockly.g:757:2: ( ( rule__UiOptions__Group_5__0 ) )
+                    // InternalModel2Blockly.g:782:2: ( ( rule__UiOptions__Group_5__0 ) )
                     {
-                    // InternalModel2Blockly.g:757:2: ( ( rule__UiOptions__Group_5__0 ) )
-                    // InternalModel2Blockly.g:758:3: ( rule__UiOptions__Group_5__0 )
+                    // InternalModel2Blockly.g:782:2: ( ( rule__UiOptions__Group_5__0 ) )
+                    // InternalModel2Blockly.g:783:3: ( rule__UiOptions__Group_5__0 )
                     {
                      before(grammarAccess.getUiOptionsAccess().getGroup_5()); 
-                    // InternalModel2Blockly.g:759:3: ( rule__UiOptions__Group_5__0 )
-                    // InternalModel2Blockly.g:759:4: rule__UiOptions__Group_5__0
+                    // InternalModel2Blockly.g:784:3: ( rule__UiOptions__Group_5__0 )
+                    // InternalModel2Blockly.g:784:4: rule__UiOptions__Group_5__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__UiOptions__Group_5__0();
@@ -2479,14 +2556,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 7 :
-                    // InternalModel2Blockly.g:763:2: ( ( rule__UiOptions__UiReadonlyAssignment_6 ) )
+                    // InternalModel2Blockly.g:788:2: ( ( rule__UiOptions__UiReadonlyAssignment_6 ) )
                     {
-                    // InternalModel2Blockly.g:763:2: ( ( rule__UiOptions__UiReadonlyAssignment_6 ) )
-                    // InternalModel2Blockly.g:764:3: ( rule__UiOptions__UiReadonlyAssignment_6 )
+                    // InternalModel2Blockly.g:788:2: ( ( rule__UiOptions__UiReadonlyAssignment_6 ) )
+                    // InternalModel2Blockly.g:789:3: ( rule__UiOptions__UiReadonlyAssignment_6 )
                     {
                      before(grammarAccess.getUiOptionsAccess().getUiReadonlyAssignment_6()); 
-                    // InternalModel2Blockly.g:765:3: ( rule__UiOptions__UiReadonlyAssignment_6 )
-                    // InternalModel2Blockly.g:765:4: rule__UiOptions__UiReadonlyAssignment_6
+                    // InternalModel2Blockly.g:790:3: ( rule__UiOptions__UiReadonlyAssignment_6 )
+                    // InternalModel2Blockly.g:790:4: rule__UiOptions__UiReadonlyAssignment_6
                     {
                     pushFollow(FOLLOW_2);
                     rule__UiOptions__UiReadonlyAssignment_6();
@@ -2504,14 +2581,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 8 :
-                    // InternalModel2Blockly.g:769:2: ( ( rule__UiOptions__UiHiddenAssignment_7 ) )
+                    // InternalModel2Blockly.g:794:2: ( ( rule__UiOptions__UiHiddenAssignment_7 ) )
                     {
-                    // InternalModel2Blockly.g:769:2: ( ( rule__UiOptions__UiHiddenAssignment_7 ) )
-                    // InternalModel2Blockly.g:770:3: ( rule__UiOptions__UiHiddenAssignment_7 )
+                    // InternalModel2Blockly.g:794:2: ( ( rule__UiOptions__UiHiddenAssignment_7 ) )
+                    // InternalModel2Blockly.g:795:3: ( rule__UiOptions__UiHiddenAssignment_7 )
                     {
                      before(grammarAccess.getUiOptionsAccess().getUiHiddenAssignment_7()); 
-                    // InternalModel2Blockly.g:771:3: ( rule__UiOptions__UiHiddenAssignment_7 )
-                    // InternalModel2Blockly.g:771:4: rule__UiOptions__UiHiddenAssignment_7
+                    // InternalModel2Blockly.g:796:3: ( rule__UiOptions__UiHiddenAssignment_7 )
+                    // InternalModel2Blockly.g:796:4: rule__UiOptions__UiHiddenAssignment_7
                     {
                     pushFollow(FOLLOW_2);
                     rule__UiOptions__UiHiddenAssignment_7();
@@ -2529,14 +2606,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 9 :
-                    // InternalModel2Blockly.g:775:2: ( ( rule__UiOptions__Group_8__0 ) )
+                    // InternalModel2Blockly.g:800:2: ( ( rule__UiOptions__Group_8__0 ) )
                     {
-                    // InternalModel2Blockly.g:775:2: ( ( rule__UiOptions__Group_8__0 ) )
-                    // InternalModel2Blockly.g:776:3: ( rule__UiOptions__Group_8__0 )
+                    // InternalModel2Blockly.g:800:2: ( ( rule__UiOptions__Group_8__0 ) )
+                    // InternalModel2Blockly.g:801:3: ( rule__UiOptions__Group_8__0 )
                     {
                      before(grammarAccess.getUiOptionsAccess().getGroup_8()); 
-                    // InternalModel2Blockly.g:777:3: ( rule__UiOptions__Group_8__0 )
-                    // InternalModel2Blockly.g:777:4: rule__UiOptions__Group_8__0
+                    // InternalModel2Blockly.g:802:3: ( rule__UiOptions__Group_8__0 )
+                    // InternalModel2Blockly.g:802:4: rule__UiOptions__Group_8__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__UiOptions__Group_8__0();
@@ -2554,14 +2631,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 10 :
-                    // InternalModel2Blockly.g:781:2: ( ( rule__UiOptions__Group_9__0 ) )
+                    // InternalModel2Blockly.g:806:2: ( ( rule__UiOptions__Group_9__0 ) )
                     {
-                    // InternalModel2Blockly.g:781:2: ( ( rule__UiOptions__Group_9__0 ) )
-                    // InternalModel2Blockly.g:782:3: ( rule__UiOptions__Group_9__0 )
+                    // InternalModel2Blockly.g:806:2: ( ( rule__UiOptions__Group_9__0 ) )
+                    // InternalModel2Blockly.g:807:3: ( rule__UiOptions__Group_9__0 )
                     {
                      before(grammarAccess.getUiOptionsAccess().getGroup_9()); 
-                    // InternalModel2Blockly.g:783:3: ( rule__UiOptions__Group_9__0 )
-                    // InternalModel2Blockly.g:783:4: rule__UiOptions__Group_9__0
+                    // InternalModel2Blockly.g:808:3: ( rule__UiOptions__Group_9__0 )
+                    // InternalModel2Blockly.g:808:4: rule__UiOptions__Group_9__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__UiOptions__Group_9__0();
@@ -2596,13 +2673,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__AttributeType__Alternatives"
-    // InternalModel2Blockly.g:791:1: rule__AttributeType__Alternatives : ( ( ruleSimpleType ) | ( ruleEnumType ) );
+    // InternalModel2Blockly.g:816:1: rule__AttributeType__Alternatives : ( ( ruleSimpleType ) | ( ruleEnumType ) );
     public final void rule__AttributeType__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:795:1: ( ( ruleSimpleType ) | ( ruleEnumType ) )
+            // InternalModel2Blockly.g:820:1: ( ( ruleSimpleType ) | ( ruleEnumType ) )
             int alt4=2;
             int LA4_0 = input.LA(1);
 
@@ -2620,10 +2697,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             }
             switch (alt4) {
                 case 1 :
-                    // InternalModel2Blockly.g:796:2: ( ruleSimpleType )
+                    // InternalModel2Blockly.g:821:2: ( ruleSimpleType )
                     {
-                    // InternalModel2Blockly.g:796:2: ( ruleSimpleType )
-                    // InternalModel2Blockly.g:797:3: ruleSimpleType
+                    // InternalModel2Blockly.g:821:2: ( ruleSimpleType )
+                    // InternalModel2Blockly.g:822:3: ruleSimpleType
                     {
                      before(grammarAccess.getAttributeTypeAccess().getSimpleTypeParserRuleCall_0()); 
                     pushFollow(FOLLOW_2);
@@ -2639,10 +2716,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:802:2: ( ruleEnumType )
+                    // InternalModel2Blockly.g:827:2: ( ruleEnumType )
                     {
-                    // InternalModel2Blockly.g:802:2: ( ruleEnumType )
-                    // InternalModel2Blockly.g:803:3: ruleEnumType
+                    // InternalModel2Blockly.g:827:2: ( ruleEnumType )
+                    // InternalModel2Blockly.g:828:3: ruleEnumType
                     {
                      before(grammarAccess.getAttributeTypeAccess().getEnumTypeParserRuleCall_1()); 
                     pushFollow(FOLLOW_2);
@@ -2675,13 +2752,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__WorkspaceOption__Alternatives"
-    // InternalModel2Blockly.g:812:1: rule__WorkspaceOption__Alternatives : ( ( ruleStringOption ) | ( ruleIntOption ) | ( ruleBoolOption ) | ( ruleObjectOption ) );
+    // InternalModel2Blockly.g:837:1: rule__WorkspaceOption__Alternatives : ( ( ruleStringOption ) | ( ruleIntOption ) | ( ruleBoolOption ) | ( ruleObjectOption ) );
     public final void rule__WorkspaceOption__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:816:1: ( ( ruleStringOption ) | ( ruleIntOption ) | ( ruleBoolOption ) | ( ruleObjectOption ) )
+            // InternalModel2Blockly.g:841:1: ( ( ruleStringOption ) | ( ruleIntOption ) | ( ruleBoolOption ) | ( ruleObjectOption ) )
             int alt5=4;
             int LA5_0 = input.LA(1);
 
@@ -2734,10 +2811,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             }
             switch (alt5) {
                 case 1 :
-                    // InternalModel2Blockly.g:817:2: ( ruleStringOption )
+                    // InternalModel2Blockly.g:842:2: ( ruleStringOption )
                     {
-                    // InternalModel2Blockly.g:817:2: ( ruleStringOption )
-                    // InternalModel2Blockly.g:818:3: ruleStringOption
+                    // InternalModel2Blockly.g:842:2: ( ruleStringOption )
+                    // InternalModel2Blockly.g:843:3: ruleStringOption
                     {
                      before(grammarAccess.getWorkspaceOptionAccess().getStringOptionParserRuleCall_0()); 
                     pushFollow(FOLLOW_2);
@@ -2753,10 +2830,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:823:2: ( ruleIntOption )
+                    // InternalModel2Blockly.g:848:2: ( ruleIntOption )
                     {
-                    // InternalModel2Blockly.g:823:2: ( ruleIntOption )
-                    // InternalModel2Blockly.g:824:3: ruleIntOption
+                    // InternalModel2Blockly.g:848:2: ( ruleIntOption )
+                    // InternalModel2Blockly.g:849:3: ruleIntOption
                     {
                      before(grammarAccess.getWorkspaceOptionAccess().getIntOptionParserRuleCall_1()); 
                     pushFollow(FOLLOW_2);
@@ -2772,10 +2849,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:829:2: ( ruleBoolOption )
+                    // InternalModel2Blockly.g:854:2: ( ruleBoolOption )
                     {
-                    // InternalModel2Blockly.g:829:2: ( ruleBoolOption )
-                    // InternalModel2Blockly.g:830:3: ruleBoolOption
+                    // InternalModel2Blockly.g:854:2: ( ruleBoolOption )
+                    // InternalModel2Blockly.g:855:3: ruleBoolOption
                     {
                      before(grammarAccess.getWorkspaceOptionAccess().getBoolOptionParserRuleCall_2()); 
                     pushFollow(FOLLOW_2);
@@ -2791,10 +2868,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:835:2: ( ruleObjectOption )
+                    // InternalModel2Blockly.g:860:2: ( ruleObjectOption )
                     {
-                    // InternalModel2Blockly.g:835:2: ( ruleObjectOption )
-                    // InternalModel2Blockly.g:836:3: ruleObjectOption
+                    // InternalModel2Blockly.g:860:2: ( ruleObjectOption )
+                    // InternalModel2Blockly.g:861:3: ruleObjectOption
                     {
                      before(grammarAccess.getWorkspaceOptionAccess().getObjectOptionParserRuleCall_3()); 
                     pushFollow(FOLLOW_2);
@@ -2826,103 +2903,174 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
     // $ANTLR end "rule__WorkspaceOption__Alternatives"
 
 
-    // $ANTLR start "rule__UiWidget__Alternatives"
-    // InternalModel2Blockly.g:845:1: rule__UiWidget__Alternatives : ( ( ( 'text' ) ) | ( ( 'textarea' ) ) | ( ( 'number' ) ) | ( ( 'slider' ) ) | ( ( 'switch' ) ) | ( ( 'checkbox' ) ) | ( ( 'select' ) ) | ( ( 'radio' ) ) | ( ( 'color' ) ) | ( ( 'angle' ) ) | ( ( 'image' ) ) | ( ( 'reference-select' ) ) | ( ( 'slot' ) ) | ( ( 'expression-slot' ) ) );
-    public final void rule__UiWidget__Alternatives() throws RecognitionException {
+    // $ANTLR start "rule__ColourValue__Alternatives"
+    // InternalModel2Blockly.g:870:1: rule__ColourValue__Alternatives : ( ( RULE_INT ) | ( RULE_ID ) );
+    public final void rule__ColourValue__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:849:1: ( ( ( 'text' ) ) | ( ( 'textarea' ) ) | ( ( 'number' ) ) | ( ( 'slider' ) ) | ( ( 'switch' ) ) | ( ( 'checkbox' ) ) | ( ( 'select' ) ) | ( ( 'radio' ) ) | ( ( 'color' ) ) | ( ( 'angle' ) ) | ( ( 'image' ) ) | ( ( 'reference-select' ) ) | ( ( 'slot' ) ) | ( ( 'expression-slot' ) ) )
-            int alt6=14;
-            switch ( input.LA(1) ) {
-            case 11:
-                {
+            // InternalModel2Blockly.g:874:1: ( ( RULE_INT ) | ( RULE_ID ) )
+            int alt6=2;
+            int LA6_0 = input.LA(1);
+
+            if ( (LA6_0==RULE_INT) ) {
                 alt6=1;
-                }
-                break;
-            case 12:
-                {
+            }
+            else if ( (LA6_0==RULE_ID) ) {
                 alt6=2;
-                }
-                break;
-            case 13:
-                {
-                alt6=3;
-                }
-                break;
-            case 14:
-                {
-                alt6=4;
-                }
-                break;
-            case 15:
-                {
-                alt6=5;
-                }
-                break;
-            case 16:
-                {
-                alt6=6;
-                }
-                break;
-            case 17:
-                {
-                alt6=7;
-                }
-                break;
-            case 18:
-                {
-                alt6=8;
-                }
-                break;
-            case 19:
-                {
-                alt6=9;
-                }
-                break;
-            case 20:
-                {
-                alt6=10;
-                }
-                break;
-            case 21:
-                {
-                alt6=11;
-                }
-                break;
-            case 22:
-                {
-                alt6=12;
-                }
-                break;
-            case 23:
-                {
-                alt6=13;
-                }
-                break;
-            case 24:
-                {
-                alt6=14;
-                }
-                break;
-            default:
+            }
+            else {
                 NoViableAltException nvae =
                     new NoViableAltException("", 6, 0, input);
 
                 throw nvae;
             }
-
             switch (alt6) {
                 case 1 :
-                    // InternalModel2Blockly.g:850:2: ( ( 'text' ) )
+                    // InternalModel2Blockly.g:875:2: ( RULE_INT )
                     {
-                    // InternalModel2Blockly.g:850:2: ( ( 'text' ) )
-                    // InternalModel2Blockly.g:851:3: ( 'text' )
+                    // InternalModel2Blockly.g:875:2: ( RULE_INT )
+                    // InternalModel2Blockly.g:876:3: RULE_INT
+                    {
+                     before(grammarAccess.getColourValueAccess().getINTTerminalRuleCall_0()); 
+                    match(input,RULE_INT,FOLLOW_2); 
+                     after(grammarAccess.getColourValueAccess().getINTTerminalRuleCall_0()); 
+
+                    }
+
+
+                    }
+                    break;
+                case 2 :
+                    // InternalModel2Blockly.g:881:2: ( RULE_ID )
+                    {
+                    // InternalModel2Blockly.g:881:2: ( RULE_ID )
+                    // InternalModel2Blockly.g:882:3: RULE_ID
+                    {
+                     before(grammarAccess.getColourValueAccess().getIDTerminalRuleCall_1()); 
+                    match(input,RULE_ID,FOLLOW_2); 
+                     after(grammarAccess.getColourValueAccess().getIDTerminalRuleCall_1()); 
+
+                    }
+
+
+                    }
+                    break;
+
+            }
+        }
+        catch (RecognitionException re) {
+            reportError(re);
+            recover(input,re);
+        }
+        finally {
+
+            	restoreStackSize(stackSize);
+
+        }
+        return ;
+    }
+    // $ANTLR end "rule__ColourValue__Alternatives"
+
+
+    // $ANTLR start "rule__UiWidget__Alternatives"
+    // InternalModel2Blockly.g:891:1: rule__UiWidget__Alternatives : ( ( ( 'text' ) ) | ( ( 'textarea' ) ) | ( ( 'number' ) ) | ( ( 'slider' ) ) | ( ( 'switch' ) ) | ( ( 'checkbox' ) ) | ( ( 'select' ) ) | ( ( 'radio' ) ) | ( ( 'color' ) ) | ( ( 'angle' ) ) | ( ( 'image' ) ) | ( ( 'reference-select' ) ) | ( ( 'slot' ) ) | ( ( 'expression-slot' ) ) );
+    public final void rule__UiWidget__Alternatives() throws RecognitionException {
+
+        		int stackSize = keepStackSize();
+        	
+        try {
+            // InternalModel2Blockly.g:895:1: ( ( ( 'text' ) ) | ( ( 'textarea' ) ) | ( ( 'number' ) ) | ( ( 'slider' ) ) | ( ( 'switch' ) ) | ( ( 'checkbox' ) ) | ( ( 'select' ) ) | ( ( 'radio' ) ) | ( ( 'color' ) ) | ( ( 'angle' ) ) | ( ( 'image' ) ) | ( ( 'reference-select' ) ) | ( ( 'slot' ) ) | ( ( 'expression-slot' ) ) )
+            int alt7=14;
+            switch ( input.LA(1) ) {
+            case 11:
+                {
+                alt7=1;
+                }
+                break;
+            case 12:
+                {
+                alt7=2;
+                }
+                break;
+            case 13:
+                {
+                alt7=3;
+                }
+                break;
+            case 14:
+                {
+                alt7=4;
+                }
+                break;
+            case 15:
+                {
+                alt7=5;
+                }
+                break;
+            case 16:
+                {
+                alt7=6;
+                }
+                break;
+            case 17:
+                {
+                alt7=7;
+                }
+                break;
+            case 18:
+                {
+                alt7=8;
+                }
+                break;
+            case 19:
+                {
+                alt7=9;
+                }
+                break;
+            case 20:
+                {
+                alt7=10;
+                }
+                break;
+            case 21:
+                {
+                alt7=11;
+                }
+                break;
+            case 22:
+                {
+                alt7=12;
+                }
+                break;
+            case 23:
+                {
+                alt7=13;
+                }
+                break;
+            case 24:
+                {
+                alt7=14;
+                }
+                break;
+            default:
+                NoViableAltException nvae =
+                    new NoViableAltException("", 7, 0, input);
+
+                throw nvae;
+            }
+
+            switch (alt7) {
+                case 1 :
+                    // InternalModel2Blockly.g:896:2: ( ( 'text' ) )
+                    {
+                    // InternalModel2Blockly.g:896:2: ( ( 'text' ) )
+                    // InternalModel2Blockly.g:897:3: ( 'text' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getTEXTEnumLiteralDeclaration_0()); 
-                    // InternalModel2Blockly.g:852:3: ( 'text' )
-                    // InternalModel2Blockly.g:852:4: 'text'
+                    // InternalModel2Blockly.g:898:3: ( 'text' )
+                    // InternalModel2Blockly.g:898:4: 'text'
                     {
                     match(input,11,FOLLOW_2); 
 
@@ -2936,14 +3084,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:856:2: ( ( 'textarea' ) )
+                    // InternalModel2Blockly.g:902:2: ( ( 'textarea' ) )
                     {
-                    // InternalModel2Blockly.g:856:2: ( ( 'textarea' ) )
-                    // InternalModel2Blockly.g:857:3: ( 'textarea' )
+                    // InternalModel2Blockly.g:902:2: ( ( 'textarea' ) )
+                    // InternalModel2Blockly.g:903:3: ( 'textarea' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getTEXTAREAEnumLiteralDeclaration_1()); 
-                    // InternalModel2Blockly.g:858:3: ( 'textarea' )
-                    // InternalModel2Blockly.g:858:4: 'textarea'
+                    // InternalModel2Blockly.g:904:3: ( 'textarea' )
+                    // InternalModel2Blockly.g:904:4: 'textarea'
                     {
                     match(input,12,FOLLOW_2); 
 
@@ -2957,14 +3105,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:862:2: ( ( 'number' ) )
+                    // InternalModel2Blockly.g:908:2: ( ( 'number' ) )
                     {
-                    // InternalModel2Blockly.g:862:2: ( ( 'number' ) )
-                    // InternalModel2Blockly.g:863:3: ( 'number' )
+                    // InternalModel2Blockly.g:908:2: ( ( 'number' ) )
+                    // InternalModel2Blockly.g:909:3: ( 'number' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getNUMBEREnumLiteralDeclaration_2()); 
-                    // InternalModel2Blockly.g:864:3: ( 'number' )
-                    // InternalModel2Blockly.g:864:4: 'number'
+                    // InternalModel2Blockly.g:910:3: ( 'number' )
+                    // InternalModel2Blockly.g:910:4: 'number'
                     {
                     match(input,13,FOLLOW_2); 
 
@@ -2978,14 +3126,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:868:2: ( ( 'slider' ) )
+                    // InternalModel2Blockly.g:914:2: ( ( 'slider' ) )
                     {
-                    // InternalModel2Blockly.g:868:2: ( ( 'slider' ) )
-                    // InternalModel2Blockly.g:869:3: ( 'slider' )
+                    // InternalModel2Blockly.g:914:2: ( ( 'slider' ) )
+                    // InternalModel2Blockly.g:915:3: ( 'slider' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getSLIDEREnumLiteralDeclaration_3()); 
-                    // InternalModel2Blockly.g:870:3: ( 'slider' )
-                    // InternalModel2Blockly.g:870:4: 'slider'
+                    // InternalModel2Blockly.g:916:3: ( 'slider' )
+                    // InternalModel2Blockly.g:916:4: 'slider'
                     {
                     match(input,14,FOLLOW_2); 
 
@@ -2999,14 +3147,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 5 :
-                    // InternalModel2Blockly.g:874:2: ( ( 'switch' ) )
+                    // InternalModel2Blockly.g:920:2: ( ( 'switch' ) )
                     {
-                    // InternalModel2Blockly.g:874:2: ( ( 'switch' ) )
-                    // InternalModel2Blockly.g:875:3: ( 'switch' )
+                    // InternalModel2Blockly.g:920:2: ( ( 'switch' ) )
+                    // InternalModel2Blockly.g:921:3: ( 'switch' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getSWITCHEnumLiteralDeclaration_4()); 
-                    // InternalModel2Blockly.g:876:3: ( 'switch' )
-                    // InternalModel2Blockly.g:876:4: 'switch'
+                    // InternalModel2Blockly.g:922:3: ( 'switch' )
+                    // InternalModel2Blockly.g:922:4: 'switch'
                     {
                     match(input,15,FOLLOW_2); 
 
@@ -3020,14 +3168,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 6 :
-                    // InternalModel2Blockly.g:880:2: ( ( 'checkbox' ) )
+                    // InternalModel2Blockly.g:926:2: ( ( 'checkbox' ) )
                     {
-                    // InternalModel2Blockly.g:880:2: ( ( 'checkbox' ) )
-                    // InternalModel2Blockly.g:881:3: ( 'checkbox' )
+                    // InternalModel2Blockly.g:926:2: ( ( 'checkbox' ) )
+                    // InternalModel2Blockly.g:927:3: ( 'checkbox' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getCHECKBOXEnumLiteralDeclaration_5()); 
-                    // InternalModel2Blockly.g:882:3: ( 'checkbox' )
-                    // InternalModel2Blockly.g:882:4: 'checkbox'
+                    // InternalModel2Blockly.g:928:3: ( 'checkbox' )
+                    // InternalModel2Blockly.g:928:4: 'checkbox'
                     {
                     match(input,16,FOLLOW_2); 
 
@@ -3041,14 +3189,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 7 :
-                    // InternalModel2Blockly.g:886:2: ( ( 'select' ) )
+                    // InternalModel2Blockly.g:932:2: ( ( 'select' ) )
                     {
-                    // InternalModel2Blockly.g:886:2: ( ( 'select' ) )
-                    // InternalModel2Blockly.g:887:3: ( 'select' )
+                    // InternalModel2Blockly.g:932:2: ( ( 'select' ) )
+                    // InternalModel2Blockly.g:933:3: ( 'select' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getSELECTEnumLiteralDeclaration_6()); 
-                    // InternalModel2Blockly.g:888:3: ( 'select' )
-                    // InternalModel2Blockly.g:888:4: 'select'
+                    // InternalModel2Blockly.g:934:3: ( 'select' )
+                    // InternalModel2Blockly.g:934:4: 'select'
                     {
                     match(input,17,FOLLOW_2); 
 
@@ -3062,14 +3210,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 8 :
-                    // InternalModel2Blockly.g:892:2: ( ( 'radio' ) )
+                    // InternalModel2Blockly.g:938:2: ( ( 'radio' ) )
                     {
-                    // InternalModel2Blockly.g:892:2: ( ( 'radio' ) )
-                    // InternalModel2Blockly.g:893:3: ( 'radio' )
+                    // InternalModel2Blockly.g:938:2: ( ( 'radio' ) )
+                    // InternalModel2Blockly.g:939:3: ( 'radio' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getRADIOEnumLiteralDeclaration_7()); 
-                    // InternalModel2Blockly.g:894:3: ( 'radio' )
-                    // InternalModel2Blockly.g:894:4: 'radio'
+                    // InternalModel2Blockly.g:940:3: ( 'radio' )
+                    // InternalModel2Blockly.g:940:4: 'radio'
                     {
                     match(input,18,FOLLOW_2); 
 
@@ -3083,14 +3231,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 9 :
-                    // InternalModel2Blockly.g:898:2: ( ( 'color' ) )
+                    // InternalModel2Blockly.g:944:2: ( ( 'color' ) )
                     {
-                    // InternalModel2Blockly.g:898:2: ( ( 'color' ) )
-                    // InternalModel2Blockly.g:899:3: ( 'color' )
+                    // InternalModel2Blockly.g:944:2: ( ( 'color' ) )
+                    // InternalModel2Blockly.g:945:3: ( 'color' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getCOLOREnumLiteralDeclaration_8()); 
-                    // InternalModel2Blockly.g:900:3: ( 'color' )
-                    // InternalModel2Blockly.g:900:4: 'color'
+                    // InternalModel2Blockly.g:946:3: ( 'color' )
+                    // InternalModel2Blockly.g:946:4: 'color'
                     {
                     match(input,19,FOLLOW_2); 
 
@@ -3104,14 +3252,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 10 :
-                    // InternalModel2Blockly.g:904:2: ( ( 'angle' ) )
+                    // InternalModel2Blockly.g:950:2: ( ( 'angle' ) )
                     {
-                    // InternalModel2Blockly.g:904:2: ( ( 'angle' ) )
-                    // InternalModel2Blockly.g:905:3: ( 'angle' )
+                    // InternalModel2Blockly.g:950:2: ( ( 'angle' ) )
+                    // InternalModel2Blockly.g:951:3: ( 'angle' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getANGLEEnumLiteralDeclaration_9()); 
-                    // InternalModel2Blockly.g:906:3: ( 'angle' )
-                    // InternalModel2Blockly.g:906:4: 'angle'
+                    // InternalModel2Blockly.g:952:3: ( 'angle' )
+                    // InternalModel2Blockly.g:952:4: 'angle'
                     {
                     match(input,20,FOLLOW_2); 
 
@@ -3125,14 +3273,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 11 :
-                    // InternalModel2Blockly.g:910:2: ( ( 'image' ) )
+                    // InternalModel2Blockly.g:956:2: ( ( 'image' ) )
                     {
-                    // InternalModel2Blockly.g:910:2: ( ( 'image' ) )
-                    // InternalModel2Blockly.g:911:3: ( 'image' )
+                    // InternalModel2Blockly.g:956:2: ( ( 'image' ) )
+                    // InternalModel2Blockly.g:957:3: ( 'image' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getIMAGEEnumLiteralDeclaration_10()); 
-                    // InternalModel2Blockly.g:912:3: ( 'image' )
-                    // InternalModel2Blockly.g:912:4: 'image'
+                    // InternalModel2Blockly.g:958:3: ( 'image' )
+                    // InternalModel2Blockly.g:958:4: 'image'
                     {
                     match(input,21,FOLLOW_2); 
 
@@ -3146,14 +3294,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 12 :
-                    // InternalModel2Blockly.g:916:2: ( ( 'reference-select' ) )
+                    // InternalModel2Blockly.g:962:2: ( ( 'reference-select' ) )
                     {
-                    // InternalModel2Blockly.g:916:2: ( ( 'reference-select' ) )
-                    // InternalModel2Blockly.g:917:3: ( 'reference-select' )
+                    // InternalModel2Blockly.g:962:2: ( ( 'reference-select' ) )
+                    // InternalModel2Blockly.g:963:3: ( 'reference-select' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getREFERENCE_SELECTEnumLiteralDeclaration_11()); 
-                    // InternalModel2Blockly.g:918:3: ( 'reference-select' )
-                    // InternalModel2Blockly.g:918:4: 'reference-select'
+                    // InternalModel2Blockly.g:964:3: ( 'reference-select' )
+                    // InternalModel2Blockly.g:964:4: 'reference-select'
                     {
                     match(input,22,FOLLOW_2); 
 
@@ -3167,14 +3315,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 13 :
-                    // InternalModel2Blockly.g:922:2: ( ( 'slot' ) )
+                    // InternalModel2Blockly.g:968:2: ( ( 'slot' ) )
                     {
-                    // InternalModel2Blockly.g:922:2: ( ( 'slot' ) )
-                    // InternalModel2Blockly.g:923:3: ( 'slot' )
+                    // InternalModel2Blockly.g:968:2: ( ( 'slot' ) )
+                    // InternalModel2Blockly.g:969:3: ( 'slot' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getSLOTEnumLiteralDeclaration_12()); 
-                    // InternalModel2Blockly.g:924:3: ( 'slot' )
-                    // InternalModel2Blockly.g:924:4: 'slot'
+                    // InternalModel2Blockly.g:970:3: ( 'slot' )
+                    // InternalModel2Blockly.g:970:4: 'slot'
                     {
                     match(input,23,FOLLOW_2); 
 
@@ -3188,14 +3336,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 14 :
-                    // InternalModel2Blockly.g:928:2: ( ( 'expression-slot' ) )
+                    // InternalModel2Blockly.g:974:2: ( ( 'expression-slot' ) )
                     {
-                    // InternalModel2Blockly.g:928:2: ( ( 'expression-slot' ) )
-                    // InternalModel2Blockly.g:929:3: ( 'expression-slot' )
+                    // InternalModel2Blockly.g:974:2: ( ( 'expression-slot' ) )
+                    // InternalModel2Blockly.g:975:3: ( 'expression-slot' )
                     {
                      before(grammarAccess.getUiWidgetAccess().getEXPRESSION_SLOTEnumLiteralDeclaration_13()); 
-                    // InternalModel2Blockly.g:930:3: ( 'expression-slot' )
-                    // InternalModel2Blockly.g:930:4: 'expression-slot'
+                    // InternalModel2Blockly.g:976:3: ( 'expression-slot' )
+                    // InternalModel2Blockly.g:976:4: 'expression-slot'
                     {
                     match(input,24,FOLLOW_2); 
 
@@ -3226,47 +3374,47 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiVariant__Alternatives"
-    // InternalModel2Blockly.g:938:1: rule__UiVariant__Alternatives : ( ( ( 'default' ) ) | ( ( 'compact' ) ) | ( ( 'prominent' ) ) );
+    // InternalModel2Blockly.g:984:1: rule__UiVariant__Alternatives : ( ( ( 'default' ) ) | ( ( 'compact' ) ) | ( ( 'prominent' ) ) );
     public final void rule__UiVariant__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:942:1: ( ( ( 'default' ) ) | ( ( 'compact' ) ) | ( ( 'prominent' ) ) )
-            int alt7=3;
+            // InternalModel2Blockly.g:988:1: ( ( ( 'default' ) ) | ( ( 'compact' ) ) | ( ( 'prominent' ) ) )
+            int alt8=3;
             switch ( input.LA(1) ) {
             case 25:
                 {
-                alt7=1;
+                alt8=1;
                 }
                 break;
             case 26:
                 {
-                alt7=2;
+                alt8=2;
                 }
                 break;
             case 27:
                 {
-                alt7=3;
+                alt8=3;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 7, 0, input);
+                    new NoViableAltException("", 8, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt7) {
+            switch (alt8) {
                 case 1 :
-                    // InternalModel2Blockly.g:943:2: ( ( 'default' ) )
+                    // InternalModel2Blockly.g:989:2: ( ( 'default' ) )
                     {
-                    // InternalModel2Blockly.g:943:2: ( ( 'default' ) )
-                    // InternalModel2Blockly.g:944:3: ( 'default' )
+                    // InternalModel2Blockly.g:989:2: ( ( 'default' ) )
+                    // InternalModel2Blockly.g:990:3: ( 'default' )
                     {
                      before(grammarAccess.getUiVariantAccess().getDEFAULTEnumLiteralDeclaration_0()); 
-                    // InternalModel2Blockly.g:945:3: ( 'default' )
-                    // InternalModel2Blockly.g:945:4: 'default'
+                    // InternalModel2Blockly.g:991:3: ( 'default' )
+                    // InternalModel2Blockly.g:991:4: 'default'
                     {
                     match(input,25,FOLLOW_2); 
 
@@ -3280,14 +3428,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:949:2: ( ( 'compact' ) )
+                    // InternalModel2Blockly.g:995:2: ( ( 'compact' ) )
                     {
-                    // InternalModel2Blockly.g:949:2: ( ( 'compact' ) )
-                    // InternalModel2Blockly.g:950:3: ( 'compact' )
+                    // InternalModel2Blockly.g:995:2: ( ( 'compact' ) )
+                    // InternalModel2Blockly.g:996:3: ( 'compact' )
                     {
                      before(grammarAccess.getUiVariantAccess().getCOMPACTEnumLiteralDeclaration_1()); 
-                    // InternalModel2Blockly.g:951:3: ( 'compact' )
-                    // InternalModel2Blockly.g:951:4: 'compact'
+                    // InternalModel2Blockly.g:997:3: ( 'compact' )
+                    // InternalModel2Blockly.g:997:4: 'compact'
                     {
                     match(input,26,FOLLOW_2); 
 
@@ -3301,14 +3449,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:955:2: ( ( 'prominent' ) )
+                    // InternalModel2Blockly.g:1001:2: ( ( 'prominent' ) )
                     {
-                    // InternalModel2Blockly.g:955:2: ( ( 'prominent' ) )
-                    // InternalModel2Blockly.g:956:3: ( 'prominent' )
+                    // InternalModel2Blockly.g:1001:2: ( ( 'prominent' ) )
+                    // InternalModel2Blockly.g:1002:3: ( 'prominent' )
                     {
                      before(grammarAccess.getUiVariantAccess().getPROMINENTEnumLiteralDeclaration_2()); 
-                    // InternalModel2Blockly.g:957:3: ( 'prominent' )
-                    // InternalModel2Blockly.g:957:4: 'prominent'
+                    // InternalModel2Blockly.g:1003:3: ( 'prominent' )
+                    // InternalModel2Blockly.g:1003:4: 'prominent'
                     {
                     match(input,27,FOLLOW_2); 
 
@@ -3339,72 +3487,72 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__SimpleTypeName__Alternatives"
-    // InternalModel2Blockly.g:965:1: rule__SimpleTypeName__Alternatives : ( ( ( 'string' ) ) | ( ( 'int' ) ) | ( ( 'boolean' ) ) | ( ( 'float' ) ) | ( ( 'colour' ) ) | ( ( 'angle' ) ) | ( ( 'image' ) ) | ( ( 'label' ) ) );
+    // InternalModel2Blockly.g:1011:1: rule__SimpleTypeName__Alternatives : ( ( ( 'string' ) ) | ( ( 'int' ) ) | ( ( 'boolean' ) ) | ( ( 'float' ) ) | ( ( 'colour' ) ) | ( ( 'angle' ) ) | ( ( 'image' ) ) | ( ( 'label' ) ) );
     public final void rule__SimpleTypeName__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:969:1: ( ( ( 'string' ) ) | ( ( 'int' ) ) | ( ( 'boolean' ) ) | ( ( 'float' ) ) | ( ( 'colour' ) ) | ( ( 'angle' ) ) | ( ( 'image' ) ) | ( ( 'label' ) ) )
-            int alt8=8;
+            // InternalModel2Blockly.g:1015:1: ( ( ( 'string' ) ) | ( ( 'int' ) ) | ( ( 'boolean' ) ) | ( ( 'float' ) ) | ( ( 'colour' ) ) | ( ( 'angle' ) ) | ( ( 'image' ) ) | ( ( 'label' ) ) )
+            int alt9=8;
             switch ( input.LA(1) ) {
             case 28:
                 {
-                alt8=1;
+                alt9=1;
                 }
                 break;
             case 29:
                 {
-                alt8=2;
+                alt9=2;
                 }
                 break;
             case 30:
                 {
-                alt8=3;
+                alt9=3;
                 }
                 break;
             case 31:
                 {
-                alt8=4;
+                alt9=4;
                 }
                 break;
             case 32:
                 {
-                alt8=5;
+                alt9=5;
                 }
                 break;
             case 20:
                 {
-                alt8=6;
+                alt9=6;
                 }
                 break;
             case 21:
                 {
-                alt8=7;
+                alt9=7;
                 }
                 break;
             case 33:
                 {
-                alt8=8;
+                alt9=8;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 8, 0, input);
+                    new NoViableAltException("", 9, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt8) {
+            switch (alt9) {
                 case 1 :
-                    // InternalModel2Blockly.g:970:2: ( ( 'string' ) )
+                    // InternalModel2Blockly.g:1016:2: ( ( 'string' ) )
                     {
-                    // InternalModel2Blockly.g:970:2: ( ( 'string' ) )
-                    // InternalModel2Blockly.g:971:3: ( 'string' )
+                    // InternalModel2Blockly.g:1016:2: ( ( 'string' ) )
+                    // InternalModel2Blockly.g:1017:3: ( 'string' )
                     {
                      before(grammarAccess.getSimpleTypeNameAccess().getStringEnumLiteralDeclaration_0()); 
-                    // InternalModel2Blockly.g:972:3: ( 'string' )
-                    // InternalModel2Blockly.g:972:4: 'string'
+                    // InternalModel2Blockly.g:1018:3: ( 'string' )
+                    // InternalModel2Blockly.g:1018:4: 'string'
                     {
                     match(input,28,FOLLOW_2); 
 
@@ -3418,14 +3566,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:976:2: ( ( 'int' ) )
+                    // InternalModel2Blockly.g:1022:2: ( ( 'int' ) )
                     {
-                    // InternalModel2Blockly.g:976:2: ( ( 'int' ) )
-                    // InternalModel2Blockly.g:977:3: ( 'int' )
+                    // InternalModel2Blockly.g:1022:2: ( ( 'int' ) )
+                    // InternalModel2Blockly.g:1023:3: ( 'int' )
                     {
                      before(grammarAccess.getSimpleTypeNameAccess().getIntEnumLiteralDeclaration_1()); 
-                    // InternalModel2Blockly.g:978:3: ( 'int' )
-                    // InternalModel2Blockly.g:978:4: 'int'
+                    // InternalModel2Blockly.g:1024:3: ( 'int' )
+                    // InternalModel2Blockly.g:1024:4: 'int'
                     {
                     match(input,29,FOLLOW_2); 
 
@@ -3439,14 +3587,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:982:2: ( ( 'boolean' ) )
+                    // InternalModel2Blockly.g:1028:2: ( ( 'boolean' ) )
                     {
-                    // InternalModel2Blockly.g:982:2: ( ( 'boolean' ) )
-                    // InternalModel2Blockly.g:983:3: ( 'boolean' )
+                    // InternalModel2Blockly.g:1028:2: ( ( 'boolean' ) )
+                    // InternalModel2Blockly.g:1029:3: ( 'boolean' )
                     {
                      before(grammarAccess.getSimpleTypeNameAccess().getBooleanEnumLiteralDeclaration_2()); 
-                    // InternalModel2Blockly.g:984:3: ( 'boolean' )
-                    // InternalModel2Blockly.g:984:4: 'boolean'
+                    // InternalModel2Blockly.g:1030:3: ( 'boolean' )
+                    // InternalModel2Blockly.g:1030:4: 'boolean'
                     {
                     match(input,30,FOLLOW_2); 
 
@@ -3460,14 +3608,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:988:2: ( ( 'float' ) )
+                    // InternalModel2Blockly.g:1034:2: ( ( 'float' ) )
                     {
-                    // InternalModel2Blockly.g:988:2: ( ( 'float' ) )
-                    // InternalModel2Blockly.g:989:3: ( 'float' )
+                    // InternalModel2Blockly.g:1034:2: ( ( 'float' ) )
+                    // InternalModel2Blockly.g:1035:3: ( 'float' )
                     {
                      before(grammarAccess.getSimpleTypeNameAccess().getFloatEnumLiteralDeclaration_3()); 
-                    // InternalModel2Blockly.g:990:3: ( 'float' )
-                    // InternalModel2Blockly.g:990:4: 'float'
+                    // InternalModel2Blockly.g:1036:3: ( 'float' )
+                    // InternalModel2Blockly.g:1036:4: 'float'
                     {
                     match(input,31,FOLLOW_2); 
 
@@ -3481,14 +3629,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 5 :
-                    // InternalModel2Blockly.g:994:2: ( ( 'colour' ) )
+                    // InternalModel2Blockly.g:1040:2: ( ( 'colour' ) )
                     {
-                    // InternalModel2Blockly.g:994:2: ( ( 'colour' ) )
-                    // InternalModel2Blockly.g:995:3: ( 'colour' )
+                    // InternalModel2Blockly.g:1040:2: ( ( 'colour' ) )
+                    // InternalModel2Blockly.g:1041:3: ( 'colour' )
                     {
                      before(grammarAccess.getSimpleTypeNameAccess().getColourEnumLiteralDeclaration_4()); 
-                    // InternalModel2Blockly.g:996:3: ( 'colour' )
-                    // InternalModel2Blockly.g:996:4: 'colour'
+                    // InternalModel2Blockly.g:1042:3: ( 'colour' )
+                    // InternalModel2Blockly.g:1042:4: 'colour'
                     {
                     match(input,32,FOLLOW_2); 
 
@@ -3502,14 +3650,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 6 :
-                    // InternalModel2Blockly.g:1000:2: ( ( 'angle' ) )
+                    // InternalModel2Blockly.g:1046:2: ( ( 'angle' ) )
                     {
-                    // InternalModel2Blockly.g:1000:2: ( ( 'angle' ) )
-                    // InternalModel2Blockly.g:1001:3: ( 'angle' )
+                    // InternalModel2Blockly.g:1046:2: ( ( 'angle' ) )
+                    // InternalModel2Blockly.g:1047:3: ( 'angle' )
                     {
                      before(grammarAccess.getSimpleTypeNameAccess().getAngleEnumLiteralDeclaration_5()); 
-                    // InternalModel2Blockly.g:1002:3: ( 'angle' )
-                    // InternalModel2Blockly.g:1002:4: 'angle'
+                    // InternalModel2Blockly.g:1048:3: ( 'angle' )
+                    // InternalModel2Blockly.g:1048:4: 'angle'
                     {
                     match(input,20,FOLLOW_2); 
 
@@ -3523,14 +3671,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 7 :
-                    // InternalModel2Blockly.g:1006:2: ( ( 'image' ) )
+                    // InternalModel2Blockly.g:1052:2: ( ( 'image' ) )
                     {
-                    // InternalModel2Blockly.g:1006:2: ( ( 'image' ) )
-                    // InternalModel2Blockly.g:1007:3: ( 'image' )
+                    // InternalModel2Blockly.g:1052:2: ( ( 'image' ) )
+                    // InternalModel2Blockly.g:1053:3: ( 'image' )
                     {
                      before(grammarAccess.getSimpleTypeNameAccess().getImageEnumLiteralDeclaration_6()); 
-                    // InternalModel2Blockly.g:1008:3: ( 'image' )
-                    // InternalModel2Blockly.g:1008:4: 'image'
+                    // InternalModel2Blockly.g:1054:3: ( 'image' )
+                    // InternalModel2Blockly.g:1054:4: 'image'
                     {
                     match(input,21,FOLLOW_2); 
 
@@ -3544,14 +3692,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 8 :
-                    // InternalModel2Blockly.g:1012:2: ( ( 'label' ) )
+                    // InternalModel2Blockly.g:1058:2: ( ( 'label' ) )
                     {
-                    // InternalModel2Blockly.g:1012:2: ( ( 'label' ) )
-                    // InternalModel2Blockly.g:1013:3: ( 'label' )
+                    // InternalModel2Blockly.g:1058:2: ( ( 'label' ) )
+                    // InternalModel2Blockly.g:1059:3: ( 'label' )
                     {
                      before(grammarAccess.getSimpleTypeNameAccess().getLabelEnumLiteralDeclaration_7()); 
-                    // InternalModel2Blockly.g:1014:3: ( 'label' )
-                    // InternalModel2Blockly.g:1014:4: 'label'
+                    // InternalModel2Blockly.g:1060:3: ( 'label' )
+                    // InternalModel2Blockly.g:1060:4: 'label'
                     {
                     match(input,33,FOLLOW_2); 
 
@@ -3582,52 +3730,52 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationKind__Alternatives"
-    // InternalModel2Blockly.g:1022:1: rule__ValidationKind__Alternatives : ( ( ( 'expression' ) ) | ( ( 'condition' ) ) | ( ( 'js' ) ) | ( ( 'ocl' ) ) );
+    // InternalModel2Blockly.g:1068:1: rule__ValidationKind__Alternatives : ( ( ( 'expression' ) ) | ( ( 'condition' ) ) | ( ( 'js' ) ) | ( ( 'ocl' ) ) );
     public final void rule__ValidationKind__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1026:1: ( ( ( 'expression' ) ) | ( ( 'condition' ) ) | ( ( 'js' ) ) | ( ( 'ocl' ) ) )
-            int alt9=4;
+            // InternalModel2Blockly.g:1072:1: ( ( ( 'expression' ) ) | ( ( 'condition' ) ) | ( ( 'js' ) ) | ( ( 'ocl' ) ) )
+            int alt10=4;
             switch ( input.LA(1) ) {
             case 34:
                 {
-                alt9=1;
+                alt10=1;
                 }
                 break;
             case 35:
                 {
-                alt9=2;
+                alt10=2;
                 }
                 break;
             case 36:
                 {
-                alt9=3;
+                alt10=3;
                 }
                 break;
             case 37:
                 {
-                alt9=4;
+                alt10=4;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 9, 0, input);
+                    new NoViableAltException("", 10, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt9) {
+            switch (alt10) {
                 case 1 :
-                    // InternalModel2Blockly.g:1027:2: ( ( 'expression' ) )
+                    // InternalModel2Blockly.g:1073:2: ( ( 'expression' ) )
                     {
-                    // InternalModel2Blockly.g:1027:2: ( ( 'expression' ) )
-                    // InternalModel2Blockly.g:1028:3: ( 'expression' )
+                    // InternalModel2Blockly.g:1073:2: ( ( 'expression' ) )
+                    // InternalModel2Blockly.g:1074:3: ( 'expression' )
                     {
                      before(grammarAccess.getValidationKindAccess().getEXPRESSIONEnumLiteralDeclaration_0()); 
-                    // InternalModel2Blockly.g:1029:3: ( 'expression' )
-                    // InternalModel2Blockly.g:1029:4: 'expression'
+                    // InternalModel2Blockly.g:1075:3: ( 'expression' )
+                    // InternalModel2Blockly.g:1075:4: 'expression'
                     {
                     match(input,34,FOLLOW_2); 
 
@@ -3641,14 +3789,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:1033:2: ( ( 'condition' ) )
+                    // InternalModel2Blockly.g:1079:2: ( ( 'condition' ) )
                     {
-                    // InternalModel2Blockly.g:1033:2: ( ( 'condition' ) )
-                    // InternalModel2Blockly.g:1034:3: ( 'condition' )
+                    // InternalModel2Blockly.g:1079:2: ( ( 'condition' ) )
+                    // InternalModel2Blockly.g:1080:3: ( 'condition' )
                     {
                      before(grammarAccess.getValidationKindAccess().getCONDITIONEnumLiteralDeclaration_1()); 
-                    // InternalModel2Blockly.g:1035:3: ( 'condition' )
-                    // InternalModel2Blockly.g:1035:4: 'condition'
+                    // InternalModel2Blockly.g:1081:3: ( 'condition' )
+                    // InternalModel2Blockly.g:1081:4: 'condition'
                     {
                     match(input,35,FOLLOW_2); 
 
@@ -3662,14 +3810,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:1039:2: ( ( 'js' ) )
+                    // InternalModel2Blockly.g:1085:2: ( ( 'js' ) )
                     {
-                    // InternalModel2Blockly.g:1039:2: ( ( 'js' ) )
-                    // InternalModel2Blockly.g:1040:3: ( 'js' )
+                    // InternalModel2Blockly.g:1085:2: ( ( 'js' ) )
+                    // InternalModel2Blockly.g:1086:3: ( 'js' )
                     {
                      before(grammarAccess.getValidationKindAccess().getJSEnumLiteralDeclaration_2()); 
-                    // InternalModel2Blockly.g:1041:3: ( 'js' )
-                    // InternalModel2Blockly.g:1041:4: 'js'
+                    // InternalModel2Blockly.g:1087:3: ( 'js' )
+                    // InternalModel2Blockly.g:1087:4: 'js'
                     {
                     match(input,36,FOLLOW_2); 
 
@@ -3683,14 +3831,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:1045:2: ( ( 'ocl' ) )
+                    // InternalModel2Blockly.g:1091:2: ( ( 'ocl' ) )
                     {
-                    // InternalModel2Blockly.g:1045:2: ( ( 'ocl' ) )
-                    // InternalModel2Blockly.g:1046:3: ( 'ocl' )
+                    // InternalModel2Blockly.g:1091:2: ( ( 'ocl' ) )
+                    // InternalModel2Blockly.g:1092:3: ( 'ocl' )
                     {
                      before(grammarAccess.getValidationKindAccess().getOCLEnumLiteralDeclaration_3()); 
-                    // InternalModel2Blockly.g:1047:3: ( 'ocl' )
-                    // InternalModel2Blockly.g:1047:4: 'ocl'
+                    // InternalModel2Blockly.g:1093:3: ( 'ocl' )
+                    // InternalModel2Blockly.g:1093:4: 'ocl'
                     {
                     match(input,37,FOLLOW_2); 
 
@@ -3721,38 +3869,38 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__BoolVal__Alternatives"
-    // InternalModel2Blockly.g:1055:1: rule__BoolVal__Alternatives : ( ( ( 'true' ) ) | ( ( 'false' ) ) );
+    // InternalModel2Blockly.g:1101:1: rule__BoolVal__Alternatives : ( ( ( 'true' ) ) | ( ( 'false' ) ) );
     public final void rule__BoolVal__Alternatives() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1059:1: ( ( ( 'true' ) ) | ( ( 'false' ) ) )
-            int alt10=2;
-            int LA10_0 = input.LA(1);
+            // InternalModel2Blockly.g:1105:1: ( ( ( 'true' ) ) | ( ( 'false' ) ) )
+            int alt11=2;
+            int LA11_0 = input.LA(1);
 
-            if ( (LA10_0==38) ) {
-                alt10=1;
+            if ( (LA11_0==38) ) {
+                alt11=1;
             }
-            else if ( (LA10_0==39) ) {
-                alt10=2;
+            else if ( (LA11_0==39) ) {
+                alt11=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 10, 0, input);
+                    new NoViableAltException("", 11, 0, input);
 
                 throw nvae;
             }
-            switch (alt10) {
+            switch (alt11) {
                 case 1 :
-                    // InternalModel2Blockly.g:1060:2: ( ( 'true' ) )
+                    // InternalModel2Blockly.g:1106:2: ( ( 'true' ) )
                     {
-                    // InternalModel2Blockly.g:1060:2: ( ( 'true' ) )
-                    // InternalModel2Blockly.g:1061:3: ( 'true' )
+                    // InternalModel2Blockly.g:1106:2: ( ( 'true' ) )
+                    // InternalModel2Blockly.g:1107:3: ( 'true' )
                     {
                      before(grammarAccess.getBoolValAccess().getTRUEEnumLiteralDeclaration_0()); 
-                    // InternalModel2Blockly.g:1062:3: ( 'true' )
-                    // InternalModel2Blockly.g:1062:4: 'true'
+                    // InternalModel2Blockly.g:1108:3: ( 'true' )
+                    // InternalModel2Blockly.g:1108:4: 'true'
                     {
                     match(input,38,FOLLOW_2); 
 
@@ -3766,14 +3914,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:1066:2: ( ( 'false' ) )
+                    // InternalModel2Blockly.g:1112:2: ( ( 'false' ) )
                     {
-                    // InternalModel2Blockly.g:1066:2: ( ( 'false' ) )
-                    // InternalModel2Blockly.g:1067:3: ( 'false' )
+                    // InternalModel2Blockly.g:1112:2: ( ( 'false' ) )
+                    // InternalModel2Blockly.g:1113:3: ( 'false' )
                     {
                      before(grammarAccess.getBoolValAccess().getFALSEEnumLiteralDeclaration_1()); 
-                    // InternalModel2Blockly.g:1068:3: ( 'false' )
-                    // InternalModel2Blockly.g:1068:4: 'false'
+                    // InternalModel2Blockly.g:1114:3: ( 'false' )
+                    // InternalModel2Blockly.g:1114:4: 'false'
                     {
                     match(input,39,FOLLOW_2); 
 
@@ -3804,14 +3952,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__0"
-    // InternalModel2Blockly.g:1076:1: rule__DomainModel__Group__0 : rule__DomainModel__Group__0__Impl rule__DomainModel__Group__1 ;
+    // InternalModel2Blockly.g:1122:1: rule__DomainModel__Group__0 : rule__DomainModel__Group__0__Impl rule__DomainModel__Group__1 ;
     public final void rule__DomainModel__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1080:1: ( rule__DomainModel__Group__0__Impl rule__DomainModel__Group__1 )
-            // InternalModel2Blockly.g:1081:2: rule__DomainModel__Group__0__Impl rule__DomainModel__Group__1
+            // InternalModel2Blockly.g:1126:1: ( rule__DomainModel__Group__0__Impl rule__DomainModel__Group__1 )
+            // InternalModel2Blockly.g:1127:2: rule__DomainModel__Group__0__Impl rule__DomainModel__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__DomainModel__Group__0__Impl();
@@ -3842,17 +3990,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__0__Impl"
-    // InternalModel2Blockly.g:1088:1: rule__DomainModel__Group__0__Impl : ( 'domain' ) ;
+    // InternalModel2Blockly.g:1134:1: rule__DomainModel__Group__0__Impl : ( 'domain' ) ;
     public final void rule__DomainModel__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1092:1: ( ( 'domain' ) )
-            // InternalModel2Blockly.g:1093:1: ( 'domain' )
+            // InternalModel2Blockly.g:1138:1: ( ( 'domain' ) )
+            // InternalModel2Blockly.g:1139:1: ( 'domain' )
             {
-            // InternalModel2Blockly.g:1093:1: ( 'domain' )
-            // InternalModel2Blockly.g:1094:2: 'domain'
+            // InternalModel2Blockly.g:1139:1: ( 'domain' )
+            // InternalModel2Blockly.g:1140:2: 'domain'
             {
              before(grammarAccess.getDomainModelAccess().getDomainKeyword_0()); 
             match(input,40,FOLLOW_2); 
@@ -3879,14 +4027,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__1"
-    // InternalModel2Blockly.g:1103:1: rule__DomainModel__Group__1 : rule__DomainModel__Group__1__Impl rule__DomainModel__Group__2 ;
+    // InternalModel2Blockly.g:1149:1: rule__DomainModel__Group__1 : rule__DomainModel__Group__1__Impl rule__DomainModel__Group__2 ;
     public final void rule__DomainModel__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1107:1: ( rule__DomainModel__Group__1__Impl rule__DomainModel__Group__2 )
-            // InternalModel2Blockly.g:1108:2: rule__DomainModel__Group__1__Impl rule__DomainModel__Group__2
+            // InternalModel2Blockly.g:1153:1: ( rule__DomainModel__Group__1__Impl rule__DomainModel__Group__2 )
+            // InternalModel2Blockly.g:1154:2: rule__DomainModel__Group__1__Impl rule__DomainModel__Group__2
             {
             pushFollow(FOLLOW_5);
             rule__DomainModel__Group__1__Impl();
@@ -3917,21 +4065,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__1__Impl"
-    // InternalModel2Blockly.g:1115:1: rule__DomainModel__Group__1__Impl : ( ( rule__DomainModel__NameAssignment_1 ) ) ;
+    // InternalModel2Blockly.g:1161:1: rule__DomainModel__Group__1__Impl : ( ( rule__DomainModel__NameAssignment_1 ) ) ;
     public final void rule__DomainModel__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1119:1: ( ( ( rule__DomainModel__NameAssignment_1 ) ) )
-            // InternalModel2Blockly.g:1120:1: ( ( rule__DomainModel__NameAssignment_1 ) )
+            // InternalModel2Blockly.g:1165:1: ( ( ( rule__DomainModel__NameAssignment_1 ) ) )
+            // InternalModel2Blockly.g:1166:1: ( ( rule__DomainModel__NameAssignment_1 ) )
             {
-            // InternalModel2Blockly.g:1120:1: ( ( rule__DomainModel__NameAssignment_1 ) )
-            // InternalModel2Blockly.g:1121:2: ( rule__DomainModel__NameAssignment_1 )
+            // InternalModel2Blockly.g:1166:1: ( ( rule__DomainModel__NameAssignment_1 ) )
+            // InternalModel2Blockly.g:1167:2: ( rule__DomainModel__NameAssignment_1 )
             {
              before(grammarAccess.getDomainModelAccess().getNameAssignment_1()); 
-            // InternalModel2Blockly.g:1122:2: ( rule__DomainModel__NameAssignment_1 )
-            // InternalModel2Blockly.g:1122:3: rule__DomainModel__NameAssignment_1
+            // InternalModel2Blockly.g:1168:2: ( rule__DomainModel__NameAssignment_1 )
+            // InternalModel2Blockly.g:1168:3: rule__DomainModel__NameAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__DomainModel__NameAssignment_1();
@@ -3964,14 +4112,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__2"
-    // InternalModel2Blockly.g:1130:1: rule__DomainModel__Group__2 : rule__DomainModel__Group__2__Impl rule__DomainModel__Group__3 ;
+    // InternalModel2Blockly.g:1176:1: rule__DomainModel__Group__2 : rule__DomainModel__Group__2__Impl rule__DomainModel__Group__3 ;
     public final void rule__DomainModel__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1134:1: ( rule__DomainModel__Group__2__Impl rule__DomainModel__Group__3 )
-            // InternalModel2Blockly.g:1135:2: rule__DomainModel__Group__2__Impl rule__DomainModel__Group__3
+            // InternalModel2Blockly.g:1180:1: ( rule__DomainModel__Group__2__Impl rule__DomainModel__Group__3 )
+            // InternalModel2Blockly.g:1181:2: rule__DomainModel__Group__2__Impl rule__DomainModel__Group__3
             {
             pushFollow(FOLLOW_5);
             rule__DomainModel__Group__2__Impl();
@@ -4002,29 +4150,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__2__Impl"
-    // InternalModel2Blockly.g:1142:1: rule__DomainModel__Group__2__Impl : ( ( rule__DomainModel__Group_2__0 )? ) ;
+    // InternalModel2Blockly.g:1188:1: rule__DomainModel__Group__2__Impl : ( ( rule__DomainModel__Group_2__0 )? ) ;
     public final void rule__DomainModel__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1146:1: ( ( ( rule__DomainModel__Group_2__0 )? ) )
-            // InternalModel2Blockly.g:1147:1: ( ( rule__DomainModel__Group_2__0 )? )
+            // InternalModel2Blockly.g:1192:1: ( ( ( rule__DomainModel__Group_2__0 )? ) )
+            // InternalModel2Blockly.g:1193:1: ( ( rule__DomainModel__Group_2__0 )? )
             {
-            // InternalModel2Blockly.g:1147:1: ( ( rule__DomainModel__Group_2__0 )? )
-            // InternalModel2Blockly.g:1148:2: ( rule__DomainModel__Group_2__0 )?
+            // InternalModel2Blockly.g:1193:1: ( ( rule__DomainModel__Group_2__0 )? )
+            // InternalModel2Blockly.g:1194:2: ( rule__DomainModel__Group_2__0 )?
             {
              before(grammarAccess.getDomainModelAccess().getGroup_2()); 
-            // InternalModel2Blockly.g:1149:2: ( rule__DomainModel__Group_2__0 )?
-            int alt11=2;
-            int LA11_0 = input.LA(1);
+            // InternalModel2Blockly.g:1195:2: ( rule__DomainModel__Group_2__0 )?
+            int alt12=2;
+            int LA12_0 = input.LA(1);
 
-            if ( (LA11_0==41) ) {
-                alt11=1;
+            if ( (LA12_0==41) ) {
+                alt12=1;
             }
-            switch (alt11) {
+            switch (alt12) {
                 case 1 :
-                    // InternalModel2Blockly.g:1149:3: rule__DomainModel__Group_2__0
+                    // InternalModel2Blockly.g:1195:3: rule__DomainModel__Group_2__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__DomainModel__Group_2__0();
@@ -4060,14 +4208,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__3"
-    // InternalModel2Blockly.g:1157:1: rule__DomainModel__Group__3 : rule__DomainModel__Group__3__Impl rule__DomainModel__Group__4 ;
+    // InternalModel2Blockly.g:1203:1: rule__DomainModel__Group__3 : rule__DomainModel__Group__3__Impl rule__DomainModel__Group__4 ;
     public final void rule__DomainModel__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1161:1: ( rule__DomainModel__Group__3__Impl rule__DomainModel__Group__4 )
-            // InternalModel2Blockly.g:1162:2: rule__DomainModel__Group__3__Impl rule__DomainModel__Group__4
+            // InternalModel2Blockly.g:1207:1: ( rule__DomainModel__Group__3__Impl rule__DomainModel__Group__4 )
+            // InternalModel2Blockly.g:1208:2: rule__DomainModel__Group__3__Impl rule__DomainModel__Group__4
             {
             pushFollow(FOLLOW_5);
             rule__DomainModel__Group__3__Impl();
@@ -4098,29 +4246,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__3__Impl"
-    // InternalModel2Blockly.g:1169:1: rule__DomainModel__Group__3__Impl : ( ( rule__DomainModel__Group_3__0 )? ) ;
+    // InternalModel2Blockly.g:1215:1: rule__DomainModel__Group__3__Impl : ( ( rule__DomainModel__Group_3__0 )? ) ;
     public final void rule__DomainModel__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1173:1: ( ( ( rule__DomainModel__Group_3__0 )? ) )
-            // InternalModel2Blockly.g:1174:1: ( ( rule__DomainModel__Group_3__0 )? )
+            // InternalModel2Blockly.g:1219:1: ( ( ( rule__DomainModel__Group_3__0 )? ) )
+            // InternalModel2Blockly.g:1220:1: ( ( rule__DomainModel__Group_3__0 )? )
             {
-            // InternalModel2Blockly.g:1174:1: ( ( rule__DomainModel__Group_3__0 )? )
-            // InternalModel2Blockly.g:1175:2: ( rule__DomainModel__Group_3__0 )?
+            // InternalModel2Blockly.g:1220:1: ( ( rule__DomainModel__Group_3__0 )? )
+            // InternalModel2Blockly.g:1221:2: ( rule__DomainModel__Group_3__0 )?
             {
              before(grammarAccess.getDomainModelAccess().getGroup_3()); 
-            // InternalModel2Blockly.g:1176:2: ( rule__DomainModel__Group_3__0 )?
-            int alt12=2;
-            int LA12_0 = input.LA(1);
+            // InternalModel2Blockly.g:1222:2: ( rule__DomainModel__Group_3__0 )?
+            int alt13=2;
+            int LA13_0 = input.LA(1);
 
-            if ( (LA12_0==42) ) {
-                alt12=1;
+            if ( (LA13_0==42) ) {
+                alt13=1;
             }
-            switch (alt12) {
+            switch (alt13) {
                 case 1 :
-                    // InternalModel2Blockly.g:1176:3: rule__DomainModel__Group_3__0
+                    // InternalModel2Blockly.g:1222:3: rule__DomainModel__Group_3__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__DomainModel__Group_3__0();
@@ -4156,14 +4304,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__4"
-    // InternalModel2Blockly.g:1184:1: rule__DomainModel__Group__4 : rule__DomainModel__Group__4__Impl rule__DomainModel__Group__5 ;
+    // InternalModel2Blockly.g:1230:1: rule__DomainModel__Group__4 : rule__DomainModel__Group__4__Impl rule__DomainModel__Group__5 ;
     public final void rule__DomainModel__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1188:1: ( rule__DomainModel__Group__4__Impl rule__DomainModel__Group__5 )
-            // InternalModel2Blockly.g:1189:2: rule__DomainModel__Group__4__Impl rule__DomainModel__Group__5
+            // InternalModel2Blockly.g:1234:1: ( rule__DomainModel__Group__4__Impl rule__DomainModel__Group__5 )
+            // InternalModel2Blockly.g:1235:2: rule__DomainModel__Group__4__Impl rule__DomainModel__Group__5
             {
             pushFollow(FOLLOW_5);
             rule__DomainModel__Group__4__Impl();
@@ -4194,29 +4342,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__4__Impl"
-    // InternalModel2Blockly.g:1196:1: rule__DomainModel__Group__4__Impl : ( ( rule__DomainModel__Group_4__0 )? ) ;
+    // InternalModel2Blockly.g:1242:1: rule__DomainModel__Group__4__Impl : ( ( rule__DomainModel__Group_4__0 )? ) ;
     public final void rule__DomainModel__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1200:1: ( ( ( rule__DomainModel__Group_4__0 )? ) )
-            // InternalModel2Blockly.g:1201:1: ( ( rule__DomainModel__Group_4__0 )? )
+            // InternalModel2Blockly.g:1246:1: ( ( ( rule__DomainModel__Group_4__0 )? ) )
+            // InternalModel2Blockly.g:1247:1: ( ( rule__DomainModel__Group_4__0 )? )
             {
-            // InternalModel2Blockly.g:1201:1: ( ( rule__DomainModel__Group_4__0 )? )
-            // InternalModel2Blockly.g:1202:2: ( rule__DomainModel__Group_4__0 )?
+            // InternalModel2Blockly.g:1247:1: ( ( rule__DomainModel__Group_4__0 )? )
+            // InternalModel2Blockly.g:1248:2: ( rule__DomainModel__Group_4__0 )?
             {
              before(grammarAccess.getDomainModelAccess().getGroup_4()); 
-            // InternalModel2Blockly.g:1203:2: ( rule__DomainModel__Group_4__0 )?
-            int alt13=2;
-            int LA13_0 = input.LA(1);
+            // InternalModel2Blockly.g:1249:2: ( rule__DomainModel__Group_4__0 )?
+            int alt14=2;
+            int LA14_0 = input.LA(1);
 
-            if ( (LA13_0==43) ) {
-                alt13=1;
+            if ( (LA14_0==43) ) {
+                alt14=1;
             }
-            switch (alt13) {
+            switch (alt14) {
                 case 1 :
-                    // InternalModel2Blockly.g:1203:3: rule__DomainModel__Group_4__0
+                    // InternalModel2Blockly.g:1249:3: rule__DomainModel__Group_4__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__DomainModel__Group_4__0();
@@ -4252,14 +4400,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__5"
-    // InternalModel2Blockly.g:1211:1: rule__DomainModel__Group__5 : rule__DomainModel__Group__5__Impl rule__DomainModel__Group__6 ;
+    // InternalModel2Blockly.g:1257:1: rule__DomainModel__Group__5 : rule__DomainModel__Group__5__Impl rule__DomainModel__Group__6 ;
     public final void rule__DomainModel__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1215:1: ( rule__DomainModel__Group__5__Impl rule__DomainModel__Group__6 )
-            // InternalModel2Blockly.g:1216:2: rule__DomainModel__Group__5__Impl rule__DomainModel__Group__6
+            // InternalModel2Blockly.g:1261:1: ( rule__DomainModel__Group__5__Impl rule__DomainModel__Group__6 )
+            // InternalModel2Blockly.g:1262:2: rule__DomainModel__Group__5__Impl rule__DomainModel__Group__6
             {
             pushFollow(FOLLOW_5);
             rule__DomainModel__Group__5__Impl();
@@ -4290,29 +4438,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__5__Impl"
-    // InternalModel2Blockly.g:1223:1: rule__DomainModel__Group__5__Impl : ( ( rule__DomainModel__WorkspaceAssignment_5 )? ) ;
+    // InternalModel2Blockly.g:1269:1: rule__DomainModel__Group__5__Impl : ( ( rule__DomainModel__WorkspaceAssignment_5 )? ) ;
     public final void rule__DomainModel__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1227:1: ( ( ( rule__DomainModel__WorkspaceAssignment_5 )? ) )
-            // InternalModel2Blockly.g:1228:1: ( ( rule__DomainModel__WorkspaceAssignment_5 )? )
+            // InternalModel2Blockly.g:1273:1: ( ( ( rule__DomainModel__WorkspaceAssignment_5 )? ) )
+            // InternalModel2Blockly.g:1274:1: ( ( rule__DomainModel__WorkspaceAssignment_5 )? )
             {
-            // InternalModel2Blockly.g:1228:1: ( ( rule__DomainModel__WorkspaceAssignment_5 )? )
-            // InternalModel2Blockly.g:1229:2: ( rule__DomainModel__WorkspaceAssignment_5 )?
+            // InternalModel2Blockly.g:1274:1: ( ( rule__DomainModel__WorkspaceAssignment_5 )? )
+            // InternalModel2Blockly.g:1275:2: ( rule__DomainModel__WorkspaceAssignment_5 )?
             {
              before(grammarAccess.getDomainModelAccess().getWorkspaceAssignment_5()); 
-            // InternalModel2Blockly.g:1230:2: ( rule__DomainModel__WorkspaceAssignment_5 )?
-            int alt14=2;
-            int LA14_0 = input.LA(1);
+            // InternalModel2Blockly.g:1276:2: ( rule__DomainModel__WorkspaceAssignment_5 )?
+            int alt15=2;
+            int LA15_0 = input.LA(1);
 
-            if ( (LA14_0==88) ) {
-                alt14=1;
+            if ( (LA15_0==88) ) {
+                alt15=1;
             }
-            switch (alt14) {
+            switch (alt15) {
                 case 1 :
-                    // InternalModel2Blockly.g:1230:3: rule__DomainModel__WorkspaceAssignment_5
+                    // InternalModel2Blockly.g:1276:3: rule__DomainModel__WorkspaceAssignment_5
                     {
                     pushFollow(FOLLOW_2);
                     rule__DomainModel__WorkspaceAssignment_5();
@@ -4348,14 +4496,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__6"
-    // InternalModel2Blockly.g:1238:1: rule__DomainModel__Group__6 : rule__DomainModel__Group__6__Impl rule__DomainModel__Group__7 ;
+    // InternalModel2Blockly.g:1284:1: rule__DomainModel__Group__6 : rule__DomainModel__Group__6__Impl rule__DomainModel__Group__7 ;
     public final void rule__DomainModel__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1242:1: ( rule__DomainModel__Group__6__Impl rule__DomainModel__Group__7 )
-            // InternalModel2Blockly.g:1243:2: rule__DomainModel__Group__6__Impl rule__DomainModel__Group__7
+            // InternalModel2Blockly.g:1288:1: ( rule__DomainModel__Group__6__Impl rule__DomainModel__Group__7 )
+            // InternalModel2Blockly.g:1289:2: rule__DomainModel__Group__6__Impl rule__DomainModel__Group__7
             {
             pushFollow(FOLLOW_5);
             rule__DomainModel__Group__6__Impl();
@@ -4386,33 +4534,33 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__6__Impl"
-    // InternalModel2Blockly.g:1250:1: rule__DomainModel__Group__6__Impl : ( ( rule__DomainModel__CategoriesAssignment_6 )* ) ;
+    // InternalModel2Blockly.g:1296:1: rule__DomainModel__Group__6__Impl : ( ( rule__DomainModel__CategoriesAssignment_6 )* ) ;
     public final void rule__DomainModel__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1254:1: ( ( ( rule__DomainModel__CategoriesAssignment_6 )* ) )
-            // InternalModel2Blockly.g:1255:1: ( ( rule__DomainModel__CategoriesAssignment_6 )* )
+            // InternalModel2Blockly.g:1300:1: ( ( ( rule__DomainModel__CategoriesAssignment_6 )* ) )
+            // InternalModel2Blockly.g:1301:1: ( ( rule__DomainModel__CategoriesAssignment_6 )* )
             {
-            // InternalModel2Blockly.g:1255:1: ( ( rule__DomainModel__CategoriesAssignment_6 )* )
-            // InternalModel2Blockly.g:1256:2: ( rule__DomainModel__CategoriesAssignment_6 )*
+            // InternalModel2Blockly.g:1301:1: ( ( rule__DomainModel__CategoriesAssignment_6 )* )
+            // InternalModel2Blockly.g:1302:2: ( rule__DomainModel__CategoriesAssignment_6 )*
             {
              before(grammarAccess.getDomainModelAccess().getCategoriesAssignment_6()); 
-            // InternalModel2Blockly.g:1257:2: ( rule__DomainModel__CategoriesAssignment_6 )*
-            loop15:
+            // InternalModel2Blockly.g:1303:2: ( rule__DomainModel__CategoriesAssignment_6 )*
+            loop16:
             do {
-                int alt15=2;
-                int LA15_0 = input.LA(1);
+                int alt16=2;
+                int LA16_0 = input.LA(1);
 
-                if ( (LA15_0==44) ) {
-                    alt15=1;
+                if ( (LA16_0==44) ) {
+                    alt16=1;
                 }
 
 
-                switch (alt15) {
+                switch (alt16) {
             	case 1 :
-            	    // InternalModel2Blockly.g:1257:3: rule__DomainModel__CategoriesAssignment_6
+            	    // InternalModel2Blockly.g:1303:3: rule__DomainModel__CategoriesAssignment_6
             	    {
             	    pushFollow(FOLLOW_6);
             	    rule__DomainModel__CategoriesAssignment_6();
@@ -4424,7 +4572,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             	    break;
 
             	default :
-            	    break loop15;
+            	    break loop16;
                 }
             } while (true);
 
@@ -4451,14 +4599,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__7"
-    // InternalModel2Blockly.g:1265:1: rule__DomainModel__Group__7 : rule__DomainModel__Group__7__Impl rule__DomainModel__Group__8 ;
+    // InternalModel2Blockly.g:1311:1: rule__DomainModel__Group__7 : rule__DomainModel__Group__7__Impl rule__DomainModel__Group__8 ;
     public final void rule__DomainModel__Group__7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1269:1: ( rule__DomainModel__Group__7__Impl rule__DomainModel__Group__8 )
-            // InternalModel2Blockly.g:1270:2: rule__DomainModel__Group__7__Impl rule__DomainModel__Group__8
+            // InternalModel2Blockly.g:1315:1: ( rule__DomainModel__Group__7__Impl rule__DomainModel__Group__8 )
+            // InternalModel2Blockly.g:1316:2: rule__DomainModel__Group__7__Impl rule__DomainModel__Group__8
             {
             pushFollow(FOLLOW_5);
             rule__DomainModel__Group__7__Impl();
@@ -4489,33 +4637,33 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__7__Impl"
-    // InternalModel2Blockly.g:1277:1: rule__DomainModel__Group__7__Impl : ( ( rule__DomainModel__ClassesAssignment_7 )* ) ;
+    // InternalModel2Blockly.g:1323:1: rule__DomainModel__Group__7__Impl : ( ( rule__DomainModel__ClassesAssignment_7 )* ) ;
     public final void rule__DomainModel__Group__7__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1281:1: ( ( ( rule__DomainModel__ClassesAssignment_7 )* ) )
-            // InternalModel2Blockly.g:1282:1: ( ( rule__DomainModel__ClassesAssignment_7 )* )
+            // InternalModel2Blockly.g:1327:1: ( ( ( rule__DomainModel__ClassesAssignment_7 )* ) )
+            // InternalModel2Blockly.g:1328:1: ( ( rule__DomainModel__ClassesAssignment_7 )* )
             {
-            // InternalModel2Blockly.g:1282:1: ( ( rule__DomainModel__ClassesAssignment_7 )* )
-            // InternalModel2Blockly.g:1283:2: ( rule__DomainModel__ClassesAssignment_7 )*
+            // InternalModel2Blockly.g:1328:1: ( ( rule__DomainModel__ClassesAssignment_7 )* )
+            // InternalModel2Blockly.g:1329:2: ( rule__DomainModel__ClassesAssignment_7 )*
             {
              before(grammarAccess.getDomainModelAccess().getClassesAssignment_7()); 
-            // InternalModel2Blockly.g:1284:2: ( rule__DomainModel__ClassesAssignment_7 )*
-            loop16:
+            // InternalModel2Blockly.g:1330:2: ( rule__DomainModel__ClassesAssignment_7 )*
+            loop17:
             do {
-                int alt16=2;
-                int LA16_0 = input.LA(1);
+                int alt17=2;
+                int LA17_0 = input.LA(1);
 
-                if ( (LA16_0==47||(LA16_0>=89 && LA16_0<=90)) ) {
-                    alt16=1;
+                if ( (LA17_0==47||(LA17_0>=89 && LA17_0<=90)) ) {
+                    alt17=1;
                 }
 
 
-                switch (alt16) {
+                switch (alt17) {
             	case 1 :
-            	    // InternalModel2Blockly.g:1284:3: rule__DomainModel__ClassesAssignment_7
+            	    // InternalModel2Blockly.g:1330:3: rule__DomainModel__ClassesAssignment_7
             	    {
             	    pushFollow(FOLLOW_7);
             	    rule__DomainModel__ClassesAssignment_7();
@@ -4527,7 +4675,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             	    break;
 
             	default :
-            	    break loop16;
+            	    break loop17;
                 }
             } while (true);
 
@@ -4554,14 +4702,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__8"
-    // InternalModel2Blockly.g:1292:1: rule__DomainModel__Group__8 : rule__DomainModel__Group__8__Impl rule__DomainModel__Group__9 ;
+    // InternalModel2Blockly.g:1338:1: rule__DomainModel__Group__8 : rule__DomainModel__Group__8__Impl rule__DomainModel__Group__9 ;
     public final void rule__DomainModel__Group__8() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1296:1: ( rule__DomainModel__Group__8__Impl rule__DomainModel__Group__9 )
-            // InternalModel2Blockly.g:1297:2: rule__DomainModel__Group__8__Impl rule__DomainModel__Group__9
+            // InternalModel2Blockly.g:1342:1: ( rule__DomainModel__Group__8__Impl rule__DomainModel__Group__9 )
+            // InternalModel2Blockly.g:1343:2: rule__DomainModel__Group__8__Impl rule__DomainModel__Group__9
             {
             pushFollow(FOLLOW_5);
             rule__DomainModel__Group__8__Impl();
@@ -4592,33 +4740,33 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__8__Impl"
-    // InternalModel2Blockly.g:1304:1: rule__DomainModel__Group__8__Impl : ( ( rule__DomainModel__ConstraintsAssignment_8 )* ) ;
+    // InternalModel2Blockly.g:1350:1: rule__DomainModel__Group__8__Impl : ( ( rule__DomainModel__ConstraintsAssignment_8 )* ) ;
     public final void rule__DomainModel__Group__8__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1308:1: ( ( ( rule__DomainModel__ConstraintsAssignment_8 )* ) )
-            // InternalModel2Blockly.g:1309:1: ( ( rule__DomainModel__ConstraintsAssignment_8 )* )
+            // InternalModel2Blockly.g:1354:1: ( ( ( rule__DomainModel__ConstraintsAssignment_8 )* ) )
+            // InternalModel2Blockly.g:1355:1: ( ( rule__DomainModel__ConstraintsAssignment_8 )* )
             {
-            // InternalModel2Blockly.g:1309:1: ( ( rule__DomainModel__ConstraintsAssignment_8 )* )
-            // InternalModel2Blockly.g:1310:2: ( rule__DomainModel__ConstraintsAssignment_8 )*
+            // InternalModel2Blockly.g:1355:1: ( ( rule__DomainModel__ConstraintsAssignment_8 )* )
+            // InternalModel2Blockly.g:1356:2: ( rule__DomainModel__ConstraintsAssignment_8 )*
             {
              before(grammarAccess.getDomainModelAccess().getConstraintsAssignment_8()); 
-            // InternalModel2Blockly.g:1311:2: ( rule__DomainModel__ConstraintsAssignment_8 )*
-            loop17:
+            // InternalModel2Blockly.g:1357:2: ( rule__DomainModel__ConstraintsAssignment_8 )*
+            loop18:
             do {
-                int alt17=2;
-                int LA17_0 = input.LA(1);
+                int alt18=2;
+                int LA18_0 = input.LA(1);
 
-                if ( (LA17_0==82) ) {
-                    alt17=1;
+                if ( (LA18_0==82) ) {
+                    alt18=1;
                 }
 
 
-                switch (alt17) {
+                switch (alt18) {
             	case 1 :
-            	    // InternalModel2Blockly.g:1311:3: rule__DomainModel__ConstraintsAssignment_8
+            	    // InternalModel2Blockly.g:1357:3: rule__DomainModel__ConstraintsAssignment_8
             	    {
             	    pushFollow(FOLLOW_8);
             	    rule__DomainModel__ConstraintsAssignment_8();
@@ -4630,7 +4778,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             	    break;
 
             	default :
-            	    break loop17;
+            	    break loop18;
                 }
             } while (true);
 
@@ -4657,14 +4805,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__9"
-    // InternalModel2Blockly.g:1319:1: rule__DomainModel__Group__9 : rule__DomainModel__Group__9__Impl ;
+    // InternalModel2Blockly.g:1365:1: rule__DomainModel__Group__9 : rule__DomainModel__Group__9__Impl ;
     public final void rule__DomainModel__Group__9() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1323:1: ( rule__DomainModel__Group__9__Impl )
-            // InternalModel2Blockly.g:1324:2: rule__DomainModel__Group__9__Impl
+            // InternalModel2Blockly.g:1369:1: ( rule__DomainModel__Group__9__Impl )
+            // InternalModel2Blockly.g:1370:2: rule__DomainModel__Group__9__Impl
             {
             pushFollow(FOLLOW_2);
             rule__DomainModel__Group__9__Impl();
@@ -4690,33 +4838,33 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group__9__Impl"
-    // InternalModel2Blockly.g:1330:1: rule__DomainModel__Group__9__Impl : ( ( rule__DomainModel__ValidationsAssignment_9 )* ) ;
+    // InternalModel2Blockly.g:1376:1: rule__DomainModel__Group__9__Impl : ( ( rule__DomainModel__ValidationsAssignment_9 )* ) ;
     public final void rule__DomainModel__Group__9__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1334:1: ( ( ( rule__DomainModel__ValidationsAssignment_9 )* ) )
-            // InternalModel2Blockly.g:1335:1: ( ( rule__DomainModel__ValidationsAssignment_9 )* )
+            // InternalModel2Blockly.g:1380:1: ( ( ( rule__DomainModel__ValidationsAssignment_9 )* ) )
+            // InternalModel2Blockly.g:1381:1: ( ( rule__DomainModel__ValidationsAssignment_9 )* )
             {
-            // InternalModel2Blockly.g:1335:1: ( ( rule__DomainModel__ValidationsAssignment_9 )* )
-            // InternalModel2Blockly.g:1336:2: ( rule__DomainModel__ValidationsAssignment_9 )*
+            // InternalModel2Blockly.g:1381:1: ( ( rule__DomainModel__ValidationsAssignment_9 )* )
+            // InternalModel2Blockly.g:1382:2: ( rule__DomainModel__ValidationsAssignment_9 )*
             {
              before(grammarAccess.getDomainModelAccess().getValidationsAssignment_9()); 
-            // InternalModel2Blockly.g:1337:2: ( rule__DomainModel__ValidationsAssignment_9 )*
-            loop18:
+            // InternalModel2Blockly.g:1383:2: ( rule__DomainModel__ValidationsAssignment_9 )*
+            loop19:
             do {
-                int alt18=2;
-                int LA18_0 = input.LA(1);
+                int alt19=2;
+                int LA19_0 = input.LA(1);
 
-                if ( (LA18_0==86) ) {
-                    alt18=1;
+                if ( (LA19_0==86) ) {
+                    alt19=1;
                 }
 
 
-                switch (alt18) {
+                switch (alt19) {
             	case 1 :
-            	    // InternalModel2Blockly.g:1337:3: rule__DomainModel__ValidationsAssignment_9
+            	    // InternalModel2Blockly.g:1383:3: rule__DomainModel__ValidationsAssignment_9
             	    {
             	    pushFollow(FOLLOW_9);
             	    rule__DomainModel__ValidationsAssignment_9();
@@ -4728,7 +4876,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             	    break;
 
             	default :
-            	    break loop18;
+            	    break loop19;
                 }
             } while (true);
 
@@ -4755,14 +4903,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_2__0"
-    // InternalModel2Blockly.g:1346:1: rule__DomainModel__Group_2__0 : rule__DomainModel__Group_2__0__Impl rule__DomainModel__Group_2__1 ;
+    // InternalModel2Blockly.g:1392:1: rule__DomainModel__Group_2__0 : rule__DomainModel__Group_2__0__Impl rule__DomainModel__Group_2__1 ;
     public final void rule__DomainModel__Group_2__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1350:1: ( rule__DomainModel__Group_2__0__Impl rule__DomainModel__Group_2__1 )
-            // InternalModel2Blockly.g:1351:2: rule__DomainModel__Group_2__0__Impl rule__DomainModel__Group_2__1
+            // InternalModel2Blockly.g:1396:1: ( rule__DomainModel__Group_2__0__Impl rule__DomainModel__Group_2__1 )
+            // InternalModel2Blockly.g:1397:2: rule__DomainModel__Group_2__0__Impl rule__DomainModel__Group_2__1
             {
             pushFollow(FOLLOW_10);
             rule__DomainModel__Group_2__0__Impl();
@@ -4793,17 +4941,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_2__0__Impl"
-    // InternalModel2Blockly.g:1358:1: rule__DomainModel__Group_2__0__Impl : ( 'codeLanguage' ) ;
+    // InternalModel2Blockly.g:1404:1: rule__DomainModel__Group_2__0__Impl : ( 'codeLanguage' ) ;
     public final void rule__DomainModel__Group_2__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1362:1: ( ( 'codeLanguage' ) )
-            // InternalModel2Blockly.g:1363:1: ( 'codeLanguage' )
+            // InternalModel2Blockly.g:1408:1: ( ( 'codeLanguage' ) )
+            // InternalModel2Blockly.g:1409:1: ( 'codeLanguage' )
             {
-            // InternalModel2Blockly.g:1363:1: ( 'codeLanguage' )
-            // InternalModel2Blockly.g:1364:2: 'codeLanguage'
+            // InternalModel2Blockly.g:1409:1: ( 'codeLanguage' )
+            // InternalModel2Blockly.g:1410:2: 'codeLanguage'
             {
              before(grammarAccess.getDomainModelAccess().getCodeLanguageKeyword_2_0()); 
             match(input,41,FOLLOW_2); 
@@ -4830,14 +4978,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_2__1"
-    // InternalModel2Blockly.g:1373:1: rule__DomainModel__Group_2__1 : rule__DomainModel__Group_2__1__Impl ;
+    // InternalModel2Blockly.g:1419:1: rule__DomainModel__Group_2__1 : rule__DomainModel__Group_2__1__Impl ;
     public final void rule__DomainModel__Group_2__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1377:1: ( rule__DomainModel__Group_2__1__Impl )
-            // InternalModel2Blockly.g:1378:2: rule__DomainModel__Group_2__1__Impl
+            // InternalModel2Blockly.g:1423:1: ( rule__DomainModel__Group_2__1__Impl )
+            // InternalModel2Blockly.g:1424:2: rule__DomainModel__Group_2__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__DomainModel__Group_2__1__Impl();
@@ -4863,21 +5011,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_2__1__Impl"
-    // InternalModel2Blockly.g:1384:1: rule__DomainModel__Group_2__1__Impl : ( ( rule__DomainModel__CodeLanguageAssignment_2_1 ) ) ;
+    // InternalModel2Blockly.g:1430:1: rule__DomainModel__Group_2__1__Impl : ( ( rule__DomainModel__CodeLanguageAssignment_2_1 ) ) ;
     public final void rule__DomainModel__Group_2__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1388:1: ( ( ( rule__DomainModel__CodeLanguageAssignment_2_1 ) ) )
-            // InternalModel2Blockly.g:1389:1: ( ( rule__DomainModel__CodeLanguageAssignment_2_1 ) )
+            // InternalModel2Blockly.g:1434:1: ( ( ( rule__DomainModel__CodeLanguageAssignment_2_1 ) ) )
+            // InternalModel2Blockly.g:1435:1: ( ( rule__DomainModel__CodeLanguageAssignment_2_1 ) )
             {
-            // InternalModel2Blockly.g:1389:1: ( ( rule__DomainModel__CodeLanguageAssignment_2_1 ) )
-            // InternalModel2Blockly.g:1390:2: ( rule__DomainModel__CodeLanguageAssignment_2_1 )
+            // InternalModel2Blockly.g:1435:1: ( ( rule__DomainModel__CodeLanguageAssignment_2_1 ) )
+            // InternalModel2Blockly.g:1436:2: ( rule__DomainModel__CodeLanguageAssignment_2_1 )
             {
              before(grammarAccess.getDomainModelAccess().getCodeLanguageAssignment_2_1()); 
-            // InternalModel2Blockly.g:1391:2: ( rule__DomainModel__CodeLanguageAssignment_2_1 )
-            // InternalModel2Blockly.g:1391:3: rule__DomainModel__CodeLanguageAssignment_2_1
+            // InternalModel2Blockly.g:1437:2: ( rule__DomainModel__CodeLanguageAssignment_2_1 )
+            // InternalModel2Blockly.g:1437:3: rule__DomainModel__CodeLanguageAssignment_2_1
             {
             pushFollow(FOLLOW_2);
             rule__DomainModel__CodeLanguageAssignment_2_1();
@@ -4910,14 +5058,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_3__0"
-    // InternalModel2Blockly.g:1400:1: rule__DomainModel__Group_3__0 : rule__DomainModel__Group_3__0__Impl rule__DomainModel__Group_3__1 ;
+    // InternalModel2Blockly.g:1446:1: rule__DomainModel__Group_3__0 : rule__DomainModel__Group_3__0__Impl rule__DomainModel__Group_3__1 ;
     public final void rule__DomainModel__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1404:1: ( rule__DomainModel__Group_3__0__Impl rule__DomainModel__Group_3__1 )
-            // InternalModel2Blockly.g:1405:2: rule__DomainModel__Group_3__0__Impl rule__DomainModel__Group_3__1
+            // InternalModel2Blockly.g:1450:1: ( rule__DomainModel__Group_3__0__Impl rule__DomainModel__Group_3__1 )
+            // InternalModel2Blockly.g:1451:2: rule__DomainModel__Group_3__0__Impl rule__DomainModel__Group_3__1
             {
             pushFollow(FOLLOW_10);
             rule__DomainModel__Group_3__0__Impl();
@@ -4948,17 +5096,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_3__0__Impl"
-    // InternalModel2Blockly.g:1412:1: rule__DomainModel__Group_3__0__Impl : ( 'codeFileExtension' ) ;
+    // InternalModel2Blockly.g:1458:1: rule__DomainModel__Group_3__0__Impl : ( 'codeFileExtension' ) ;
     public final void rule__DomainModel__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1416:1: ( ( 'codeFileExtension' ) )
-            // InternalModel2Blockly.g:1417:1: ( 'codeFileExtension' )
+            // InternalModel2Blockly.g:1462:1: ( ( 'codeFileExtension' ) )
+            // InternalModel2Blockly.g:1463:1: ( 'codeFileExtension' )
             {
-            // InternalModel2Blockly.g:1417:1: ( 'codeFileExtension' )
-            // InternalModel2Blockly.g:1418:2: 'codeFileExtension'
+            // InternalModel2Blockly.g:1463:1: ( 'codeFileExtension' )
+            // InternalModel2Blockly.g:1464:2: 'codeFileExtension'
             {
              before(grammarAccess.getDomainModelAccess().getCodeFileExtensionKeyword_3_0()); 
             match(input,42,FOLLOW_2); 
@@ -4985,14 +5133,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_3__1"
-    // InternalModel2Blockly.g:1427:1: rule__DomainModel__Group_3__1 : rule__DomainModel__Group_3__1__Impl ;
+    // InternalModel2Blockly.g:1473:1: rule__DomainModel__Group_3__1 : rule__DomainModel__Group_3__1__Impl ;
     public final void rule__DomainModel__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1431:1: ( rule__DomainModel__Group_3__1__Impl )
-            // InternalModel2Blockly.g:1432:2: rule__DomainModel__Group_3__1__Impl
+            // InternalModel2Blockly.g:1477:1: ( rule__DomainModel__Group_3__1__Impl )
+            // InternalModel2Blockly.g:1478:2: rule__DomainModel__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__DomainModel__Group_3__1__Impl();
@@ -5018,21 +5166,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_3__1__Impl"
-    // InternalModel2Blockly.g:1438:1: rule__DomainModel__Group_3__1__Impl : ( ( rule__DomainModel__CodeFileExtensionAssignment_3_1 ) ) ;
+    // InternalModel2Blockly.g:1484:1: rule__DomainModel__Group_3__1__Impl : ( ( rule__DomainModel__CodeFileExtensionAssignment_3_1 ) ) ;
     public final void rule__DomainModel__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1442:1: ( ( ( rule__DomainModel__CodeFileExtensionAssignment_3_1 ) ) )
-            // InternalModel2Blockly.g:1443:1: ( ( rule__DomainModel__CodeFileExtensionAssignment_3_1 ) )
+            // InternalModel2Blockly.g:1488:1: ( ( ( rule__DomainModel__CodeFileExtensionAssignment_3_1 ) ) )
+            // InternalModel2Blockly.g:1489:1: ( ( rule__DomainModel__CodeFileExtensionAssignment_3_1 ) )
             {
-            // InternalModel2Blockly.g:1443:1: ( ( rule__DomainModel__CodeFileExtensionAssignment_3_1 ) )
-            // InternalModel2Blockly.g:1444:2: ( rule__DomainModel__CodeFileExtensionAssignment_3_1 )
+            // InternalModel2Blockly.g:1489:1: ( ( rule__DomainModel__CodeFileExtensionAssignment_3_1 ) )
+            // InternalModel2Blockly.g:1490:2: ( rule__DomainModel__CodeFileExtensionAssignment_3_1 )
             {
              before(grammarAccess.getDomainModelAccess().getCodeFileExtensionAssignment_3_1()); 
-            // InternalModel2Blockly.g:1445:2: ( rule__DomainModel__CodeFileExtensionAssignment_3_1 )
-            // InternalModel2Blockly.g:1445:3: rule__DomainModel__CodeFileExtensionAssignment_3_1
+            // InternalModel2Blockly.g:1491:2: ( rule__DomainModel__CodeFileExtensionAssignment_3_1 )
+            // InternalModel2Blockly.g:1491:3: rule__DomainModel__CodeFileExtensionAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__DomainModel__CodeFileExtensionAssignment_3_1();
@@ -5065,14 +5213,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_4__0"
-    // InternalModel2Blockly.g:1454:1: rule__DomainModel__Group_4__0 : rule__DomainModel__Group_4__0__Impl rule__DomainModel__Group_4__1 ;
+    // InternalModel2Blockly.g:1500:1: rule__DomainModel__Group_4__0 : rule__DomainModel__Group_4__0__Impl rule__DomainModel__Group_4__1 ;
     public final void rule__DomainModel__Group_4__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1458:1: ( rule__DomainModel__Group_4__0__Impl rule__DomainModel__Group_4__1 )
-            // InternalModel2Blockly.g:1459:2: rule__DomainModel__Group_4__0__Impl rule__DomainModel__Group_4__1
+            // InternalModel2Blockly.g:1504:1: ( rule__DomainModel__Group_4__0__Impl rule__DomainModel__Group_4__1 )
+            // InternalModel2Blockly.g:1505:2: rule__DomainModel__Group_4__0__Impl rule__DomainModel__Group_4__1
             {
             pushFollow(FOLLOW_10);
             rule__DomainModel__Group_4__0__Impl();
@@ -5103,17 +5251,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_4__0__Impl"
-    // InternalModel2Blockly.g:1466:1: rule__DomainModel__Group_4__0__Impl : ( 'runtimeKind' ) ;
+    // InternalModel2Blockly.g:1512:1: rule__DomainModel__Group_4__0__Impl : ( 'runtimeKind' ) ;
     public final void rule__DomainModel__Group_4__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1470:1: ( ( 'runtimeKind' ) )
-            // InternalModel2Blockly.g:1471:1: ( 'runtimeKind' )
+            // InternalModel2Blockly.g:1516:1: ( ( 'runtimeKind' ) )
+            // InternalModel2Blockly.g:1517:1: ( 'runtimeKind' )
             {
-            // InternalModel2Blockly.g:1471:1: ( 'runtimeKind' )
-            // InternalModel2Blockly.g:1472:2: 'runtimeKind'
+            // InternalModel2Blockly.g:1517:1: ( 'runtimeKind' )
+            // InternalModel2Blockly.g:1518:2: 'runtimeKind'
             {
              before(grammarAccess.getDomainModelAccess().getRuntimeKindKeyword_4_0()); 
             match(input,43,FOLLOW_2); 
@@ -5140,14 +5288,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_4__1"
-    // InternalModel2Blockly.g:1481:1: rule__DomainModel__Group_4__1 : rule__DomainModel__Group_4__1__Impl ;
+    // InternalModel2Blockly.g:1527:1: rule__DomainModel__Group_4__1 : rule__DomainModel__Group_4__1__Impl ;
     public final void rule__DomainModel__Group_4__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1485:1: ( rule__DomainModel__Group_4__1__Impl )
-            // InternalModel2Blockly.g:1486:2: rule__DomainModel__Group_4__1__Impl
+            // InternalModel2Blockly.g:1531:1: ( rule__DomainModel__Group_4__1__Impl )
+            // InternalModel2Blockly.g:1532:2: rule__DomainModel__Group_4__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__DomainModel__Group_4__1__Impl();
@@ -5173,21 +5321,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__Group_4__1__Impl"
-    // InternalModel2Blockly.g:1492:1: rule__DomainModel__Group_4__1__Impl : ( ( rule__DomainModel__RuntimeKindAssignment_4_1 ) ) ;
+    // InternalModel2Blockly.g:1538:1: rule__DomainModel__Group_4__1__Impl : ( ( rule__DomainModel__RuntimeKindAssignment_4_1 ) ) ;
     public final void rule__DomainModel__Group_4__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1496:1: ( ( ( rule__DomainModel__RuntimeKindAssignment_4_1 ) ) )
-            // InternalModel2Blockly.g:1497:1: ( ( rule__DomainModel__RuntimeKindAssignment_4_1 ) )
+            // InternalModel2Blockly.g:1542:1: ( ( ( rule__DomainModel__RuntimeKindAssignment_4_1 ) ) )
+            // InternalModel2Blockly.g:1543:1: ( ( rule__DomainModel__RuntimeKindAssignment_4_1 ) )
             {
-            // InternalModel2Blockly.g:1497:1: ( ( rule__DomainModel__RuntimeKindAssignment_4_1 ) )
-            // InternalModel2Blockly.g:1498:2: ( rule__DomainModel__RuntimeKindAssignment_4_1 )
+            // InternalModel2Blockly.g:1543:1: ( ( rule__DomainModel__RuntimeKindAssignment_4_1 ) )
+            // InternalModel2Blockly.g:1544:2: ( rule__DomainModel__RuntimeKindAssignment_4_1 )
             {
              before(grammarAccess.getDomainModelAccess().getRuntimeKindAssignment_4_1()); 
-            // InternalModel2Blockly.g:1499:2: ( rule__DomainModel__RuntimeKindAssignment_4_1 )
-            // InternalModel2Blockly.g:1499:3: rule__DomainModel__RuntimeKindAssignment_4_1
+            // InternalModel2Blockly.g:1545:2: ( rule__DomainModel__RuntimeKindAssignment_4_1 )
+            // InternalModel2Blockly.g:1545:3: rule__DomainModel__RuntimeKindAssignment_4_1
             {
             pushFollow(FOLLOW_2);
             rule__DomainModel__RuntimeKindAssignment_4_1();
@@ -5220,14 +5368,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group__0"
-    // InternalModel2Blockly.g:1508:1: rule__CategoryDef__Group__0 : rule__CategoryDef__Group__0__Impl rule__CategoryDef__Group__1 ;
+    // InternalModel2Blockly.g:1554:1: rule__CategoryDef__Group__0 : rule__CategoryDef__Group__0__Impl rule__CategoryDef__Group__1 ;
     public final void rule__CategoryDef__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1512:1: ( rule__CategoryDef__Group__0__Impl rule__CategoryDef__Group__1 )
-            // InternalModel2Blockly.g:1513:2: rule__CategoryDef__Group__0__Impl rule__CategoryDef__Group__1
+            // InternalModel2Blockly.g:1558:1: ( rule__CategoryDef__Group__0__Impl rule__CategoryDef__Group__1 )
+            // InternalModel2Blockly.g:1559:2: rule__CategoryDef__Group__0__Impl rule__CategoryDef__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__CategoryDef__Group__0__Impl();
@@ -5258,17 +5406,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group__0__Impl"
-    // InternalModel2Blockly.g:1520:1: rule__CategoryDef__Group__0__Impl : ( 'category' ) ;
+    // InternalModel2Blockly.g:1566:1: rule__CategoryDef__Group__0__Impl : ( 'category' ) ;
     public final void rule__CategoryDef__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1524:1: ( ( 'category' ) )
-            // InternalModel2Blockly.g:1525:1: ( 'category' )
+            // InternalModel2Blockly.g:1570:1: ( ( 'category' ) )
+            // InternalModel2Blockly.g:1571:1: ( 'category' )
             {
-            // InternalModel2Blockly.g:1525:1: ( 'category' )
-            // InternalModel2Blockly.g:1526:2: 'category'
+            // InternalModel2Blockly.g:1571:1: ( 'category' )
+            // InternalModel2Blockly.g:1572:2: 'category'
             {
              before(grammarAccess.getCategoryDefAccess().getCategoryKeyword_0()); 
             match(input,44,FOLLOW_2); 
@@ -5295,14 +5443,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group__1"
-    // InternalModel2Blockly.g:1535:1: rule__CategoryDef__Group__1 : rule__CategoryDef__Group__1__Impl rule__CategoryDef__Group__2 ;
+    // InternalModel2Blockly.g:1581:1: rule__CategoryDef__Group__1 : rule__CategoryDef__Group__1__Impl rule__CategoryDef__Group__2 ;
     public final void rule__CategoryDef__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1539:1: ( rule__CategoryDef__Group__1__Impl rule__CategoryDef__Group__2 )
-            // InternalModel2Blockly.g:1540:2: rule__CategoryDef__Group__1__Impl rule__CategoryDef__Group__2
+            // InternalModel2Blockly.g:1585:1: ( rule__CategoryDef__Group__1__Impl rule__CategoryDef__Group__2 )
+            // InternalModel2Blockly.g:1586:2: rule__CategoryDef__Group__1__Impl rule__CategoryDef__Group__2
             {
             pushFollow(FOLLOW_11);
             rule__CategoryDef__Group__1__Impl();
@@ -5333,21 +5481,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group__1__Impl"
-    // InternalModel2Blockly.g:1547:1: rule__CategoryDef__Group__1__Impl : ( ( rule__CategoryDef__NameAssignment_1 ) ) ;
+    // InternalModel2Blockly.g:1593:1: rule__CategoryDef__Group__1__Impl : ( ( rule__CategoryDef__NameAssignment_1 ) ) ;
     public final void rule__CategoryDef__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1551:1: ( ( ( rule__CategoryDef__NameAssignment_1 ) ) )
-            // InternalModel2Blockly.g:1552:1: ( ( rule__CategoryDef__NameAssignment_1 ) )
+            // InternalModel2Blockly.g:1597:1: ( ( ( rule__CategoryDef__NameAssignment_1 ) ) )
+            // InternalModel2Blockly.g:1598:1: ( ( rule__CategoryDef__NameAssignment_1 ) )
             {
-            // InternalModel2Blockly.g:1552:1: ( ( rule__CategoryDef__NameAssignment_1 ) )
-            // InternalModel2Blockly.g:1553:2: ( rule__CategoryDef__NameAssignment_1 )
+            // InternalModel2Blockly.g:1598:1: ( ( rule__CategoryDef__NameAssignment_1 ) )
+            // InternalModel2Blockly.g:1599:2: ( rule__CategoryDef__NameAssignment_1 )
             {
              before(grammarAccess.getCategoryDefAccess().getNameAssignment_1()); 
-            // InternalModel2Blockly.g:1554:2: ( rule__CategoryDef__NameAssignment_1 )
-            // InternalModel2Blockly.g:1554:3: rule__CategoryDef__NameAssignment_1
+            // InternalModel2Blockly.g:1600:2: ( rule__CategoryDef__NameAssignment_1 )
+            // InternalModel2Blockly.g:1600:3: rule__CategoryDef__NameAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__CategoryDef__NameAssignment_1();
@@ -5380,14 +5528,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group__2"
-    // InternalModel2Blockly.g:1562:1: rule__CategoryDef__Group__2 : rule__CategoryDef__Group__2__Impl rule__CategoryDef__Group__3 ;
+    // InternalModel2Blockly.g:1608:1: rule__CategoryDef__Group__2 : rule__CategoryDef__Group__2__Impl rule__CategoryDef__Group__3 ;
     public final void rule__CategoryDef__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1566:1: ( rule__CategoryDef__Group__2__Impl rule__CategoryDef__Group__3 )
-            // InternalModel2Blockly.g:1567:2: rule__CategoryDef__Group__2__Impl rule__CategoryDef__Group__3
+            // InternalModel2Blockly.g:1612:1: ( rule__CategoryDef__Group__2__Impl rule__CategoryDef__Group__3 )
+            // InternalModel2Blockly.g:1613:2: rule__CategoryDef__Group__2__Impl rule__CategoryDef__Group__3
             {
             pushFollow(FOLLOW_11);
             rule__CategoryDef__Group__2__Impl();
@@ -5418,29 +5566,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group__2__Impl"
-    // InternalModel2Blockly.g:1574:1: rule__CategoryDef__Group__2__Impl : ( ( rule__CategoryDef__Group_2__0 )? ) ;
+    // InternalModel2Blockly.g:1620:1: rule__CategoryDef__Group__2__Impl : ( ( rule__CategoryDef__Group_2__0 )? ) ;
     public final void rule__CategoryDef__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1578:1: ( ( ( rule__CategoryDef__Group_2__0 )? ) )
-            // InternalModel2Blockly.g:1579:1: ( ( rule__CategoryDef__Group_2__0 )? )
+            // InternalModel2Blockly.g:1624:1: ( ( ( rule__CategoryDef__Group_2__0 )? ) )
+            // InternalModel2Blockly.g:1625:1: ( ( rule__CategoryDef__Group_2__0 )? )
             {
-            // InternalModel2Blockly.g:1579:1: ( ( rule__CategoryDef__Group_2__0 )? )
-            // InternalModel2Blockly.g:1580:2: ( rule__CategoryDef__Group_2__0 )?
+            // InternalModel2Blockly.g:1625:1: ( ( rule__CategoryDef__Group_2__0 )? )
+            // InternalModel2Blockly.g:1626:2: ( rule__CategoryDef__Group_2__0 )?
             {
              before(grammarAccess.getCategoryDefAccess().getGroup_2()); 
-            // InternalModel2Blockly.g:1581:2: ( rule__CategoryDef__Group_2__0 )?
-            int alt19=2;
-            int LA19_0 = input.LA(1);
+            // InternalModel2Blockly.g:1627:2: ( rule__CategoryDef__Group_2__0 )?
+            int alt20=2;
+            int LA20_0 = input.LA(1);
 
-            if ( (LA19_0==33) ) {
-                alt19=1;
+            if ( (LA20_0==33) ) {
+                alt20=1;
             }
-            switch (alt19) {
+            switch (alt20) {
                 case 1 :
-                    // InternalModel2Blockly.g:1581:3: rule__CategoryDef__Group_2__0
+                    // InternalModel2Blockly.g:1627:3: rule__CategoryDef__Group_2__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CategoryDef__Group_2__0();
@@ -5476,14 +5624,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group__3"
-    // InternalModel2Blockly.g:1589:1: rule__CategoryDef__Group__3 : rule__CategoryDef__Group__3__Impl rule__CategoryDef__Group__4 ;
+    // InternalModel2Blockly.g:1635:1: rule__CategoryDef__Group__3 : rule__CategoryDef__Group__3__Impl rule__CategoryDef__Group__4 ;
     public final void rule__CategoryDef__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1593:1: ( rule__CategoryDef__Group__3__Impl rule__CategoryDef__Group__4 )
-            // InternalModel2Blockly.g:1594:2: rule__CategoryDef__Group__3__Impl rule__CategoryDef__Group__4
+            // InternalModel2Blockly.g:1639:1: ( rule__CategoryDef__Group__3__Impl rule__CategoryDef__Group__4 )
+            // InternalModel2Blockly.g:1640:2: rule__CategoryDef__Group__3__Impl rule__CategoryDef__Group__4
             {
             pushFollow(FOLLOW_11);
             rule__CategoryDef__Group__3__Impl();
@@ -5514,29 +5662,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group__3__Impl"
-    // InternalModel2Blockly.g:1601:1: rule__CategoryDef__Group__3__Impl : ( ( rule__CategoryDef__Group_3__0 )? ) ;
+    // InternalModel2Blockly.g:1647:1: rule__CategoryDef__Group__3__Impl : ( ( rule__CategoryDef__Group_3__0 )? ) ;
     public final void rule__CategoryDef__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1605:1: ( ( ( rule__CategoryDef__Group_3__0 )? ) )
-            // InternalModel2Blockly.g:1606:1: ( ( rule__CategoryDef__Group_3__0 )? )
+            // InternalModel2Blockly.g:1651:1: ( ( ( rule__CategoryDef__Group_3__0 )? ) )
+            // InternalModel2Blockly.g:1652:1: ( ( rule__CategoryDef__Group_3__0 )? )
             {
-            // InternalModel2Blockly.g:1606:1: ( ( rule__CategoryDef__Group_3__0 )? )
-            // InternalModel2Blockly.g:1607:2: ( rule__CategoryDef__Group_3__0 )?
+            // InternalModel2Blockly.g:1652:1: ( ( rule__CategoryDef__Group_3__0 )? )
+            // InternalModel2Blockly.g:1653:2: ( rule__CategoryDef__Group_3__0 )?
             {
              before(grammarAccess.getCategoryDefAccess().getGroup_3()); 
-            // InternalModel2Blockly.g:1608:2: ( rule__CategoryDef__Group_3__0 )?
-            int alt20=2;
-            int LA20_0 = input.LA(1);
+            // InternalModel2Blockly.g:1654:2: ( rule__CategoryDef__Group_3__0 )?
+            int alt21=2;
+            int LA21_0 = input.LA(1);
 
-            if ( (LA20_0==32) ) {
-                alt20=1;
+            if ( (LA21_0==32) ) {
+                alt21=1;
             }
-            switch (alt20) {
+            switch (alt21) {
                 case 1 :
-                    // InternalModel2Blockly.g:1608:3: rule__CategoryDef__Group_3__0
+                    // InternalModel2Blockly.g:1654:3: rule__CategoryDef__Group_3__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CategoryDef__Group_3__0();
@@ -5572,14 +5720,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group__4"
-    // InternalModel2Blockly.g:1616:1: rule__CategoryDef__Group__4 : rule__CategoryDef__Group__4__Impl ;
+    // InternalModel2Blockly.g:1662:1: rule__CategoryDef__Group__4 : rule__CategoryDef__Group__4__Impl ;
     public final void rule__CategoryDef__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1620:1: ( rule__CategoryDef__Group__4__Impl )
-            // InternalModel2Blockly.g:1621:2: rule__CategoryDef__Group__4__Impl
+            // InternalModel2Blockly.g:1666:1: ( rule__CategoryDef__Group__4__Impl )
+            // InternalModel2Blockly.g:1667:2: rule__CategoryDef__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CategoryDef__Group__4__Impl();
@@ -5605,29 +5753,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group__4__Impl"
-    // InternalModel2Blockly.g:1627:1: rule__CategoryDef__Group__4__Impl : ( ( rule__CategoryDef__Group_4__0 )? ) ;
+    // InternalModel2Blockly.g:1673:1: rule__CategoryDef__Group__4__Impl : ( ( rule__CategoryDef__Group_4__0 )? ) ;
     public final void rule__CategoryDef__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1631:1: ( ( ( rule__CategoryDef__Group_4__0 )? ) )
-            // InternalModel2Blockly.g:1632:1: ( ( rule__CategoryDef__Group_4__0 )? )
+            // InternalModel2Blockly.g:1677:1: ( ( ( rule__CategoryDef__Group_4__0 )? ) )
+            // InternalModel2Blockly.g:1678:1: ( ( rule__CategoryDef__Group_4__0 )? )
             {
-            // InternalModel2Blockly.g:1632:1: ( ( rule__CategoryDef__Group_4__0 )? )
-            // InternalModel2Blockly.g:1633:2: ( rule__CategoryDef__Group_4__0 )?
+            // InternalModel2Blockly.g:1678:1: ( ( rule__CategoryDef__Group_4__0 )? )
+            // InternalModel2Blockly.g:1679:2: ( rule__CategoryDef__Group_4__0 )?
             {
              before(grammarAccess.getCategoryDefAccess().getGroup_4()); 
-            // InternalModel2Blockly.g:1634:2: ( rule__CategoryDef__Group_4__0 )?
-            int alt21=2;
-            int LA21_0 = input.LA(1);
+            // InternalModel2Blockly.g:1680:2: ( rule__CategoryDef__Group_4__0 )?
+            int alt22=2;
+            int LA22_0 = input.LA(1);
 
-            if ( (LA21_0==45) ) {
-                alt21=1;
+            if ( (LA22_0==45) ) {
+                alt22=1;
             }
-            switch (alt21) {
+            switch (alt22) {
                 case 1 :
-                    // InternalModel2Blockly.g:1634:3: rule__CategoryDef__Group_4__0
+                    // InternalModel2Blockly.g:1680:3: rule__CategoryDef__Group_4__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__CategoryDef__Group_4__0();
@@ -5663,14 +5811,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_2__0"
-    // InternalModel2Blockly.g:1643:1: rule__CategoryDef__Group_2__0 : rule__CategoryDef__Group_2__0__Impl rule__CategoryDef__Group_2__1 ;
+    // InternalModel2Blockly.g:1689:1: rule__CategoryDef__Group_2__0 : rule__CategoryDef__Group_2__0__Impl rule__CategoryDef__Group_2__1 ;
     public final void rule__CategoryDef__Group_2__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1647:1: ( rule__CategoryDef__Group_2__0__Impl rule__CategoryDef__Group_2__1 )
-            // InternalModel2Blockly.g:1648:2: rule__CategoryDef__Group_2__0__Impl rule__CategoryDef__Group_2__1
+            // InternalModel2Blockly.g:1693:1: ( rule__CategoryDef__Group_2__0__Impl rule__CategoryDef__Group_2__1 )
+            // InternalModel2Blockly.g:1694:2: rule__CategoryDef__Group_2__0__Impl rule__CategoryDef__Group_2__1
             {
             pushFollow(FOLLOW_10);
             rule__CategoryDef__Group_2__0__Impl();
@@ -5701,17 +5849,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_2__0__Impl"
-    // InternalModel2Blockly.g:1655:1: rule__CategoryDef__Group_2__0__Impl : ( 'label' ) ;
+    // InternalModel2Blockly.g:1701:1: rule__CategoryDef__Group_2__0__Impl : ( 'label' ) ;
     public final void rule__CategoryDef__Group_2__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1659:1: ( ( 'label' ) )
-            // InternalModel2Blockly.g:1660:1: ( 'label' )
+            // InternalModel2Blockly.g:1705:1: ( ( 'label' ) )
+            // InternalModel2Blockly.g:1706:1: ( 'label' )
             {
-            // InternalModel2Blockly.g:1660:1: ( 'label' )
-            // InternalModel2Blockly.g:1661:2: 'label'
+            // InternalModel2Blockly.g:1706:1: ( 'label' )
+            // InternalModel2Blockly.g:1707:2: 'label'
             {
              before(grammarAccess.getCategoryDefAccess().getLabelKeyword_2_0()); 
             match(input,33,FOLLOW_2); 
@@ -5738,14 +5886,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_2__1"
-    // InternalModel2Blockly.g:1670:1: rule__CategoryDef__Group_2__1 : rule__CategoryDef__Group_2__1__Impl ;
+    // InternalModel2Blockly.g:1716:1: rule__CategoryDef__Group_2__1 : rule__CategoryDef__Group_2__1__Impl ;
     public final void rule__CategoryDef__Group_2__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1674:1: ( rule__CategoryDef__Group_2__1__Impl )
-            // InternalModel2Blockly.g:1675:2: rule__CategoryDef__Group_2__1__Impl
+            // InternalModel2Blockly.g:1720:1: ( rule__CategoryDef__Group_2__1__Impl )
+            // InternalModel2Blockly.g:1721:2: rule__CategoryDef__Group_2__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CategoryDef__Group_2__1__Impl();
@@ -5771,21 +5919,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_2__1__Impl"
-    // InternalModel2Blockly.g:1681:1: rule__CategoryDef__Group_2__1__Impl : ( ( rule__CategoryDef__LabelAssignment_2_1 ) ) ;
+    // InternalModel2Blockly.g:1727:1: rule__CategoryDef__Group_2__1__Impl : ( ( rule__CategoryDef__LabelAssignment_2_1 ) ) ;
     public final void rule__CategoryDef__Group_2__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1685:1: ( ( ( rule__CategoryDef__LabelAssignment_2_1 ) ) )
-            // InternalModel2Blockly.g:1686:1: ( ( rule__CategoryDef__LabelAssignment_2_1 ) )
+            // InternalModel2Blockly.g:1731:1: ( ( ( rule__CategoryDef__LabelAssignment_2_1 ) ) )
+            // InternalModel2Blockly.g:1732:1: ( ( rule__CategoryDef__LabelAssignment_2_1 ) )
             {
-            // InternalModel2Blockly.g:1686:1: ( ( rule__CategoryDef__LabelAssignment_2_1 ) )
-            // InternalModel2Blockly.g:1687:2: ( rule__CategoryDef__LabelAssignment_2_1 )
+            // InternalModel2Blockly.g:1732:1: ( ( rule__CategoryDef__LabelAssignment_2_1 ) )
+            // InternalModel2Blockly.g:1733:2: ( rule__CategoryDef__LabelAssignment_2_1 )
             {
              before(grammarAccess.getCategoryDefAccess().getLabelAssignment_2_1()); 
-            // InternalModel2Blockly.g:1688:2: ( rule__CategoryDef__LabelAssignment_2_1 )
-            // InternalModel2Blockly.g:1688:3: rule__CategoryDef__LabelAssignment_2_1
+            // InternalModel2Blockly.g:1734:2: ( rule__CategoryDef__LabelAssignment_2_1 )
+            // InternalModel2Blockly.g:1734:3: rule__CategoryDef__LabelAssignment_2_1
             {
             pushFollow(FOLLOW_2);
             rule__CategoryDef__LabelAssignment_2_1();
@@ -5818,14 +5966,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_3__0"
-    // InternalModel2Blockly.g:1697:1: rule__CategoryDef__Group_3__0 : rule__CategoryDef__Group_3__0__Impl rule__CategoryDef__Group_3__1 ;
+    // InternalModel2Blockly.g:1743:1: rule__CategoryDef__Group_3__0 : rule__CategoryDef__Group_3__0__Impl rule__CategoryDef__Group_3__1 ;
     public final void rule__CategoryDef__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1701:1: ( rule__CategoryDef__Group_3__0__Impl rule__CategoryDef__Group_3__1 )
-            // InternalModel2Blockly.g:1702:2: rule__CategoryDef__Group_3__0__Impl rule__CategoryDef__Group_3__1
+            // InternalModel2Blockly.g:1747:1: ( rule__CategoryDef__Group_3__0__Impl rule__CategoryDef__Group_3__1 )
+            // InternalModel2Blockly.g:1748:2: rule__CategoryDef__Group_3__0__Impl rule__CategoryDef__Group_3__1
             {
             pushFollow(FOLLOW_12);
             rule__CategoryDef__Group_3__0__Impl();
@@ -5856,17 +6004,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_3__0__Impl"
-    // InternalModel2Blockly.g:1709:1: rule__CategoryDef__Group_3__0__Impl : ( 'colour' ) ;
+    // InternalModel2Blockly.g:1755:1: rule__CategoryDef__Group_3__0__Impl : ( 'colour' ) ;
     public final void rule__CategoryDef__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1713:1: ( ( 'colour' ) )
-            // InternalModel2Blockly.g:1714:1: ( 'colour' )
+            // InternalModel2Blockly.g:1759:1: ( ( 'colour' ) )
+            // InternalModel2Blockly.g:1760:1: ( 'colour' )
             {
-            // InternalModel2Blockly.g:1714:1: ( 'colour' )
-            // InternalModel2Blockly.g:1715:2: 'colour'
+            // InternalModel2Blockly.g:1760:1: ( 'colour' )
+            // InternalModel2Blockly.g:1761:2: 'colour'
             {
              before(grammarAccess.getCategoryDefAccess().getColourKeyword_3_0()); 
             match(input,32,FOLLOW_2); 
@@ -5893,14 +6041,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_3__1"
-    // InternalModel2Blockly.g:1724:1: rule__CategoryDef__Group_3__1 : rule__CategoryDef__Group_3__1__Impl ;
+    // InternalModel2Blockly.g:1770:1: rule__CategoryDef__Group_3__1 : rule__CategoryDef__Group_3__1__Impl ;
     public final void rule__CategoryDef__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1728:1: ( rule__CategoryDef__Group_3__1__Impl )
-            // InternalModel2Blockly.g:1729:2: rule__CategoryDef__Group_3__1__Impl
+            // InternalModel2Blockly.g:1774:1: ( rule__CategoryDef__Group_3__1__Impl )
+            // InternalModel2Blockly.g:1775:2: rule__CategoryDef__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CategoryDef__Group_3__1__Impl();
@@ -5926,21 +6074,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_3__1__Impl"
-    // InternalModel2Blockly.g:1735:1: rule__CategoryDef__Group_3__1__Impl : ( ( rule__CategoryDef__ColourAssignment_3_1 ) ) ;
+    // InternalModel2Blockly.g:1781:1: rule__CategoryDef__Group_3__1__Impl : ( ( rule__CategoryDef__ColourAssignment_3_1 ) ) ;
     public final void rule__CategoryDef__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1739:1: ( ( ( rule__CategoryDef__ColourAssignment_3_1 ) ) )
-            // InternalModel2Blockly.g:1740:1: ( ( rule__CategoryDef__ColourAssignment_3_1 ) )
+            // InternalModel2Blockly.g:1785:1: ( ( ( rule__CategoryDef__ColourAssignment_3_1 ) ) )
+            // InternalModel2Blockly.g:1786:1: ( ( rule__CategoryDef__ColourAssignment_3_1 ) )
             {
-            // InternalModel2Blockly.g:1740:1: ( ( rule__CategoryDef__ColourAssignment_3_1 ) )
-            // InternalModel2Blockly.g:1741:2: ( rule__CategoryDef__ColourAssignment_3_1 )
+            // InternalModel2Blockly.g:1786:1: ( ( rule__CategoryDef__ColourAssignment_3_1 ) )
+            // InternalModel2Blockly.g:1787:2: ( rule__CategoryDef__ColourAssignment_3_1 )
             {
              before(grammarAccess.getCategoryDefAccess().getColourAssignment_3_1()); 
-            // InternalModel2Blockly.g:1742:2: ( rule__CategoryDef__ColourAssignment_3_1 )
-            // InternalModel2Blockly.g:1742:3: rule__CategoryDef__ColourAssignment_3_1
+            // InternalModel2Blockly.g:1788:2: ( rule__CategoryDef__ColourAssignment_3_1 )
+            // InternalModel2Blockly.g:1788:3: rule__CategoryDef__ColourAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__CategoryDef__ColourAssignment_3_1();
@@ -5973,14 +6121,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_4__0"
-    // InternalModel2Blockly.g:1751:1: rule__CategoryDef__Group_4__0 : rule__CategoryDef__Group_4__0__Impl rule__CategoryDef__Group_4__1 ;
+    // InternalModel2Blockly.g:1797:1: rule__CategoryDef__Group_4__0 : rule__CategoryDef__Group_4__0__Impl rule__CategoryDef__Group_4__1 ;
     public final void rule__CategoryDef__Group_4__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1755:1: ( rule__CategoryDef__Group_4__0__Impl rule__CategoryDef__Group_4__1 )
-            // InternalModel2Blockly.g:1756:2: rule__CategoryDef__Group_4__0__Impl rule__CategoryDef__Group_4__1
+            // InternalModel2Blockly.g:1801:1: ( rule__CategoryDef__Group_4__0__Impl rule__CategoryDef__Group_4__1 )
+            // InternalModel2Blockly.g:1802:2: rule__CategoryDef__Group_4__0__Impl rule__CategoryDef__Group_4__1
             {
             pushFollow(FOLLOW_13);
             rule__CategoryDef__Group_4__0__Impl();
@@ -6011,17 +6159,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_4__0__Impl"
-    // InternalModel2Blockly.g:1763:1: rule__CategoryDef__Group_4__0__Impl : ( '{' ) ;
+    // InternalModel2Blockly.g:1809:1: rule__CategoryDef__Group_4__0__Impl : ( '{' ) ;
     public final void rule__CategoryDef__Group_4__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1767:1: ( ( '{' ) )
-            // InternalModel2Blockly.g:1768:1: ( '{' )
+            // InternalModel2Blockly.g:1813:1: ( ( '{' ) )
+            // InternalModel2Blockly.g:1814:1: ( '{' )
             {
-            // InternalModel2Blockly.g:1768:1: ( '{' )
-            // InternalModel2Blockly.g:1769:2: '{'
+            // InternalModel2Blockly.g:1814:1: ( '{' )
+            // InternalModel2Blockly.g:1815:2: '{'
             {
              before(grammarAccess.getCategoryDefAccess().getLeftCurlyBracketKeyword_4_0()); 
             match(input,45,FOLLOW_2); 
@@ -6048,14 +6196,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_4__1"
-    // InternalModel2Blockly.g:1778:1: rule__CategoryDef__Group_4__1 : rule__CategoryDef__Group_4__1__Impl rule__CategoryDef__Group_4__2 ;
+    // InternalModel2Blockly.g:1824:1: rule__CategoryDef__Group_4__1 : rule__CategoryDef__Group_4__1__Impl rule__CategoryDef__Group_4__2 ;
     public final void rule__CategoryDef__Group_4__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1782:1: ( rule__CategoryDef__Group_4__1__Impl rule__CategoryDef__Group_4__2 )
-            // InternalModel2Blockly.g:1783:2: rule__CategoryDef__Group_4__1__Impl rule__CategoryDef__Group_4__2
+            // InternalModel2Blockly.g:1828:1: ( rule__CategoryDef__Group_4__1__Impl rule__CategoryDef__Group_4__2 )
+            // InternalModel2Blockly.g:1829:2: rule__CategoryDef__Group_4__1__Impl rule__CategoryDef__Group_4__2
             {
             pushFollow(FOLLOW_13);
             rule__CategoryDef__Group_4__1__Impl();
@@ -6086,33 +6234,33 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_4__1__Impl"
-    // InternalModel2Blockly.g:1790:1: rule__CategoryDef__Group_4__1__Impl : ( ( rule__CategoryDef__SubcategoriesAssignment_4_1 )* ) ;
+    // InternalModel2Blockly.g:1836:1: rule__CategoryDef__Group_4__1__Impl : ( ( rule__CategoryDef__SubcategoriesAssignment_4_1 )* ) ;
     public final void rule__CategoryDef__Group_4__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1794:1: ( ( ( rule__CategoryDef__SubcategoriesAssignment_4_1 )* ) )
-            // InternalModel2Blockly.g:1795:1: ( ( rule__CategoryDef__SubcategoriesAssignment_4_1 )* )
+            // InternalModel2Blockly.g:1840:1: ( ( ( rule__CategoryDef__SubcategoriesAssignment_4_1 )* ) )
+            // InternalModel2Blockly.g:1841:1: ( ( rule__CategoryDef__SubcategoriesAssignment_4_1 )* )
             {
-            // InternalModel2Blockly.g:1795:1: ( ( rule__CategoryDef__SubcategoriesAssignment_4_1 )* )
-            // InternalModel2Blockly.g:1796:2: ( rule__CategoryDef__SubcategoriesAssignment_4_1 )*
+            // InternalModel2Blockly.g:1841:1: ( ( rule__CategoryDef__SubcategoriesAssignment_4_1 )* )
+            // InternalModel2Blockly.g:1842:2: ( rule__CategoryDef__SubcategoriesAssignment_4_1 )*
             {
              before(grammarAccess.getCategoryDefAccess().getSubcategoriesAssignment_4_1()); 
-            // InternalModel2Blockly.g:1797:2: ( rule__CategoryDef__SubcategoriesAssignment_4_1 )*
-            loop22:
+            // InternalModel2Blockly.g:1843:2: ( rule__CategoryDef__SubcategoriesAssignment_4_1 )*
+            loop23:
             do {
-                int alt22=2;
-                int LA22_0 = input.LA(1);
+                int alt23=2;
+                int LA23_0 = input.LA(1);
 
-                if ( (LA22_0==44) ) {
-                    alt22=1;
+                if ( (LA23_0==44) ) {
+                    alt23=1;
                 }
 
 
-                switch (alt22) {
+                switch (alt23) {
             	case 1 :
-            	    // InternalModel2Blockly.g:1797:3: rule__CategoryDef__SubcategoriesAssignment_4_1
+            	    // InternalModel2Blockly.g:1843:3: rule__CategoryDef__SubcategoriesAssignment_4_1
             	    {
             	    pushFollow(FOLLOW_6);
             	    rule__CategoryDef__SubcategoriesAssignment_4_1();
@@ -6124,7 +6272,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             	    break;
 
             	default :
-            	    break loop22;
+            	    break loop23;
                 }
             } while (true);
 
@@ -6151,14 +6299,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_4__2"
-    // InternalModel2Blockly.g:1805:1: rule__CategoryDef__Group_4__2 : rule__CategoryDef__Group_4__2__Impl ;
+    // InternalModel2Blockly.g:1851:1: rule__CategoryDef__Group_4__2 : rule__CategoryDef__Group_4__2__Impl ;
     public final void rule__CategoryDef__Group_4__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1809:1: ( rule__CategoryDef__Group_4__2__Impl )
-            // InternalModel2Blockly.g:1810:2: rule__CategoryDef__Group_4__2__Impl
+            // InternalModel2Blockly.g:1855:1: ( rule__CategoryDef__Group_4__2__Impl )
+            // InternalModel2Blockly.g:1856:2: rule__CategoryDef__Group_4__2__Impl
             {
             pushFollow(FOLLOW_2);
             rule__CategoryDef__Group_4__2__Impl();
@@ -6184,17 +6332,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__Group_4__2__Impl"
-    // InternalModel2Blockly.g:1816:1: rule__CategoryDef__Group_4__2__Impl : ( '}' ) ;
+    // InternalModel2Blockly.g:1862:1: rule__CategoryDef__Group_4__2__Impl : ( '}' ) ;
     public final void rule__CategoryDef__Group_4__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1820:1: ( ( '}' ) )
-            // InternalModel2Blockly.g:1821:1: ( '}' )
+            // InternalModel2Blockly.g:1866:1: ( ( '}' ) )
+            // InternalModel2Blockly.g:1867:1: ( '}' )
             {
-            // InternalModel2Blockly.g:1821:1: ( '}' )
-            // InternalModel2Blockly.g:1822:2: '}'
+            // InternalModel2Blockly.g:1867:1: ( '}' )
+            // InternalModel2Blockly.g:1868:2: '}'
             {
              before(grammarAccess.getCategoryDefAccess().getRightCurlyBracketKeyword_4_2()); 
             match(input,46,FOLLOW_2); 
@@ -6221,14 +6369,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__0"
-    // InternalModel2Blockly.g:1832:1: rule__ClassDef__Group__0 : rule__ClassDef__Group__0__Impl rule__ClassDef__Group__1 ;
+    // InternalModel2Blockly.g:1878:1: rule__ClassDef__Group__0 : rule__ClassDef__Group__0__Impl rule__ClassDef__Group__1 ;
     public final void rule__ClassDef__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1836:1: ( rule__ClassDef__Group__0__Impl rule__ClassDef__Group__1 )
-            // InternalModel2Blockly.g:1837:2: rule__ClassDef__Group__0__Impl rule__ClassDef__Group__1
+            // InternalModel2Blockly.g:1882:1: ( rule__ClassDef__Group__0__Impl rule__ClassDef__Group__1 )
+            // InternalModel2Blockly.g:1883:2: rule__ClassDef__Group__0__Impl rule__ClassDef__Group__1
             {
             pushFollow(FOLLOW_14);
             rule__ClassDef__Group__0__Impl();
@@ -6259,29 +6407,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__0__Impl"
-    // InternalModel2Blockly.g:1844:1: rule__ClassDef__Group__0__Impl : ( ( rule__ClassDef__AbstractAssignment_0 )? ) ;
+    // InternalModel2Blockly.g:1890:1: rule__ClassDef__Group__0__Impl : ( ( rule__ClassDef__AbstractAssignment_0 )? ) ;
     public final void rule__ClassDef__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1848:1: ( ( ( rule__ClassDef__AbstractAssignment_0 )? ) )
-            // InternalModel2Blockly.g:1849:1: ( ( rule__ClassDef__AbstractAssignment_0 )? )
+            // InternalModel2Blockly.g:1894:1: ( ( ( rule__ClassDef__AbstractAssignment_0 )? ) )
+            // InternalModel2Blockly.g:1895:1: ( ( rule__ClassDef__AbstractAssignment_0 )? )
             {
-            // InternalModel2Blockly.g:1849:1: ( ( rule__ClassDef__AbstractAssignment_0 )? )
-            // InternalModel2Blockly.g:1850:2: ( rule__ClassDef__AbstractAssignment_0 )?
+            // InternalModel2Blockly.g:1895:1: ( ( rule__ClassDef__AbstractAssignment_0 )? )
+            // InternalModel2Blockly.g:1896:2: ( rule__ClassDef__AbstractAssignment_0 )?
             {
              before(grammarAccess.getClassDefAccess().getAbstractAssignment_0()); 
-            // InternalModel2Blockly.g:1851:2: ( rule__ClassDef__AbstractAssignment_0 )?
-            int alt23=2;
-            int LA23_0 = input.LA(1);
+            // InternalModel2Blockly.g:1897:2: ( rule__ClassDef__AbstractAssignment_0 )?
+            int alt24=2;
+            int LA24_0 = input.LA(1);
 
-            if ( (LA23_0==89) ) {
-                alt23=1;
+            if ( (LA24_0==89) ) {
+                alt24=1;
             }
-            switch (alt23) {
+            switch (alt24) {
                 case 1 :
-                    // InternalModel2Blockly.g:1851:3: rule__ClassDef__AbstractAssignment_0
+                    // InternalModel2Blockly.g:1897:3: rule__ClassDef__AbstractAssignment_0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__AbstractAssignment_0();
@@ -6317,14 +6465,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__1"
-    // InternalModel2Blockly.g:1859:1: rule__ClassDef__Group__1 : rule__ClassDef__Group__1__Impl rule__ClassDef__Group__2 ;
+    // InternalModel2Blockly.g:1905:1: rule__ClassDef__Group__1 : rule__ClassDef__Group__1__Impl rule__ClassDef__Group__2 ;
     public final void rule__ClassDef__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1863:1: ( rule__ClassDef__Group__1__Impl rule__ClassDef__Group__2 )
-            // InternalModel2Blockly.g:1864:2: rule__ClassDef__Group__1__Impl rule__ClassDef__Group__2
+            // InternalModel2Blockly.g:1909:1: ( rule__ClassDef__Group__1__Impl rule__ClassDef__Group__2 )
+            // InternalModel2Blockly.g:1910:2: rule__ClassDef__Group__1__Impl rule__ClassDef__Group__2
             {
             pushFollow(FOLLOW_14);
             rule__ClassDef__Group__1__Impl();
@@ -6355,29 +6503,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__1__Impl"
-    // InternalModel2Blockly.g:1871:1: rule__ClassDef__Group__1__Impl : ( ( rule__ClassDef__Group_1__0 )? ) ;
+    // InternalModel2Blockly.g:1917:1: rule__ClassDef__Group__1__Impl : ( ( rule__ClassDef__Group_1__0 )? ) ;
     public final void rule__ClassDef__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1875:1: ( ( ( rule__ClassDef__Group_1__0 )? ) )
-            // InternalModel2Blockly.g:1876:1: ( ( rule__ClassDef__Group_1__0 )? )
+            // InternalModel2Blockly.g:1921:1: ( ( ( rule__ClassDef__Group_1__0 )? ) )
+            // InternalModel2Blockly.g:1922:1: ( ( rule__ClassDef__Group_1__0 )? )
             {
-            // InternalModel2Blockly.g:1876:1: ( ( rule__ClassDef__Group_1__0 )? )
-            // InternalModel2Blockly.g:1877:2: ( rule__ClassDef__Group_1__0 )?
+            // InternalModel2Blockly.g:1922:1: ( ( rule__ClassDef__Group_1__0 )? )
+            // InternalModel2Blockly.g:1923:2: ( rule__ClassDef__Group_1__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_1()); 
-            // InternalModel2Blockly.g:1878:2: ( rule__ClassDef__Group_1__0 )?
-            int alt24=2;
-            int LA24_0 = input.LA(1);
+            // InternalModel2Blockly.g:1924:2: ( rule__ClassDef__Group_1__0 )?
+            int alt25=2;
+            int LA25_0 = input.LA(1);
 
-            if ( (LA24_0==90) ) {
-                alt24=1;
+            if ( (LA25_0==90) ) {
+                alt25=1;
             }
-            switch (alt24) {
+            switch (alt25) {
                 case 1 :
-                    // InternalModel2Blockly.g:1878:3: rule__ClassDef__Group_1__0
+                    // InternalModel2Blockly.g:1924:3: rule__ClassDef__Group_1__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_1__0();
@@ -6413,14 +6561,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__2"
-    // InternalModel2Blockly.g:1886:1: rule__ClassDef__Group__2 : rule__ClassDef__Group__2__Impl rule__ClassDef__Group__3 ;
+    // InternalModel2Blockly.g:1932:1: rule__ClassDef__Group__2 : rule__ClassDef__Group__2__Impl rule__ClassDef__Group__3 ;
     public final void rule__ClassDef__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1890:1: ( rule__ClassDef__Group__2__Impl rule__ClassDef__Group__3 )
-            // InternalModel2Blockly.g:1891:2: rule__ClassDef__Group__2__Impl rule__ClassDef__Group__3
+            // InternalModel2Blockly.g:1936:1: ( rule__ClassDef__Group__2__Impl rule__ClassDef__Group__3 )
+            // InternalModel2Blockly.g:1937:2: rule__ClassDef__Group__2__Impl rule__ClassDef__Group__3
             {
             pushFollow(FOLLOW_4);
             rule__ClassDef__Group__2__Impl();
@@ -6451,17 +6599,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__2__Impl"
-    // InternalModel2Blockly.g:1898:1: rule__ClassDef__Group__2__Impl : ( 'class' ) ;
+    // InternalModel2Blockly.g:1944:1: rule__ClassDef__Group__2__Impl : ( 'class' ) ;
     public final void rule__ClassDef__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1902:1: ( ( 'class' ) )
-            // InternalModel2Blockly.g:1903:1: ( 'class' )
+            // InternalModel2Blockly.g:1948:1: ( ( 'class' ) )
+            // InternalModel2Blockly.g:1949:1: ( 'class' )
             {
-            // InternalModel2Blockly.g:1903:1: ( 'class' )
-            // InternalModel2Blockly.g:1904:2: 'class'
+            // InternalModel2Blockly.g:1949:1: ( 'class' )
+            // InternalModel2Blockly.g:1950:2: 'class'
             {
              before(grammarAccess.getClassDefAccess().getClassKeyword_2()); 
             match(input,47,FOLLOW_2); 
@@ -6488,14 +6636,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__3"
-    // InternalModel2Blockly.g:1913:1: rule__ClassDef__Group__3 : rule__ClassDef__Group__3__Impl rule__ClassDef__Group__4 ;
+    // InternalModel2Blockly.g:1959:1: rule__ClassDef__Group__3 : rule__ClassDef__Group__3__Impl rule__ClassDef__Group__4 ;
     public final void rule__ClassDef__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1917:1: ( rule__ClassDef__Group__3__Impl rule__ClassDef__Group__4 )
-            // InternalModel2Blockly.g:1918:2: rule__ClassDef__Group__3__Impl rule__ClassDef__Group__4
+            // InternalModel2Blockly.g:1963:1: ( rule__ClassDef__Group__3__Impl rule__ClassDef__Group__4 )
+            // InternalModel2Blockly.g:1964:2: rule__ClassDef__Group__3__Impl rule__ClassDef__Group__4
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__3__Impl();
@@ -6526,21 +6674,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__3__Impl"
-    // InternalModel2Blockly.g:1925:1: rule__ClassDef__Group__3__Impl : ( ( rule__ClassDef__NameAssignment_3 ) ) ;
+    // InternalModel2Blockly.g:1971:1: rule__ClassDef__Group__3__Impl : ( ( rule__ClassDef__NameAssignment_3 ) ) ;
     public final void rule__ClassDef__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1929:1: ( ( ( rule__ClassDef__NameAssignment_3 ) ) )
-            // InternalModel2Blockly.g:1930:1: ( ( rule__ClassDef__NameAssignment_3 ) )
+            // InternalModel2Blockly.g:1975:1: ( ( ( rule__ClassDef__NameAssignment_3 ) ) )
+            // InternalModel2Blockly.g:1976:1: ( ( rule__ClassDef__NameAssignment_3 ) )
             {
-            // InternalModel2Blockly.g:1930:1: ( ( rule__ClassDef__NameAssignment_3 ) )
-            // InternalModel2Blockly.g:1931:2: ( rule__ClassDef__NameAssignment_3 )
+            // InternalModel2Blockly.g:1976:1: ( ( rule__ClassDef__NameAssignment_3 ) )
+            // InternalModel2Blockly.g:1977:2: ( rule__ClassDef__NameAssignment_3 )
             {
              before(grammarAccess.getClassDefAccess().getNameAssignment_3()); 
-            // InternalModel2Blockly.g:1932:2: ( rule__ClassDef__NameAssignment_3 )
-            // InternalModel2Blockly.g:1932:3: rule__ClassDef__NameAssignment_3
+            // InternalModel2Blockly.g:1978:2: ( rule__ClassDef__NameAssignment_3 )
+            // InternalModel2Blockly.g:1978:3: rule__ClassDef__NameAssignment_3
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__NameAssignment_3();
@@ -6573,14 +6721,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__4"
-    // InternalModel2Blockly.g:1940:1: rule__ClassDef__Group__4 : rule__ClassDef__Group__4__Impl rule__ClassDef__Group__5 ;
+    // InternalModel2Blockly.g:1986:1: rule__ClassDef__Group__4 : rule__ClassDef__Group__4__Impl rule__ClassDef__Group__5 ;
     public final void rule__ClassDef__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1944:1: ( rule__ClassDef__Group__4__Impl rule__ClassDef__Group__5 )
-            // InternalModel2Blockly.g:1945:2: rule__ClassDef__Group__4__Impl rule__ClassDef__Group__5
+            // InternalModel2Blockly.g:1990:1: ( rule__ClassDef__Group__4__Impl rule__ClassDef__Group__5 )
+            // InternalModel2Blockly.g:1991:2: rule__ClassDef__Group__4__Impl rule__ClassDef__Group__5
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__4__Impl();
@@ -6611,29 +6759,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__4__Impl"
-    // InternalModel2Blockly.g:1952:1: rule__ClassDef__Group__4__Impl : ( ( rule__ClassDef__Group_4__0 )? ) ;
+    // InternalModel2Blockly.g:1998:1: rule__ClassDef__Group__4__Impl : ( ( rule__ClassDef__Group_4__0 )? ) ;
     public final void rule__ClassDef__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1956:1: ( ( ( rule__ClassDef__Group_4__0 )? ) )
-            // InternalModel2Blockly.g:1957:1: ( ( rule__ClassDef__Group_4__0 )? )
+            // InternalModel2Blockly.g:2002:1: ( ( ( rule__ClassDef__Group_4__0 )? ) )
+            // InternalModel2Blockly.g:2003:1: ( ( rule__ClassDef__Group_4__0 )? )
             {
-            // InternalModel2Blockly.g:1957:1: ( ( rule__ClassDef__Group_4__0 )? )
-            // InternalModel2Blockly.g:1958:2: ( rule__ClassDef__Group_4__0 )?
+            // InternalModel2Blockly.g:2003:1: ( ( rule__ClassDef__Group_4__0 )? )
+            // InternalModel2Blockly.g:2004:2: ( rule__ClassDef__Group_4__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_4()); 
-            // InternalModel2Blockly.g:1959:2: ( rule__ClassDef__Group_4__0 )?
-            int alt25=2;
-            int LA25_0 = input.LA(1);
+            // InternalModel2Blockly.g:2005:2: ( rule__ClassDef__Group_4__0 )?
+            int alt26=2;
+            int LA26_0 = input.LA(1);
 
-            if ( (LA25_0==49) ) {
-                alt25=1;
+            if ( (LA26_0==49) ) {
+                alt26=1;
             }
-            switch (alt25) {
+            switch (alt26) {
                 case 1 :
-                    // InternalModel2Blockly.g:1959:3: rule__ClassDef__Group_4__0
+                    // InternalModel2Blockly.g:2005:3: rule__ClassDef__Group_4__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_4__0();
@@ -6669,14 +6817,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__5"
-    // InternalModel2Blockly.g:1967:1: rule__ClassDef__Group__5 : rule__ClassDef__Group__5__Impl rule__ClassDef__Group__6 ;
+    // InternalModel2Blockly.g:2013:1: rule__ClassDef__Group__5 : rule__ClassDef__Group__5__Impl rule__ClassDef__Group__6 ;
     public final void rule__ClassDef__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1971:1: ( rule__ClassDef__Group__5__Impl rule__ClassDef__Group__6 )
-            // InternalModel2Blockly.g:1972:2: rule__ClassDef__Group__5__Impl rule__ClassDef__Group__6
+            // InternalModel2Blockly.g:2017:1: ( rule__ClassDef__Group__5__Impl rule__ClassDef__Group__6 )
+            // InternalModel2Blockly.g:2018:2: rule__ClassDef__Group__5__Impl rule__ClassDef__Group__6
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__5__Impl();
@@ -6707,29 +6855,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__5__Impl"
-    // InternalModel2Blockly.g:1979:1: rule__ClassDef__Group__5__Impl : ( ( rule__ClassDef__Group_5__0 )? ) ;
+    // InternalModel2Blockly.g:2025:1: rule__ClassDef__Group__5__Impl : ( ( rule__ClassDef__Group_5__0 )? ) ;
     public final void rule__ClassDef__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1983:1: ( ( ( rule__ClassDef__Group_5__0 )? ) )
-            // InternalModel2Blockly.g:1984:1: ( ( rule__ClassDef__Group_5__0 )? )
+            // InternalModel2Blockly.g:2029:1: ( ( ( rule__ClassDef__Group_5__0 )? ) )
+            // InternalModel2Blockly.g:2030:1: ( ( rule__ClassDef__Group_5__0 )? )
             {
-            // InternalModel2Blockly.g:1984:1: ( ( rule__ClassDef__Group_5__0 )? )
-            // InternalModel2Blockly.g:1985:2: ( rule__ClassDef__Group_5__0 )?
+            // InternalModel2Blockly.g:2030:1: ( ( rule__ClassDef__Group_5__0 )? )
+            // InternalModel2Blockly.g:2031:2: ( rule__ClassDef__Group_5__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_5()); 
-            // InternalModel2Blockly.g:1986:2: ( rule__ClassDef__Group_5__0 )?
-            int alt26=2;
-            int LA26_0 = input.LA(1);
+            // InternalModel2Blockly.g:2032:2: ( rule__ClassDef__Group_5__0 )?
+            int alt27=2;
+            int LA27_0 = input.LA(1);
 
-            if ( (LA26_0==44) ) {
-                alt26=1;
+            if ( (LA27_0==44) ) {
+                alt27=1;
             }
-            switch (alt26) {
+            switch (alt27) {
                 case 1 :
-                    // InternalModel2Blockly.g:1986:3: rule__ClassDef__Group_5__0
+                    // InternalModel2Blockly.g:2032:3: rule__ClassDef__Group_5__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_5__0();
@@ -6765,14 +6913,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__6"
-    // InternalModel2Blockly.g:1994:1: rule__ClassDef__Group__6 : rule__ClassDef__Group__6__Impl rule__ClassDef__Group__7 ;
+    // InternalModel2Blockly.g:2040:1: rule__ClassDef__Group__6 : rule__ClassDef__Group__6__Impl rule__ClassDef__Group__7 ;
     public final void rule__ClassDef__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:1998:1: ( rule__ClassDef__Group__6__Impl rule__ClassDef__Group__7 )
-            // InternalModel2Blockly.g:1999:2: rule__ClassDef__Group__6__Impl rule__ClassDef__Group__7
+            // InternalModel2Blockly.g:2044:1: ( rule__ClassDef__Group__6__Impl rule__ClassDef__Group__7 )
+            // InternalModel2Blockly.g:2045:2: rule__ClassDef__Group__6__Impl rule__ClassDef__Group__7
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__6__Impl();
@@ -6803,29 +6951,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__6__Impl"
-    // InternalModel2Blockly.g:2006:1: rule__ClassDef__Group__6__Impl : ( ( rule__ClassDef__Group_6__0 )? ) ;
+    // InternalModel2Blockly.g:2052:1: rule__ClassDef__Group__6__Impl : ( ( rule__ClassDef__Group_6__0 )? ) ;
     public final void rule__ClassDef__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2010:1: ( ( ( rule__ClassDef__Group_6__0 )? ) )
-            // InternalModel2Blockly.g:2011:1: ( ( rule__ClassDef__Group_6__0 )? )
+            // InternalModel2Blockly.g:2056:1: ( ( ( rule__ClassDef__Group_6__0 )? ) )
+            // InternalModel2Blockly.g:2057:1: ( ( rule__ClassDef__Group_6__0 )? )
             {
-            // InternalModel2Blockly.g:2011:1: ( ( rule__ClassDef__Group_6__0 )? )
-            // InternalModel2Blockly.g:2012:2: ( rule__ClassDef__Group_6__0 )?
+            // InternalModel2Blockly.g:2057:1: ( ( rule__ClassDef__Group_6__0 )? )
+            // InternalModel2Blockly.g:2058:2: ( rule__ClassDef__Group_6__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_6()); 
-            // InternalModel2Blockly.g:2013:2: ( rule__ClassDef__Group_6__0 )?
-            int alt27=2;
-            int LA27_0 = input.LA(1);
+            // InternalModel2Blockly.g:2059:2: ( rule__ClassDef__Group_6__0 )?
+            int alt28=2;
+            int LA28_0 = input.LA(1);
 
-            if ( (LA27_0==32) ) {
-                alt27=1;
+            if ( (LA28_0==32) ) {
+                alt28=1;
             }
-            switch (alt27) {
+            switch (alt28) {
                 case 1 :
-                    // InternalModel2Blockly.g:2013:3: rule__ClassDef__Group_6__0
+                    // InternalModel2Blockly.g:2059:3: rule__ClassDef__Group_6__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_6__0();
@@ -6861,14 +7009,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__7"
-    // InternalModel2Blockly.g:2021:1: rule__ClassDef__Group__7 : rule__ClassDef__Group__7__Impl rule__ClassDef__Group__8 ;
+    // InternalModel2Blockly.g:2067:1: rule__ClassDef__Group__7 : rule__ClassDef__Group__7__Impl rule__ClassDef__Group__8 ;
     public final void rule__ClassDef__Group__7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2025:1: ( rule__ClassDef__Group__7__Impl rule__ClassDef__Group__8 )
-            // InternalModel2Blockly.g:2026:2: rule__ClassDef__Group__7__Impl rule__ClassDef__Group__8
+            // InternalModel2Blockly.g:2071:1: ( rule__ClassDef__Group__7__Impl rule__ClassDef__Group__8 )
+            // InternalModel2Blockly.g:2072:2: rule__ClassDef__Group__7__Impl rule__ClassDef__Group__8
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__7__Impl();
@@ -6899,29 +7047,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__7__Impl"
-    // InternalModel2Blockly.g:2033:1: rule__ClassDef__Group__7__Impl : ( ( rule__ClassDef__Group_7__0 )? ) ;
+    // InternalModel2Blockly.g:2079:1: rule__ClassDef__Group__7__Impl : ( ( rule__ClassDef__Group_7__0 )? ) ;
     public final void rule__ClassDef__Group__7__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2037:1: ( ( ( rule__ClassDef__Group_7__0 )? ) )
-            // InternalModel2Blockly.g:2038:1: ( ( rule__ClassDef__Group_7__0 )? )
+            // InternalModel2Blockly.g:2083:1: ( ( ( rule__ClassDef__Group_7__0 )? ) )
+            // InternalModel2Blockly.g:2084:1: ( ( rule__ClassDef__Group_7__0 )? )
             {
-            // InternalModel2Blockly.g:2038:1: ( ( rule__ClassDef__Group_7__0 )? )
-            // InternalModel2Blockly.g:2039:2: ( rule__ClassDef__Group_7__0 )?
+            // InternalModel2Blockly.g:2084:1: ( ( rule__ClassDef__Group_7__0 )? )
+            // InternalModel2Blockly.g:2085:2: ( rule__ClassDef__Group_7__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_7()); 
-            // InternalModel2Blockly.g:2040:2: ( rule__ClassDef__Group_7__0 )?
-            int alt28=2;
-            int LA28_0 = input.LA(1);
+            // InternalModel2Blockly.g:2086:2: ( rule__ClassDef__Group_7__0 )?
+            int alt29=2;
+            int LA29_0 = input.LA(1);
 
-            if ( (LA28_0==33) ) {
-                alt28=1;
+            if ( (LA29_0==33) ) {
+                alt29=1;
             }
-            switch (alt28) {
+            switch (alt29) {
                 case 1 :
-                    // InternalModel2Blockly.g:2040:3: rule__ClassDef__Group_7__0
+                    // InternalModel2Blockly.g:2086:3: rule__ClassDef__Group_7__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_7__0();
@@ -6957,14 +7105,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__8"
-    // InternalModel2Blockly.g:2048:1: rule__ClassDef__Group__8 : rule__ClassDef__Group__8__Impl rule__ClassDef__Group__9 ;
+    // InternalModel2Blockly.g:2094:1: rule__ClassDef__Group__8 : rule__ClassDef__Group__8__Impl rule__ClassDef__Group__9 ;
     public final void rule__ClassDef__Group__8() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2052:1: ( rule__ClassDef__Group__8__Impl rule__ClassDef__Group__9 )
-            // InternalModel2Blockly.g:2053:2: rule__ClassDef__Group__8__Impl rule__ClassDef__Group__9
+            // InternalModel2Blockly.g:2098:1: ( rule__ClassDef__Group__8__Impl rule__ClassDef__Group__9 )
+            // InternalModel2Blockly.g:2099:2: rule__ClassDef__Group__8__Impl rule__ClassDef__Group__9
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__8__Impl();
@@ -6995,29 +7143,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__8__Impl"
-    // InternalModel2Blockly.g:2060:1: rule__ClassDef__Group__8__Impl : ( ( rule__ClassDef__Group_8__0 )? ) ;
+    // InternalModel2Blockly.g:2106:1: rule__ClassDef__Group__8__Impl : ( ( rule__ClassDef__Group_8__0 )? ) ;
     public final void rule__ClassDef__Group__8__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2064:1: ( ( ( rule__ClassDef__Group_8__0 )? ) )
-            // InternalModel2Blockly.g:2065:1: ( ( rule__ClassDef__Group_8__0 )? )
+            // InternalModel2Blockly.g:2110:1: ( ( ( rule__ClassDef__Group_8__0 )? ) )
+            // InternalModel2Blockly.g:2111:1: ( ( rule__ClassDef__Group_8__0 )? )
             {
-            // InternalModel2Blockly.g:2065:1: ( ( rule__ClassDef__Group_8__0 )? )
-            // InternalModel2Blockly.g:2066:2: ( rule__ClassDef__Group_8__0 )?
+            // InternalModel2Blockly.g:2111:1: ( ( rule__ClassDef__Group_8__0 )? )
+            // InternalModel2Blockly.g:2112:2: ( rule__ClassDef__Group_8__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_8()); 
-            // InternalModel2Blockly.g:2067:2: ( rule__ClassDef__Group_8__0 )?
-            int alt29=2;
-            int LA29_0 = input.LA(1);
+            // InternalModel2Blockly.g:2113:2: ( rule__ClassDef__Group_8__0 )?
+            int alt30=2;
+            int LA30_0 = input.LA(1);
 
-            if ( (LA29_0==50) ) {
-                alt29=1;
+            if ( (LA30_0==50) ) {
+                alt30=1;
             }
-            switch (alt29) {
+            switch (alt30) {
                 case 1 :
-                    // InternalModel2Blockly.g:2067:3: rule__ClassDef__Group_8__0
+                    // InternalModel2Blockly.g:2113:3: rule__ClassDef__Group_8__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_8__0();
@@ -7053,14 +7201,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__9"
-    // InternalModel2Blockly.g:2075:1: rule__ClassDef__Group__9 : rule__ClassDef__Group__9__Impl rule__ClassDef__Group__10 ;
+    // InternalModel2Blockly.g:2121:1: rule__ClassDef__Group__9 : rule__ClassDef__Group__9__Impl rule__ClassDef__Group__10 ;
     public final void rule__ClassDef__Group__9() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2079:1: ( rule__ClassDef__Group__9__Impl rule__ClassDef__Group__10 )
-            // InternalModel2Blockly.g:2080:2: rule__ClassDef__Group__9__Impl rule__ClassDef__Group__10
+            // InternalModel2Blockly.g:2125:1: ( rule__ClassDef__Group__9__Impl rule__ClassDef__Group__10 )
+            // InternalModel2Blockly.g:2126:2: rule__ClassDef__Group__9__Impl rule__ClassDef__Group__10
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__9__Impl();
@@ -7091,29 +7239,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__9__Impl"
-    // InternalModel2Blockly.g:2087:1: rule__ClassDef__Group__9__Impl : ( ( rule__ClassDef__Group_9__0 )? ) ;
+    // InternalModel2Blockly.g:2133:1: rule__ClassDef__Group__9__Impl : ( ( rule__ClassDef__Group_9__0 )? ) ;
     public final void rule__ClassDef__Group__9__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2091:1: ( ( ( rule__ClassDef__Group_9__0 )? ) )
-            // InternalModel2Blockly.g:2092:1: ( ( rule__ClassDef__Group_9__0 )? )
+            // InternalModel2Blockly.g:2137:1: ( ( ( rule__ClassDef__Group_9__0 )? ) )
+            // InternalModel2Blockly.g:2138:1: ( ( rule__ClassDef__Group_9__0 )? )
             {
-            // InternalModel2Blockly.g:2092:1: ( ( rule__ClassDef__Group_9__0 )? )
-            // InternalModel2Blockly.g:2093:2: ( rule__ClassDef__Group_9__0 )?
+            // InternalModel2Blockly.g:2138:1: ( ( rule__ClassDef__Group_9__0 )? )
+            // InternalModel2Blockly.g:2139:2: ( rule__ClassDef__Group_9__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_9()); 
-            // InternalModel2Blockly.g:2094:2: ( rule__ClassDef__Group_9__0 )?
-            int alt30=2;
-            int LA30_0 = input.LA(1);
+            // InternalModel2Blockly.g:2140:2: ( rule__ClassDef__Group_9__0 )?
+            int alt31=2;
+            int LA31_0 = input.LA(1);
 
-            if ( (LA30_0==51) ) {
-                alt30=1;
+            if ( (LA31_0==51) ) {
+                alt31=1;
             }
-            switch (alt30) {
+            switch (alt31) {
                 case 1 :
-                    // InternalModel2Blockly.g:2094:3: rule__ClassDef__Group_9__0
+                    // InternalModel2Blockly.g:2140:3: rule__ClassDef__Group_9__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_9__0();
@@ -7149,14 +7297,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__10"
-    // InternalModel2Blockly.g:2102:1: rule__ClassDef__Group__10 : rule__ClassDef__Group__10__Impl rule__ClassDef__Group__11 ;
+    // InternalModel2Blockly.g:2148:1: rule__ClassDef__Group__10 : rule__ClassDef__Group__10__Impl rule__ClassDef__Group__11 ;
     public final void rule__ClassDef__Group__10() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2106:1: ( rule__ClassDef__Group__10__Impl rule__ClassDef__Group__11 )
-            // InternalModel2Blockly.g:2107:2: rule__ClassDef__Group__10__Impl rule__ClassDef__Group__11
+            // InternalModel2Blockly.g:2152:1: ( rule__ClassDef__Group__10__Impl rule__ClassDef__Group__11 )
+            // InternalModel2Blockly.g:2153:2: rule__ClassDef__Group__10__Impl rule__ClassDef__Group__11
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__10__Impl();
@@ -7187,29 +7335,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__10__Impl"
-    // InternalModel2Blockly.g:2114:1: rule__ClassDef__Group__10__Impl : ( ( rule__ClassDef__Group_10__0 )? ) ;
+    // InternalModel2Blockly.g:2160:1: rule__ClassDef__Group__10__Impl : ( ( rule__ClassDef__Group_10__0 )? ) ;
     public final void rule__ClassDef__Group__10__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2118:1: ( ( ( rule__ClassDef__Group_10__0 )? ) )
-            // InternalModel2Blockly.g:2119:1: ( ( rule__ClassDef__Group_10__0 )? )
+            // InternalModel2Blockly.g:2164:1: ( ( ( rule__ClassDef__Group_10__0 )? ) )
+            // InternalModel2Blockly.g:2165:1: ( ( rule__ClassDef__Group_10__0 )? )
             {
-            // InternalModel2Blockly.g:2119:1: ( ( rule__ClassDef__Group_10__0 )? )
-            // InternalModel2Blockly.g:2120:2: ( rule__ClassDef__Group_10__0 )?
+            // InternalModel2Blockly.g:2165:1: ( ( rule__ClassDef__Group_10__0 )? )
+            // InternalModel2Blockly.g:2166:2: ( rule__ClassDef__Group_10__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_10()); 
-            // InternalModel2Blockly.g:2121:2: ( rule__ClassDef__Group_10__0 )?
-            int alt31=2;
-            int LA31_0 = input.LA(1);
+            // InternalModel2Blockly.g:2167:2: ( rule__ClassDef__Group_10__0 )?
+            int alt32=2;
+            int LA32_0 = input.LA(1);
 
-            if ( (LA31_0==52) ) {
-                alt31=1;
+            if ( (LA32_0==52) ) {
+                alt32=1;
             }
-            switch (alt31) {
+            switch (alt32) {
                 case 1 :
-                    // InternalModel2Blockly.g:2121:3: rule__ClassDef__Group_10__0
+                    // InternalModel2Blockly.g:2167:3: rule__ClassDef__Group_10__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_10__0();
@@ -7245,14 +7393,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__11"
-    // InternalModel2Blockly.g:2129:1: rule__ClassDef__Group__11 : rule__ClassDef__Group__11__Impl rule__ClassDef__Group__12 ;
+    // InternalModel2Blockly.g:2175:1: rule__ClassDef__Group__11 : rule__ClassDef__Group__11__Impl rule__ClassDef__Group__12 ;
     public final void rule__ClassDef__Group__11() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2133:1: ( rule__ClassDef__Group__11__Impl rule__ClassDef__Group__12 )
-            // InternalModel2Blockly.g:2134:2: rule__ClassDef__Group__11__Impl rule__ClassDef__Group__12
+            // InternalModel2Blockly.g:2179:1: ( rule__ClassDef__Group__11__Impl rule__ClassDef__Group__12 )
+            // InternalModel2Blockly.g:2180:2: rule__ClassDef__Group__11__Impl rule__ClassDef__Group__12
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__11__Impl();
@@ -7283,29 +7431,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__11__Impl"
-    // InternalModel2Blockly.g:2141:1: rule__ClassDef__Group__11__Impl : ( ( rule__ClassDef__Group_11__0 )? ) ;
+    // InternalModel2Blockly.g:2187:1: rule__ClassDef__Group__11__Impl : ( ( rule__ClassDef__Group_11__0 )? ) ;
     public final void rule__ClassDef__Group__11__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2145:1: ( ( ( rule__ClassDef__Group_11__0 )? ) )
-            // InternalModel2Blockly.g:2146:1: ( ( rule__ClassDef__Group_11__0 )? )
+            // InternalModel2Blockly.g:2191:1: ( ( ( rule__ClassDef__Group_11__0 )? ) )
+            // InternalModel2Blockly.g:2192:1: ( ( rule__ClassDef__Group_11__0 )? )
             {
-            // InternalModel2Blockly.g:2146:1: ( ( rule__ClassDef__Group_11__0 )? )
-            // InternalModel2Blockly.g:2147:2: ( rule__ClassDef__Group_11__0 )?
+            // InternalModel2Blockly.g:2192:1: ( ( rule__ClassDef__Group_11__0 )? )
+            // InternalModel2Blockly.g:2193:2: ( rule__ClassDef__Group_11__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_11()); 
-            // InternalModel2Blockly.g:2148:2: ( rule__ClassDef__Group_11__0 )?
-            int alt32=2;
-            int LA32_0 = input.LA(1);
+            // InternalModel2Blockly.g:2194:2: ( rule__ClassDef__Group_11__0 )?
+            int alt33=2;
+            int LA33_0 = input.LA(1);
 
-            if ( (LA32_0==53) ) {
-                alt32=1;
+            if ( (LA33_0==53) ) {
+                alt33=1;
             }
-            switch (alt32) {
+            switch (alt33) {
                 case 1 :
-                    // InternalModel2Blockly.g:2148:3: rule__ClassDef__Group_11__0
+                    // InternalModel2Blockly.g:2194:3: rule__ClassDef__Group_11__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_11__0();
@@ -7341,14 +7489,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__12"
-    // InternalModel2Blockly.g:2156:1: rule__ClassDef__Group__12 : rule__ClassDef__Group__12__Impl rule__ClassDef__Group__13 ;
+    // InternalModel2Blockly.g:2202:1: rule__ClassDef__Group__12 : rule__ClassDef__Group__12__Impl rule__ClassDef__Group__13 ;
     public final void rule__ClassDef__Group__12() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2160:1: ( rule__ClassDef__Group__12__Impl rule__ClassDef__Group__13 )
-            // InternalModel2Blockly.g:2161:2: rule__ClassDef__Group__12__Impl rule__ClassDef__Group__13
+            // InternalModel2Blockly.g:2206:1: ( rule__ClassDef__Group__12__Impl rule__ClassDef__Group__13 )
+            // InternalModel2Blockly.g:2207:2: rule__ClassDef__Group__12__Impl rule__ClassDef__Group__13
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__12__Impl();
@@ -7379,29 +7527,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__12__Impl"
-    // InternalModel2Blockly.g:2168:1: rule__ClassDef__Group__12__Impl : ( ( rule__ClassDef__InlineAssignment_12 )? ) ;
+    // InternalModel2Blockly.g:2214:1: rule__ClassDef__Group__12__Impl : ( ( rule__ClassDef__InlineAssignment_12 )? ) ;
     public final void rule__ClassDef__Group__12__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2172:1: ( ( ( rule__ClassDef__InlineAssignment_12 )? ) )
-            // InternalModel2Blockly.g:2173:1: ( ( rule__ClassDef__InlineAssignment_12 )? )
+            // InternalModel2Blockly.g:2218:1: ( ( ( rule__ClassDef__InlineAssignment_12 )? ) )
+            // InternalModel2Blockly.g:2219:1: ( ( rule__ClassDef__InlineAssignment_12 )? )
             {
-            // InternalModel2Blockly.g:2173:1: ( ( rule__ClassDef__InlineAssignment_12 )? )
-            // InternalModel2Blockly.g:2174:2: ( rule__ClassDef__InlineAssignment_12 )?
+            // InternalModel2Blockly.g:2219:1: ( ( rule__ClassDef__InlineAssignment_12 )? )
+            // InternalModel2Blockly.g:2220:2: ( rule__ClassDef__InlineAssignment_12 )?
             {
              before(grammarAccess.getClassDefAccess().getInlineAssignment_12()); 
-            // InternalModel2Blockly.g:2175:2: ( rule__ClassDef__InlineAssignment_12 )?
-            int alt33=2;
-            int LA33_0 = input.LA(1);
+            // InternalModel2Blockly.g:2221:2: ( rule__ClassDef__InlineAssignment_12 )?
+            int alt34=2;
+            int LA34_0 = input.LA(1);
 
-            if ( (LA33_0==91) ) {
-                alt33=1;
+            if ( (LA34_0==91) ) {
+                alt34=1;
             }
-            switch (alt33) {
+            switch (alt34) {
                 case 1 :
-                    // InternalModel2Blockly.g:2175:3: rule__ClassDef__InlineAssignment_12
+                    // InternalModel2Blockly.g:2221:3: rule__ClassDef__InlineAssignment_12
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__InlineAssignment_12();
@@ -7437,14 +7585,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__13"
-    // InternalModel2Blockly.g:2183:1: rule__ClassDef__Group__13 : rule__ClassDef__Group__13__Impl rule__ClassDef__Group__14 ;
+    // InternalModel2Blockly.g:2229:1: rule__ClassDef__Group__13 : rule__ClassDef__Group__13__Impl rule__ClassDef__Group__14 ;
     public final void rule__ClassDef__Group__13() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2187:1: ( rule__ClassDef__Group__13__Impl rule__ClassDef__Group__14 )
-            // InternalModel2Blockly.g:2188:2: rule__ClassDef__Group__13__Impl rule__ClassDef__Group__14
+            // InternalModel2Blockly.g:2233:1: ( rule__ClassDef__Group__13__Impl rule__ClassDef__Group__14 )
+            // InternalModel2Blockly.g:2234:2: rule__ClassDef__Group__13__Impl rule__ClassDef__Group__14
             {
             pushFollow(FOLLOW_15);
             rule__ClassDef__Group__13__Impl();
@@ -7475,29 +7623,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__13__Impl"
-    // InternalModel2Blockly.g:2195:1: rule__ClassDef__Group__13__Impl : ( ( rule__ClassDef__Group_13__0 )? ) ;
+    // InternalModel2Blockly.g:2241:1: rule__ClassDef__Group__13__Impl : ( ( rule__ClassDef__Group_13__0 )? ) ;
     public final void rule__ClassDef__Group__13__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2199:1: ( ( ( rule__ClassDef__Group_13__0 )? ) )
-            // InternalModel2Blockly.g:2200:1: ( ( rule__ClassDef__Group_13__0 )? )
+            // InternalModel2Blockly.g:2245:1: ( ( ( rule__ClassDef__Group_13__0 )? ) )
+            // InternalModel2Blockly.g:2246:1: ( ( rule__ClassDef__Group_13__0 )? )
             {
-            // InternalModel2Blockly.g:2200:1: ( ( rule__ClassDef__Group_13__0 )? )
-            // InternalModel2Blockly.g:2201:2: ( rule__ClassDef__Group_13__0 )?
+            // InternalModel2Blockly.g:2246:1: ( ( rule__ClassDef__Group_13__0 )? )
+            // InternalModel2Blockly.g:2247:2: ( rule__ClassDef__Group_13__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_13()); 
-            // InternalModel2Blockly.g:2202:2: ( rule__ClassDef__Group_13__0 )?
-            int alt34=2;
-            int LA34_0 = input.LA(1);
+            // InternalModel2Blockly.g:2248:2: ( rule__ClassDef__Group_13__0 )?
+            int alt35=2;
+            int LA35_0 = input.LA(1);
 
-            if ( (LA34_0==54) ) {
-                alt34=1;
+            if ( (LA35_0==54) ) {
+                alt35=1;
             }
-            switch (alt34) {
+            switch (alt35) {
                 case 1 :
-                    // InternalModel2Blockly.g:2202:3: rule__ClassDef__Group_13__0
+                    // InternalModel2Blockly.g:2248:3: rule__ClassDef__Group_13__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_13__0();
@@ -7533,14 +7681,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__14"
-    // InternalModel2Blockly.g:2210:1: rule__ClassDef__Group__14 : rule__ClassDef__Group__14__Impl rule__ClassDef__Group__15 ;
+    // InternalModel2Blockly.g:2256:1: rule__ClassDef__Group__14 : rule__ClassDef__Group__14__Impl rule__ClassDef__Group__15 ;
     public final void rule__ClassDef__Group__14() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2214:1: ( rule__ClassDef__Group__14__Impl rule__ClassDef__Group__15 )
-            // InternalModel2Blockly.g:2215:2: rule__ClassDef__Group__14__Impl rule__ClassDef__Group__15
+            // InternalModel2Blockly.g:2260:1: ( rule__ClassDef__Group__14__Impl rule__ClassDef__Group__15 )
+            // InternalModel2Blockly.g:2261:2: rule__ClassDef__Group__14__Impl rule__ClassDef__Group__15
             {
             pushFollow(FOLLOW_16);
             rule__ClassDef__Group__14__Impl();
@@ -7571,17 +7719,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__14__Impl"
-    // InternalModel2Blockly.g:2222:1: rule__ClassDef__Group__14__Impl : ( '{' ) ;
+    // InternalModel2Blockly.g:2268:1: rule__ClassDef__Group__14__Impl : ( '{' ) ;
     public final void rule__ClassDef__Group__14__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2226:1: ( ( '{' ) )
-            // InternalModel2Blockly.g:2227:1: ( '{' )
+            // InternalModel2Blockly.g:2272:1: ( ( '{' ) )
+            // InternalModel2Blockly.g:2273:1: ( '{' )
             {
-            // InternalModel2Blockly.g:2227:1: ( '{' )
-            // InternalModel2Blockly.g:2228:2: '{'
+            // InternalModel2Blockly.g:2273:1: ( '{' )
+            // InternalModel2Blockly.g:2274:2: '{'
             {
              before(grammarAccess.getClassDefAccess().getLeftCurlyBracketKeyword_14()); 
             match(input,45,FOLLOW_2); 
@@ -7608,14 +7756,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__15"
-    // InternalModel2Blockly.g:2237:1: rule__ClassDef__Group__15 : rule__ClassDef__Group__15__Impl rule__ClassDef__Group__16 ;
+    // InternalModel2Blockly.g:2283:1: rule__ClassDef__Group__15 : rule__ClassDef__Group__15__Impl rule__ClassDef__Group__16 ;
     public final void rule__ClassDef__Group__15() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2241:1: ( rule__ClassDef__Group__15__Impl rule__ClassDef__Group__16 )
-            // InternalModel2Blockly.g:2242:2: rule__ClassDef__Group__15__Impl rule__ClassDef__Group__16
+            // InternalModel2Blockly.g:2287:1: ( rule__ClassDef__Group__15__Impl rule__ClassDef__Group__16 )
+            // InternalModel2Blockly.g:2288:2: rule__ClassDef__Group__15__Impl rule__ClassDef__Group__16
             {
             pushFollow(FOLLOW_16);
             rule__ClassDef__Group__15__Impl();
@@ -7646,33 +7794,33 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__15__Impl"
-    // InternalModel2Blockly.g:2249:1: rule__ClassDef__Group__15__Impl : ( ( rule__ClassDef__FeaturesAssignment_15 )* ) ;
+    // InternalModel2Blockly.g:2295:1: rule__ClassDef__Group__15__Impl : ( ( rule__ClassDef__FeaturesAssignment_15 )* ) ;
     public final void rule__ClassDef__Group__15__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2253:1: ( ( ( rule__ClassDef__FeaturesAssignment_15 )* ) )
-            // InternalModel2Blockly.g:2254:1: ( ( rule__ClassDef__FeaturesAssignment_15 )* )
+            // InternalModel2Blockly.g:2299:1: ( ( ( rule__ClassDef__FeaturesAssignment_15 )* ) )
+            // InternalModel2Blockly.g:2300:1: ( ( rule__ClassDef__FeaturesAssignment_15 )* )
             {
-            // InternalModel2Blockly.g:2254:1: ( ( rule__ClassDef__FeaturesAssignment_15 )* )
-            // InternalModel2Blockly.g:2255:2: ( rule__ClassDef__FeaturesAssignment_15 )*
+            // InternalModel2Blockly.g:2300:1: ( ( rule__ClassDef__FeaturesAssignment_15 )* )
+            // InternalModel2Blockly.g:2301:2: ( rule__ClassDef__FeaturesAssignment_15 )*
             {
              before(grammarAccess.getClassDefAccess().getFeaturesAssignment_15()); 
-            // InternalModel2Blockly.g:2256:2: ( rule__ClassDef__FeaturesAssignment_15 )*
-            loop35:
+            // InternalModel2Blockly.g:2302:2: ( rule__ClassDef__FeaturesAssignment_15 )*
+            loop36:
             do {
-                int alt35=2;
-                int LA35_0 = input.LA(1);
+                int alt36=2;
+                int LA36_0 = input.LA(1);
 
-                if ( (LA35_0==55||LA35_0==63||LA35_0==67||LA35_0==69) ) {
-                    alt35=1;
+                if ( (LA36_0==55||LA36_0==63||LA36_0==67||LA36_0==69) ) {
+                    alt36=1;
                 }
 
 
-                switch (alt35) {
+                switch (alt36) {
             	case 1 :
-            	    // InternalModel2Blockly.g:2256:3: rule__ClassDef__FeaturesAssignment_15
+            	    // InternalModel2Blockly.g:2302:3: rule__ClassDef__FeaturesAssignment_15
             	    {
             	    pushFollow(FOLLOW_17);
             	    rule__ClassDef__FeaturesAssignment_15();
@@ -7684,7 +7832,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             	    break;
 
             	default :
-            	    break loop35;
+            	    break loop36;
                 }
             } while (true);
 
@@ -7711,14 +7859,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__16"
-    // InternalModel2Blockly.g:2264:1: rule__ClassDef__Group__16 : rule__ClassDef__Group__16__Impl ;
+    // InternalModel2Blockly.g:2310:1: rule__ClassDef__Group__16 : rule__ClassDef__Group__16__Impl ;
     public final void rule__ClassDef__Group__16() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2268:1: ( rule__ClassDef__Group__16__Impl )
-            // InternalModel2Blockly.g:2269:2: rule__ClassDef__Group__16__Impl
+            // InternalModel2Blockly.g:2314:1: ( rule__ClassDef__Group__16__Impl )
+            // InternalModel2Blockly.g:2315:2: rule__ClassDef__Group__16__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group__16__Impl();
@@ -7744,17 +7892,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group__16__Impl"
-    // InternalModel2Blockly.g:2275:1: rule__ClassDef__Group__16__Impl : ( '}' ) ;
+    // InternalModel2Blockly.g:2321:1: rule__ClassDef__Group__16__Impl : ( '}' ) ;
     public final void rule__ClassDef__Group__16__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2279:1: ( ( '}' ) )
-            // InternalModel2Blockly.g:2280:1: ( '}' )
+            // InternalModel2Blockly.g:2325:1: ( ( '}' ) )
+            // InternalModel2Blockly.g:2326:1: ( '}' )
             {
-            // InternalModel2Blockly.g:2280:1: ( '}' )
-            // InternalModel2Blockly.g:2281:2: '}'
+            // InternalModel2Blockly.g:2326:1: ( '}' )
+            // InternalModel2Blockly.g:2327:2: '}'
             {
              before(grammarAccess.getClassDefAccess().getRightCurlyBracketKeyword_16()); 
             match(input,46,FOLLOW_2); 
@@ -7781,14 +7929,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_1__0"
-    // InternalModel2Blockly.g:2291:1: rule__ClassDef__Group_1__0 : rule__ClassDef__Group_1__0__Impl rule__ClassDef__Group_1__1 ;
+    // InternalModel2Blockly.g:2337:1: rule__ClassDef__Group_1__0 : rule__ClassDef__Group_1__0__Impl rule__ClassDef__Group_1__1 ;
     public final void rule__ClassDef__Group_1__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2295:1: ( rule__ClassDef__Group_1__0__Impl rule__ClassDef__Group_1__1 )
-            // InternalModel2Blockly.g:2296:2: rule__ClassDef__Group_1__0__Impl rule__ClassDef__Group_1__1
+            // InternalModel2Blockly.g:2341:1: ( rule__ClassDef__Group_1__0__Impl rule__ClassDef__Group_1__1 )
+            // InternalModel2Blockly.g:2342:2: rule__ClassDef__Group_1__0__Impl rule__ClassDef__Group_1__1
             {
             pushFollow(FOLLOW_18);
             rule__ClassDef__Group_1__0__Impl();
@@ -7819,21 +7967,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_1__0__Impl"
-    // InternalModel2Blockly.g:2303:1: rule__ClassDef__Group_1__0__Impl : ( ( rule__ClassDef__OutputAssignment_1_0 ) ) ;
+    // InternalModel2Blockly.g:2349:1: rule__ClassDef__Group_1__0__Impl : ( ( rule__ClassDef__OutputAssignment_1_0 ) ) ;
     public final void rule__ClassDef__Group_1__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2307:1: ( ( ( rule__ClassDef__OutputAssignment_1_0 ) ) )
-            // InternalModel2Blockly.g:2308:1: ( ( rule__ClassDef__OutputAssignment_1_0 ) )
+            // InternalModel2Blockly.g:2353:1: ( ( ( rule__ClassDef__OutputAssignment_1_0 ) ) )
+            // InternalModel2Blockly.g:2354:1: ( ( rule__ClassDef__OutputAssignment_1_0 ) )
             {
-            // InternalModel2Blockly.g:2308:1: ( ( rule__ClassDef__OutputAssignment_1_0 ) )
-            // InternalModel2Blockly.g:2309:2: ( rule__ClassDef__OutputAssignment_1_0 )
+            // InternalModel2Blockly.g:2354:1: ( ( rule__ClassDef__OutputAssignment_1_0 ) )
+            // InternalModel2Blockly.g:2355:2: ( rule__ClassDef__OutputAssignment_1_0 )
             {
              before(grammarAccess.getClassDefAccess().getOutputAssignment_1_0()); 
-            // InternalModel2Blockly.g:2310:2: ( rule__ClassDef__OutputAssignment_1_0 )
-            // InternalModel2Blockly.g:2310:3: rule__ClassDef__OutputAssignment_1_0
+            // InternalModel2Blockly.g:2356:2: ( rule__ClassDef__OutputAssignment_1_0 )
+            // InternalModel2Blockly.g:2356:3: rule__ClassDef__OutputAssignment_1_0
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__OutputAssignment_1_0();
@@ -7866,14 +8014,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_1__1"
-    // InternalModel2Blockly.g:2318:1: rule__ClassDef__Group_1__1 : rule__ClassDef__Group_1__1__Impl ;
+    // InternalModel2Blockly.g:2364:1: rule__ClassDef__Group_1__1 : rule__ClassDef__Group_1__1__Impl ;
     public final void rule__ClassDef__Group_1__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2322:1: ( rule__ClassDef__Group_1__1__Impl )
-            // InternalModel2Blockly.g:2323:2: rule__ClassDef__Group_1__1__Impl
+            // InternalModel2Blockly.g:2368:1: ( rule__ClassDef__Group_1__1__Impl )
+            // InternalModel2Blockly.g:2369:2: rule__ClassDef__Group_1__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_1__1__Impl();
@@ -7899,29 +8047,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_1__1__Impl"
-    // InternalModel2Blockly.g:2329:1: rule__ClassDef__Group_1__1__Impl : ( ( rule__ClassDef__Group_1_1__0 )? ) ;
+    // InternalModel2Blockly.g:2375:1: rule__ClassDef__Group_1__1__Impl : ( ( rule__ClassDef__Group_1_1__0 )? ) ;
     public final void rule__ClassDef__Group_1__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2333:1: ( ( ( rule__ClassDef__Group_1_1__0 )? ) )
-            // InternalModel2Blockly.g:2334:1: ( ( rule__ClassDef__Group_1_1__0 )? )
+            // InternalModel2Blockly.g:2379:1: ( ( ( rule__ClassDef__Group_1_1__0 )? ) )
+            // InternalModel2Blockly.g:2380:1: ( ( rule__ClassDef__Group_1_1__0 )? )
             {
-            // InternalModel2Blockly.g:2334:1: ( ( rule__ClassDef__Group_1_1__0 )? )
-            // InternalModel2Blockly.g:2335:2: ( rule__ClassDef__Group_1_1__0 )?
+            // InternalModel2Blockly.g:2380:1: ( ( rule__ClassDef__Group_1_1__0 )? )
+            // InternalModel2Blockly.g:2381:2: ( rule__ClassDef__Group_1_1__0 )?
             {
              before(grammarAccess.getClassDefAccess().getGroup_1_1()); 
-            // InternalModel2Blockly.g:2336:2: ( rule__ClassDef__Group_1_1__0 )?
-            int alt36=2;
-            int LA36_0 = input.LA(1);
+            // InternalModel2Blockly.g:2382:2: ( rule__ClassDef__Group_1_1__0 )?
+            int alt37=2;
+            int LA37_0 = input.LA(1);
 
-            if ( (LA36_0==48) ) {
-                alt36=1;
+            if ( (LA37_0==48) ) {
+                alt37=1;
             }
-            switch (alt36) {
+            switch (alt37) {
                 case 1 :
-                    // InternalModel2Blockly.g:2336:3: rule__ClassDef__Group_1_1__0
+                    // InternalModel2Blockly.g:2382:3: rule__ClassDef__Group_1_1__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ClassDef__Group_1_1__0();
@@ -7957,14 +8105,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_1_1__0"
-    // InternalModel2Blockly.g:2345:1: rule__ClassDef__Group_1_1__0 : rule__ClassDef__Group_1_1__0__Impl rule__ClassDef__Group_1_1__1 ;
+    // InternalModel2Blockly.g:2391:1: rule__ClassDef__Group_1_1__0 : rule__ClassDef__Group_1_1__0__Impl rule__ClassDef__Group_1_1__1 ;
     public final void rule__ClassDef__Group_1_1__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2349:1: ( rule__ClassDef__Group_1_1__0__Impl rule__ClassDef__Group_1_1__1 )
-            // InternalModel2Blockly.g:2350:2: rule__ClassDef__Group_1_1__0__Impl rule__ClassDef__Group_1_1__1
+            // InternalModel2Blockly.g:2395:1: ( rule__ClassDef__Group_1_1__0__Impl rule__ClassDef__Group_1_1__1 )
+            // InternalModel2Blockly.g:2396:2: rule__ClassDef__Group_1_1__0__Impl rule__ClassDef__Group_1_1__1
             {
             pushFollow(FOLLOW_4);
             rule__ClassDef__Group_1_1__0__Impl();
@@ -7995,17 +8143,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_1_1__0__Impl"
-    // InternalModel2Blockly.g:2357:1: rule__ClassDef__Group_1_1__0__Impl : ( 'as' ) ;
+    // InternalModel2Blockly.g:2403:1: rule__ClassDef__Group_1_1__0__Impl : ( 'as' ) ;
     public final void rule__ClassDef__Group_1_1__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2361:1: ( ( 'as' ) )
-            // InternalModel2Blockly.g:2362:1: ( 'as' )
+            // InternalModel2Blockly.g:2407:1: ( ( 'as' ) )
+            // InternalModel2Blockly.g:2408:1: ( 'as' )
             {
-            // InternalModel2Blockly.g:2362:1: ( 'as' )
-            // InternalModel2Blockly.g:2363:2: 'as'
+            // InternalModel2Blockly.g:2408:1: ( 'as' )
+            // InternalModel2Blockly.g:2409:2: 'as'
             {
              before(grammarAccess.getClassDefAccess().getAsKeyword_1_1_0()); 
             match(input,48,FOLLOW_2); 
@@ -8032,14 +8180,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_1_1__1"
-    // InternalModel2Blockly.g:2372:1: rule__ClassDef__Group_1_1__1 : rule__ClassDef__Group_1_1__1__Impl ;
+    // InternalModel2Blockly.g:2418:1: rule__ClassDef__Group_1_1__1 : rule__ClassDef__Group_1_1__1__Impl ;
     public final void rule__ClassDef__Group_1_1__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2376:1: ( rule__ClassDef__Group_1_1__1__Impl )
-            // InternalModel2Blockly.g:2377:2: rule__ClassDef__Group_1_1__1__Impl
+            // InternalModel2Blockly.g:2422:1: ( rule__ClassDef__Group_1_1__1__Impl )
+            // InternalModel2Blockly.g:2423:2: rule__ClassDef__Group_1_1__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_1_1__1__Impl();
@@ -8065,21 +8213,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_1_1__1__Impl"
-    // InternalModel2Blockly.g:2383:1: rule__ClassDef__Group_1_1__1__Impl : ( ( rule__ClassDef__OutputTypeAssignment_1_1_1 ) ) ;
+    // InternalModel2Blockly.g:2429:1: rule__ClassDef__Group_1_1__1__Impl : ( ( rule__ClassDef__OutputTypeAssignment_1_1_1 ) ) ;
     public final void rule__ClassDef__Group_1_1__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2387:1: ( ( ( rule__ClassDef__OutputTypeAssignment_1_1_1 ) ) )
-            // InternalModel2Blockly.g:2388:1: ( ( rule__ClassDef__OutputTypeAssignment_1_1_1 ) )
+            // InternalModel2Blockly.g:2433:1: ( ( ( rule__ClassDef__OutputTypeAssignment_1_1_1 ) ) )
+            // InternalModel2Blockly.g:2434:1: ( ( rule__ClassDef__OutputTypeAssignment_1_1_1 ) )
             {
-            // InternalModel2Blockly.g:2388:1: ( ( rule__ClassDef__OutputTypeAssignment_1_1_1 ) )
-            // InternalModel2Blockly.g:2389:2: ( rule__ClassDef__OutputTypeAssignment_1_1_1 )
+            // InternalModel2Blockly.g:2434:1: ( ( rule__ClassDef__OutputTypeAssignment_1_1_1 ) )
+            // InternalModel2Blockly.g:2435:2: ( rule__ClassDef__OutputTypeAssignment_1_1_1 )
             {
              before(grammarAccess.getClassDefAccess().getOutputTypeAssignment_1_1_1()); 
-            // InternalModel2Blockly.g:2390:2: ( rule__ClassDef__OutputTypeAssignment_1_1_1 )
-            // InternalModel2Blockly.g:2390:3: rule__ClassDef__OutputTypeAssignment_1_1_1
+            // InternalModel2Blockly.g:2436:2: ( rule__ClassDef__OutputTypeAssignment_1_1_1 )
+            // InternalModel2Blockly.g:2436:3: rule__ClassDef__OutputTypeAssignment_1_1_1
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__OutputTypeAssignment_1_1_1();
@@ -8112,14 +8260,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_4__0"
-    // InternalModel2Blockly.g:2399:1: rule__ClassDef__Group_4__0 : rule__ClassDef__Group_4__0__Impl rule__ClassDef__Group_4__1 ;
+    // InternalModel2Blockly.g:2445:1: rule__ClassDef__Group_4__0 : rule__ClassDef__Group_4__0__Impl rule__ClassDef__Group_4__1 ;
     public final void rule__ClassDef__Group_4__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2403:1: ( rule__ClassDef__Group_4__0__Impl rule__ClassDef__Group_4__1 )
-            // InternalModel2Blockly.g:2404:2: rule__ClassDef__Group_4__0__Impl rule__ClassDef__Group_4__1
+            // InternalModel2Blockly.g:2449:1: ( rule__ClassDef__Group_4__0__Impl rule__ClassDef__Group_4__1 )
+            // InternalModel2Blockly.g:2450:2: rule__ClassDef__Group_4__0__Impl rule__ClassDef__Group_4__1
             {
             pushFollow(FOLLOW_4);
             rule__ClassDef__Group_4__0__Impl();
@@ -8150,17 +8298,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_4__0__Impl"
-    // InternalModel2Blockly.g:2411:1: rule__ClassDef__Group_4__0__Impl : ( 'extends' ) ;
+    // InternalModel2Blockly.g:2457:1: rule__ClassDef__Group_4__0__Impl : ( 'extends' ) ;
     public final void rule__ClassDef__Group_4__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2415:1: ( ( 'extends' ) )
-            // InternalModel2Blockly.g:2416:1: ( 'extends' )
+            // InternalModel2Blockly.g:2461:1: ( ( 'extends' ) )
+            // InternalModel2Blockly.g:2462:1: ( 'extends' )
             {
-            // InternalModel2Blockly.g:2416:1: ( 'extends' )
-            // InternalModel2Blockly.g:2417:2: 'extends'
+            // InternalModel2Blockly.g:2462:1: ( 'extends' )
+            // InternalModel2Blockly.g:2463:2: 'extends'
             {
              before(grammarAccess.getClassDefAccess().getExtendsKeyword_4_0()); 
             match(input,49,FOLLOW_2); 
@@ -8187,14 +8335,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_4__1"
-    // InternalModel2Blockly.g:2426:1: rule__ClassDef__Group_4__1 : rule__ClassDef__Group_4__1__Impl ;
+    // InternalModel2Blockly.g:2472:1: rule__ClassDef__Group_4__1 : rule__ClassDef__Group_4__1__Impl ;
     public final void rule__ClassDef__Group_4__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2430:1: ( rule__ClassDef__Group_4__1__Impl )
-            // InternalModel2Blockly.g:2431:2: rule__ClassDef__Group_4__1__Impl
+            // InternalModel2Blockly.g:2476:1: ( rule__ClassDef__Group_4__1__Impl )
+            // InternalModel2Blockly.g:2477:2: rule__ClassDef__Group_4__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_4__1__Impl();
@@ -8220,21 +8368,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_4__1__Impl"
-    // InternalModel2Blockly.g:2437:1: rule__ClassDef__Group_4__1__Impl : ( ( rule__ClassDef__SuperClassAssignment_4_1 ) ) ;
+    // InternalModel2Blockly.g:2483:1: rule__ClassDef__Group_4__1__Impl : ( ( rule__ClassDef__SuperClassAssignment_4_1 ) ) ;
     public final void rule__ClassDef__Group_4__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2441:1: ( ( ( rule__ClassDef__SuperClassAssignment_4_1 ) ) )
-            // InternalModel2Blockly.g:2442:1: ( ( rule__ClassDef__SuperClassAssignment_4_1 ) )
+            // InternalModel2Blockly.g:2487:1: ( ( ( rule__ClassDef__SuperClassAssignment_4_1 ) ) )
+            // InternalModel2Blockly.g:2488:1: ( ( rule__ClassDef__SuperClassAssignment_4_1 ) )
             {
-            // InternalModel2Blockly.g:2442:1: ( ( rule__ClassDef__SuperClassAssignment_4_1 ) )
-            // InternalModel2Blockly.g:2443:2: ( rule__ClassDef__SuperClassAssignment_4_1 )
+            // InternalModel2Blockly.g:2488:1: ( ( rule__ClassDef__SuperClassAssignment_4_1 ) )
+            // InternalModel2Blockly.g:2489:2: ( rule__ClassDef__SuperClassAssignment_4_1 )
             {
              before(grammarAccess.getClassDefAccess().getSuperClassAssignment_4_1()); 
-            // InternalModel2Blockly.g:2444:2: ( rule__ClassDef__SuperClassAssignment_4_1 )
-            // InternalModel2Blockly.g:2444:3: rule__ClassDef__SuperClassAssignment_4_1
+            // InternalModel2Blockly.g:2490:2: ( rule__ClassDef__SuperClassAssignment_4_1 )
+            // InternalModel2Blockly.g:2490:3: rule__ClassDef__SuperClassAssignment_4_1
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__SuperClassAssignment_4_1();
@@ -8267,14 +8415,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_5__0"
-    // InternalModel2Blockly.g:2453:1: rule__ClassDef__Group_5__0 : rule__ClassDef__Group_5__0__Impl rule__ClassDef__Group_5__1 ;
+    // InternalModel2Blockly.g:2499:1: rule__ClassDef__Group_5__0 : rule__ClassDef__Group_5__0__Impl rule__ClassDef__Group_5__1 ;
     public final void rule__ClassDef__Group_5__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2457:1: ( rule__ClassDef__Group_5__0__Impl rule__ClassDef__Group_5__1 )
-            // InternalModel2Blockly.g:2458:2: rule__ClassDef__Group_5__0__Impl rule__ClassDef__Group_5__1
+            // InternalModel2Blockly.g:2503:1: ( rule__ClassDef__Group_5__0__Impl rule__ClassDef__Group_5__1 )
+            // InternalModel2Blockly.g:2504:2: rule__ClassDef__Group_5__0__Impl rule__ClassDef__Group_5__1
             {
             pushFollow(FOLLOW_4);
             rule__ClassDef__Group_5__0__Impl();
@@ -8305,17 +8453,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_5__0__Impl"
-    // InternalModel2Blockly.g:2465:1: rule__ClassDef__Group_5__0__Impl : ( 'category' ) ;
+    // InternalModel2Blockly.g:2511:1: rule__ClassDef__Group_5__0__Impl : ( 'category' ) ;
     public final void rule__ClassDef__Group_5__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2469:1: ( ( 'category' ) )
-            // InternalModel2Blockly.g:2470:1: ( 'category' )
+            // InternalModel2Blockly.g:2515:1: ( ( 'category' ) )
+            // InternalModel2Blockly.g:2516:1: ( 'category' )
             {
-            // InternalModel2Blockly.g:2470:1: ( 'category' )
-            // InternalModel2Blockly.g:2471:2: 'category'
+            // InternalModel2Blockly.g:2516:1: ( 'category' )
+            // InternalModel2Blockly.g:2517:2: 'category'
             {
              before(grammarAccess.getClassDefAccess().getCategoryKeyword_5_0()); 
             match(input,44,FOLLOW_2); 
@@ -8342,14 +8490,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_5__1"
-    // InternalModel2Blockly.g:2480:1: rule__ClassDef__Group_5__1 : rule__ClassDef__Group_5__1__Impl ;
+    // InternalModel2Blockly.g:2526:1: rule__ClassDef__Group_5__1 : rule__ClassDef__Group_5__1__Impl ;
     public final void rule__ClassDef__Group_5__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2484:1: ( rule__ClassDef__Group_5__1__Impl )
-            // InternalModel2Blockly.g:2485:2: rule__ClassDef__Group_5__1__Impl
+            // InternalModel2Blockly.g:2530:1: ( rule__ClassDef__Group_5__1__Impl )
+            // InternalModel2Blockly.g:2531:2: rule__ClassDef__Group_5__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_5__1__Impl();
@@ -8375,21 +8523,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_5__1__Impl"
-    // InternalModel2Blockly.g:2491:1: rule__ClassDef__Group_5__1__Impl : ( ( rule__ClassDef__CategoryAssignment_5_1 ) ) ;
+    // InternalModel2Blockly.g:2537:1: rule__ClassDef__Group_5__1__Impl : ( ( rule__ClassDef__CategoryAssignment_5_1 ) ) ;
     public final void rule__ClassDef__Group_5__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2495:1: ( ( ( rule__ClassDef__CategoryAssignment_5_1 ) ) )
-            // InternalModel2Blockly.g:2496:1: ( ( rule__ClassDef__CategoryAssignment_5_1 ) )
+            // InternalModel2Blockly.g:2541:1: ( ( ( rule__ClassDef__CategoryAssignment_5_1 ) ) )
+            // InternalModel2Blockly.g:2542:1: ( ( rule__ClassDef__CategoryAssignment_5_1 ) )
             {
-            // InternalModel2Blockly.g:2496:1: ( ( rule__ClassDef__CategoryAssignment_5_1 ) )
-            // InternalModel2Blockly.g:2497:2: ( rule__ClassDef__CategoryAssignment_5_1 )
+            // InternalModel2Blockly.g:2542:1: ( ( rule__ClassDef__CategoryAssignment_5_1 ) )
+            // InternalModel2Blockly.g:2543:2: ( rule__ClassDef__CategoryAssignment_5_1 )
             {
              before(grammarAccess.getClassDefAccess().getCategoryAssignment_5_1()); 
-            // InternalModel2Blockly.g:2498:2: ( rule__ClassDef__CategoryAssignment_5_1 )
-            // InternalModel2Blockly.g:2498:3: rule__ClassDef__CategoryAssignment_5_1
+            // InternalModel2Blockly.g:2544:2: ( rule__ClassDef__CategoryAssignment_5_1 )
+            // InternalModel2Blockly.g:2544:3: rule__ClassDef__CategoryAssignment_5_1
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__CategoryAssignment_5_1();
@@ -8422,14 +8570,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_6__0"
-    // InternalModel2Blockly.g:2507:1: rule__ClassDef__Group_6__0 : rule__ClassDef__Group_6__0__Impl rule__ClassDef__Group_6__1 ;
+    // InternalModel2Blockly.g:2553:1: rule__ClassDef__Group_6__0 : rule__ClassDef__Group_6__0__Impl rule__ClassDef__Group_6__1 ;
     public final void rule__ClassDef__Group_6__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2511:1: ( rule__ClassDef__Group_6__0__Impl rule__ClassDef__Group_6__1 )
-            // InternalModel2Blockly.g:2512:2: rule__ClassDef__Group_6__0__Impl rule__ClassDef__Group_6__1
+            // InternalModel2Blockly.g:2557:1: ( rule__ClassDef__Group_6__0__Impl rule__ClassDef__Group_6__1 )
+            // InternalModel2Blockly.g:2558:2: rule__ClassDef__Group_6__0__Impl rule__ClassDef__Group_6__1
             {
             pushFollow(FOLLOW_12);
             rule__ClassDef__Group_6__0__Impl();
@@ -8460,17 +8608,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_6__0__Impl"
-    // InternalModel2Blockly.g:2519:1: rule__ClassDef__Group_6__0__Impl : ( 'colour' ) ;
+    // InternalModel2Blockly.g:2565:1: rule__ClassDef__Group_6__0__Impl : ( 'colour' ) ;
     public final void rule__ClassDef__Group_6__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2523:1: ( ( 'colour' ) )
-            // InternalModel2Blockly.g:2524:1: ( 'colour' )
+            // InternalModel2Blockly.g:2569:1: ( ( 'colour' ) )
+            // InternalModel2Blockly.g:2570:1: ( 'colour' )
             {
-            // InternalModel2Blockly.g:2524:1: ( 'colour' )
-            // InternalModel2Blockly.g:2525:2: 'colour'
+            // InternalModel2Blockly.g:2570:1: ( 'colour' )
+            // InternalModel2Blockly.g:2571:2: 'colour'
             {
              before(grammarAccess.getClassDefAccess().getColourKeyword_6_0()); 
             match(input,32,FOLLOW_2); 
@@ -8497,14 +8645,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_6__1"
-    // InternalModel2Blockly.g:2534:1: rule__ClassDef__Group_6__1 : rule__ClassDef__Group_6__1__Impl ;
+    // InternalModel2Blockly.g:2580:1: rule__ClassDef__Group_6__1 : rule__ClassDef__Group_6__1__Impl ;
     public final void rule__ClassDef__Group_6__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2538:1: ( rule__ClassDef__Group_6__1__Impl )
-            // InternalModel2Blockly.g:2539:2: rule__ClassDef__Group_6__1__Impl
+            // InternalModel2Blockly.g:2584:1: ( rule__ClassDef__Group_6__1__Impl )
+            // InternalModel2Blockly.g:2585:2: rule__ClassDef__Group_6__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_6__1__Impl();
@@ -8530,21 +8678,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_6__1__Impl"
-    // InternalModel2Blockly.g:2545:1: rule__ClassDef__Group_6__1__Impl : ( ( rule__ClassDef__ColourAssignment_6_1 ) ) ;
+    // InternalModel2Blockly.g:2591:1: rule__ClassDef__Group_6__1__Impl : ( ( rule__ClassDef__ColourAssignment_6_1 ) ) ;
     public final void rule__ClassDef__Group_6__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2549:1: ( ( ( rule__ClassDef__ColourAssignment_6_1 ) ) )
-            // InternalModel2Blockly.g:2550:1: ( ( rule__ClassDef__ColourAssignment_6_1 ) )
+            // InternalModel2Blockly.g:2595:1: ( ( ( rule__ClassDef__ColourAssignment_6_1 ) ) )
+            // InternalModel2Blockly.g:2596:1: ( ( rule__ClassDef__ColourAssignment_6_1 ) )
             {
-            // InternalModel2Blockly.g:2550:1: ( ( rule__ClassDef__ColourAssignment_6_1 ) )
-            // InternalModel2Blockly.g:2551:2: ( rule__ClassDef__ColourAssignment_6_1 )
+            // InternalModel2Blockly.g:2596:1: ( ( rule__ClassDef__ColourAssignment_6_1 ) )
+            // InternalModel2Blockly.g:2597:2: ( rule__ClassDef__ColourAssignment_6_1 )
             {
              before(grammarAccess.getClassDefAccess().getColourAssignment_6_1()); 
-            // InternalModel2Blockly.g:2552:2: ( rule__ClassDef__ColourAssignment_6_1 )
-            // InternalModel2Blockly.g:2552:3: rule__ClassDef__ColourAssignment_6_1
+            // InternalModel2Blockly.g:2598:2: ( rule__ClassDef__ColourAssignment_6_1 )
+            // InternalModel2Blockly.g:2598:3: rule__ClassDef__ColourAssignment_6_1
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__ColourAssignment_6_1();
@@ -8577,14 +8725,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_7__0"
-    // InternalModel2Blockly.g:2561:1: rule__ClassDef__Group_7__0 : rule__ClassDef__Group_7__0__Impl rule__ClassDef__Group_7__1 ;
+    // InternalModel2Blockly.g:2607:1: rule__ClassDef__Group_7__0 : rule__ClassDef__Group_7__0__Impl rule__ClassDef__Group_7__1 ;
     public final void rule__ClassDef__Group_7__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2565:1: ( rule__ClassDef__Group_7__0__Impl rule__ClassDef__Group_7__1 )
-            // InternalModel2Blockly.g:2566:2: rule__ClassDef__Group_7__0__Impl rule__ClassDef__Group_7__1
+            // InternalModel2Blockly.g:2611:1: ( rule__ClassDef__Group_7__0__Impl rule__ClassDef__Group_7__1 )
+            // InternalModel2Blockly.g:2612:2: rule__ClassDef__Group_7__0__Impl rule__ClassDef__Group_7__1
             {
             pushFollow(FOLLOW_10);
             rule__ClassDef__Group_7__0__Impl();
@@ -8615,17 +8763,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_7__0__Impl"
-    // InternalModel2Blockly.g:2573:1: rule__ClassDef__Group_7__0__Impl : ( 'label' ) ;
+    // InternalModel2Blockly.g:2619:1: rule__ClassDef__Group_7__0__Impl : ( 'label' ) ;
     public final void rule__ClassDef__Group_7__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2577:1: ( ( 'label' ) )
-            // InternalModel2Blockly.g:2578:1: ( 'label' )
+            // InternalModel2Blockly.g:2623:1: ( ( 'label' ) )
+            // InternalModel2Blockly.g:2624:1: ( 'label' )
             {
-            // InternalModel2Blockly.g:2578:1: ( 'label' )
-            // InternalModel2Blockly.g:2579:2: 'label'
+            // InternalModel2Blockly.g:2624:1: ( 'label' )
+            // InternalModel2Blockly.g:2625:2: 'label'
             {
              before(grammarAccess.getClassDefAccess().getLabelKeyword_7_0()); 
             match(input,33,FOLLOW_2); 
@@ -8652,14 +8800,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_7__1"
-    // InternalModel2Blockly.g:2588:1: rule__ClassDef__Group_7__1 : rule__ClassDef__Group_7__1__Impl ;
+    // InternalModel2Blockly.g:2634:1: rule__ClassDef__Group_7__1 : rule__ClassDef__Group_7__1__Impl ;
     public final void rule__ClassDef__Group_7__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2592:1: ( rule__ClassDef__Group_7__1__Impl )
-            // InternalModel2Blockly.g:2593:2: rule__ClassDef__Group_7__1__Impl
+            // InternalModel2Blockly.g:2638:1: ( rule__ClassDef__Group_7__1__Impl )
+            // InternalModel2Blockly.g:2639:2: rule__ClassDef__Group_7__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_7__1__Impl();
@@ -8685,21 +8833,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_7__1__Impl"
-    // InternalModel2Blockly.g:2599:1: rule__ClassDef__Group_7__1__Impl : ( ( rule__ClassDef__LabelAssignment_7_1 ) ) ;
+    // InternalModel2Blockly.g:2645:1: rule__ClassDef__Group_7__1__Impl : ( ( rule__ClassDef__LabelAssignment_7_1 ) ) ;
     public final void rule__ClassDef__Group_7__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2603:1: ( ( ( rule__ClassDef__LabelAssignment_7_1 ) ) )
-            // InternalModel2Blockly.g:2604:1: ( ( rule__ClassDef__LabelAssignment_7_1 ) )
+            // InternalModel2Blockly.g:2649:1: ( ( ( rule__ClassDef__LabelAssignment_7_1 ) ) )
+            // InternalModel2Blockly.g:2650:1: ( ( rule__ClassDef__LabelAssignment_7_1 ) )
             {
-            // InternalModel2Blockly.g:2604:1: ( ( rule__ClassDef__LabelAssignment_7_1 ) )
-            // InternalModel2Blockly.g:2605:2: ( rule__ClassDef__LabelAssignment_7_1 )
+            // InternalModel2Blockly.g:2650:1: ( ( rule__ClassDef__LabelAssignment_7_1 ) )
+            // InternalModel2Blockly.g:2651:2: ( rule__ClassDef__LabelAssignment_7_1 )
             {
              before(grammarAccess.getClassDefAccess().getLabelAssignment_7_1()); 
-            // InternalModel2Blockly.g:2606:2: ( rule__ClassDef__LabelAssignment_7_1 )
-            // InternalModel2Blockly.g:2606:3: rule__ClassDef__LabelAssignment_7_1
+            // InternalModel2Blockly.g:2652:2: ( rule__ClassDef__LabelAssignment_7_1 )
+            // InternalModel2Blockly.g:2652:3: rule__ClassDef__LabelAssignment_7_1
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__LabelAssignment_7_1();
@@ -8732,14 +8880,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_8__0"
-    // InternalModel2Blockly.g:2615:1: rule__ClassDef__Group_8__0 : rule__ClassDef__Group_8__0__Impl rule__ClassDef__Group_8__1 ;
+    // InternalModel2Blockly.g:2661:1: rule__ClassDef__Group_8__0 : rule__ClassDef__Group_8__0__Impl rule__ClassDef__Group_8__1 ;
     public final void rule__ClassDef__Group_8__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2619:1: ( rule__ClassDef__Group_8__0__Impl rule__ClassDef__Group_8__1 )
-            // InternalModel2Blockly.g:2620:2: rule__ClassDef__Group_8__0__Impl rule__ClassDef__Group_8__1
+            // InternalModel2Blockly.g:2665:1: ( rule__ClassDef__Group_8__0__Impl rule__ClassDef__Group_8__1 )
+            // InternalModel2Blockly.g:2666:2: rule__ClassDef__Group_8__0__Impl rule__ClassDef__Group_8__1
             {
             pushFollow(FOLLOW_10);
             rule__ClassDef__Group_8__0__Impl();
@@ -8770,17 +8918,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_8__0__Impl"
-    // InternalModel2Blockly.g:2627:1: rule__ClassDef__Group_8__0__Impl : ( 'message0' ) ;
+    // InternalModel2Blockly.g:2673:1: rule__ClassDef__Group_8__0__Impl : ( 'message0' ) ;
     public final void rule__ClassDef__Group_8__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2631:1: ( ( 'message0' ) )
-            // InternalModel2Blockly.g:2632:1: ( 'message0' )
+            // InternalModel2Blockly.g:2677:1: ( ( 'message0' ) )
+            // InternalModel2Blockly.g:2678:1: ( 'message0' )
             {
-            // InternalModel2Blockly.g:2632:1: ( 'message0' )
-            // InternalModel2Blockly.g:2633:2: 'message0'
+            // InternalModel2Blockly.g:2678:1: ( 'message0' )
+            // InternalModel2Blockly.g:2679:2: 'message0'
             {
              before(grammarAccess.getClassDefAccess().getMessage0Keyword_8_0()); 
             match(input,50,FOLLOW_2); 
@@ -8807,14 +8955,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_8__1"
-    // InternalModel2Blockly.g:2642:1: rule__ClassDef__Group_8__1 : rule__ClassDef__Group_8__1__Impl ;
+    // InternalModel2Blockly.g:2688:1: rule__ClassDef__Group_8__1 : rule__ClassDef__Group_8__1__Impl ;
     public final void rule__ClassDef__Group_8__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2646:1: ( rule__ClassDef__Group_8__1__Impl )
-            // InternalModel2Blockly.g:2647:2: rule__ClassDef__Group_8__1__Impl
+            // InternalModel2Blockly.g:2692:1: ( rule__ClassDef__Group_8__1__Impl )
+            // InternalModel2Blockly.g:2693:2: rule__ClassDef__Group_8__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_8__1__Impl();
@@ -8840,21 +8988,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_8__1__Impl"
-    // InternalModel2Blockly.g:2653:1: rule__ClassDef__Group_8__1__Impl : ( ( rule__ClassDef__Message0Assignment_8_1 ) ) ;
+    // InternalModel2Blockly.g:2699:1: rule__ClassDef__Group_8__1__Impl : ( ( rule__ClassDef__Message0Assignment_8_1 ) ) ;
     public final void rule__ClassDef__Group_8__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2657:1: ( ( ( rule__ClassDef__Message0Assignment_8_1 ) ) )
-            // InternalModel2Blockly.g:2658:1: ( ( rule__ClassDef__Message0Assignment_8_1 ) )
+            // InternalModel2Blockly.g:2703:1: ( ( ( rule__ClassDef__Message0Assignment_8_1 ) ) )
+            // InternalModel2Blockly.g:2704:1: ( ( rule__ClassDef__Message0Assignment_8_1 ) )
             {
-            // InternalModel2Blockly.g:2658:1: ( ( rule__ClassDef__Message0Assignment_8_1 ) )
-            // InternalModel2Blockly.g:2659:2: ( rule__ClassDef__Message0Assignment_8_1 )
+            // InternalModel2Blockly.g:2704:1: ( ( rule__ClassDef__Message0Assignment_8_1 ) )
+            // InternalModel2Blockly.g:2705:2: ( rule__ClassDef__Message0Assignment_8_1 )
             {
              before(grammarAccess.getClassDefAccess().getMessage0Assignment_8_1()); 
-            // InternalModel2Blockly.g:2660:2: ( rule__ClassDef__Message0Assignment_8_1 )
-            // InternalModel2Blockly.g:2660:3: rule__ClassDef__Message0Assignment_8_1
+            // InternalModel2Blockly.g:2706:2: ( rule__ClassDef__Message0Assignment_8_1 )
+            // InternalModel2Blockly.g:2706:3: rule__ClassDef__Message0Assignment_8_1
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Message0Assignment_8_1();
@@ -8887,14 +9035,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_9__0"
-    // InternalModel2Blockly.g:2669:1: rule__ClassDef__Group_9__0 : rule__ClassDef__Group_9__0__Impl rule__ClassDef__Group_9__1 ;
+    // InternalModel2Blockly.g:2715:1: rule__ClassDef__Group_9__0 : rule__ClassDef__Group_9__0__Impl rule__ClassDef__Group_9__1 ;
     public final void rule__ClassDef__Group_9__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2673:1: ( rule__ClassDef__Group_9__0__Impl rule__ClassDef__Group_9__1 )
-            // InternalModel2Blockly.g:2674:2: rule__ClassDef__Group_9__0__Impl rule__ClassDef__Group_9__1
+            // InternalModel2Blockly.g:2719:1: ( rule__ClassDef__Group_9__0__Impl rule__ClassDef__Group_9__1 )
+            // InternalModel2Blockly.g:2720:2: rule__ClassDef__Group_9__0__Impl rule__ClassDef__Group_9__1
             {
             pushFollow(FOLLOW_10);
             rule__ClassDef__Group_9__0__Impl();
@@ -8925,17 +9073,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_9__0__Impl"
-    // InternalModel2Blockly.g:2681:1: rule__ClassDef__Group_9__0__Impl : ( 'tooltip' ) ;
+    // InternalModel2Blockly.g:2727:1: rule__ClassDef__Group_9__0__Impl : ( 'tooltip' ) ;
     public final void rule__ClassDef__Group_9__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2685:1: ( ( 'tooltip' ) )
-            // InternalModel2Blockly.g:2686:1: ( 'tooltip' )
+            // InternalModel2Blockly.g:2731:1: ( ( 'tooltip' ) )
+            // InternalModel2Blockly.g:2732:1: ( 'tooltip' )
             {
-            // InternalModel2Blockly.g:2686:1: ( 'tooltip' )
-            // InternalModel2Blockly.g:2687:2: 'tooltip'
+            // InternalModel2Blockly.g:2732:1: ( 'tooltip' )
+            // InternalModel2Blockly.g:2733:2: 'tooltip'
             {
              before(grammarAccess.getClassDefAccess().getTooltipKeyword_9_0()); 
             match(input,51,FOLLOW_2); 
@@ -8962,14 +9110,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_9__1"
-    // InternalModel2Blockly.g:2696:1: rule__ClassDef__Group_9__1 : rule__ClassDef__Group_9__1__Impl ;
+    // InternalModel2Blockly.g:2742:1: rule__ClassDef__Group_9__1 : rule__ClassDef__Group_9__1__Impl ;
     public final void rule__ClassDef__Group_9__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2700:1: ( rule__ClassDef__Group_9__1__Impl )
-            // InternalModel2Blockly.g:2701:2: rule__ClassDef__Group_9__1__Impl
+            // InternalModel2Blockly.g:2746:1: ( rule__ClassDef__Group_9__1__Impl )
+            // InternalModel2Blockly.g:2747:2: rule__ClassDef__Group_9__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_9__1__Impl();
@@ -8995,21 +9143,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_9__1__Impl"
-    // InternalModel2Blockly.g:2707:1: rule__ClassDef__Group_9__1__Impl : ( ( rule__ClassDef__TooltipAssignment_9_1 ) ) ;
+    // InternalModel2Blockly.g:2753:1: rule__ClassDef__Group_9__1__Impl : ( ( rule__ClassDef__TooltipAssignment_9_1 ) ) ;
     public final void rule__ClassDef__Group_9__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2711:1: ( ( ( rule__ClassDef__TooltipAssignment_9_1 ) ) )
-            // InternalModel2Blockly.g:2712:1: ( ( rule__ClassDef__TooltipAssignment_9_1 ) )
+            // InternalModel2Blockly.g:2757:1: ( ( ( rule__ClassDef__TooltipAssignment_9_1 ) ) )
+            // InternalModel2Blockly.g:2758:1: ( ( rule__ClassDef__TooltipAssignment_9_1 ) )
             {
-            // InternalModel2Blockly.g:2712:1: ( ( rule__ClassDef__TooltipAssignment_9_1 ) )
-            // InternalModel2Blockly.g:2713:2: ( rule__ClassDef__TooltipAssignment_9_1 )
+            // InternalModel2Blockly.g:2758:1: ( ( rule__ClassDef__TooltipAssignment_9_1 ) )
+            // InternalModel2Blockly.g:2759:2: ( rule__ClassDef__TooltipAssignment_9_1 )
             {
              before(grammarAccess.getClassDefAccess().getTooltipAssignment_9_1()); 
-            // InternalModel2Blockly.g:2714:2: ( rule__ClassDef__TooltipAssignment_9_1 )
-            // InternalModel2Blockly.g:2714:3: rule__ClassDef__TooltipAssignment_9_1
+            // InternalModel2Blockly.g:2760:2: ( rule__ClassDef__TooltipAssignment_9_1 )
+            // InternalModel2Blockly.g:2760:3: rule__ClassDef__TooltipAssignment_9_1
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__TooltipAssignment_9_1();
@@ -9042,14 +9190,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_10__0"
-    // InternalModel2Blockly.g:2723:1: rule__ClassDef__Group_10__0 : rule__ClassDef__Group_10__0__Impl rule__ClassDef__Group_10__1 ;
+    // InternalModel2Blockly.g:2769:1: rule__ClassDef__Group_10__0 : rule__ClassDef__Group_10__0__Impl rule__ClassDef__Group_10__1 ;
     public final void rule__ClassDef__Group_10__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2727:1: ( rule__ClassDef__Group_10__0__Impl rule__ClassDef__Group_10__1 )
-            // InternalModel2Blockly.g:2728:2: rule__ClassDef__Group_10__0__Impl rule__ClassDef__Group_10__1
+            // InternalModel2Blockly.g:2773:1: ( rule__ClassDef__Group_10__0__Impl rule__ClassDef__Group_10__1 )
+            // InternalModel2Blockly.g:2774:2: rule__ClassDef__Group_10__0__Impl rule__ClassDef__Group_10__1
             {
             pushFollow(FOLLOW_10);
             rule__ClassDef__Group_10__0__Impl();
@@ -9080,17 +9228,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_10__0__Impl"
-    // InternalModel2Blockly.g:2735:1: rule__ClassDef__Group_10__0__Impl : ( 'helpUrl' ) ;
+    // InternalModel2Blockly.g:2781:1: rule__ClassDef__Group_10__0__Impl : ( 'helpUrl' ) ;
     public final void rule__ClassDef__Group_10__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2739:1: ( ( 'helpUrl' ) )
-            // InternalModel2Blockly.g:2740:1: ( 'helpUrl' )
+            // InternalModel2Blockly.g:2785:1: ( ( 'helpUrl' ) )
+            // InternalModel2Blockly.g:2786:1: ( 'helpUrl' )
             {
-            // InternalModel2Blockly.g:2740:1: ( 'helpUrl' )
-            // InternalModel2Blockly.g:2741:2: 'helpUrl'
+            // InternalModel2Blockly.g:2786:1: ( 'helpUrl' )
+            // InternalModel2Blockly.g:2787:2: 'helpUrl'
             {
              before(grammarAccess.getClassDefAccess().getHelpUrlKeyword_10_0()); 
             match(input,52,FOLLOW_2); 
@@ -9117,14 +9265,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_10__1"
-    // InternalModel2Blockly.g:2750:1: rule__ClassDef__Group_10__1 : rule__ClassDef__Group_10__1__Impl ;
+    // InternalModel2Blockly.g:2796:1: rule__ClassDef__Group_10__1 : rule__ClassDef__Group_10__1__Impl ;
     public final void rule__ClassDef__Group_10__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2754:1: ( rule__ClassDef__Group_10__1__Impl )
-            // InternalModel2Blockly.g:2755:2: rule__ClassDef__Group_10__1__Impl
+            // InternalModel2Blockly.g:2800:1: ( rule__ClassDef__Group_10__1__Impl )
+            // InternalModel2Blockly.g:2801:2: rule__ClassDef__Group_10__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_10__1__Impl();
@@ -9150,21 +9298,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_10__1__Impl"
-    // InternalModel2Blockly.g:2761:1: rule__ClassDef__Group_10__1__Impl : ( ( rule__ClassDef__HelpUrlAssignment_10_1 ) ) ;
+    // InternalModel2Blockly.g:2807:1: rule__ClassDef__Group_10__1__Impl : ( ( rule__ClassDef__HelpUrlAssignment_10_1 ) ) ;
     public final void rule__ClassDef__Group_10__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2765:1: ( ( ( rule__ClassDef__HelpUrlAssignment_10_1 ) ) )
-            // InternalModel2Blockly.g:2766:1: ( ( rule__ClassDef__HelpUrlAssignment_10_1 ) )
+            // InternalModel2Blockly.g:2811:1: ( ( ( rule__ClassDef__HelpUrlAssignment_10_1 ) ) )
+            // InternalModel2Blockly.g:2812:1: ( ( rule__ClassDef__HelpUrlAssignment_10_1 ) )
             {
-            // InternalModel2Blockly.g:2766:1: ( ( rule__ClassDef__HelpUrlAssignment_10_1 ) )
-            // InternalModel2Blockly.g:2767:2: ( rule__ClassDef__HelpUrlAssignment_10_1 )
+            // InternalModel2Blockly.g:2812:1: ( ( rule__ClassDef__HelpUrlAssignment_10_1 ) )
+            // InternalModel2Blockly.g:2813:2: ( rule__ClassDef__HelpUrlAssignment_10_1 )
             {
              before(grammarAccess.getClassDefAccess().getHelpUrlAssignment_10_1()); 
-            // InternalModel2Blockly.g:2768:2: ( rule__ClassDef__HelpUrlAssignment_10_1 )
-            // InternalModel2Blockly.g:2768:3: rule__ClassDef__HelpUrlAssignment_10_1
+            // InternalModel2Blockly.g:2814:2: ( rule__ClassDef__HelpUrlAssignment_10_1 )
+            // InternalModel2Blockly.g:2814:3: rule__ClassDef__HelpUrlAssignment_10_1
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__HelpUrlAssignment_10_1();
@@ -9197,14 +9345,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_11__0"
-    // InternalModel2Blockly.g:2777:1: rule__ClassDef__Group_11__0 : rule__ClassDef__Group_11__0__Impl rule__ClassDef__Group_11__1 ;
+    // InternalModel2Blockly.g:2823:1: rule__ClassDef__Group_11__0 : rule__ClassDef__Group_11__0__Impl rule__ClassDef__Group_11__1 ;
     public final void rule__ClassDef__Group_11__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2781:1: ( rule__ClassDef__Group_11__0__Impl rule__ClassDef__Group_11__1 )
-            // InternalModel2Blockly.g:2782:2: rule__ClassDef__Group_11__0__Impl rule__ClassDef__Group_11__1
+            // InternalModel2Blockly.g:2827:1: ( rule__ClassDef__Group_11__0__Impl rule__ClassDef__Group_11__1 )
+            // InternalModel2Blockly.g:2828:2: rule__ClassDef__Group_11__0__Impl rule__ClassDef__Group_11__1
             {
             pushFollow(FOLLOW_19);
             rule__ClassDef__Group_11__0__Impl();
@@ -9235,17 +9383,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_11__0__Impl"
-    // InternalModel2Blockly.g:2789:1: rule__ClassDef__Group_11__0__Impl : ( 'inputsInline' ) ;
+    // InternalModel2Blockly.g:2835:1: rule__ClassDef__Group_11__0__Impl : ( 'inputsInline' ) ;
     public final void rule__ClassDef__Group_11__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2793:1: ( ( 'inputsInline' ) )
-            // InternalModel2Blockly.g:2794:1: ( 'inputsInline' )
+            // InternalModel2Blockly.g:2839:1: ( ( 'inputsInline' ) )
+            // InternalModel2Blockly.g:2840:1: ( 'inputsInline' )
             {
-            // InternalModel2Blockly.g:2794:1: ( 'inputsInline' )
-            // InternalModel2Blockly.g:2795:2: 'inputsInline'
+            // InternalModel2Blockly.g:2840:1: ( 'inputsInline' )
+            // InternalModel2Blockly.g:2841:2: 'inputsInline'
             {
              before(grammarAccess.getClassDefAccess().getInputsInlineKeyword_11_0()); 
             match(input,53,FOLLOW_2); 
@@ -9272,14 +9420,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_11__1"
-    // InternalModel2Blockly.g:2804:1: rule__ClassDef__Group_11__1 : rule__ClassDef__Group_11__1__Impl ;
+    // InternalModel2Blockly.g:2850:1: rule__ClassDef__Group_11__1 : rule__ClassDef__Group_11__1__Impl ;
     public final void rule__ClassDef__Group_11__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2808:1: ( rule__ClassDef__Group_11__1__Impl )
-            // InternalModel2Blockly.g:2809:2: rule__ClassDef__Group_11__1__Impl
+            // InternalModel2Blockly.g:2854:1: ( rule__ClassDef__Group_11__1__Impl )
+            // InternalModel2Blockly.g:2855:2: rule__ClassDef__Group_11__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_11__1__Impl();
@@ -9305,21 +9453,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_11__1__Impl"
-    // InternalModel2Blockly.g:2815:1: rule__ClassDef__Group_11__1__Impl : ( ( rule__ClassDef__InputsInlineAssignment_11_1 ) ) ;
+    // InternalModel2Blockly.g:2861:1: rule__ClassDef__Group_11__1__Impl : ( ( rule__ClassDef__InputsInlineAssignment_11_1 ) ) ;
     public final void rule__ClassDef__Group_11__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2819:1: ( ( ( rule__ClassDef__InputsInlineAssignment_11_1 ) ) )
-            // InternalModel2Blockly.g:2820:1: ( ( rule__ClassDef__InputsInlineAssignment_11_1 ) )
+            // InternalModel2Blockly.g:2865:1: ( ( ( rule__ClassDef__InputsInlineAssignment_11_1 ) ) )
+            // InternalModel2Blockly.g:2866:1: ( ( rule__ClassDef__InputsInlineAssignment_11_1 ) )
             {
-            // InternalModel2Blockly.g:2820:1: ( ( rule__ClassDef__InputsInlineAssignment_11_1 ) )
-            // InternalModel2Blockly.g:2821:2: ( rule__ClassDef__InputsInlineAssignment_11_1 )
+            // InternalModel2Blockly.g:2866:1: ( ( rule__ClassDef__InputsInlineAssignment_11_1 ) )
+            // InternalModel2Blockly.g:2867:2: ( rule__ClassDef__InputsInlineAssignment_11_1 )
             {
              before(grammarAccess.getClassDefAccess().getInputsInlineAssignment_11_1()); 
-            // InternalModel2Blockly.g:2822:2: ( rule__ClassDef__InputsInlineAssignment_11_1 )
-            // InternalModel2Blockly.g:2822:3: rule__ClassDef__InputsInlineAssignment_11_1
+            // InternalModel2Blockly.g:2868:2: ( rule__ClassDef__InputsInlineAssignment_11_1 )
+            // InternalModel2Blockly.g:2868:3: rule__ClassDef__InputsInlineAssignment_11_1
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__InputsInlineAssignment_11_1();
@@ -9352,14 +9500,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_13__0"
-    // InternalModel2Blockly.g:2831:1: rule__ClassDef__Group_13__0 : rule__ClassDef__Group_13__0__Impl rule__ClassDef__Group_13__1 ;
+    // InternalModel2Blockly.g:2877:1: rule__ClassDef__Group_13__0 : rule__ClassDef__Group_13__0__Impl rule__ClassDef__Group_13__1 ;
     public final void rule__ClassDef__Group_13__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2835:1: ( rule__ClassDef__Group_13__0__Impl rule__ClassDef__Group_13__1 )
-            // InternalModel2Blockly.g:2836:2: rule__ClassDef__Group_13__0__Impl rule__ClassDef__Group_13__1
+            // InternalModel2Blockly.g:2881:1: ( rule__ClassDef__Group_13__0__Impl rule__ClassDef__Group_13__1 )
+            // InternalModel2Blockly.g:2882:2: rule__ClassDef__Group_13__0__Impl rule__ClassDef__Group_13__1
             {
             pushFollow(FOLLOW_10);
             rule__ClassDef__Group_13__0__Impl();
@@ -9390,17 +9538,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_13__0__Impl"
-    // InternalModel2Blockly.g:2843:1: rule__ClassDef__Group_13__0__Impl : ( 'code' ) ;
+    // InternalModel2Blockly.g:2889:1: rule__ClassDef__Group_13__0__Impl : ( 'code' ) ;
     public final void rule__ClassDef__Group_13__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2847:1: ( ( 'code' ) )
-            // InternalModel2Blockly.g:2848:1: ( 'code' )
+            // InternalModel2Blockly.g:2893:1: ( ( 'code' ) )
+            // InternalModel2Blockly.g:2894:1: ( 'code' )
             {
-            // InternalModel2Blockly.g:2848:1: ( 'code' )
-            // InternalModel2Blockly.g:2849:2: 'code'
+            // InternalModel2Blockly.g:2894:1: ( 'code' )
+            // InternalModel2Blockly.g:2895:2: 'code'
             {
              before(grammarAccess.getClassDefAccess().getCodeKeyword_13_0()); 
             match(input,54,FOLLOW_2); 
@@ -9427,14 +9575,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_13__1"
-    // InternalModel2Blockly.g:2858:1: rule__ClassDef__Group_13__1 : rule__ClassDef__Group_13__1__Impl ;
+    // InternalModel2Blockly.g:2904:1: rule__ClassDef__Group_13__1 : rule__ClassDef__Group_13__1__Impl ;
     public final void rule__ClassDef__Group_13__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2862:1: ( rule__ClassDef__Group_13__1__Impl )
-            // InternalModel2Blockly.g:2863:2: rule__ClassDef__Group_13__1__Impl
+            // InternalModel2Blockly.g:2908:1: ( rule__ClassDef__Group_13__1__Impl )
+            // InternalModel2Blockly.g:2909:2: rule__ClassDef__Group_13__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__Group_13__1__Impl();
@@ -9460,21 +9608,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Group_13__1__Impl"
-    // InternalModel2Blockly.g:2869:1: rule__ClassDef__Group_13__1__Impl : ( ( rule__ClassDef__CodeTemplateAssignment_13_1 ) ) ;
+    // InternalModel2Blockly.g:2915:1: rule__ClassDef__Group_13__1__Impl : ( ( rule__ClassDef__CodeTemplateAssignment_13_1 ) ) ;
     public final void rule__ClassDef__Group_13__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2873:1: ( ( ( rule__ClassDef__CodeTemplateAssignment_13_1 ) ) )
-            // InternalModel2Blockly.g:2874:1: ( ( rule__ClassDef__CodeTemplateAssignment_13_1 ) )
+            // InternalModel2Blockly.g:2919:1: ( ( ( rule__ClassDef__CodeTemplateAssignment_13_1 ) ) )
+            // InternalModel2Blockly.g:2920:1: ( ( rule__ClassDef__CodeTemplateAssignment_13_1 ) )
             {
-            // InternalModel2Blockly.g:2874:1: ( ( rule__ClassDef__CodeTemplateAssignment_13_1 ) )
-            // InternalModel2Blockly.g:2875:2: ( rule__ClassDef__CodeTemplateAssignment_13_1 )
+            // InternalModel2Blockly.g:2920:1: ( ( rule__ClassDef__CodeTemplateAssignment_13_1 ) )
+            // InternalModel2Blockly.g:2921:2: ( rule__ClassDef__CodeTemplateAssignment_13_1 )
             {
              before(grammarAccess.getClassDefAccess().getCodeTemplateAssignment_13_1()); 
-            // InternalModel2Blockly.g:2876:2: ( rule__ClassDef__CodeTemplateAssignment_13_1 )
-            // InternalModel2Blockly.g:2876:3: rule__ClassDef__CodeTemplateAssignment_13_1
+            // InternalModel2Blockly.g:2922:2: ( rule__ClassDef__CodeTemplateAssignment_13_1 )
+            // InternalModel2Blockly.g:2922:3: rule__ClassDef__CodeTemplateAssignment_13_1
             {
             pushFollow(FOLLOW_2);
             rule__ClassDef__CodeTemplateAssignment_13_1();
@@ -9507,14 +9655,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__0"
-    // InternalModel2Blockly.g:2885:1: rule__Attribute__Group__0 : rule__Attribute__Group__0__Impl rule__Attribute__Group__1 ;
+    // InternalModel2Blockly.g:2931:1: rule__Attribute__Group__0 : rule__Attribute__Group__0__Impl rule__Attribute__Group__1 ;
     public final void rule__Attribute__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2889:1: ( rule__Attribute__Group__0__Impl rule__Attribute__Group__1 )
-            // InternalModel2Blockly.g:2890:2: rule__Attribute__Group__0__Impl rule__Attribute__Group__1
+            // InternalModel2Blockly.g:2935:1: ( rule__Attribute__Group__0__Impl rule__Attribute__Group__1 )
+            // InternalModel2Blockly.g:2936:2: rule__Attribute__Group__0__Impl rule__Attribute__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__Attribute__Group__0__Impl();
@@ -9545,17 +9693,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__0__Impl"
-    // InternalModel2Blockly.g:2897:1: rule__Attribute__Group__0__Impl : ( 'attribute' ) ;
+    // InternalModel2Blockly.g:2943:1: rule__Attribute__Group__0__Impl : ( 'attribute' ) ;
     public final void rule__Attribute__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2901:1: ( ( 'attribute' ) )
-            // InternalModel2Blockly.g:2902:1: ( 'attribute' )
+            // InternalModel2Blockly.g:2947:1: ( ( 'attribute' ) )
+            // InternalModel2Blockly.g:2948:1: ( 'attribute' )
             {
-            // InternalModel2Blockly.g:2902:1: ( 'attribute' )
-            // InternalModel2Blockly.g:2903:2: 'attribute'
+            // InternalModel2Blockly.g:2948:1: ( 'attribute' )
+            // InternalModel2Blockly.g:2949:2: 'attribute'
             {
              before(grammarAccess.getAttributeAccess().getAttributeKeyword_0()); 
             match(input,55,FOLLOW_2); 
@@ -9582,14 +9730,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__1"
-    // InternalModel2Blockly.g:2912:1: rule__Attribute__Group__1 : rule__Attribute__Group__1__Impl rule__Attribute__Group__2 ;
+    // InternalModel2Blockly.g:2958:1: rule__Attribute__Group__1 : rule__Attribute__Group__1__Impl rule__Attribute__Group__2 ;
     public final void rule__Attribute__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2916:1: ( rule__Attribute__Group__1__Impl rule__Attribute__Group__2 )
-            // InternalModel2Blockly.g:2917:2: rule__Attribute__Group__1__Impl rule__Attribute__Group__2
+            // InternalModel2Blockly.g:2962:1: ( rule__Attribute__Group__1__Impl rule__Attribute__Group__2 )
+            // InternalModel2Blockly.g:2963:2: rule__Attribute__Group__1__Impl rule__Attribute__Group__2
             {
             pushFollow(FOLLOW_20);
             rule__Attribute__Group__1__Impl();
@@ -9620,21 +9768,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__1__Impl"
-    // InternalModel2Blockly.g:2924:1: rule__Attribute__Group__1__Impl : ( ( rule__Attribute__NameAssignment_1 ) ) ;
+    // InternalModel2Blockly.g:2970:1: rule__Attribute__Group__1__Impl : ( ( rule__Attribute__NameAssignment_1 ) ) ;
     public final void rule__Attribute__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2928:1: ( ( ( rule__Attribute__NameAssignment_1 ) ) )
-            // InternalModel2Blockly.g:2929:1: ( ( rule__Attribute__NameAssignment_1 ) )
+            // InternalModel2Blockly.g:2974:1: ( ( ( rule__Attribute__NameAssignment_1 ) ) )
+            // InternalModel2Blockly.g:2975:1: ( ( rule__Attribute__NameAssignment_1 ) )
             {
-            // InternalModel2Blockly.g:2929:1: ( ( rule__Attribute__NameAssignment_1 ) )
-            // InternalModel2Blockly.g:2930:2: ( rule__Attribute__NameAssignment_1 )
+            // InternalModel2Blockly.g:2975:1: ( ( rule__Attribute__NameAssignment_1 ) )
+            // InternalModel2Blockly.g:2976:2: ( rule__Attribute__NameAssignment_1 )
             {
              before(grammarAccess.getAttributeAccess().getNameAssignment_1()); 
-            // InternalModel2Blockly.g:2931:2: ( rule__Attribute__NameAssignment_1 )
-            // InternalModel2Blockly.g:2931:3: rule__Attribute__NameAssignment_1
+            // InternalModel2Blockly.g:2977:2: ( rule__Attribute__NameAssignment_1 )
+            // InternalModel2Blockly.g:2977:3: rule__Attribute__NameAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__NameAssignment_1();
@@ -9667,14 +9815,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__2"
-    // InternalModel2Blockly.g:2939:1: rule__Attribute__Group__2 : rule__Attribute__Group__2__Impl rule__Attribute__Group__3 ;
+    // InternalModel2Blockly.g:2985:1: rule__Attribute__Group__2 : rule__Attribute__Group__2__Impl rule__Attribute__Group__3 ;
     public final void rule__Attribute__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2943:1: ( rule__Attribute__Group__2__Impl rule__Attribute__Group__3 )
-            // InternalModel2Blockly.g:2944:2: rule__Attribute__Group__2__Impl rule__Attribute__Group__3
+            // InternalModel2Blockly.g:2989:1: ( rule__Attribute__Group__2__Impl rule__Attribute__Group__3 )
+            // InternalModel2Blockly.g:2990:2: rule__Attribute__Group__2__Impl rule__Attribute__Group__3
             {
             pushFollow(FOLLOW_21);
             rule__Attribute__Group__2__Impl();
@@ -9705,17 +9853,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__2__Impl"
-    // InternalModel2Blockly.g:2951:1: rule__Attribute__Group__2__Impl : ( ':' ) ;
+    // InternalModel2Blockly.g:2997:1: rule__Attribute__Group__2__Impl : ( ':' ) ;
     public final void rule__Attribute__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2955:1: ( ( ':' ) )
-            // InternalModel2Blockly.g:2956:1: ( ':' )
+            // InternalModel2Blockly.g:3001:1: ( ( ':' ) )
+            // InternalModel2Blockly.g:3002:1: ( ':' )
             {
-            // InternalModel2Blockly.g:2956:1: ( ':' )
-            // InternalModel2Blockly.g:2957:2: ':'
+            // InternalModel2Blockly.g:3002:1: ( ':' )
+            // InternalModel2Blockly.g:3003:2: ':'
             {
              before(grammarAccess.getAttributeAccess().getColonKeyword_2()); 
             match(input,56,FOLLOW_2); 
@@ -9742,14 +9890,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__3"
-    // InternalModel2Blockly.g:2966:1: rule__Attribute__Group__3 : rule__Attribute__Group__3__Impl rule__Attribute__Group__4 ;
+    // InternalModel2Blockly.g:3012:1: rule__Attribute__Group__3 : rule__Attribute__Group__3__Impl rule__Attribute__Group__4 ;
     public final void rule__Attribute__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2970:1: ( rule__Attribute__Group__3__Impl rule__Attribute__Group__4 )
-            // InternalModel2Blockly.g:2971:2: rule__Attribute__Group__3__Impl rule__Attribute__Group__4
+            // InternalModel2Blockly.g:3016:1: ( rule__Attribute__Group__3__Impl rule__Attribute__Group__4 )
+            // InternalModel2Blockly.g:3017:2: rule__Attribute__Group__3__Impl rule__Attribute__Group__4
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__3__Impl();
@@ -9780,21 +9928,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__3__Impl"
-    // InternalModel2Blockly.g:2978:1: rule__Attribute__Group__3__Impl : ( ( rule__Attribute__TypeAssignment_3 ) ) ;
+    // InternalModel2Blockly.g:3024:1: rule__Attribute__Group__3__Impl : ( ( rule__Attribute__TypeAssignment_3 ) ) ;
     public final void rule__Attribute__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2982:1: ( ( ( rule__Attribute__TypeAssignment_3 ) ) )
-            // InternalModel2Blockly.g:2983:1: ( ( rule__Attribute__TypeAssignment_3 ) )
+            // InternalModel2Blockly.g:3028:1: ( ( ( rule__Attribute__TypeAssignment_3 ) ) )
+            // InternalModel2Blockly.g:3029:1: ( ( rule__Attribute__TypeAssignment_3 ) )
             {
-            // InternalModel2Blockly.g:2983:1: ( ( rule__Attribute__TypeAssignment_3 ) )
-            // InternalModel2Blockly.g:2984:2: ( rule__Attribute__TypeAssignment_3 )
+            // InternalModel2Blockly.g:3029:1: ( ( rule__Attribute__TypeAssignment_3 ) )
+            // InternalModel2Blockly.g:3030:2: ( rule__Attribute__TypeAssignment_3 )
             {
              before(grammarAccess.getAttributeAccess().getTypeAssignment_3()); 
-            // InternalModel2Blockly.g:2985:2: ( rule__Attribute__TypeAssignment_3 )
-            // InternalModel2Blockly.g:2985:3: rule__Attribute__TypeAssignment_3
+            // InternalModel2Blockly.g:3031:2: ( rule__Attribute__TypeAssignment_3 )
+            // InternalModel2Blockly.g:3031:3: rule__Attribute__TypeAssignment_3
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__TypeAssignment_3();
@@ -9827,14 +9975,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__4"
-    // InternalModel2Blockly.g:2993:1: rule__Attribute__Group__4 : rule__Attribute__Group__4__Impl rule__Attribute__Group__5 ;
+    // InternalModel2Blockly.g:3039:1: rule__Attribute__Group__4 : rule__Attribute__Group__4__Impl rule__Attribute__Group__5 ;
     public final void rule__Attribute__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:2997:1: ( rule__Attribute__Group__4__Impl rule__Attribute__Group__5 )
-            // InternalModel2Blockly.g:2998:2: rule__Attribute__Group__4__Impl rule__Attribute__Group__5
+            // InternalModel2Blockly.g:3043:1: ( rule__Attribute__Group__4__Impl rule__Attribute__Group__5 )
+            // InternalModel2Blockly.g:3044:2: rule__Attribute__Group__4__Impl rule__Attribute__Group__5
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__4__Impl();
@@ -9865,29 +10013,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__4__Impl"
-    // InternalModel2Blockly.g:3005:1: rule__Attribute__Group__4__Impl : ( ( rule__Attribute__CardinalityAssignment_4 )? ) ;
+    // InternalModel2Blockly.g:3051:1: rule__Attribute__Group__4__Impl : ( ( rule__Attribute__CardinalityAssignment_4 )? ) ;
     public final void rule__Attribute__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3009:1: ( ( ( rule__Attribute__CardinalityAssignment_4 )? ) )
-            // InternalModel2Blockly.g:3010:1: ( ( rule__Attribute__CardinalityAssignment_4 )? )
+            // InternalModel2Blockly.g:3055:1: ( ( ( rule__Attribute__CardinalityAssignment_4 )? ) )
+            // InternalModel2Blockly.g:3056:1: ( ( rule__Attribute__CardinalityAssignment_4 )? )
             {
-            // InternalModel2Blockly.g:3010:1: ( ( rule__Attribute__CardinalityAssignment_4 )? )
-            // InternalModel2Blockly.g:3011:2: ( rule__Attribute__CardinalityAssignment_4 )?
+            // InternalModel2Blockly.g:3056:1: ( ( rule__Attribute__CardinalityAssignment_4 )? )
+            // InternalModel2Blockly.g:3057:2: ( rule__Attribute__CardinalityAssignment_4 )?
             {
              before(grammarAccess.getAttributeAccess().getCardinalityAssignment_4()); 
-            // InternalModel2Blockly.g:3012:2: ( rule__Attribute__CardinalityAssignment_4 )?
-            int alt37=2;
-            int LA37_0 = input.LA(1);
+            // InternalModel2Blockly.g:3058:2: ( rule__Attribute__CardinalityAssignment_4 )?
+            int alt38=2;
+            int LA38_0 = input.LA(1);
 
-            if ( (LA37_0==64) ) {
-                alt37=1;
+            if ( (LA38_0==64) ) {
+                alt38=1;
             }
-            switch (alt37) {
+            switch (alt38) {
                 case 1 :
-                    // InternalModel2Blockly.g:3012:3: rule__Attribute__CardinalityAssignment_4
+                    // InternalModel2Blockly.g:3058:3: rule__Attribute__CardinalityAssignment_4
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__CardinalityAssignment_4();
@@ -9923,14 +10071,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__5"
-    // InternalModel2Blockly.g:3020:1: rule__Attribute__Group__5 : rule__Attribute__Group__5__Impl rule__Attribute__Group__6 ;
+    // InternalModel2Blockly.g:3066:1: rule__Attribute__Group__5 : rule__Attribute__Group__5__Impl rule__Attribute__Group__6 ;
     public final void rule__Attribute__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3024:1: ( rule__Attribute__Group__5__Impl rule__Attribute__Group__6 )
-            // InternalModel2Blockly.g:3025:2: rule__Attribute__Group__5__Impl rule__Attribute__Group__6
+            // InternalModel2Blockly.g:3070:1: ( rule__Attribute__Group__5__Impl rule__Attribute__Group__6 )
+            // InternalModel2Blockly.g:3071:2: rule__Attribute__Group__5__Impl rule__Attribute__Group__6
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__5__Impl();
@@ -9961,29 +10109,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__5__Impl"
-    // InternalModel2Blockly.g:3032:1: rule__Attribute__Group__5__Impl : ( ( rule__Attribute__Group_5__0 )? ) ;
+    // InternalModel2Blockly.g:3078:1: rule__Attribute__Group__5__Impl : ( ( rule__Attribute__Group_5__0 )? ) ;
     public final void rule__Attribute__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3036:1: ( ( ( rule__Attribute__Group_5__0 )? ) )
-            // InternalModel2Blockly.g:3037:1: ( ( rule__Attribute__Group_5__0 )? )
+            // InternalModel2Blockly.g:3082:1: ( ( ( rule__Attribute__Group_5__0 )? ) )
+            // InternalModel2Blockly.g:3083:1: ( ( rule__Attribute__Group_5__0 )? )
             {
-            // InternalModel2Blockly.g:3037:1: ( ( rule__Attribute__Group_5__0 )? )
-            // InternalModel2Blockly.g:3038:2: ( rule__Attribute__Group_5__0 )?
+            // InternalModel2Blockly.g:3083:1: ( ( rule__Attribute__Group_5__0 )? )
+            // InternalModel2Blockly.g:3084:2: ( rule__Attribute__Group_5__0 )?
             {
              before(grammarAccess.getAttributeAccess().getGroup_5()); 
-            // InternalModel2Blockly.g:3039:2: ( rule__Attribute__Group_5__0 )?
-            int alt38=2;
-            int LA38_0 = input.LA(1);
+            // InternalModel2Blockly.g:3085:2: ( rule__Attribute__Group_5__0 )?
+            int alt39=2;
+            int LA39_0 = input.LA(1);
 
-            if ( (LA38_0==25) ) {
-                alt38=1;
+            if ( (LA39_0==25) ) {
+                alt39=1;
             }
-            switch (alt38) {
+            switch (alt39) {
                 case 1 :
-                    // InternalModel2Blockly.g:3039:3: rule__Attribute__Group_5__0
+                    // InternalModel2Blockly.g:3085:3: rule__Attribute__Group_5__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__Group_5__0();
@@ -10019,14 +10167,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__6"
-    // InternalModel2Blockly.g:3047:1: rule__Attribute__Group__6 : rule__Attribute__Group__6__Impl rule__Attribute__Group__7 ;
+    // InternalModel2Blockly.g:3093:1: rule__Attribute__Group__6 : rule__Attribute__Group__6__Impl rule__Attribute__Group__7 ;
     public final void rule__Attribute__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3051:1: ( rule__Attribute__Group__6__Impl rule__Attribute__Group__7 )
-            // InternalModel2Blockly.g:3052:2: rule__Attribute__Group__6__Impl rule__Attribute__Group__7
+            // InternalModel2Blockly.g:3097:1: ( rule__Attribute__Group__6__Impl rule__Attribute__Group__7 )
+            // InternalModel2Blockly.g:3098:2: rule__Attribute__Group__6__Impl rule__Attribute__Group__7
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__6__Impl();
@@ -10057,29 +10205,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__6__Impl"
-    // InternalModel2Blockly.g:3059:1: rule__Attribute__Group__6__Impl : ( ( rule__Attribute__Group_6__0 )? ) ;
+    // InternalModel2Blockly.g:3105:1: rule__Attribute__Group__6__Impl : ( ( rule__Attribute__Group_6__0 )? ) ;
     public final void rule__Attribute__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3063:1: ( ( ( rule__Attribute__Group_6__0 )? ) )
-            // InternalModel2Blockly.g:3064:1: ( ( rule__Attribute__Group_6__0 )? )
+            // InternalModel2Blockly.g:3109:1: ( ( ( rule__Attribute__Group_6__0 )? ) )
+            // InternalModel2Blockly.g:3110:1: ( ( rule__Attribute__Group_6__0 )? )
             {
-            // InternalModel2Blockly.g:3064:1: ( ( rule__Attribute__Group_6__0 )? )
-            // InternalModel2Blockly.g:3065:2: ( rule__Attribute__Group_6__0 )?
+            // InternalModel2Blockly.g:3110:1: ( ( rule__Attribute__Group_6__0 )? )
+            // InternalModel2Blockly.g:3111:2: ( rule__Attribute__Group_6__0 )?
             {
              before(grammarAccess.getAttributeAccess().getGroup_6()); 
-            // InternalModel2Blockly.g:3066:2: ( rule__Attribute__Group_6__0 )?
-            int alt39=2;
-            int LA39_0 = input.LA(1);
+            // InternalModel2Blockly.g:3112:2: ( rule__Attribute__Group_6__0 )?
+            int alt40=2;
+            int LA40_0 = input.LA(1);
 
-            if ( (LA39_0==57) ) {
-                alt39=1;
+            if ( (LA40_0==57) ) {
+                alt40=1;
             }
-            switch (alt39) {
+            switch (alt40) {
                 case 1 :
-                    // InternalModel2Blockly.g:3066:3: rule__Attribute__Group_6__0
+                    // InternalModel2Blockly.g:3112:3: rule__Attribute__Group_6__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__Group_6__0();
@@ -10115,14 +10263,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__7"
-    // InternalModel2Blockly.g:3074:1: rule__Attribute__Group__7 : rule__Attribute__Group__7__Impl rule__Attribute__Group__8 ;
+    // InternalModel2Blockly.g:3120:1: rule__Attribute__Group__7 : rule__Attribute__Group__7__Impl rule__Attribute__Group__8 ;
     public final void rule__Attribute__Group__7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3078:1: ( rule__Attribute__Group__7__Impl rule__Attribute__Group__8 )
-            // InternalModel2Blockly.g:3079:2: rule__Attribute__Group__7__Impl rule__Attribute__Group__8
+            // InternalModel2Blockly.g:3124:1: ( rule__Attribute__Group__7__Impl rule__Attribute__Group__8 )
+            // InternalModel2Blockly.g:3125:2: rule__Attribute__Group__7__Impl rule__Attribute__Group__8
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__7__Impl();
@@ -10153,29 +10301,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__7__Impl"
-    // InternalModel2Blockly.g:3086:1: rule__Attribute__Group__7__Impl : ( ( rule__Attribute__Group_7__0 )? ) ;
+    // InternalModel2Blockly.g:3132:1: rule__Attribute__Group__7__Impl : ( ( rule__Attribute__Group_7__0 )? ) ;
     public final void rule__Attribute__Group__7__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3090:1: ( ( ( rule__Attribute__Group_7__0 )? ) )
-            // InternalModel2Blockly.g:3091:1: ( ( rule__Attribute__Group_7__0 )? )
+            // InternalModel2Blockly.g:3136:1: ( ( ( rule__Attribute__Group_7__0 )? ) )
+            // InternalModel2Blockly.g:3137:1: ( ( rule__Attribute__Group_7__0 )? )
             {
-            // InternalModel2Blockly.g:3091:1: ( ( rule__Attribute__Group_7__0 )? )
-            // InternalModel2Blockly.g:3092:2: ( rule__Attribute__Group_7__0 )?
+            // InternalModel2Blockly.g:3137:1: ( ( rule__Attribute__Group_7__0 )? )
+            // InternalModel2Blockly.g:3138:2: ( rule__Attribute__Group_7__0 )?
             {
              before(grammarAccess.getAttributeAccess().getGroup_7()); 
-            // InternalModel2Blockly.g:3093:2: ( rule__Attribute__Group_7__0 )?
-            int alt40=2;
-            int LA40_0 = input.LA(1);
+            // InternalModel2Blockly.g:3139:2: ( rule__Attribute__Group_7__0 )?
+            int alt41=2;
+            int LA41_0 = input.LA(1);
 
-            if ( (LA40_0==58) ) {
-                alt40=1;
+            if ( (LA41_0==58) ) {
+                alt41=1;
             }
-            switch (alt40) {
+            switch (alt41) {
                 case 1 :
-                    // InternalModel2Blockly.g:3093:3: rule__Attribute__Group_7__0
+                    // InternalModel2Blockly.g:3139:3: rule__Attribute__Group_7__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__Group_7__0();
@@ -10211,14 +10359,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__8"
-    // InternalModel2Blockly.g:3101:1: rule__Attribute__Group__8 : rule__Attribute__Group__8__Impl rule__Attribute__Group__9 ;
+    // InternalModel2Blockly.g:3147:1: rule__Attribute__Group__8 : rule__Attribute__Group__8__Impl rule__Attribute__Group__9 ;
     public final void rule__Attribute__Group__8() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3105:1: ( rule__Attribute__Group__8__Impl rule__Attribute__Group__9 )
-            // InternalModel2Blockly.g:3106:2: rule__Attribute__Group__8__Impl rule__Attribute__Group__9
+            // InternalModel2Blockly.g:3151:1: ( rule__Attribute__Group__8__Impl rule__Attribute__Group__9 )
+            // InternalModel2Blockly.g:3152:2: rule__Attribute__Group__8__Impl rule__Attribute__Group__9
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__8__Impl();
@@ -10249,29 +10397,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__8__Impl"
-    // InternalModel2Blockly.g:3113:1: rule__Attribute__Group__8__Impl : ( ( rule__Attribute__Group_8__0 )? ) ;
+    // InternalModel2Blockly.g:3159:1: rule__Attribute__Group__8__Impl : ( ( rule__Attribute__Group_8__0 )? ) ;
     public final void rule__Attribute__Group__8__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3117:1: ( ( ( rule__Attribute__Group_8__0 )? ) )
-            // InternalModel2Blockly.g:3118:1: ( ( rule__Attribute__Group_8__0 )? )
+            // InternalModel2Blockly.g:3163:1: ( ( ( rule__Attribute__Group_8__0 )? ) )
+            // InternalModel2Blockly.g:3164:1: ( ( rule__Attribute__Group_8__0 )? )
             {
-            // InternalModel2Blockly.g:3118:1: ( ( rule__Attribute__Group_8__0 )? )
-            // InternalModel2Blockly.g:3119:2: ( rule__Attribute__Group_8__0 )?
+            // InternalModel2Blockly.g:3164:1: ( ( rule__Attribute__Group_8__0 )? )
+            // InternalModel2Blockly.g:3165:2: ( rule__Attribute__Group_8__0 )?
             {
              before(grammarAccess.getAttributeAccess().getGroup_8()); 
-            // InternalModel2Blockly.g:3120:2: ( rule__Attribute__Group_8__0 )?
-            int alt41=2;
-            int LA41_0 = input.LA(1);
+            // InternalModel2Blockly.g:3166:2: ( rule__Attribute__Group_8__0 )?
+            int alt42=2;
+            int LA42_0 = input.LA(1);
 
-            if ( (LA41_0==59) ) {
-                alt41=1;
+            if ( (LA42_0==59) ) {
+                alt42=1;
             }
-            switch (alt41) {
+            switch (alt42) {
                 case 1 :
-                    // InternalModel2Blockly.g:3120:3: rule__Attribute__Group_8__0
+                    // InternalModel2Blockly.g:3166:3: rule__Attribute__Group_8__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__Group_8__0();
@@ -10307,14 +10455,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__9"
-    // InternalModel2Blockly.g:3128:1: rule__Attribute__Group__9 : rule__Attribute__Group__9__Impl rule__Attribute__Group__10 ;
+    // InternalModel2Blockly.g:3174:1: rule__Attribute__Group__9 : rule__Attribute__Group__9__Impl rule__Attribute__Group__10 ;
     public final void rule__Attribute__Group__9() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3132:1: ( rule__Attribute__Group__9__Impl rule__Attribute__Group__10 )
-            // InternalModel2Blockly.g:3133:2: rule__Attribute__Group__9__Impl rule__Attribute__Group__10
+            // InternalModel2Blockly.g:3178:1: ( rule__Attribute__Group__9__Impl rule__Attribute__Group__10 )
+            // InternalModel2Blockly.g:3179:2: rule__Attribute__Group__9__Impl rule__Attribute__Group__10
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__9__Impl();
@@ -10345,29 +10493,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__9__Impl"
-    // InternalModel2Blockly.g:3140:1: rule__Attribute__Group__9__Impl : ( ( rule__Attribute__Group_9__0 )? ) ;
+    // InternalModel2Blockly.g:3186:1: rule__Attribute__Group__9__Impl : ( ( rule__Attribute__Group_9__0 )? ) ;
     public final void rule__Attribute__Group__9__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3144:1: ( ( ( rule__Attribute__Group_9__0 )? ) )
-            // InternalModel2Blockly.g:3145:1: ( ( rule__Attribute__Group_9__0 )? )
+            // InternalModel2Blockly.g:3190:1: ( ( ( rule__Attribute__Group_9__0 )? ) )
+            // InternalModel2Blockly.g:3191:1: ( ( rule__Attribute__Group_9__0 )? )
             {
-            // InternalModel2Blockly.g:3145:1: ( ( rule__Attribute__Group_9__0 )? )
-            // InternalModel2Blockly.g:3146:2: ( rule__Attribute__Group_9__0 )?
+            // InternalModel2Blockly.g:3191:1: ( ( rule__Attribute__Group_9__0 )? )
+            // InternalModel2Blockly.g:3192:2: ( rule__Attribute__Group_9__0 )?
             {
              before(grammarAccess.getAttributeAccess().getGroup_9()); 
-            // InternalModel2Blockly.g:3147:2: ( rule__Attribute__Group_9__0 )?
-            int alt42=2;
-            int LA42_0 = input.LA(1);
+            // InternalModel2Blockly.g:3193:2: ( rule__Attribute__Group_9__0 )?
+            int alt43=2;
+            int LA43_0 = input.LA(1);
 
-            if ( (LA42_0==60) ) {
-                alt42=1;
+            if ( (LA43_0==60) ) {
+                alt43=1;
             }
-            switch (alt42) {
+            switch (alt43) {
                 case 1 :
-                    // InternalModel2Blockly.g:3147:3: rule__Attribute__Group_9__0
+                    // InternalModel2Blockly.g:3193:3: rule__Attribute__Group_9__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__Group_9__0();
@@ -10403,14 +10551,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__10"
-    // InternalModel2Blockly.g:3155:1: rule__Attribute__Group__10 : rule__Attribute__Group__10__Impl rule__Attribute__Group__11 ;
+    // InternalModel2Blockly.g:3201:1: rule__Attribute__Group__10 : rule__Attribute__Group__10__Impl rule__Attribute__Group__11 ;
     public final void rule__Attribute__Group__10() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3159:1: ( rule__Attribute__Group__10__Impl rule__Attribute__Group__11 )
-            // InternalModel2Blockly.g:3160:2: rule__Attribute__Group__10__Impl rule__Attribute__Group__11
+            // InternalModel2Blockly.g:3205:1: ( rule__Attribute__Group__10__Impl rule__Attribute__Group__11 )
+            // InternalModel2Blockly.g:3206:2: rule__Attribute__Group__10__Impl rule__Attribute__Group__11
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__10__Impl();
@@ -10441,29 +10589,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__10__Impl"
-    // InternalModel2Blockly.g:3167:1: rule__Attribute__Group__10__Impl : ( ( rule__Attribute__Group_10__0 )? ) ;
+    // InternalModel2Blockly.g:3213:1: rule__Attribute__Group__10__Impl : ( ( rule__Attribute__Group_10__0 )? ) ;
     public final void rule__Attribute__Group__10__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3171:1: ( ( ( rule__Attribute__Group_10__0 )? ) )
-            // InternalModel2Blockly.g:3172:1: ( ( rule__Attribute__Group_10__0 )? )
+            // InternalModel2Blockly.g:3217:1: ( ( ( rule__Attribute__Group_10__0 )? ) )
+            // InternalModel2Blockly.g:3218:1: ( ( rule__Attribute__Group_10__0 )? )
             {
-            // InternalModel2Blockly.g:3172:1: ( ( rule__Attribute__Group_10__0 )? )
-            // InternalModel2Blockly.g:3173:2: ( rule__Attribute__Group_10__0 )?
+            // InternalModel2Blockly.g:3218:1: ( ( rule__Attribute__Group_10__0 )? )
+            // InternalModel2Blockly.g:3219:2: ( rule__Attribute__Group_10__0 )?
             {
              before(grammarAccess.getAttributeAccess().getGroup_10()); 
-            // InternalModel2Blockly.g:3174:2: ( rule__Attribute__Group_10__0 )?
-            int alt43=2;
-            int LA43_0 = input.LA(1);
+            // InternalModel2Blockly.g:3220:2: ( rule__Attribute__Group_10__0 )?
+            int alt44=2;
+            int LA44_0 = input.LA(1);
 
-            if ( (LA43_0==61) ) {
-                alt43=1;
+            if ( (LA44_0==61) ) {
+                alt44=1;
             }
-            switch (alt43) {
+            switch (alt44) {
                 case 1 :
-                    // InternalModel2Blockly.g:3174:3: rule__Attribute__Group_10__0
+                    // InternalModel2Blockly.g:3220:3: rule__Attribute__Group_10__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__Group_10__0();
@@ -10499,14 +10647,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__11"
-    // InternalModel2Blockly.g:3182:1: rule__Attribute__Group__11 : rule__Attribute__Group__11__Impl rule__Attribute__Group__12 ;
+    // InternalModel2Blockly.g:3228:1: rule__Attribute__Group__11 : rule__Attribute__Group__11__Impl rule__Attribute__Group__12 ;
     public final void rule__Attribute__Group__11() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3186:1: ( rule__Attribute__Group__11__Impl rule__Attribute__Group__12 )
-            // InternalModel2Blockly.g:3187:2: rule__Attribute__Group__11__Impl rule__Attribute__Group__12
+            // InternalModel2Blockly.g:3232:1: ( rule__Attribute__Group__11__Impl rule__Attribute__Group__12 )
+            // InternalModel2Blockly.g:3233:2: rule__Attribute__Group__11__Impl rule__Attribute__Group__12
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__11__Impl();
@@ -10537,29 +10685,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__11__Impl"
-    // InternalModel2Blockly.g:3194:1: rule__Attribute__Group__11__Impl : ( ( rule__Attribute__Group_11__0 )? ) ;
+    // InternalModel2Blockly.g:3240:1: rule__Attribute__Group__11__Impl : ( ( rule__Attribute__Group_11__0 )? ) ;
     public final void rule__Attribute__Group__11__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3198:1: ( ( ( rule__Attribute__Group_11__0 )? ) )
-            // InternalModel2Blockly.g:3199:1: ( ( rule__Attribute__Group_11__0 )? )
+            // InternalModel2Blockly.g:3244:1: ( ( ( rule__Attribute__Group_11__0 )? ) )
+            // InternalModel2Blockly.g:3245:1: ( ( rule__Attribute__Group_11__0 )? )
             {
-            // InternalModel2Blockly.g:3199:1: ( ( rule__Attribute__Group_11__0 )? )
-            // InternalModel2Blockly.g:3200:2: ( rule__Attribute__Group_11__0 )?
+            // InternalModel2Blockly.g:3245:1: ( ( rule__Attribute__Group_11__0 )? )
+            // InternalModel2Blockly.g:3246:2: ( rule__Attribute__Group_11__0 )?
             {
              before(grammarAccess.getAttributeAccess().getGroup_11()); 
-            // InternalModel2Blockly.g:3201:2: ( rule__Attribute__Group_11__0 )?
-            int alt44=2;
-            int LA44_0 = input.LA(1);
+            // InternalModel2Blockly.g:3247:2: ( rule__Attribute__Group_11__0 )?
+            int alt45=2;
+            int LA45_0 = input.LA(1);
 
-            if ( (LA44_0==62) ) {
-                alt44=1;
+            if ( (LA45_0==62) ) {
+                alt45=1;
             }
-            switch (alt44) {
+            switch (alt45) {
                 case 1 :
-                    // InternalModel2Blockly.g:3201:3: rule__Attribute__Group_11__0
+                    // InternalModel2Blockly.g:3247:3: rule__Attribute__Group_11__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__Group_11__0();
@@ -10595,14 +10743,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__12"
-    // InternalModel2Blockly.g:3209:1: rule__Attribute__Group__12 : rule__Attribute__Group__12__Impl rule__Attribute__Group__13 ;
+    // InternalModel2Blockly.g:3255:1: rule__Attribute__Group__12 : rule__Attribute__Group__12__Impl rule__Attribute__Group__13 ;
     public final void rule__Attribute__Group__12() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3213:1: ( rule__Attribute__Group__12__Impl rule__Attribute__Group__13 )
-            // InternalModel2Blockly.g:3214:2: rule__Attribute__Group__12__Impl rule__Attribute__Group__13
+            // InternalModel2Blockly.g:3259:1: ( rule__Attribute__Group__12__Impl rule__Attribute__Group__13 )
+            // InternalModel2Blockly.g:3260:2: rule__Attribute__Group__12__Impl rule__Attribute__Group__13
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__12__Impl();
@@ -10633,29 +10781,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__12__Impl"
-    // InternalModel2Blockly.g:3221:1: rule__Attribute__Group__12__Impl : ( ( rule__Attribute__RequiredAssignment_12 )? ) ;
+    // InternalModel2Blockly.g:3267:1: rule__Attribute__Group__12__Impl : ( ( rule__Attribute__RequiredAssignment_12 )? ) ;
     public final void rule__Attribute__Group__12__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3225:1: ( ( ( rule__Attribute__RequiredAssignment_12 )? ) )
-            // InternalModel2Blockly.g:3226:1: ( ( rule__Attribute__RequiredAssignment_12 )? )
+            // InternalModel2Blockly.g:3271:1: ( ( ( rule__Attribute__RequiredAssignment_12 )? ) )
+            // InternalModel2Blockly.g:3272:1: ( ( rule__Attribute__RequiredAssignment_12 )? )
             {
-            // InternalModel2Blockly.g:3226:1: ( ( rule__Attribute__RequiredAssignment_12 )? )
-            // InternalModel2Blockly.g:3227:2: ( rule__Attribute__RequiredAssignment_12 )?
+            // InternalModel2Blockly.g:3272:1: ( ( rule__Attribute__RequiredAssignment_12 )? )
+            // InternalModel2Blockly.g:3273:2: ( rule__Attribute__RequiredAssignment_12 )?
             {
              before(grammarAccess.getAttributeAccess().getRequiredAssignment_12()); 
-            // InternalModel2Blockly.g:3228:2: ( rule__Attribute__RequiredAssignment_12 )?
-            int alt45=2;
-            int LA45_0 = input.LA(1);
+            // InternalModel2Blockly.g:3274:2: ( rule__Attribute__RequiredAssignment_12 )?
+            int alt46=2;
+            int LA46_0 = input.LA(1);
 
-            if ( (LA45_0==92) ) {
-                alt45=1;
+            if ( (LA46_0==92) ) {
+                alt46=1;
             }
-            switch (alt45) {
+            switch (alt46) {
                 case 1 :
-                    // InternalModel2Blockly.g:3228:3: rule__Attribute__RequiredAssignment_12
+                    // InternalModel2Blockly.g:3274:3: rule__Attribute__RequiredAssignment_12
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__RequiredAssignment_12();
@@ -10691,14 +10839,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__13"
-    // InternalModel2Blockly.g:3236:1: rule__Attribute__Group__13 : rule__Attribute__Group__13__Impl rule__Attribute__Group__14 ;
+    // InternalModel2Blockly.g:3282:1: rule__Attribute__Group__13 : rule__Attribute__Group__13__Impl rule__Attribute__Group__14 ;
     public final void rule__Attribute__Group__13() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3240:1: ( rule__Attribute__Group__13__Impl rule__Attribute__Group__14 )
-            // InternalModel2Blockly.g:3241:2: rule__Attribute__Group__13__Impl rule__Attribute__Group__14
+            // InternalModel2Blockly.g:3286:1: ( rule__Attribute__Group__13__Impl rule__Attribute__Group__14 )
+            // InternalModel2Blockly.g:3287:2: rule__Attribute__Group__13__Impl rule__Attribute__Group__14
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__13__Impl();
@@ -10729,29 +10877,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__13__Impl"
-    // InternalModel2Blockly.g:3248:1: rule__Attribute__Group__13__Impl : ( ( rule__Attribute__IdAssignment_13 )? ) ;
+    // InternalModel2Blockly.g:3294:1: rule__Attribute__Group__13__Impl : ( ( rule__Attribute__IdAssignment_13 )? ) ;
     public final void rule__Attribute__Group__13__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3252:1: ( ( ( rule__Attribute__IdAssignment_13 )? ) )
-            // InternalModel2Blockly.g:3253:1: ( ( rule__Attribute__IdAssignment_13 )? )
+            // InternalModel2Blockly.g:3298:1: ( ( ( rule__Attribute__IdAssignment_13 )? ) )
+            // InternalModel2Blockly.g:3299:1: ( ( rule__Attribute__IdAssignment_13 )? )
             {
-            // InternalModel2Blockly.g:3253:1: ( ( rule__Attribute__IdAssignment_13 )? )
-            // InternalModel2Blockly.g:3254:2: ( rule__Attribute__IdAssignment_13 )?
+            // InternalModel2Blockly.g:3299:1: ( ( rule__Attribute__IdAssignment_13 )? )
+            // InternalModel2Blockly.g:3300:2: ( rule__Attribute__IdAssignment_13 )?
             {
              before(grammarAccess.getAttributeAccess().getIdAssignment_13()); 
-            // InternalModel2Blockly.g:3255:2: ( rule__Attribute__IdAssignment_13 )?
-            int alt46=2;
-            int LA46_0 = input.LA(1);
+            // InternalModel2Blockly.g:3301:2: ( rule__Attribute__IdAssignment_13 )?
+            int alt47=2;
+            int LA47_0 = input.LA(1);
 
-            if ( (LA46_0==93) ) {
-                alt46=1;
+            if ( (LA47_0==93) ) {
+                alt47=1;
             }
-            switch (alt46) {
+            switch (alt47) {
                 case 1 :
-                    // InternalModel2Blockly.g:3255:3: rule__Attribute__IdAssignment_13
+                    // InternalModel2Blockly.g:3301:3: rule__Attribute__IdAssignment_13
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__IdAssignment_13();
@@ -10787,14 +10935,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__14"
-    // InternalModel2Blockly.g:3263:1: rule__Attribute__Group__14 : rule__Attribute__Group__14__Impl rule__Attribute__Group__15 ;
+    // InternalModel2Blockly.g:3309:1: rule__Attribute__Group__14 : rule__Attribute__Group__14__Impl rule__Attribute__Group__15 ;
     public final void rule__Attribute__Group__14() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3267:1: ( rule__Attribute__Group__14__Impl rule__Attribute__Group__15 )
-            // InternalModel2Blockly.g:3268:2: rule__Attribute__Group__14__Impl rule__Attribute__Group__15
+            // InternalModel2Blockly.g:3313:1: ( rule__Attribute__Group__14__Impl rule__Attribute__Group__15 )
+            // InternalModel2Blockly.g:3314:2: rule__Attribute__Group__14__Impl rule__Attribute__Group__15
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__14__Impl();
@@ -10825,29 +10973,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__14__Impl"
-    // InternalModel2Blockly.g:3275:1: rule__Attribute__Group__14__Impl : ( ( rule__Attribute__UniqueAssignment_14 )? ) ;
+    // InternalModel2Blockly.g:3321:1: rule__Attribute__Group__14__Impl : ( ( rule__Attribute__UniqueAssignment_14 )? ) ;
     public final void rule__Attribute__Group__14__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3279:1: ( ( ( rule__Attribute__UniqueAssignment_14 )? ) )
-            // InternalModel2Blockly.g:3280:1: ( ( rule__Attribute__UniqueAssignment_14 )? )
+            // InternalModel2Blockly.g:3325:1: ( ( ( rule__Attribute__UniqueAssignment_14 )? ) )
+            // InternalModel2Blockly.g:3326:1: ( ( rule__Attribute__UniqueAssignment_14 )? )
             {
-            // InternalModel2Blockly.g:3280:1: ( ( rule__Attribute__UniqueAssignment_14 )? )
-            // InternalModel2Blockly.g:3281:2: ( rule__Attribute__UniqueAssignment_14 )?
+            // InternalModel2Blockly.g:3326:1: ( ( rule__Attribute__UniqueAssignment_14 )? )
+            // InternalModel2Blockly.g:3327:2: ( rule__Attribute__UniqueAssignment_14 )?
             {
              before(grammarAccess.getAttributeAccess().getUniqueAssignment_14()); 
-            // InternalModel2Blockly.g:3282:2: ( rule__Attribute__UniqueAssignment_14 )?
-            int alt47=2;
-            int LA47_0 = input.LA(1);
+            // InternalModel2Blockly.g:3328:2: ( rule__Attribute__UniqueAssignment_14 )?
+            int alt48=2;
+            int LA48_0 = input.LA(1);
 
-            if ( (LA47_0==94) ) {
-                alt47=1;
+            if ( (LA48_0==94) ) {
+                alt48=1;
             }
-            switch (alt47) {
+            switch (alt48) {
                 case 1 :
-                    // InternalModel2Blockly.g:3282:3: rule__Attribute__UniqueAssignment_14
+                    // InternalModel2Blockly.g:3328:3: rule__Attribute__UniqueAssignment_14
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__UniqueAssignment_14();
@@ -10883,14 +11031,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__15"
-    // InternalModel2Blockly.g:3290:1: rule__Attribute__Group__15 : rule__Attribute__Group__15__Impl rule__Attribute__Group__16 ;
+    // InternalModel2Blockly.g:3336:1: rule__Attribute__Group__15 : rule__Attribute__Group__15__Impl rule__Attribute__Group__16 ;
     public final void rule__Attribute__Group__15() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3294:1: ( rule__Attribute__Group__15__Impl rule__Attribute__Group__16 )
-            // InternalModel2Blockly.g:3295:2: rule__Attribute__Group__15__Impl rule__Attribute__Group__16
+            // InternalModel2Blockly.g:3340:1: ( rule__Attribute__Group__15__Impl rule__Attribute__Group__16 )
+            // InternalModel2Blockly.g:3341:2: rule__Attribute__Group__15__Impl rule__Attribute__Group__16
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__15__Impl();
@@ -10921,29 +11069,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__15__Impl"
-    // InternalModel2Blockly.g:3302:1: rule__Attribute__Group__15__Impl : ( ( rule__Attribute__NonUniqueAssignment_15 )? ) ;
+    // InternalModel2Blockly.g:3348:1: rule__Attribute__Group__15__Impl : ( ( rule__Attribute__NonUniqueAssignment_15 )? ) ;
     public final void rule__Attribute__Group__15__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3306:1: ( ( ( rule__Attribute__NonUniqueAssignment_15 )? ) )
-            // InternalModel2Blockly.g:3307:1: ( ( rule__Attribute__NonUniqueAssignment_15 )? )
+            // InternalModel2Blockly.g:3352:1: ( ( ( rule__Attribute__NonUniqueAssignment_15 )? ) )
+            // InternalModel2Blockly.g:3353:1: ( ( rule__Attribute__NonUniqueAssignment_15 )? )
             {
-            // InternalModel2Blockly.g:3307:1: ( ( rule__Attribute__NonUniqueAssignment_15 )? )
-            // InternalModel2Blockly.g:3308:2: ( rule__Attribute__NonUniqueAssignment_15 )?
+            // InternalModel2Blockly.g:3353:1: ( ( rule__Attribute__NonUniqueAssignment_15 )? )
+            // InternalModel2Blockly.g:3354:2: ( rule__Attribute__NonUniqueAssignment_15 )?
             {
              before(grammarAccess.getAttributeAccess().getNonUniqueAssignment_15()); 
-            // InternalModel2Blockly.g:3309:2: ( rule__Attribute__NonUniqueAssignment_15 )?
-            int alt48=2;
-            int LA48_0 = input.LA(1);
+            // InternalModel2Blockly.g:3355:2: ( rule__Attribute__NonUniqueAssignment_15 )?
+            int alt49=2;
+            int LA49_0 = input.LA(1);
 
-            if ( (LA48_0==95) ) {
-                alt48=1;
+            if ( (LA49_0==95) ) {
+                alt49=1;
             }
-            switch (alt48) {
+            switch (alt49) {
                 case 1 :
-                    // InternalModel2Blockly.g:3309:3: rule__Attribute__NonUniqueAssignment_15
+                    // InternalModel2Blockly.g:3355:3: rule__Attribute__NonUniqueAssignment_15
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__NonUniqueAssignment_15();
@@ -10979,14 +11127,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__16"
-    // InternalModel2Blockly.g:3317:1: rule__Attribute__Group__16 : rule__Attribute__Group__16__Impl rule__Attribute__Group__17 ;
+    // InternalModel2Blockly.g:3363:1: rule__Attribute__Group__16 : rule__Attribute__Group__16__Impl rule__Attribute__Group__17 ;
     public final void rule__Attribute__Group__16() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3321:1: ( rule__Attribute__Group__16__Impl rule__Attribute__Group__17 )
-            // InternalModel2Blockly.g:3322:2: rule__Attribute__Group__16__Impl rule__Attribute__Group__17
+            // InternalModel2Blockly.g:3367:1: ( rule__Attribute__Group__16__Impl rule__Attribute__Group__17 )
+            // InternalModel2Blockly.g:3368:2: rule__Attribute__Group__16__Impl rule__Attribute__Group__17
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__16__Impl();
@@ -11017,29 +11165,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__16__Impl"
-    // InternalModel2Blockly.g:3329:1: rule__Attribute__Group__16__Impl : ( ( rule__Attribute__OrderedAssignment_16 )? ) ;
+    // InternalModel2Blockly.g:3375:1: rule__Attribute__Group__16__Impl : ( ( rule__Attribute__OrderedAssignment_16 )? ) ;
     public final void rule__Attribute__Group__16__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3333:1: ( ( ( rule__Attribute__OrderedAssignment_16 )? ) )
-            // InternalModel2Blockly.g:3334:1: ( ( rule__Attribute__OrderedAssignment_16 )? )
+            // InternalModel2Blockly.g:3379:1: ( ( ( rule__Attribute__OrderedAssignment_16 )? ) )
+            // InternalModel2Blockly.g:3380:1: ( ( rule__Attribute__OrderedAssignment_16 )? )
             {
-            // InternalModel2Blockly.g:3334:1: ( ( rule__Attribute__OrderedAssignment_16 )? )
-            // InternalModel2Blockly.g:3335:2: ( rule__Attribute__OrderedAssignment_16 )?
+            // InternalModel2Blockly.g:3380:1: ( ( rule__Attribute__OrderedAssignment_16 )? )
+            // InternalModel2Blockly.g:3381:2: ( rule__Attribute__OrderedAssignment_16 )?
             {
              before(grammarAccess.getAttributeAccess().getOrderedAssignment_16()); 
-            // InternalModel2Blockly.g:3336:2: ( rule__Attribute__OrderedAssignment_16 )?
-            int alt49=2;
-            int LA49_0 = input.LA(1);
+            // InternalModel2Blockly.g:3382:2: ( rule__Attribute__OrderedAssignment_16 )?
+            int alt50=2;
+            int LA50_0 = input.LA(1);
 
-            if ( (LA49_0==96) ) {
-                alt49=1;
+            if ( (LA50_0==96) ) {
+                alt50=1;
             }
-            switch (alt49) {
+            switch (alt50) {
                 case 1 :
-                    // InternalModel2Blockly.g:3336:3: rule__Attribute__OrderedAssignment_16
+                    // InternalModel2Blockly.g:3382:3: rule__Attribute__OrderedAssignment_16
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__OrderedAssignment_16();
@@ -11075,14 +11223,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__17"
-    // InternalModel2Blockly.g:3344:1: rule__Attribute__Group__17 : rule__Attribute__Group__17__Impl rule__Attribute__Group__18 ;
+    // InternalModel2Blockly.g:3390:1: rule__Attribute__Group__17 : rule__Attribute__Group__17__Impl rule__Attribute__Group__18 ;
     public final void rule__Attribute__Group__17() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3348:1: ( rule__Attribute__Group__17__Impl rule__Attribute__Group__18 )
-            // InternalModel2Blockly.g:3349:2: rule__Attribute__Group__17__Impl rule__Attribute__Group__18
+            // InternalModel2Blockly.g:3394:1: ( rule__Attribute__Group__17__Impl rule__Attribute__Group__18 )
+            // InternalModel2Blockly.g:3395:2: rule__Attribute__Group__17__Impl rule__Attribute__Group__18
             {
             pushFollow(FOLLOW_22);
             rule__Attribute__Group__17__Impl();
@@ -11113,29 +11261,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__17__Impl"
-    // InternalModel2Blockly.g:3356:1: rule__Attribute__Group__17__Impl : ( ( rule__Attribute__UnorderedAssignment_17 )? ) ;
+    // InternalModel2Blockly.g:3402:1: rule__Attribute__Group__17__Impl : ( ( rule__Attribute__UnorderedAssignment_17 )? ) ;
     public final void rule__Attribute__Group__17__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3360:1: ( ( ( rule__Attribute__UnorderedAssignment_17 )? ) )
-            // InternalModel2Blockly.g:3361:1: ( ( rule__Attribute__UnorderedAssignment_17 )? )
+            // InternalModel2Blockly.g:3406:1: ( ( ( rule__Attribute__UnorderedAssignment_17 )? ) )
+            // InternalModel2Blockly.g:3407:1: ( ( rule__Attribute__UnorderedAssignment_17 )? )
             {
-            // InternalModel2Blockly.g:3361:1: ( ( rule__Attribute__UnorderedAssignment_17 )? )
-            // InternalModel2Blockly.g:3362:2: ( rule__Attribute__UnorderedAssignment_17 )?
+            // InternalModel2Blockly.g:3407:1: ( ( rule__Attribute__UnorderedAssignment_17 )? )
+            // InternalModel2Blockly.g:3408:2: ( rule__Attribute__UnorderedAssignment_17 )?
             {
              before(grammarAccess.getAttributeAccess().getUnorderedAssignment_17()); 
-            // InternalModel2Blockly.g:3363:2: ( rule__Attribute__UnorderedAssignment_17 )?
-            int alt50=2;
-            int LA50_0 = input.LA(1);
+            // InternalModel2Blockly.g:3409:2: ( rule__Attribute__UnorderedAssignment_17 )?
+            int alt51=2;
+            int LA51_0 = input.LA(1);
 
-            if ( (LA50_0==97) ) {
-                alt50=1;
+            if ( (LA51_0==97) ) {
+                alt51=1;
             }
-            switch (alt50) {
+            switch (alt51) {
                 case 1 :
-                    // InternalModel2Blockly.g:3363:3: rule__Attribute__UnorderedAssignment_17
+                    // InternalModel2Blockly.g:3409:3: rule__Attribute__UnorderedAssignment_17
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__UnorderedAssignment_17();
@@ -11171,14 +11319,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__18"
-    // InternalModel2Blockly.g:3371:1: rule__Attribute__Group__18 : rule__Attribute__Group__18__Impl ;
+    // InternalModel2Blockly.g:3417:1: rule__Attribute__Group__18 : rule__Attribute__Group__18__Impl ;
     public final void rule__Attribute__Group__18() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3375:1: ( rule__Attribute__Group__18__Impl )
-            // InternalModel2Blockly.g:3376:2: rule__Attribute__Group__18__Impl
+            // InternalModel2Blockly.g:3421:1: ( rule__Attribute__Group__18__Impl )
+            // InternalModel2Blockly.g:3422:2: rule__Attribute__Group__18__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__Group__18__Impl();
@@ -11204,29 +11352,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group__18__Impl"
-    // InternalModel2Blockly.g:3382:1: rule__Attribute__Group__18__Impl : ( ( rule__Attribute__UiAssignment_18 )? ) ;
+    // InternalModel2Blockly.g:3428:1: rule__Attribute__Group__18__Impl : ( ( rule__Attribute__UiAssignment_18 )? ) ;
     public final void rule__Attribute__Group__18__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3386:1: ( ( ( rule__Attribute__UiAssignment_18 )? ) )
-            // InternalModel2Blockly.g:3387:1: ( ( rule__Attribute__UiAssignment_18 )? )
+            // InternalModel2Blockly.g:3432:1: ( ( ( rule__Attribute__UiAssignment_18 )? ) )
+            // InternalModel2Blockly.g:3433:1: ( ( rule__Attribute__UiAssignment_18 )? )
             {
-            // InternalModel2Blockly.g:3387:1: ( ( rule__Attribute__UiAssignment_18 )? )
-            // InternalModel2Blockly.g:3388:2: ( rule__Attribute__UiAssignment_18 )?
+            // InternalModel2Blockly.g:3433:1: ( ( rule__Attribute__UiAssignment_18 )? )
+            // InternalModel2Blockly.g:3434:2: ( rule__Attribute__UiAssignment_18 )?
             {
              before(grammarAccess.getAttributeAccess().getUiAssignment_18()); 
-            // InternalModel2Blockly.g:3389:2: ( rule__Attribute__UiAssignment_18 )?
-            int alt51=2;
-            int LA51_0 = input.LA(1);
+            // InternalModel2Blockly.g:3435:2: ( rule__Attribute__UiAssignment_18 )?
+            int alt52=2;
+            int LA52_0 = input.LA(1);
 
-            if ( ((LA51_0>=71 && LA51_0<=78)||(LA51_0>=98 && LA51_0<=99)) ) {
-                alt51=1;
+            if ( ((LA52_0>=71 && LA52_0<=78)||(LA52_0>=98 && LA52_0<=99)) ) {
+                alt52=1;
             }
-            switch (alt51) {
+            switch (alt52) {
                 case 1 :
-                    // InternalModel2Blockly.g:3389:3: rule__Attribute__UiAssignment_18
+                    // InternalModel2Blockly.g:3435:3: rule__Attribute__UiAssignment_18
                     {
                     pushFollow(FOLLOW_2);
                     rule__Attribute__UiAssignment_18();
@@ -11262,14 +11410,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_5__0"
-    // InternalModel2Blockly.g:3398:1: rule__Attribute__Group_5__0 : rule__Attribute__Group_5__0__Impl rule__Attribute__Group_5__1 ;
+    // InternalModel2Blockly.g:3444:1: rule__Attribute__Group_5__0 : rule__Attribute__Group_5__0__Impl rule__Attribute__Group_5__1 ;
     public final void rule__Attribute__Group_5__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3402:1: ( rule__Attribute__Group_5__0__Impl rule__Attribute__Group_5__1 )
-            // InternalModel2Blockly.g:3403:2: rule__Attribute__Group_5__0__Impl rule__Attribute__Group_5__1
+            // InternalModel2Blockly.g:3448:1: ( rule__Attribute__Group_5__0__Impl rule__Attribute__Group_5__1 )
+            // InternalModel2Blockly.g:3449:2: rule__Attribute__Group_5__0__Impl rule__Attribute__Group_5__1
             {
             pushFollow(FOLLOW_10);
             rule__Attribute__Group_5__0__Impl();
@@ -11300,17 +11448,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_5__0__Impl"
-    // InternalModel2Blockly.g:3410:1: rule__Attribute__Group_5__0__Impl : ( 'default' ) ;
+    // InternalModel2Blockly.g:3456:1: rule__Attribute__Group_5__0__Impl : ( 'default' ) ;
     public final void rule__Attribute__Group_5__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3414:1: ( ( 'default' ) )
-            // InternalModel2Blockly.g:3415:1: ( 'default' )
+            // InternalModel2Blockly.g:3460:1: ( ( 'default' ) )
+            // InternalModel2Blockly.g:3461:1: ( 'default' )
             {
-            // InternalModel2Blockly.g:3415:1: ( 'default' )
-            // InternalModel2Blockly.g:3416:2: 'default'
+            // InternalModel2Blockly.g:3461:1: ( 'default' )
+            // InternalModel2Blockly.g:3462:2: 'default'
             {
              before(grammarAccess.getAttributeAccess().getDefaultKeyword_5_0()); 
             match(input,25,FOLLOW_2); 
@@ -11337,14 +11485,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_5__1"
-    // InternalModel2Blockly.g:3425:1: rule__Attribute__Group_5__1 : rule__Attribute__Group_5__1__Impl ;
+    // InternalModel2Blockly.g:3471:1: rule__Attribute__Group_5__1 : rule__Attribute__Group_5__1__Impl ;
     public final void rule__Attribute__Group_5__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3429:1: ( rule__Attribute__Group_5__1__Impl )
-            // InternalModel2Blockly.g:3430:2: rule__Attribute__Group_5__1__Impl
+            // InternalModel2Blockly.g:3475:1: ( rule__Attribute__Group_5__1__Impl )
+            // InternalModel2Blockly.g:3476:2: rule__Attribute__Group_5__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__Group_5__1__Impl();
@@ -11370,21 +11518,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_5__1__Impl"
-    // InternalModel2Blockly.g:3436:1: rule__Attribute__Group_5__1__Impl : ( ( rule__Attribute__DefaultValueAssignment_5_1 ) ) ;
+    // InternalModel2Blockly.g:3482:1: rule__Attribute__Group_5__1__Impl : ( ( rule__Attribute__DefaultValueAssignment_5_1 ) ) ;
     public final void rule__Attribute__Group_5__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3440:1: ( ( ( rule__Attribute__DefaultValueAssignment_5_1 ) ) )
-            // InternalModel2Blockly.g:3441:1: ( ( rule__Attribute__DefaultValueAssignment_5_1 ) )
+            // InternalModel2Blockly.g:3486:1: ( ( ( rule__Attribute__DefaultValueAssignment_5_1 ) ) )
+            // InternalModel2Blockly.g:3487:1: ( ( rule__Attribute__DefaultValueAssignment_5_1 ) )
             {
-            // InternalModel2Blockly.g:3441:1: ( ( rule__Attribute__DefaultValueAssignment_5_1 ) )
-            // InternalModel2Blockly.g:3442:2: ( rule__Attribute__DefaultValueAssignment_5_1 )
+            // InternalModel2Blockly.g:3487:1: ( ( rule__Attribute__DefaultValueAssignment_5_1 ) )
+            // InternalModel2Blockly.g:3488:2: ( rule__Attribute__DefaultValueAssignment_5_1 )
             {
              before(grammarAccess.getAttributeAccess().getDefaultValueAssignment_5_1()); 
-            // InternalModel2Blockly.g:3443:2: ( rule__Attribute__DefaultValueAssignment_5_1 )
-            // InternalModel2Blockly.g:3443:3: rule__Attribute__DefaultValueAssignment_5_1
+            // InternalModel2Blockly.g:3489:2: ( rule__Attribute__DefaultValueAssignment_5_1 )
+            // InternalModel2Blockly.g:3489:3: rule__Attribute__DefaultValueAssignment_5_1
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__DefaultValueAssignment_5_1();
@@ -11417,14 +11565,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_6__0"
-    // InternalModel2Blockly.g:3452:1: rule__Attribute__Group_6__0 : rule__Attribute__Group_6__0__Impl rule__Attribute__Group_6__1 ;
+    // InternalModel2Blockly.g:3498:1: rule__Attribute__Group_6__0 : rule__Attribute__Group_6__0__Impl rule__Attribute__Group_6__1 ;
     public final void rule__Attribute__Group_6__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3456:1: ( rule__Attribute__Group_6__0__Impl rule__Attribute__Group_6__1 )
-            // InternalModel2Blockly.g:3457:2: rule__Attribute__Group_6__0__Impl rule__Attribute__Group_6__1
+            // InternalModel2Blockly.g:3502:1: ( rule__Attribute__Group_6__0__Impl rule__Attribute__Group_6__1 )
+            // InternalModel2Blockly.g:3503:2: rule__Attribute__Group_6__0__Impl rule__Attribute__Group_6__1
             {
             pushFollow(FOLLOW_10);
             rule__Attribute__Group_6__0__Impl();
@@ -11455,17 +11603,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_6__0__Impl"
-    // InternalModel2Blockly.g:3464:1: rule__Attribute__Group_6__0__Impl : ( 'min' ) ;
+    // InternalModel2Blockly.g:3510:1: rule__Attribute__Group_6__0__Impl : ( 'min' ) ;
     public final void rule__Attribute__Group_6__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3468:1: ( ( 'min' ) )
-            // InternalModel2Blockly.g:3469:1: ( 'min' )
+            // InternalModel2Blockly.g:3514:1: ( ( 'min' ) )
+            // InternalModel2Blockly.g:3515:1: ( 'min' )
             {
-            // InternalModel2Blockly.g:3469:1: ( 'min' )
-            // InternalModel2Blockly.g:3470:2: 'min'
+            // InternalModel2Blockly.g:3515:1: ( 'min' )
+            // InternalModel2Blockly.g:3516:2: 'min'
             {
              before(grammarAccess.getAttributeAccess().getMinKeyword_6_0()); 
             match(input,57,FOLLOW_2); 
@@ -11492,14 +11640,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_6__1"
-    // InternalModel2Blockly.g:3479:1: rule__Attribute__Group_6__1 : rule__Attribute__Group_6__1__Impl ;
+    // InternalModel2Blockly.g:3525:1: rule__Attribute__Group_6__1 : rule__Attribute__Group_6__1__Impl ;
     public final void rule__Attribute__Group_6__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3483:1: ( rule__Attribute__Group_6__1__Impl )
-            // InternalModel2Blockly.g:3484:2: rule__Attribute__Group_6__1__Impl
+            // InternalModel2Blockly.g:3529:1: ( rule__Attribute__Group_6__1__Impl )
+            // InternalModel2Blockly.g:3530:2: rule__Attribute__Group_6__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__Group_6__1__Impl();
@@ -11525,21 +11673,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_6__1__Impl"
-    // InternalModel2Blockly.g:3490:1: rule__Attribute__Group_6__1__Impl : ( ( rule__Attribute__MinAssignment_6_1 ) ) ;
+    // InternalModel2Blockly.g:3536:1: rule__Attribute__Group_6__1__Impl : ( ( rule__Attribute__MinAssignment_6_1 ) ) ;
     public final void rule__Attribute__Group_6__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3494:1: ( ( ( rule__Attribute__MinAssignment_6_1 ) ) )
-            // InternalModel2Blockly.g:3495:1: ( ( rule__Attribute__MinAssignment_6_1 ) )
+            // InternalModel2Blockly.g:3540:1: ( ( ( rule__Attribute__MinAssignment_6_1 ) ) )
+            // InternalModel2Blockly.g:3541:1: ( ( rule__Attribute__MinAssignment_6_1 ) )
             {
-            // InternalModel2Blockly.g:3495:1: ( ( rule__Attribute__MinAssignment_6_1 ) )
-            // InternalModel2Blockly.g:3496:2: ( rule__Attribute__MinAssignment_6_1 )
+            // InternalModel2Blockly.g:3541:1: ( ( rule__Attribute__MinAssignment_6_1 ) )
+            // InternalModel2Blockly.g:3542:2: ( rule__Attribute__MinAssignment_6_1 )
             {
              before(grammarAccess.getAttributeAccess().getMinAssignment_6_1()); 
-            // InternalModel2Blockly.g:3497:2: ( rule__Attribute__MinAssignment_6_1 )
-            // InternalModel2Blockly.g:3497:3: rule__Attribute__MinAssignment_6_1
+            // InternalModel2Blockly.g:3543:2: ( rule__Attribute__MinAssignment_6_1 )
+            // InternalModel2Blockly.g:3543:3: rule__Attribute__MinAssignment_6_1
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__MinAssignment_6_1();
@@ -11572,14 +11720,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_7__0"
-    // InternalModel2Blockly.g:3506:1: rule__Attribute__Group_7__0 : rule__Attribute__Group_7__0__Impl rule__Attribute__Group_7__1 ;
+    // InternalModel2Blockly.g:3552:1: rule__Attribute__Group_7__0 : rule__Attribute__Group_7__0__Impl rule__Attribute__Group_7__1 ;
     public final void rule__Attribute__Group_7__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3510:1: ( rule__Attribute__Group_7__0__Impl rule__Attribute__Group_7__1 )
-            // InternalModel2Blockly.g:3511:2: rule__Attribute__Group_7__0__Impl rule__Attribute__Group_7__1
+            // InternalModel2Blockly.g:3556:1: ( rule__Attribute__Group_7__0__Impl rule__Attribute__Group_7__1 )
+            // InternalModel2Blockly.g:3557:2: rule__Attribute__Group_7__0__Impl rule__Attribute__Group_7__1
             {
             pushFollow(FOLLOW_10);
             rule__Attribute__Group_7__0__Impl();
@@ -11610,17 +11758,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_7__0__Impl"
-    // InternalModel2Blockly.g:3518:1: rule__Attribute__Group_7__0__Impl : ( 'max' ) ;
+    // InternalModel2Blockly.g:3564:1: rule__Attribute__Group_7__0__Impl : ( 'max' ) ;
     public final void rule__Attribute__Group_7__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3522:1: ( ( 'max' ) )
-            // InternalModel2Blockly.g:3523:1: ( 'max' )
+            // InternalModel2Blockly.g:3568:1: ( ( 'max' ) )
+            // InternalModel2Blockly.g:3569:1: ( 'max' )
             {
-            // InternalModel2Blockly.g:3523:1: ( 'max' )
-            // InternalModel2Blockly.g:3524:2: 'max'
+            // InternalModel2Blockly.g:3569:1: ( 'max' )
+            // InternalModel2Blockly.g:3570:2: 'max'
             {
              before(grammarAccess.getAttributeAccess().getMaxKeyword_7_0()); 
             match(input,58,FOLLOW_2); 
@@ -11647,14 +11795,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_7__1"
-    // InternalModel2Blockly.g:3533:1: rule__Attribute__Group_7__1 : rule__Attribute__Group_7__1__Impl ;
+    // InternalModel2Blockly.g:3579:1: rule__Attribute__Group_7__1 : rule__Attribute__Group_7__1__Impl ;
     public final void rule__Attribute__Group_7__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3537:1: ( rule__Attribute__Group_7__1__Impl )
-            // InternalModel2Blockly.g:3538:2: rule__Attribute__Group_7__1__Impl
+            // InternalModel2Blockly.g:3583:1: ( rule__Attribute__Group_7__1__Impl )
+            // InternalModel2Blockly.g:3584:2: rule__Attribute__Group_7__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__Group_7__1__Impl();
@@ -11680,21 +11828,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_7__1__Impl"
-    // InternalModel2Blockly.g:3544:1: rule__Attribute__Group_7__1__Impl : ( ( rule__Attribute__MaxAssignment_7_1 ) ) ;
+    // InternalModel2Blockly.g:3590:1: rule__Attribute__Group_7__1__Impl : ( ( rule__Attribute__MaxAssignment_7_1 ) ) ;
     public final void rule__Attribute__Group_7__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3548:1: ( ( ( rule__Attribute__MaxAssignment_7_1 ) ) )
-            // InternalModel2Blockly.g:3549:1: ( ( rule__Attribute__MaxAssignment_7_1 ) )
+            // InternalModel2Blockly.g:3594:1: ( ( ( rule__Attribute__MaxAssignment_7_1 ) ) )
+            // InternalModel2Blockly.g:3595:1: ( ( rule__Attribute__MaxAssignment_7_1 ) )
             {
-            // InternalModel2Blockly.g:3549:1: ( ( rule__Attribute__MaxAssignment_7_1 ) )
-            // InternalModel2Blockly.g:3550:2: ( rule__Attribute__MaxAssignment_7_1 )
+            // InternalModel2Blockly.g:3595:1: ( ( rule__Attribute__MaxAssignment_7_1 ) )
+            // InternalModel2Blockly.g:3596:2: ( rule__Attribute__MaxAssignment_7_1 )
             {
              before(grammarAccess.getAttributeAccess().getMaxAssignment_7_1()); 
-            // InternalModel2Blockly.g:3551:2: ( rule__Attribute__MaxAssignment_7_1 )
-            // InternalModel2Blockly.g:3551:3: rule__Attribute__MaxAssignment_7_1
+            // InternalModel2Blockly.g:3597:2: ( rule__Attribute__MaxAssignment_7_1 )
+            // InternalModel2Blockly.g:3597:3: rule__Attribute__MaxAssignment_7_1
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__MaxAssignment_7_1();
@@ -11727,14 +11875,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_8__0"
-    // InternalModel2Blockly.g:3560:1: rule__Attribute__Group_8__0 : rule__Attribute__Group_8__0__Impl rule__Attribute__Group_8__1 ;
+    // InternalModel2Blockly.g:3606:1: rule__Attribute__Group_8__0 : rule__Attribute__Group_8__0__Impl rule__Attribute__Group_8__1 ;
     public final void rule__Attribute__Group_8__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3564:1: ( rule__Attribute__Group_8__0__Impl rule__Attribute__Group_8__1 )
-            // InternalModel2Blockly.g:3565:2: rule__Attribute__Group_8__0__Impl rule__Attribute__Group_8__1
+            // InternalModel2Blockly.g:3610:1: ( rule__Attribute__Group_8__0__Impl rule__Attribute__Group_8__1 )
+            // InternalModel2Blockly.g:3611:2: rule__Attribute__Group_8__0__Impl rule__Attribute__Group_8__1
             {
             pushFollow(FOLLOW_10);
             rule__Attribute__Group_8__0__Impl();
@@ -11765,17 +11913,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_8__0__Impl"
-    // InternalModel2Blockly.g:3572:1: rule__Attribute__Group_8__0__Impl : ( 'src' ) ;
+    // InternalModel2Blockly.g:3618:1: rule__Attribute__Group_8__0__Impl : ( 'src' ) ;
     public final void rule__Attribute__Group_8__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3576:1: ( ( 'src' ) )
-            // InternalModel2Blockly.g:3577:1: ( 'src' )
+            // InternalModel2Blockly.g:3622:1: ( ( 'src' ) )
+            // InternalModel2Blockly.g:3623:1: ( 'src' )
             {
-            // InternalModel2Blockly.g:3577:1: ( 'src' )
-            // InternalModel2Blockly.g:3578:2: 'src'
+            // InternalModel2Blockly.g:3623:1: ( 'src' )
+            // InternalModel2Blockly.g:3624:2: 'src'
             {
              before(grammarAccess.getAttributeAccess().getSrcKeyword_8_0()); 
             match(input,59,FOLLOW_2); 
@@ -11802,14 +11950,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_8__1"
-    // InternalModel2Blockly.g:3587:1: rule__Attribute__Group_8__1 : rule__Attribute__Group_8__1__Impl ;
+    // InternalModel2Blockly.g:3633:1: rule__Attribute__Group_8__1 : rule__Attribute__Group_8__1__Impl ;
     public final void rule__Attribute__Group_8__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3591:1: ( rule__Attribute__Group_8__1__Impl )
-            // InternalModel2Blockly.g:3592:2: rule__Attribute__Group_8__1__Impl
+            // InternalModel2Blockly.g:3637:1: ( rule__Attribute__Group_8__1__Impl )
+            // InternalModel2Blockly.g:3638:2: rule__Attribute__Group_8__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__Group_8__1__Impl();
@@ -11835,21 +11983,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_8__1__Impl"
-    // InternalModel2Blockly.g:3598:1: rule__Attribute__Group_8__1__Impl : ( ( rule__Attribute__ImageUrlAssignment_8_1 ) ) ;
+    // InternalModel2Blockly.g:3644:1: rule__Attribute__Group_8__1__Impl : ( ( rule__Attribute__ImageUrlAssignment_8_1 ) ) ;
     public final void rule__Attribute__Group_8__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3602:1: ( ( ( rule__Attribute__ImageUrlAssignment_8_1 ) ) )
-            // InternalModel2Blockly.g:3603:1: ( ( rule__Attribute__ImageUrlAssignment_8_1 ) )
+            // InternalModel2Blockly.g:3648:1: ( ( ( rule__Attribute__ImageUrlAssignment_8_1 ) ) )
+            // InternalModel2Blockly.g:3649:1: ( ( rule__Attribute__ImageUrlAssignment_8_1 ) )
             {
-            // InternalModel2Blockly.g:3603:1: ( ( rule__Attribute__ImageUrlAssignment_8_1 ) )
-            // InternalModel2Blockly.g:3604:2: ( rule__Attribute__ImageUrlAssignment_8_1 )
+            // InternalModel2Blockly.g:3649:1: ( ( rule__Attribute__ImageUrlAssignment_8_1 ) )
+            // InternalModel2Blockly.g:3650:2: ( rule__Attribute__ImageUrlAssignment_8_1 )
             {
              before(grammarAccess.getAttributeAccess().getImageUrlAssignment_8_1()); 
-            // InternalModel2Blockly.g:3605:2: ( rule__Attribute__ImageUrlAssignment_8_1 )
-            // InternalModel2Blockly.g:3605:3: rule__Attribute__ImageUrlAssignment_8_1
+            // InternalModel2Blockly.g:3651:2: ( rule__Attribute__ImageUrlAssignment_8_1 )
+            // InternalModel2Blockly.g:3651:3: rule__Attribute__ImageUrlAssignment_8_1
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__ImageUrlAssignment_8_1();
@@ -11882,16 +12030,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_9__0"
-    // InternalModel2Blockly.g:3614:1: rule__Attribute__Group_9__0 : rule__Attribute__Group_9__0__Impl rule__Attribute__Group_9__1 ;
+    // InternalModel2Blockly.g:3660:1: rule__Attribute__Group_9__0 : rule__Attribute__Group_9__0__Impl rule__Attribute__Group_9__1 ;
     public final void rule__Attribute__Group_9__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3618:1: ( rule__Attribute__Group_9__0__Impl rule__Attribute__Group_9__1 )
-            // InternalModel2Blockly.g:3619:2: rule__Attribute__Group_9__0__Impl rule__Attribute__Group_9__1
+            // InternalModel2Blockly.g:3664:1: ( rule__Attribute__Group_9__0__Impl rule__Attribute__Group_9__1 )
+            // InternalModel2Blockly.g:3665:2: rule__Attribute__Group_9__0__Impl rule__Attribute__Group_9__1
             {
-            pushFollow(FOLLOW_12);
+            pushFollow(FOLLOW_23);
             rule__Attribute__Group_9__0__Impl();
 
             state._fsp--;
@@ -11920,17 +12068,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_9__0__Impl"
-    // InternalModel2Blockly.g:3626:1: rule__Attribute__Group_9__0__Impl : ( 'width' ) ;
+    // InternalModel2Blockly.g:3672:1: rule__Attribute__Group_9__0__Impl : ( 'width' ) ;
     public final void rule__Attribute__Group_9__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3630:1: ( ( 'width' ) )
-            // InternalModel2Blockly.g:3631:1: ( 'width' )
+            // InternalModel2Blockly.g:3676:1: ( ( 'width' ) )
+            // InternalModel2Blockly.g:3677:1: ( 'width' )
             {
-            // InternalModel2Blockly.g:3631:1: ( 'width' )
-            // InternalModel2Blockly.g:3632:2: 'width'
+            // InternalModel2Blockly.g:3677:1: ( 'width' )
+            // InternalModel2Blockly.g:3678:2: 'width'
             {
              before(grammarAccess.getAttributeAccess().getWidthKeyword_9_0()); 
             match(input,60,FOLLOW_2); 
@@ -11957,14 +12105,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_9__1"
-    // InternalModel2Blockly.g:3641:1: rule__Attribute__Group_9__1 : rule__Attribute__Group_9__1__Impl ;
+    // InternalModel2Blockly.g:3687:1: rule__Attribute__Group_9__1 : rule__Attribute__Group_9__1__Impl ;
     public final void rule__Attribute__Group_9__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3645:1: ( rule__Attribute__Group_9__1__Impl )
-            // InternalModel2Blockly.g:3646:2: rule__Attribute__Group_9__1__Impl
+            // InternalModel2Blockly.g:3691:1: ( rule__Attribute__Group_9__1__Impl )
+            // InternalModel2Blockly.g:3692:2: rule__Attribute__Group_9__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__Group_9__1__Impl();
@@ -11990,21 +12138,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_9__1__Impl"
-    // InternalModel2Blockly.g:3652:1: rule__Attribute__Group_9__1__Impl : ( ( rule__Attribute__ImageWidthAssignment_9_1 ) ) ;
+    // InternalModel2Blockly.g:3698:1: rule__Attribute__Group_9__1__Impl : ( ( rule__Attribute__ImageWidthAssignment_9_1 ) ) ;
     public final void rule__Attribute__Group_9__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3656:1: ( ( ( rule__Attribute__ImageWidthAssignment_9_1 ) ) )
-            // InternalModel2Blockly.g:3657:1: ( ( rule__Attribute__ImageWidthAssignment_9_1 ) )
+            // InternalModel2Blockly.g:3702:1: ( ( ( rule__Attribute__ImageWidthAssignment_9_1 ) ) )
+            // InternalModel2Blockly.g:3703:1: ( ( rule__Attribute__ImageWidthAssignment_9_1 ) )
             {
-            // InternalModel2Blockly.g:3657:1: ( ( rule__Attribute__ImageWidthAssignment_9_1 ) )
-            // InternalModel2Blockly.g:3658:2: ( rule__Attribute__ImageWidthAssignment_9_1 )
+            // InternalModel2Blockly.g:3703:1: ( ( rule__Attribute__ImageWidthAssignment_9_1 ) )
+            // InternalModel2Blockly.g:3704:2: ( rule__Attribute__ImageWidthAssignment_9_1 )
             {
              before(grammarAccess.getAttributeAccess().getImageWidthAssignment_9_1()); 
-            // InternalModel2Blockly.g:3659:2: ( rule__Attribute__ImageWidthAssignment_9_1 )
-            // InternalModel2Blockly.g:3659:3: rule__Attribute__ImageWidthAssignment_9_1
+            // InternalModel2Blockly.g:3705:2: ( rule__Attribute__ImageWidthAssignment_9_1 )
+            // InternalModel2Blockly.g:3705:3: rule__Attribute__ImageWidthAssignment_9_1
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__ImageWidthAssignment_9_1();
@@ -12037,16 +12185,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_10__0"
-    // InternalModel2Blockly.g:3668:1: rule__Attribute__Group_10__0 : rule__Attribute__Group_10__0__Impl rule__Attribute__Group_10__1 ;
+    // InternalModel2Blockly.g:3714:1: rule__Attribute__Group_10__0 : rule__Attribute__Group_10__0__Impl rule__Attribute__Group_10__1 ;
     public final void rule__Attribute__Group_10__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3672:1: ( rule__Attribute__Group_10__0__Impl rule__Attribute__Group_10__1 )
-            // InternalModel2Blockly.g:3673:2: rule__Attribute__Group_10__0__Impl rule__Attribute__Group_10__1
+            // InternalModel2Blockly.g:3718:1: ( rule__Attribute__Group_10__0__Impl rule__Attribute__Group_10__1 )
+            // InternalModel2Blockly.g:3719:2: rule__Attribute__Group_10__0__Impl rule__Attribute__Group_10__1
             {
-            pushFollow(FOLLOW_12);
+            pushFollow(FOLLOW_23);
             rule__Attribute__Group_10__0__Impl();
 
             state._fsp--;
@@ -12075,17 +12223,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_10__0__Impl"
-    // InternalModel2Blockly.g:3680:1: rule__Attribute__Group_10__0__Impl : ( 'height' ) ;
+    // InternalModel2Blockly.g:3726:1: rule__Attribute__Group_10__0__Impl : ( 'height' ) ;
     public final void rule__Attribute__Group_10__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3684:1: ( ( 'height' ) )
-            // InternalModel2Blockly.g:3685:1: ( 'height' )
+            // InternalModel2Blockly.g:3730:1: ( ( 'height' ) )
+            // InternalModel2Blockly.g:3731:1: ( 'height' )
             {
-            // InternalModel2Blockly.g:3685:1: ( 'height' )
-            // InternalModel2Blockly.g:3686:2: 'height'
+            // InternalModel2Blockly.g:3731:1: ( 'height' )
+            // InternalModel2Blockly.g:3732:2: 'height'
             {
              before(grammarAccess.getAttributeAccess().getHeightKeyword_10_0()); 
             match(input,61,FOLLOW_2); 
@@ -12112,14 +12260,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_10__1"
-    // InternalModel2Blockly.g:3695:1: rule__Attribute__Group_10__1 : rule__Attribute__Group_10__1__Impl ;
+    // InternalModel2Blockly.g:3741:1: rule__Attribute__Group_10__1 : rule__Attribute__Group_10__1__Impl ;
     public final void rule__Attribute__Group_10__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3699:1: ( rule__Attribute__Group_10__1__Impl )
-            // InternalModel2Blockly.g:3700:2: rule__Attribute__Group_10__1__Impl
+            // InternalModel2Blockly.g:3745:1: ( rule__Attribute__Group_10__1__Impl )
+            // InternalModel2Blockly.g:3746:2: rule__Attribute__Group_10__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__Group_10__1__Impl();
@@ -12145,21 +12293,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_10__1__Impl"
-    // InternalModel2Blockly.g:3706:1: rule__Attribute__Group_10__1__Impl : ( ( rule__Attribute__ImageHeightAssignment_10_1 ) ) ;
+    // InternalModel2Blockly.g:3752:1: rule__Attribute__Group_10__1__Impl : ( ( rule__Attribute__ImageHeightAssignment_10_1 ) ) ;
     public final void rule__Attribute__Group_10__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3710:1: ( ( ( rule__Attribute__ImageHeightAssignment_10_1 ) ) )
-            // InternalModel2Blockly.g:3711:1: ( ( rule__Attribute__ImageHeightAssignment_10_1 ) )
+            // InternalModel2Blockly.g:3756:1: ( ( ( rule__Attribute__ImageHeightAssignment_10_1 ) ) )
+            // InternalModel2Blockly.g:3757:1: ( ( rule__Attribute__ImageHeightAssignment_10_1 ) )
             {
-            // InternalModel2Blockly.g:3711:1: ( ( rule__Attribute__ImageHeightAssignment_10_1 ) )
-            // InternalModel2Blockly.g:3712:2: ( rule__Attribute__ImageHeightAssignment_10_1 )
+            // InternalModel2Blockly.g:3757:1: ( ( rule__Attribute__ImageHeightAssignment_10_1 ) )
+            // InternalModel2Blockly.g:3758:2: ( rule__Attribute__ImageHeightAssignment_10_1 )
             {
              before(grammarAccess.getAttributeAccess().getImageHeightAssignment_10_1()); 
-            // InternalModel2Blockly.g:3713:2: ( rule__Attribute__ImageHeightAssignment_10_1 )
-            // InternalModel2Blockly.g:3713:3: rule__Attribute__ImageHeightAssignment_10_1
+            // InternalModel2Blockly.g:3759:2: ( rule__Attribute__ImageHeightAssignment_10_1 )
+            // InternalModel2Blockly.g:3759:3: rule__Attribute__ImageHeightAssignment_10_1
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__ImageHeightAssignment_10_1();
@@ -12192,14 +12340,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_11__0"
-    // InternalModel2Blockly.g:3722:1: rule__Attribute__Group_11__0 : rule__Attribute__Group_11__0__Impl rule__Attribute__Group_11__1 ;
+    // InternalModel2Blockly.g:3768:1: rule__Attribute__Group_11__0 : rule__Attribute__Group_11__0__Impl rule__Attribute__Group_11__1 ;
     public final void rule__Attribute__Group_11__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3726:1: ( rule__Attribute__Group_11__0__Impl rule__Attribute__Group_11__1 )
-            // InternalModel2Blockly.g:3727:2: rule__Attribute__Group_11__0__Impl rule__Attribute__Group_11__1
+            // InternalModel2Blockly.g:3772:1: ( rule__Attribute__Group_11__0__Impl rule__Attribute__Group_11__1 )
+            // InternalModel2Blockly.g:3773:2: rule__Attribute__Group_11__0__Impl rule__Attribute__Group_11__1
             {
             pushFollow(FOLLOW_10);
             rule__Attribute__Group_11__0__Impl();
@@ -12230,17 +12378,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_11__0__Impl"
-    // InternalModel2Blockly.g:3734:1: rule__Attribute__Group_11__0__Impl : ( 'alt' ) ;
+    // InternalModel2Blockly.g:3780:1: rule__Attribute__Group_11__0__Impl : ( 'alt' ) ;
     public final void rule__Attribute__Group_11__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3738:1: ( ( 'alt' ) )
-            // InternalModel2Blockly.g:3739:1: ( 'alt' )
+            // InternalModel2Blockly.g:3784:1: ( ( 'alt' ) )
+            // InternalModel2Blockly.g:3785:1: ( 'alt' )
             {
-            // InternalModel2Blockly.g:3739:1: ( 'alt' )
-            // InternalModel2Blockly.g:3740:2: 'alt'
+            // InternalModel2Blockly.g:3785:1: ( 'alt' )
+            // InternalModel2Blockly.g:3786:2: 'alt'
             {
              before(grammarAccess.getAttributeAccess().getAltKeyword_11_0()); 
             match(input,62,FOLLOW_2); 
@@ -12267,14 +12415,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_11__1"
-    // InternalModel2Blockly.g:3749:1: rule__Attribute__Group_11__1 : rule__Attribute__Group_11__1__Impl ;
+    // InternalModel2Blockly.g:3795:1: rule__Attribute__Group_11__1 : rule__Attribute__Group_11__1__Impl ;
     public final void rule__Attribute__Group_11__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3753:1: ( rule__Attribute__Group_11__1__Impl )
-            // InternalModel2Blockly.g:3754:2: rule__Attribute__Group_11__1__Impl
+            // InternalModel2Blockly.g:3799:1: ( rule__Attribute__Group_11__1__Impl )
+            // InternalModel2Blockly.g:3800:2: rule__Attribute__Group_11__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__Group_11__1__Impl();
@@ -12300,21 +12448,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__Group_11__1__Impl"
-    // InternalModel2Blockly.g:3760:1: rule__Attribute__Group_11__1__Impl : ( ( rule__Attribute__ImageAltAssignment_11_1 ) ) ;
+    // InternalModel2Blockly.g:3806:1: rule__Attribute__Group_11__1__Impl : ( ( rule__Attribute__ImageAltAssignment_11_1 ) ) ;
     public final void rule__Attribute__Group_11__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3764:1: ( ( ( rule__Attribute__ImageAltAssignment_11_1 ) ) )
-            // InternalModel2Blockly.g:3765:1: ( ( rule__Attribute__ImageAltAssignment_11_1 ) )
+            // InternalModel2Blockly.g:3810:1: ( ( ( rule__Attribute__ImageAltAssignment_11_1 ) ) )
+            // InternalModel2Blockly.g:3811:1: ( ( rule__Attribute__ImageAltAssignment_11_1 ) )
             {
-            // InternalModel2Blockly.g:3765:1: ( ( rule__Attribute__ImageAltAssignment_11_1 ) )
-            // InternalModel2Blockly.g:3766:2: ( rule__Attribute__ImageAltAssignment_11_1 )
+            // InternalModel2Blockly.g:3811:1: ( ( rule__Attribute__ImageAltAssignment_11_1 ) )
+            // InternalModel2Blockly.g:3812:2: ( rule__Attribute__ImageAltAssignment_11_1 )
             {
              before(grammarAccess.getAttributeAccess().getImageAltAssignment_11_1()); 
-            // InternalModel2Blockly.g:3767:2: ( rule__Attribute__ImageAltAssignment_11_1 )
-            // InternalModel2Blockly.g:3767:3: rule__Attribute__ImageAltAssignment_11_1
+            // InternalModel2Blockly.g:3813:2: ( rule__Attribute__ImageAltAssignment_11_1 )
+            // InternalModel2Blockly.g:3813:3: rule__Attribute__ImageAltAssignment_11_1
             {
             pushFollow(FOLLOW_2);
             rule__Attribute__ImageAltAssignment_11_1();
@@ -12347,14 +12495,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group__0"
-    // InternalModel2Blockly.g:3776:1: rule__Containment__Group__0 : rule__Containment__Group__0__Impl rule__Containment__Group__1 ;
+    // InternalModel2Blockly.g:3822:1: rule__Containment__Group__0 : rule__Containment__Group__0__Impl rule__Containment__Group__1 ;
     public final void rule__Containment__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3780:1: ( rule__Containment__Group__0__Impl rule__Containment__Group__1 )
-            // InternalModel2Blockly.g:3781:2: rule__Containment__Group__0__Impl rule__Containment__Group__1
+            // InternalModel2Blockly.g:3826:1: ( rule__Containment__Group__0__Impl rule__Containment__Group__1 )
+            // InternalModel2Blockly.g:3827:2: rule__Containment__Group__0__Impl rule__Containment__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__Containment__Group__0__Impl();
@@ -12385,17 +12533,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group__0__Impl"
-    // InternalModel2Blockly.g:3788:1: rule__Containment__Group__0__Impl : ( 'contains' ) ;
+    // InternalModel2Blockly.g:3834:1: rule__Containment__Group__0__Impl : ( 'contains' ) ;
     public final void rule__Containment__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3792:1: ( ( 'contains' ) )
-            // InternalModel2Blockly.g:3793:1: ( 'contains' )
+            // InternalModel2Blockly.g:3838:1: ( ( 'contains' ) )
+            // InternalModel2Blockly.g:3839:1: ( 'contains' )
             {
-            // InternalModel2Blockly.g:3793:1: ( 'contains' )
-            // InternalModel2Blockly.g:3794:2: 'contains'
+            // InternalModel2Blockly.g:3839:1: ( 'contains' )
+            // InternalModel2Blockly.g:3840:2: 'contains'
             {
              before(grammarAccess.getContainmentAccess().getContainsKeyword_0()); 
             match(input,63,FOLLOW_2); 
@@ -12422,14 +12570,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group__1"
-    // InternalModel2Blockly.g:3803:1: rule__Containment__Group__1 : rule__Containment__Group__1__Impl rule__Containment__Group__2 ;
+    // InternalModel2Blockly.g:3849:1: rule__Containment__Group__1 : rule__Containment__Group__1__Impl rule__Containment__Group__2 ;
     public final void rule__Containment__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3807:1: ( rule__Containment__Group__1__Impl rule__Containment__Group__2 )
-            // InternalModel2Blockly.g:3808:2: rule__Containment__Group__1__Impl rule__Containment__Group__2
+            // InternalModel2Blockly.g:3853:1: ( rule__Containment__Group__1__Impl rule__Containment__Group__2 )
+            // InternalModel2Blockly.g:3854:2: rule__Containment__Group__1__Impl rule__Containment__Group__2
             {
             pushFollow(FOLLOW_4);
             rule__Containment__Group__1__Impl();
@@ -12460,21 +12608,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group__1__Impl"
-    // InternalModel2Blockly.g:3815:1: rule__Containment__Group__1__Impl : ( ( rule__Containment__TypeAssignment_1 ) ) ;
+    // InternalModel2Blockly.g:3861:1: rule__Containment__Group__1__Impl : ( ( rule__Containment__TypeAssignment_1 ) ) ;
     public final void rule__Containment__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3819:1: ( ( ( rule__Containment__TypeAssignment_1 ) ) )
-            // InternalModel2Blockly.g:3820:1: ( ( rule__Containment__TypeAssignment_1 ) )
+            // InternalModel2Blockly.g:3865:1: ( ( ( rule__Containment__TypeAssignment_1 ) ) )
+            // InternalModel2Blockly.g:3866:1: ( ( rule__Containment__TypeAssignment_1 ) )
             {
-            // InternalModel2Blockly.g:3820:1: ( ( rule__Containment__TypeAssignment_1 ) )
-            // InternalModel2Blockly.g:3821:2: ( rule__Containment__TypeAssignment_1 )
+            // InternalModel2Blockly.g:3866:1: ( ( rule__Containment__TypeAssignment_1 ) )
+            // InternalModel2Blockly.g:3867:2: ( rule__Containment__TypeAssignment_1 )
             {
              before(grammarAccess.getContainmentAccess().getTypeAssignment_1()); 
-            // InternalModel2Blockly.g:3822:2: ( rule__Containment__TypeAssignment_1 )
-            // InternalModel2Blockly.g:3822:3: rule__Containment__TypeAssignment_1
+            // InternalModel2Blockly.g:3868:2: ( rule__Containment__TypeAssignment_1 )
+            // InternalModel2Blockly.g:3868:3: rule__Containment__TypeAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__Containment__TypeAssignment_1();
@@ -12507,16 +12655,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group__2"
-    // InternalModel2Blockly.g:3830:1: rule__Containment__Group__2 : rule__Containment__Group__2__Impl rule__Containment__Group__3 ;
+    // InternalModel2Blockly.g:3876:1: rule__Containment__Group__2 : rule__Containment__Group__2__Impl rule__Containment__Group__3 ;
     public final void rule__Containment__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3834:1: ( rule__Containment__Group__2__Impl rule__Containment__Group__3 )
-            // InternalModel2Blockly.g:3835:2: rule__Containment__Group__2__Impl rule__Containment__Group__3
+            // InternalModel2Blockly.g:3880:1: ( rule__Containment__Group__2__Impl rule__Containment__Group__3 )
+            // InternalModel2Blockly.g:3881:2: rule__Containment__Group__2__Impl rule__Containment__Group__3
             {
-            pushFollow(FOLLOW_23);
+            pushFollow(FOLLOW_24);
             rule__Containment__Group__2__Impl();
 
             state._fsp--;
@@ -12545,21 +12693,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group__2__Impl"
-    // InternalModel2Blockly.g:3842:1: rule__Containment__Group__2__Impl : ( ( rule__Containment__NameAssignment_2 ) ) ;
+    // InternalModel2Blockly.g:3888:1: rule__Containment__Group__2__Impl : ( ( rule__Containment__NameAssignment_2 ) ) ;
     public final void rule__Containment__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3846:1: ( ( ( rule__Containment__NameAssignment_2 ) ) )
-            // InternalModel2Blockly.g:3847:1: ( ( rule__Containment__NameAssignment_2 ) )
+            // InternalModel2Blockly.g:3892:1: ( ( ( rule__Containment__NameAssignment_2 ) ) )
+            // InternalModel2Blockly.g:3893:1: ( ( rule__Containment__NameAssignment_2 ) )
             {
-            // InternalModel2Blockly.g:3847:1: ( ( rule__Containment__NameAssignment_2 ) )
-            // InternalModel2Blockly.g:3848:2: ( rule__Containment__NameAssignment_2 )
+            // InternalModel2Blockly.g:3893:1: ( ( rule__Containment__NameAssignment_2 ) )
+            // InternalModel2Blockly.g:3894:2: ( rule__Containment__NameAssignment_2 )
             {
              before(grammarAccess.getContainmentAccess().getNameAssignment_2()); 
-            // InternalModel2Blockly.g:3849:2: ( rule__Containment__NameAssignment_2 )
-            // InternalModel2Blockly.g:3849:3: rule__Containment__NameAssignment_2
+            // InternalModel2Blockly.g:3895:2: ( rule__Containment__NameAssignment_2 )
+            // InternalModel2Blockly.g:3895:3: rule__Containment__NameAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__Containment__NameAssignment_2();
@@ -12592,16 +12740,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group__3"
-    // InternalModel2Blockly.g:3857:1: rule__Containment__Group__3 : rule__Containment__Group__3__Impl rule__Containment__Group__4 ;
+    // InternalModel2Blockly.g:3903:1: rule__Containment__Group__3 : rule__Containment__Group__3__Impl rule__Containment__Group__4 ;
     public final void rule__Containment__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3861:1: ( rule__Containment__Group__3__Impl rule__Containment__Group__4 )
-            // InternalModel2Blockly.g:3862:2: rule__Containment__Group__3__Impl rule__Containment__Group__4
+            // InternalModel2Blockly.g:3907:1: ( rule__Containment__Group__3__Impl rule__Containment__Group__4 )
+            // InternalModel2Blockly.g:3908:2: rule__Containment__Group__3__Impl rule__Containment__Group__4
             {
-            pushFollow(FOLLOW_23);
+            pushFollow(FOLLOW_24);
             rule__Containment__Group__3__Impl();
 
             state._fsp--;
@@ -12630,29 +12778,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group__3__Impl"
-    // InternalModel2Blockly.g:3869:1: rule__Containment__Group__3__Impl : ( ( rule__Containment__Group_3__0 )? ) ;
+    // InternalModel2Blockly.g:3915:1: rule__Containment__Group__3__Impl : ( ( rule__Containment__Group_3__0 )? ) ;
     public final void rule__Containment__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3873:1: ( ( ( rule__Containment__Group_3__0 )? ) )
-            // InternalModel2Blockly.g:3874:1: ( ( rule__Containment__Group_3__0 )? )
+            // InternalModel2Blockly.g:3919:1: ( ( ( rule__Containment__Group_3__0 )? ) )
+            // InternalModel2Blockly.g:3920:1: ( ( rule__Containment__Group_3__0 )? )
             {
-            // InternalModel2Blockly.g:3874:1: ( ( rule__Containment__Group_3__0 )? )
-            // InternalModel2Blockly.g:3875:2: ( rule__Containment__Group_3__0 )?
+            // InternalModel2Blockly.g:3920:1: ( ( rule__Containment__Group_3__0 )? )
+            // InternalModel2Blockly.g:3921:2: ( rule__Containment__Group_3__0 )?
             {
              before(grammarAccess.getContainmentAccess().getGroup_3()); 
-            // InternalModel2Blockly.g:3876:2: ( rule__Containment__Group_3__0 )?
-            int alt52=2;
-            int LA52_0 = input.LA(1);
+            // InternalModel2Blockly.g:3922:2: ( rule__Containment__Group_3__0 )?
+            int alt53=2;
+            int LA53_0 = input.LA(1);
 
-            if ( (LA52_0==64) ) {
-                alt52=1;
+            if ( (LA53_0==64) ) {
+                alt53=1;
             }
-            switch (alt52) {
+            switch (alt53) {
                 case 1 :
-                    // InternalModel2Blockly.g:3876:3: rule__Containment__Group_3__0
+                    // InternalModel2Blockly.g:3922:3: rule__Containment__Group_3__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__Containment__Group_3__0();
@@ -12688,14 +12836,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group__4"
-    // InternalModel2Blockly.g:3884:1: rule__Containment__Group__4 : rule__Containment__Group__4__Impl ;
+    // InternalModel2Blockly.g:3930:1: rule__Containment__Group__4 : rule__Containment__Group__4__Impl ;
     public final void rule__Containment__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3888:1: ( rule__Containment__Group__4__Impl )
-            // InternalModel2Blockly.g:3889:2: rule__Containment__Group__4__Impl
+            // InternalModel2Blockly.g:3934:1: ( rule__Containment__Group__4__Impl )
+            // InternalModel2Blockly.g:3935:2: rule__Containment__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Containment__Group__4__Impl();
@@ -12721,29 +12869,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group__4__Impl"
-    // InternalModel2Blockly.g:3895:1: rule__Containment__Group__4__Impl : ( ( rule__Containment__UiAssignment_4 )? ) ;
+    // InternalModel2Blockly.g:3941:1: rule__Containment__Group__4__Impl : ( ( rule__Containment__UiAssignment_4 )? ) ;
     public final void rule__Containment__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3899:1: ( ( ( rule__Containment__UiAssignment_4 )? ) )
-            // InternalModel2Blockly.g:3900:1: ( ( rule__Containment__UiAssignment_4 )? )
+            // InternalModel2Blockly.g:3945:1: ( ( ( rule__Containment__UiAssignment_4 )? ) )
+            // InternalModel2Blockly.g:3946:1: ( ( rule__Containment__UiAssignment_4 )? )
             {
-            // InternalModel2Blockly.g:3900:1: ( ( rule__Containment__UiAssignment_4 )? )
-            // InternalModel2Blockly.g:3901:2: ( rule__Containment__UiAssignment_4 )?
+            // InternalModel2Blockly.g:3946:1: ( ( rule__Containment__UiAssignment_4 )? )
+            // InternalModel2Blockly.g:3947:2: ( rule__Containment__UiAssignment_4 )?
             {
              before(grammarAccess.getContainmentAccess().getUiAssignment_4()); 
-            // InternalModel2Blockly.g:3902:2: ( rule__Containment__UiAssignment_4 )?
-            int alt53=2;
-            int LA53_0 = input.LA(1);
+            // InternalModel2Blockly.g:3948:2: ( rule__Containment__UiAssignment_4 )?
+            int alt54=2;
+            int LA54_0 = input.LA(1);
 
-            if ( ((LA53_0>=71 && LA53_0<=78)||(LA53_0>=98 && LA53_0<=99)) ) {
-                alt53=1;
+            if ( ((LA54_0>=71 && LA54_0<=78)||(LA54_0>=98 && LA54_0<=99)) ) {
+                alt54=1;
             }
-            switch (alt53) {
+            switch (alt54) {
                 case 1 :
-                    // InternalModel2Blockly.g:3902:3: rule__Containment__UiAssignment_4
+                    // InternalModel2Blockly.g:3948:3: rule__Containment__UiAssignment_4
                     {
                     pushFollow(FOLLOW_2);
                     rule__Containment__UiAssignment_4();
@@ -12779,16 +12927,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group_3__0"
-    // InternalModel2Blockly.g:3911:1: rule__Containment__Group_3__0 : rule__Containment__Group_3__0__Impl rule__Containment__Group_3__1 ;
+    // InternalModel2Blockly.g:3957:1: rule__Containment__Group_3__0 : rule__Containment__Group_3__0__Impl rule__Containment__Group_3__1 ;
     public final void rule__Containment__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3915:1: ( rule__Containment__Group_3__0__Impl rule__Containment__Group_3__1 )
-            // InternalModel2Blockly.g:3916:2: rule__Containment__Group_3__0__Impl rule__Containment__Group_3__1
+            // InternalModel2Blockly.g:3961:1: ( rule__Containment__Group_3__0__Impl rule__Containment__Group_3__1 )
+            // InternalModel2Blockly.g:3962:2: rule__Containment__Group_3__0__Impl rule__Containment__Group_3__1
             {
-            pushFollow(FOLLOW_12);
+            pushFollow(FOLLOW_23);
             rule__Containment__Group_3__0__Impl();
 
             state._fsp--;
@@ -12817,17 +12965,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group_3__0__Impl"
-    // InternalModel2Blockly.g:3923:1: rule__Containment__Group_3__0__Impl : ( '[' ) ;
+    // InternalModel2Blockly.g:3969:1: rule__Containment__Group_3__0__Impl : ( '[' ) ;
     public final void rule__Containment__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3927:1: ( ( '[' ) )
-            // InternalModel2Blockly.g:3928:1: ( '[' )
+            // InternalModel2Blockly.g:3973:1: ( ( '[' ) )
+            // InternalModel2Blockly.g:3974:1: ( '[' )
             {
-            // InternalModel2Blockly.g:3928:1: ( '[' )
-            // InternalModel2Blockly.g:3929:2: '['
+            // InternalModel2Blockly.g:3974:1: ( '[' )
+            // InternalModel2Blockly.g:3975:2: '['
             {
              before(grammarAccess.getContainmentAccess().getLeftSquareBracketKeyword_3_0()); 
             match(input,64,FOLLOW_2); 
@@ -12854,16 +13002,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group_3__1"
-    // InternalModel2Blockly.g:3938:1: rule__Containment__Group_3__1 : rule__Containment__Group_3__1__Impl rule__Containment__Group_3__2 ;
+    // InternalModel2Blockly.g:3984:1: rule__Containment__Group_3__1 : rule__Containment__Group_3__1__Impl rule__Containment__Group_3__2 ;
     public final void rule__Containment__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3942:1: ( rule__Containment__Group_3__1__Impl rule__Containment__Group_3__2 )
-            // InternalModel2Blockly.g:3943:2: rule__Containment__Group_3__1__Impl rule__Containment__Group_3__2
+            // InternalModel2Blockly.g:3988:1: ( rule__Containment__Group_3__1__Impl rule__Containment__Group_3__2 )
+            // InternalModel2Blockly.g:3989:2: rule__Containment__Group_3__1__Impl rule__Containment__Group_3__2
             {
-            pushFollow(FOLLOW_24);
+            pushFollow(FOLLOW_25);
             rule__Containment__Group_3__1__Impl();
 
             state._fsp--;
@@ -12892,21 +13040,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group_3__1__Impl"
-    // InternalModel2Blockly.g:3950:1: rule__Containment__Group_3__1__Impl : ( ( rule__Containment__LowerAssignment_3_1 ) ) ;
+    // InternalModel2Blockly.g:3996:1: rule__Containment__Group_3__1__Impl : ( ( rule__Containment__LowerAssignment_3_1 ) ) ;
     public final void rule__Containment__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3954:1: ( ( ( rule__Containment__LowerAssignment_3_1 ) ) )
-            // InternalModel2Blockly.g:3955:1: ( ( rule__Containment__LowerAssignment_3_1 ) )
+            // InternalModel2Blockly.g:4000:1: ( ( ( rule__Containment__LowerAssignment_3_1 ) ) )
+            // InternalModel2Blockly.g:4001:1: ( ( rule__Containment__LowerAssignment_3_1 ) )
             {
-            // InternalModel2Blockly.g:3955:1: ( ( rule__Containment__LowerAssignment_3_1 ) )
-            // InternalModel2Blockly.g:3956:2: ( rule__Containment__LowerAssignment_3_1 )
+            // InternalModel2Blockly.g:4001:1: ( ( rule__Containment__LowerAssignment_3_1 ) )
+            // InternalModel2Blockly.g:4002:2: ( rule__Containment__LowerAssignment_3_1 )
             {
              before(grammarAccess.getContainmentAccess().getLowerAssignment_3_1()); 
-            // InternalModel2Blockly.g:3957:2: ( rule__Containment__LowerAssignment_3_1 )
-            // InternalModel2Blockly.g:3957:3: rule__Containment__LowerAssignment_3_1
+            // InternalModel2Blockly.g:4003:2: ( rule__Containment__LowerAssignment_3_1 )
+            // InternalModel2Blockly.g:4003:3: rule__Containment__LowerAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__Containment__LowerAssignment_3_1();
@@ -12939,16 +13087,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group_3__2"
-    // InternalModel2Blockly.g:3965:1: rule__Containment__Group_3__2 : rule__Containment__Group_3__2__Impl rule__Containment__Group_3__3 ;
+    // InternalModel2Blockly.g:4011:1: rule__Containment__Group_3__2 : rule__Containment__Group_3__2__Impl rule__Containment__Group_3__3 ;
     public final void rule__Containment__Group_3__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3969:1: ( rule__Containment__Group_3__2__Impl rule__Containment__Group_3__3 )
-            // InternalModel2Blockly.g:3970:2: rule__Containment__Group_3__2__Impl rule__Containment__Group_3__3
+            // InternalModel2Blockly.g:4015:1: ( rule__Containment__Group_3__2__Impl rule__Containment__Group_3__3 )
+            // InternalModel2Blockly.g:4016:2: rule__Containment__Group_3__2__Impl rule__Containment__Group_3__3
             {
-            pushFollow(FOLLOW_12);
+            pushFollow(FOLLOW_23);
             rule__Containment__Group_3__2__Impl();
 
             state._fsp--;
@@ -12977,17 +13125,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group_3__2__Impl"
-    // InternalModel2Blockly.g:3977:1: rule__Containment__Group_3__2__Impl : ( '..' ) ;
+    // InternalModel2Blockly.g:4023:1: rule__Containment__Group_3__2__Impl : ( '..' ) ;
     public final void rule__Containment__Group_3__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3981:1: ( ( '..' ) )
-            // InternalModel2Blockly.g:3982:1: ( '..' )
+            // InternalModel2Blockly.g:4027:1: ( ( '..' ) )
+            // InternalModel2Blockly.g:4028:1: ( '..' )
             {
-            // InternalModel2Blockly.g:3982:1: ( '..' )
-            // InternalModel2Blockly.g:3983:2: '..'
+            // InternalModel2Blockly.g:4028:1: ( '..' )
+            // InternalModel2Blockly.g:4029:2: '..'
             {
              before(grammarAccess.getContainmentAccess().getFullStopFullStopKeyword_3_2()); 
             match(input,65,FOLLOW_2); 
@@ -13014,16 +13162,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group_3__3"
-    // InternalModel2Blockly.g:3992:1: rule__Containment__Group_3__3 : rule__Containment__Group_3__3__Impl rule__Containment__Group_3__4 ;
+    // InternalModel2Blockly.g:4038:1: rule__Containment__Group_3__3 : rule__Containment__Group_3__3__Impl rule__Containment__Group_3__4 ;
     public final void rule__Containment__Group_3__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:3996:1: ( rule__Containment__Group_3__3__Impl rule__Containment__Group_3__4 )
-            // InternalModel2Blockly.g:3997:2: rule__Containment__Group_3__3__Impl rule__Containment__Group_3__4
+            // InternalModel2Blockly.g:4042:1: ( rule__Containment__Group_3__3__Impl rule__Containment__Group_3__4 )
+            // InternalModel2Blockly.g:4043:2: rule__Containment__Group_3__3__Impl rule__Containment__Group_3__4
             {
-            pushFollow(FOLLOW_25);
+            pushFollow(FOLLOW_26);
             rule__Containment__Group_3__3__Impl();
 
             state._fsp--;
@@ -13052,21 +13200,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group_3__3__Impl"
-    // InternalModel2Blockly.g:4004:1: rule__Containment__Group_3__3__Impl : ( ( rule__Containment__UpperAssignment_3_3 ) ) ;
+    // InternalModel2Blockly.g:4050:1: rule__Containment__Group_3__3__Impl : ( ( rule__Containment__UpperAssignment_3_3 ) ) ;
     public final void rule__Containment__Group_3__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4008:1: ( ( ( rule__Containment__UpperAssignment_3_3 ) ) )
-            // InternalModel2Blockly.g:4009:1: ( ( rule__Containment__UpperAssignment_3_3 ) )
+            // InternalModel2Blockly.g:4054:1: ( ( ( rule__Containment__UpperAssignment_3_3 ) ) )
+            // InternalModel2Blockly.g:4055:1: ( ( rule__Containment__UpperAssignment_3_3 ) )
             {
-            // InternalModel2Blockly.g:4009:1: ( ( rule__Containment__UpperAssignment_3_3 ) )
-            // InternalModel2Blockly.g:4010:2: ( rule__Containment__UpperAssignment_3_3 )
+            // InternalModel2Blockly.g:4055:1: ( ( rule__Containment__UpperAssignment_3_3 ) )
+            // InternalModel2Blockly.g:4056:2: ( rule__Containment__UpperAssignment_3_3 )
             {
              before(grammarAccess.getContainmentAccess().getUpperAssignment_3_3()); 
-            // InternalModel2Blockly.g:4011:2: ( rule__Containment__UpperAssignment_3_3 )
-            // InternalModel2Blockly.g:4011:3: rule__Containment__UpperAssignment_3_3
+            // InternalModel2Blockly.g:4057:2: ( rule__Containment__UpperAssignment_3_3 )
+            // InternalModel2Blockly.g:4057:3: rule__Containment__UpperAssignment_3_3
             {
             pushFollow(FOLLOW_2);
             rule__Containment__UpperAssignment_3_3();
@@ -13099,14 +13247,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group_3__4"
-    // InternalModel2Blockly.g:4019:1: rule__Containment__Group_3__4 : rule__Containment__Group_3__4__Impl ;
+    // InternalModel2Blockly.g:4065:1: rule__Containment__Group_3__4 : rule__Containment__Group_3__4__Impl ;
     public final void rule__Containment__Group_3__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4023:1: ( rule__Containment__Group_3__4__Impl )
-            // InternalModel2Blockly.g:4024:2: rule__Containment__Group_3__4__Impl
+            // InternalModel2Blockly.g:4069:1: ( rule__Containment__Group_3__4__Impl )
+            // InternalModel2Blockly.g:4070:2: rule__Containment__Group_3__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Containment__Group_3__4__Impl();
@@ -13132,17 +13280,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__Group_3__4__Impl"
-    // InternalModel2Blockly.g:4030:1: rule__Containment__Group_3__4__Impl : ( ']' ) ;
+    // InternalModel2Blockly.g:4076:1: rule__Containment__Group_3__4__Impl : ( ']' ) ;
     public final void rule__Containment__Group_3__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4034:1: ( ( ']' ) )
-            // InternalModel2Blockly.g:4035:1: ( ']' )
+            // InternalModel2Blockly.g:4080:1: ( ( ']' ) )
+            // InternalModel2Blockly.g:4081:1: ( ']' )
             {
-            // InternalModel2Blockly.g:4035:1: ( ']' )
-            // InternalModel2Blockly.g:4036:2: ']'
+            // InternalModel2Blockly.g:4081:1: ( ']' )
+            // InternalModel2Blockly.g:4082:2: ']'
             {
              before(grammarAccess.getContainmentAccess().getRightSquareBracketKeyword_3_4()); 
             match(input,66,FOLLOW_2); 
@@ -13169,14 +13317,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__0"
-    // InternalModel2Blockly.g:4046:1: rule__Reference__Group__0 : rule__Reference__Group__0__Impl rule__Reference__Group__1 ;
+    // InternalModel2Blockly.g:4092:1: rule__Reference__Group__0 : rule__Reference__Group__0__Impl rule__Reference__Group__1 ;
     public final void rule__Reference__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4050:1: ( rule__Reference__Group__0__Impl rule__Reference__Group__1 )
-            // InternalModel2Blockly.g:4051:2: rule__Reference__Group__0__Impl rule__Reference__Group__1
+            // InternalModel2Blockly.g:4096:1: ( rule__Reference__Group__0__Impl rule__Reference__Group__1 )
+            // InternalModel2Blockly.g:4097:2: rule__Reference__Group__0__Impl rule__Reference__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__Reference__Group__0__Impl();
@@ -13207,17 +13355,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__0__Impl"
-    // InternalModel2Blockly.g:4058:1: rule__Reference__Group__0__Impl : ( 'reference' ) ;
+    // InternalModel2Blockly.g:4104:1: rule__Reference__Group__0__Impl : ( 'reference' ) ;
     public final void rule__Reference__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4062:1: ( ( 'reference' ) )
-            // InternalModel2Blockly.g:4063:1: ( 'reference' )
+            // InternalModel2Blockly.g:4108:1: ( ( 'reference' ) )
+            // InternalModel2Blockly.g:4109:1: ( 'reference' )
             {
-            // InternalModel2Blockly.g:4063:1: ( 'reference' )
-            // InternalModel2Blockly.g:4064:2: 'reference'
+            // InternalModel2Blockly.g:4109:1: ( 'reference' )
+            // InternalModel2Blockly.g:4110:2: 'reference'
             {
              before(grammarAccess.getReferenceAccess().getReferenceKeyword_0()); 
             match(input,67,FOLLOW_2); 
@@ -13244,14 +13392,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__1"
-    // InternalModel2Blockly.g:4073:1: rule__Reference__Group__1 : rule__Reference__Group__1__Impl rule__Reference__Group__2 ;
+    // InternalModel2Blockly.g:4119:1: rule__Reference__Group__1 : rule__Reference__Group__1__Impl rule__Reference__Group__2 ;
     public final void rule__Reference__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4077:1: ( rule__Reference__Group__1__Impl rule__Reference__Group__2 )
-            // InternalModel2Blockly.g:4078:2: rule__Reference__Group__1__Impl rule__Reference__Group__2
+            // InternalModel2Blockly.g:4123:1: ( rule__Reference__Group__1__Impl rule__Reference__Group__2 )
+            // InternalModel2Blockly.g:4124:2: rule__Reference__Group__1__Impl rule__Reference__Group__2
             {
             pushFollow(FOLLOW_4);
             rule__Reference__Group__1__Impl();
@@ -13282,21 +13430,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__1__Impl"
-    // InternalModel2Blockly.g:4085:1: rule__Reference__Group__1__Impl : ( ( rule__Reference__TypeAssignment_1 ) ) ;
+    // InternalModel2Blockly.g:4131:1: rule__Reference__Group__1__Impl : ( ( rule__Reference__TypeAssignment_1 ) ) ;
     public final void rule__Reference__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4089:1: ( ( ( rule__Reference__TypeAssignment_1 ) ) )
-            // InternalModel2Blockly.g:4090:1: ( ( rule__Reference__TypeAssignment_1 ) )
+            // InternalModel2Blockly.g:4135:1: ( ( ( rule__Reference__TypeAssignment_1 ) ) )
+            // InternalModel2Blockly.g:4136:1: ( ( rule__Reference__TypeAssignment_1 ) )
             {
-            // InternalModel2Blockly.g:4090:1: ( ( rule__Reference__TypeAssignment_1 ) )
-            // InternalModel2Blockly.g:4091:2: ( rule__Reference__TypeAssignment_1 )
+            // InternalModel2Blockly.g:4136:1: ( ( rule__Reference__TypeAssignment_1 ) )
+            // InternalModel2Blockly.g:4137:2: ( rule__Reference__TypeAssignment_1 )
             {
              before(grammarAccess.getReferenceAccess().getTypeAssignment_1()); 
-            // InternalModel2Blockly.g:4092:2: ( rule__Reference__TypeAssignment_1 )
-            // InternalModel2Blockly.g:4092:3: rule__Reference__TypeAssignment_1
+            // InternalModel2Blockly.g:4138:2: ( rule__Reference__TypeAssignment_1 )
+            // InternalModel2Blockly.g:4138:3: rule__Reference__TypeAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__Reference__TypeAssignment_1();
@@ -13329,16 +13477,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__2"
-    // InternalModel2Blockly.g:4100:1: rule__Reference__Group__2 : rule__Reference__Group__2__Impl rule__Reference__Group__3 ;
+    // InternalModel2Blockly.g:4146:1: rule__Reference__Group__2 : rule__Reference__Group__2__Impl rule__Reference__Group__3 ;
     public final void rule__Reference__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4104:1: ( rule__Reference__Group__2__Impl rule__Reference__Group__3 )
-            // InternalModel2Blockly.g:4105:2: rule__Reference__Group__2__Impl rule__Reference__Group__3
+            // InternalModel2Blockly.g:4150:1: ( rule__Reference__Group__2__Impl rule__Reference__Group__3 )
+            // InternalModel2Blockly.g:4151:2: rule__Reference__Group__2__Impl rule__Reference__Group__3
             {
-            pushFollow(FOLLOW_26);
+            pushFollow(FOLLOW_27);
             rule__Reference__Group__2__Impl();
 
             state._fsp--;
@@ -13367,21 +13515,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__2__Impl"
-    // InternalModel2Blockly.g:4112:1: rule__Reference__Group__2__Impl : ( ( rule__Reference__NameAssignment_2 ) ) ;
+    // InternalModel2Blockly.g:4158:1: rule__Reference__Group__2__Impl : ( ( rule__Reference__NameAssignment_2 ) ) ;
     public final void rule__Reference__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4116:1: ( ( ( rule__Reference__NameAssignment_2 ) ) )
-            // InternalModel2Blockly.g:4117:1: ( ( rule__Reference__NameAssignment_2 ) )
+            // InternalModel2Blockly.g:4162:1: ( ( ( rule__Reference__NameAssignment_2 ) ) )
+            // InternalModel2Blockly.g:4163:1: ( ( rule__Reference__NameAssignment_2 ) )
             {
-            // InternalModel2Blockly.g:4117:1: ( ( rule__Reference__NameAssignment_2 ) )
-            // InternalModel2Blockly.g:4118:2: ( rule__Reference__NameAssignment_2 )
+            // InternalModel2Blockly.g:4163:1: ( ( rule__Reference__NameAssignment_2 ) )
+            // InternalModel2Blockly.g:4164:2: ( rule__Reference__NameAssignment_2 )
             {
              before(grammarAccess.getReferenceAccess().getNameAssignment_2()); 
-            // InternalModel2Blockly.g:4119:2: ( rule__Reference__NameAssignment_2 )
-            // InternalModel2Blockly.g:4119:3: rule__Reference__NameAssignment_2
+            // InternalModel2Blockly.g:4165:2: ( rule__Reference__NameAssignment_2 )
+            // InternalModel2Blockly.g:4165:3: rule__Reference__NameAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__Reference__NameAssignment_2();
@@ -13414,16 +13562,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__3"
-    // InternalModel2Blockly.g:4127:1: rule__Reference__Group__3 : rule__Reference__Group__3__Impl rule__Reference__Group__4 ;
+    // InternalModel2Blockly.g:4173:1: rule__Reference__Group__3 : rule__Reference__Group__3__Impl rule__Reference__Group__4 ;
     public final void rule__Reference__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4131:1: ( rule__Reference__Group__3__Impl rule__Reference__Group__4 )
-            // InternalModel2Blockly.g:4132:2: rule__Reference__Group__3__Impl rule__Reference__Group__4
+            // InternalModel2Blockly.g:4177:1: ( rule__Reference__Group__3__Impl rule__Reference__Group__4 )
+            // InternalModel2Blockly.g:4178:2: rule__Reference__Group__3__Impl rule__Reference__Group__4
             {
-            pushFollow(FOLLOW_26);
+            pushFollow(FOLLOW_27);
             rule__Reference__Group__3__Impl();
 
             state._fsp--;
@@ -13452,29 +13600,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__3__Impl"
-    // InternalModel2Blockly.g:4139:1: rule__Reference__Group__3__Impl : ( ( rule__Reference__CardinalityAssignment_3 )? ) ;
+    // InternalModel2Blockly.g:4185:1: rule__Reference__Group__3__Impl : ( ( rule__Reference__CardinalityAssignment_3 )? ) ;
     public final void rule__Reference__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4143:1: ( ( ( rule__Reference__CardinalityAssignment_3 )? ) )
-            // InternalModel2Blockly.g:4144:1: ( ( rule__Reference__CardinalityAssignment_3 )? )
+            // InternalModel2Blockly.g:4189:1: ( ( ( rule__Reference__CardinalityAssignment_3 )? ) )
+            // InternalModel2Blockly.g:4190:1: ( ( rule__Reference__CardinalityAssignment_3 )? )
             {
-            // InternalModel2Blockly.g:4144:1: ( ( rule__Reference__CardinalityAssignment_3 )? )
-            // InternalModel2Blockly.g:4145:2: ( rule__Reference__CardinalityAssignment_3 )?
+            // InternalModel2Blockly.g:4190:1: ( ( rule__Reference__CardinalityAssignment_3 )? )
+            // InternalModel2Blockly.g:4191:2: ( rule__Reference__CardinalityAssignment_3 )?
             {
              before(grammarAccess.getReferenceAccess().getCardinalityAssignment_3()); 
-            // InternalModel2Blockly.g:4146:2: ( rule__Reference__CardinalityAssignment_3 )?
-            int alt54=2;
-            int LA54_0 = input.LA(1);
+            // InternalModel2Blockly.g:4192:2: ( rule__Reference__CardinalityAssignment_3 )?
+            int alt55=2;
+            int LA55_0 = input.LA(1);
 
-            if ( (LA54_0==64) ) {
-                alt54=1;
+            if ( (LA55_0==64) ) {
+                alt55=1;
             }
-            switch (alt54) {
+            switch (alt55) {
                 case 1 :
-                    // InternalModel2Blockly.g:4146:3: rule__Reference__CardinalityAssignment_3
+                    // InternalModel2Blockly.g:4192:3: rule__Reference__CardinalityAssignment_3
                     {
                     pushFollow(FOLLOW_2);
                     rule__Reference__CardinalityAssignment_3();
@@ -13510,16 +13658,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__4"
-    // InternalModel2Blockly.g:4154:1: rule__Reference__Group__4 : rule__Reference__Group__4__Impl rule__Reference__Group__5 ;
+    // InternalModel2Blockly.g:4200:1: rule__Reference__Group__4 : rule__Reference__Group__4__Impl rule__Reference__Group__5 ;
     public final void rule__Reference__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4158:1: ( rule__Reference__Group__4__Impl rule__Reference__Group__5 )
-            // InternalModel2Blockly.g:4159:2: rule__Reference__Group__4__Impl rule__Reference__Group__5
+            // InternalModel2Blockly.g:4204:1: ( rule__Reference__Group__4__Impl rule__Reference__Group__5 )
+            // InternalModel2Blockly.g:4205:2: rule__Reference__Group__4__Impl rule__Reference__Group__5
             {
-            pushFollow(FOLLOW_26);
+            pushFollow(FOLLOW_27);
             rule__Reference__Group__4__Impl();
 
             state._fsp--;
@@ -13548,29 +13696,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__4__Impl"
-    // InternalModel2Blockly.g:4166:1: rule__Reference__Group__4__Impl : ( ( rule__Reference__Group_4__0 )? ) ;
+    // InternalModel2Blockly.g:4212:1: rule__Reference__Group__4__Impl : ( ( rule__Reference__Group_4__0 )? ) ;
     public final void rule__Reference__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4170:1: ( ( ( rule__Reference__Group_4__0 )? ) )
-            // InternalModel2Blockly.g:4171:1: ( ( rule__Reference__Group_4__0 )? )
+            // InternalModel2Blockly.g:4216:1: ( ( ( rule__Reference__Group_4__0 )? ) )
+            // InternalModel2Blockly.g:4217:1: ( ( rule__Reference__Group_4__0 )? )
             {
-            // InternalModel2Blockly.g:4171:1: ( ( rule__Reference__Group_4__0 )? )
-            // InternalModel2Blockly.g:4172:2: ( rule__Reference__Group_4__0 )?
+            // InternalModel2Blockly.g:4217:1: ( ( rule__Reference__Group_4__0 )? )
+            // InternalModel2Blockly.g:4218:2: ( rule__Reference__Group_4__0 )?
             {
              before(grammarAccess.getReferenceAccess().getGroup_4()); 
-            // InternalModel2Blockly.g:4173:2: ( rule__Reference__Group_4__0 )?
-            int alt55=2;
-            int LA55_0 = input.LA(1);
+            // InternalModel2Blockly.g:4219:2: ( rule__Reference__Group_4__0 )?
+            int alt56=2;
+            int LA56_0 = input.LA(1);
 
-            if ( (LA55_0==68) ) {
-                alt55=1;
+            if ( (LA56_0==68) ) {
+                alt56=1;
             }
-            switch (alt55) {
+            switch (alt56) {
                 case 1 :
-                    // InternalModel2Blockly.g:4173:3: rule__Reference__Group_4__0
+                    // InternalModel2Blockly.g:4219:3: rule__Reference__Group_4__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__Reference__Group_4__0();
@@ -13606,16 +13754,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__5"
-    // InternalModel2Blockly.g:4181:1: rule__Reference__Group__5 : rule__Reference__Group__5__Impl rule__Reference__Group__6 ;
+    // InternalModel2Blockly.g:4227:1: rule__Reference__Group__5 : rule__Reference__Group__5__Impl rule__Reference__Group__6 ;
     public final void rule__Reference__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4185:1: ( rule__Reference__Group__5__Impl rule__Reference__Group__6 )
-            // InternalModel2Blockly.g:4186:2: rule__Reference__Group__5__Impl rule__Reference__Group__6
+            // InternalModel2Blockly.g:4231:1: ( rule__Reference__Group__5__Impl rule__Reference__Group__6 )
+            // InternalModel2Blockly.g:4232:2: rule__Reference__Group__5__Impl rule__Reference__Group__6
             {
-            pushFollow(FOLLOW_26);
+            pushFollow(FOLLOW_27);
             rule__Reference__Group__5__Impl();
 
             state._fsp--;
@@ -13644,29 +13792,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__5__Impl"
-    // InternalModel2Blockly.g:4193:1: rule__Reference__Group__5__Impl : ( ( rule__Reference__RequiredAssignment_5 )? ) ;
+    // InternalModel2Blockly.g:4239:1: rule__Reference__Group__5__Impl : ( ( rule__Reference__RequiredAssignment_5 )? ) ;
     public final void rule__Reference__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4197:1: ( ( ( rule__Reference__RequiredAssignment_5 )? ) )
-            // InternalModel2Blockly.g:4198:1: ( ( rule__Reference__RequiredAssignment_5 )? )
+            // InternalModel2Blockly.g:4243:1: ( ( ( rule__Reference__RequiredAssignment_5 )? ) )
+            // InternalModel2Blockly.g:4244:1: ( ( rule__Reference__RequiredAssignment_5 )? )
             {
-            // InternalModel2Blockly.g:4198:1: ( ( rule__Reference__RequiredAssignment_5 )? )
-            // InternalModel2Blockly.g:4199:2: ( rule__Reference__RequiredAssignment_5 )?
+            // InternalModel2Blockly.g:4244:1: ( ( rule__Reference__RequiredAssignment_5 )? )
+            // InternalModel2Blockly.g:4245:2: ( rule__Reference__RequiredAssignment_5 )?
             {
              before(grammarAccess.getReferenceAccess().getRequiredAssignment_5()); 
-            // InternalModel2Blockly.g:4200:2: ( rule__Reference__RequiredAssignment_5 )?
-            int alt56=2;
-            int LA56_0 = input.LA(1);
+            // InternalModel2Blockly.g:4246:2: ( rule__Reference__RequiredAssignment_5 )?
+            int alt57=2;
+            int LA57_0 = input.LA(1);
 
-            if ( (LA56_0==92) ) {
-                alt56=1;
+            if ( (LA57_0==92) ) {
+                alt57=1;
             }
-            switch (alt56) {
+            switch (alt57) {
                 case 1 :
-                    // InternalModel2Blockly.g:4200:3: rule__Reference__RequiredAssignment_5
+                    // InternalModel2Blockly.g:4246:3: rule__Reference__RequiredAssignment_5
                     {
                     pushFollow(FOLLOW_2);
                     rule__Reference__RequiredAssignment_5();
@@ -13702,16 +13850,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__6"
-    // InternalModel2Blockly.g:4208:1: rule__Reference__Group__6 : rule__Reference__Group__6__Impl rule__Reference__Group__7 ;
+    // InternalModel2Blockly.g:4254:1: rule__Reference__Group__6 : rule__Reference__Group__6__Impl rule__Reference__Group__7 ;
     public final void rule__Reference__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4212:1: ( rule__Reference__Group__6__Impl rule__Reference__Group__7 )
-            // InternalModel2Blockly.g:4213:2: rule__Reference__Group__6__Impl rule__Reference__Group__7
+            // InternalModel2Blockly.g:4258:1: ( rule__Reference__Group__6__Impl rule__Reference__Group__7 )
+            // InternalModel2Blockly.g:4259:2: rule__Reference__Group__6__Impl rule__Reference__Group__7
             {
-            pushFollow(FOLLOW_26);
+            pushFollow(FOLLOW_27);
             rule__Reference__Group__6__Impl();
 
             state._fsp--;
@@ -13740,29 +13888,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__6__Impl"
-    // InternalModel2Blockly.g:4220:1: rule__Reference__Group__6__Impl : ( ( rule__Reference__UniqueAssignment_6 )? ) ;
+    // InternalModel2Blockly.g:4266:1: rule__Reference__Group__6__Impl : ( ( rule__Reference__UniqueAssignment_6 )? ) ;
     public final void rule__Reference__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4224:1: ( ( ( rule__Reference__UniqueAssignment_6 )? ) )
-            // InternalModel2Blockly.g:4225:1: ( ( rule__Reference__UniqueAssignment_6 )? )
+            // InternalModel2Blockly.g:4270:1: ( ( ( rule__Reference__UniqueAssignment_6 )? ) )
+            // InternalModel2Blockly.g:4271:1: ( ( rule__Reference__UniqueAssignment_6 )? )
             {
-            // InternalModel2Blockly.g:4225:1: ( ( rule__Reference__UniqueAssignment_6 )? )
-            // InternalModel2Blockly.g:4226:2: ( rule__Reference__UniqueAssignment_6 )?
+            // InternalModel2Blockly.g:4271:1: ( ( rule__Reference__UniqueAssignment_6 )? )
+            // InternalModel2Blockly.g:4272:2: ( rule__Reference__UniqueAssignment_6 )?
             {
              before(grammarAccess.getReferenceAccess().getUniqueAssignment_6()); 
-            // InternalModel2Blockly.g:4227:2: ( rule__Reference__UniqueAssignment_6 )?
-            int alt57=2;
-            int LA57_0 = input.LA(1);
+            // InternalModel2Blockly.g:4273:2: ( rule__Reference__UniqueAssignment_6 )?
+            int alt58=2;
+            int LA58_0 = input.LA(1);
 
-            if ( (LA57_0==94) ) {
-                alt57=1;
+            if ( (LA58_0==94) ) {
+                alt58=1;
             }
-            switch (alt57) {
+            switch (alt58) {
                 case 1 :
-                    // InternalModel2Blockly.g:4227:3: rule__Reference__UniqueAssignment_6
+                    // InternalModel2Blockly.g:4273:3: rule__Reference__UniqueAssignment_6
                     {
                     pushFollow(FOLLOW_2);
                     rule__Reference__UniqueAssignment_6();
@@ -13798,16 +13946,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__7"
-    // InternalModel2Blockly.g:4235:1: rule__Reference__Group__7 : rule__Reference__Group__7__Impl rule__Reference__Group__8 ;
+    // InternalModel2Blockly.g:4281:1: rule__Reference__Group__7 : rule__Reference__Group__7__Impl rule__Reference__Group__8 ;
     public final void rule__Reference__Group__7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4239:1: ( rule__Reference__Group__7__Impl rule__Reference__Group__8 )
-            // InternalModel2Blockly.g:4240:2: rule__Reference__Group__7__Impl rule__Reference__Group__8
+            // InternalModel2Blockly.g:4285:1: ( rule__Reference__Group__7__Impl rule__Reference__Group__8 )
+            // InternalModel2Blockly.g:4286:2: rule__Reference__Group__7__Impl rule__Reference__Group__8
             {
-            pushFollow(FOLLOW_26);
+            pushFollow(FOLLOW_27);
             rule__Reference__Group__7__Impl();
 
             state._fsp--;
@@ -13836,29 +13984,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__7__Impl"
-    // InternalModel2Blockly.g:4247:1: rule__Reference__Group__7__Impl : ( ( rule__Reference__NonUniqueAssignment_7 )? ) ;
+    // InternalModel2Blockly.g:4293:1: rule__Reference__Group__7__Impl : ( ( rule__Reference__NonUniqueAssignment_7 )? ) ;
     public final void rule__Reference__Group__7__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4251:1: ( ( ( rule__Reference__NonUniqueAssignment_7 )? ) )
-            // InternalModel2Blockly.g:4252:1: ( ( rule__Reference__NonUniqueAssignment_7 )? )
+            // InternalModel2Blockly.g:4297:1: ( ( ( rule__Reference__NonUniqueAssignment_7 )? ) )
+            // InternalModel2Blockly.g:4298:1: ( ( rule__Reference__NonUniqueAssignment_7 )? )
             {
-            // InternalModel2Blockly.g:4252:1: ( ( rule__Reference__NonUniqueAssignment_7 )? )
-            // InternalModel2Blockly.g:4253:2: ( rule__Reference__NonUniqueAssignment_7 )?
+            // InternalModel2Blockly.g:4298:1: ( ( rule__Reference__NonUniqueAssignment_7 )? )
+            // InternalModel2Blockly.g:4299:2: ( rule__Reference__NonUniqueAssignment_7 )?
             {
              before(grammarAccess.getReferenceAccess().getNonUniqueAssignment_7()); 
-            // InternalModel2Blockly.g:4254:2: ( rule__Reference__NonUniqueAssignment_7 )?
-            int alt58=2;
-            int LA58_0 = input.LA(1);
+            // InternalModel2Blockly.g:4300:2: ( rule__Reference__NonUniqueAssignment_7 )?
+            int alt59=2;
+            int LA59_0 = input.LA(1);
 
-            if ( (LA58_0==95) ) {
-                alt58=1;
+            if ( (LA59_0==95) ) {
+                alt59=1;
             }
-            switch (alt58) {
+            switch (alt59) {
                 case 1 :
-                    // InternalModel2Blockly.g:4254:3: rule__Reference__NonUniqueAssignment_7
+                    // InternalModel2Blockly.g:4300:3: rule__Reference__NonUniqueAssignment_7
                     {
                     pushFollow(FOLLOW_2);
                     rule__Reference__NonUniqueAssignment_7();
@@ -13894,16 +14042,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__8"
-    // InternalModel2Blockly.g:4262:1: rule__Reference__Group__8 : rule__Reference__Group__8__Impl rule__Reference__Group__9 ;
+    // InternalModel2Blockly.g:4308:1: rule__Reference__Group__8 : rule__Reference__Group__8__Impl rule__Reference__Group__9 ;
     public final void rule__Reference__Group__8() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4266:1: ( rule__Reference__Group__8__Impl rule__Reference__Group__9 )
-            // InternalModel2Blockly.g:4267:2: rule__Reference__Group__8__Impl rule__Reference__Group__9
+            // InternalModel2Blockly.g:4312:1: ( rule__Reference__Group__8__Impl rule__Reference__Group__9 )
+            // InternalModel2Blockly.g:4313:2: rule__Reference__Group__8__Impl rule__Reference__Group__9
             {
-            pushFollow(FOLLOW_26);
+            pushFollow(FOLLOW_27);
             rule__Reference__Group__8__Impl();
 
             state._fsp--;
@@ -13932,29 +14080,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__8__Impl"
-    // InternalModel2Blockly.g:4274:1: rule__Reference__Group__8__Impl : ( ( rule__Reference__OrderedAssignment_8 )? ) ;
+    // InternalModel2Blockly.g:4320:1: rule__Reference__Group__8__Impl : ( ( rule__Reference__OrderedAssignment_8 )? ) ;
     public final void rule__Reference__Group__8__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4278:1: ( ( ( rule__Reference__OrderedAssignment_8 )? ) )
-            // InternalModel2Blockly.g:4279:1: ( ( rule__Reference__OrderedAssignment_8 )? )
+            // InternalModel2Blockly.g:4324:1: ( ( ( rule__Reference__OrderedAssignment_8 )? ) )
+            // InternalModel2Blockly.g:4325:1: ( ( rule__Reference__OrderedAssignment_8 )? )
             {
-            // InternalModel2Blockly.g:4279:1: ( ( rule__Reference__OrderedAssignment_8 )? )
-            // InternalModel2Blockly.g:4280:2: ( rule__Reference__OrderedAssignment_8 )?
+            // InternalModel2Blockly.g:4325:1: ( ( rule__Reference__OrderedAssignment_8 )? )
+            // InternalModel2Blockly.g:4326:2: ( rule__Reference__OrderedAssignment_8 )?
             {
              before(grammarAccess.getReferenceAccess().getOrderedAssignment_8()); 
-            // InternalModel2Blockly.g:4281:2: ( rule__Reference__OrderedAssignment_8 )?
-            int alt59=2;
-            int LA59_0 = input.LA(1);
+            // InternalModel2Blockly.g:4327:2: ( rule__Reference__OrderedAssignment_8 )?
+            int alt60=2;
+            int LA60_0 = input.LA(1);
 
-            if ( (LA59_0==96) ) {
-                alt59=1;
+            if ( (LA60_0==96) ) {
+                alt60=1;
             }
-            switch (alt59) {
+            switch (alt60) {
                 case 1 :
-                    // InternalModel2Blockly.g:4281:3: rule__Reference__OrderedAssignment_8
+                    // InternalModel2Blockly.g:4327:3: rule__Reference__OrderedAssignment_8
                     {
                     pushFollow(FOLLOW_2);
                     rule__Reference__OrderedAssignment_8();
@@ -13990,16 +14138,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__9"
-    // InternalModel2Blockly.g:4289:1: rule__Reference__Group__9 : rule__Reference__Group__9__Impl rule__Reference__Group__10 ;
+    // InternalModel2Blockly.g:4335:1: rule__Reference__Group__9 : rule__Reference__Group__9__Impl rule__Reference__Group__10 ;
     public final void rule__Reference__Group__9() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4293:1: ( rule__Reference__Group__9__Impl rule__Reference__Group__10 )
-            // InternalModel2Blockly.g:4294:2: rule__Reference__Group__9__Impl rule__Reference__Group__10
+            // InternalModel2Blockly.g:4339:1: ( rule__Reference__Group__9__Impl rule__Reference__Group__10 )
+            // InternalModel2Blockly.g:4340:2: rule__Reference__Group__9__Impl rule__Reference__Group__10
             {
-            pushFollow(FOLLOW_26);
+            pushFollow(FOLLOW_27);
             rule__Reference__Group__9__Impl();
 
             state._fsp--;
@@ -14028,29 +14176,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__9__Impl"
-    // InternalModel2Blockly.g:4301:1: rule__Reference__Group__9__Impl : ( ( rule__Reference__UnorderedAssignment_9 )? ) ;
+    // InternalModel2Blockly.g:4347:1: rule__Reference__Group__9__Impl : ( ( rule__Reference__UnorderedAssignment_9 )? ) ;
     public final void rule__Reference__Group__9__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4305:1: ( ( ( rule__Reference__UnorderedAssignment_9 )? ) )
-            // InternalModel2Blockly.g:4306:1: ( ( rule__Reference__UnorderedAssignment_9 )? )
+            // InternalModel2Blockly.g:4351:1: ( ( ( rule__Reference__UnorderedAssignment_9 )? ) )
+            // InternalModel2Blockly.g:4352:1: ( ( rule__Reference__UnorderedAssignment_9 )? )
             {
-            // InternalModel2Blockly.g:4306:1: ( ( rule__Reference__UnorderedAssignment_9 )? )
-            // InternalModel2Blockly.g:4307:2: ( rule__Reference__UnorderedAssignment_9 )?
+            // InternalModel2Blockly.g:4352:1: ( ( rule__Reference__UnorderedAssignment_9 )? )
+            // InternalModel2Blockly.g:4353:2: ( rule__Reference__UnorderedAssignment_9 )?
             {
              before(grammarAccess.getReferenceAccess().getUnorderedAssignment_9()); 
-            // InternalModel2Blockly.g:4308:2: ( rule__Reference__UnorderedAssignment_9 )?
-            int alt60=2;
-            int LA60_0 = input.LA(1);
+            // InternalModel2Blockly.g:4354:2: ( rule__Reference__UnorderedAssignment_9 )?
+            int alt61=2;
+            int LA61_0 = input.LA(1);
 
-            if ( (LA60_0==97) ) {
-                alt60=1;
+            if ( (LA61_0==97) ) {
+                alt61=1;
             }
-            switch (alt60) {
+            switch (alt61) {
                 case 1 :
-                    // InternalModel2Blockly.g:4308:3: rule__Reference__UnorderedAssignment_9
+                    // InternalModel2Blockly.g:4354:3: rule__Reference__UnorderedAssignment_9
                     {
                     pushFollow(FOLLOW_2);
                     rule__Reference__UnorderedAssignment_9();
@@ -14086,14 +14234,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__10"
-    // InternalModel2Blockly.g:4316:1: rule__Reference__Group__10 : rule__Reference__Group__10__Impl ;
+    // InternalModel2Blockly.g:4362:1: rule__Reference__Group__10 : rule__Reference__Group__10__Impl ;
     public final void rule__Reference__Group__10() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4320:1: ( rule__Reference__Group__10__Impl )
-            // InternalModel2Blockly.g:4321:2: rule__Reference__Group__10__Impl
+            // InternalModel2Blockly.g:4366:1: ( rule__Reference__Group__10__Impl )
+            // InternalModel2Blockly.g:4367:2: rule__Reference__Group__10__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Reference__Group__10__Impl();
@@ -14119,29 +14267,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group__10__Impl"
-    // InternalModel2Blockly.g:4327:1: rule__Reference__Group__10__Impl : ( ( rule__Reference__UiAssignment_10 )? ) ;
+    // InternalModel2Blockly.g:4373:1: rule__Reference__Group__10__Impl : ( ( rule__Reference__UiAssignment_10 )? ) ;
     public final void rule__Reference__Group__10__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4331:1: ( ( ( rule__Reference__UiAssignment_10 )? ) )
-            // InternalModel2Blockly.g:4332:1: ( ( rule__Reference__UiAssignment_10 )? )
+            // InternalModel2Blockly.g:4377:1: ( ( ( rule__Reference__UiAssignment_10 )? ) )
+            // InternalModel2Blockly.g:4378:1: ( ( rule__Reference__UiAssignment_10 )? )
             {
-            // InternalModel2Blockly.g:4332:1: ( ( rule__Reference__UiAssignment_10 )? )
-            // InternalModel2Blockly.g:4333:2: ( rule__Reference__UiAssignment_10 )?
+            // InternalModel2Blockly.g:4378:1: ( ( rule__Reference__UiAssignment_10 )? )
+            // InternalModel2Blockly.g:4379:2: ( rule__Reference__UiAssignment_10 )?
             {
              before(grammarAccess.getReferenceAccess().getUiAssignment_10()); 
-            // InternalModel2Blockly.g:4334:2: ( rule__Reference__UiAssignment_10 )?
-            int alt61=2;
-            int LA61_0 = input.LA(1);
+            // InternalModel2Blockly.g:4380:2: ( rule__Reference__UiAssignment_10 )?
+            int alt62=2;
+            int LA62_0 = input.LA(1);
 
-            if ( ((LA61_0>=71 && LA61_0<=78)||(LA61_0>=98 && LA61_0<=99)) ) {
-                alt61=1;
+            if ( ((LA62_0>=71 && LA62_0<=78)||(LA62_0>=98 && LA62_0<=99)) ) {
+                alt62=1;
             }
-            switch (alt61) {
+            switch (alt62) {
                 case 1 :
-                    // InternalModel2Blockly.g:4334:3: rule__Reference__UiAssignment_10
+                    // InternalModel2Blockly.g:4380:3: rule__Reference__UiAssignment_10
                     {
                     pushFollow(FOLLOW_2);
                     rule__Reference__UiAssignment_10();
@@ -14177,14 +14325,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group_4__0"
-    // InternalModel2Blockly.g:4343:1: rule__Reference__Group_4__0 : rule__Reference__Group_4__0__Impl rule__Reference__Group_4__1 ;
+    // InternalModel2Blockly.g:4389:1: rule__Reference__Group_4__0 : rule__Reference__Group_4__0__Impl rule__Reference__Group_4__1 ;
     public final void rule__Reference__Group_4__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4347:1: ( rule__Reference__Group_4__0__Impl rule__Reference__Group_4__1 )
-            // InternalModel2Blockly.g:4348:2: rule__Reference__Group_4__0__Impl rule__Reference__Group_4__1
+            // InternalModel2Blockly.g:4393:1: ( rule__Reference__Group_4__0__Impl rule__Reference__Group_4__1 )
+            // InternalModel2Blockly.g:4394:2: rule__Reference__Group_4__0__Impl rule__Reference__Group_4__1
             {
             pushFollow(FOLLOW_4);
             rule__Reference__Group_4__0__Impl();
@@ -14215,17 +14363,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group_4__0__Impl"
-    // InternalModel2Blockly.g:4355:1: rule__Reference__Group_4__0__Impl : ( 'opposite' ) ;
+    // InternalModel2Blockly.g:4401:1: rule__Reference__Group_4__0__Impl : ( 'opposite' ) ;
     public final void rule__Reference__Group_4__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4359:1: ( ( 'opposite' ) )
-            // InternalModel2Blockly.g:4360:1: ( 'opposite' )
+            // InternalModel2Blockly.g:4405:1: ( ( 'opposite' ) )
+            // InternalModel2Blockly.g:4406:1: ( 'opposite' )
             {
-            // InternalModel2Blockly.g:4360:1: ( 'opposite' )
-            // InternalModel2Blockly.g:4361:2: 'opposite'
+            // InternalModel2Blockly.g:4406:1: ( 'opposite' )
+            // InternalModel2Blockly.g:4407:2: 'opposite'
             {
              before(grammarAccess.getReferenceAccess().getOppositeKeyword_4_0()); 
             match(input,68,FOLLOW_2); 
@@ -14252,14 +14400,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group_4__1"
-    // InternalModel2Blockly.g:4370:1: rule__Reference__Group_4__1 : rule__Reference__Group_4__1__Impl ;
+    // InternalModel2Blockly.g:4416:1: rule__Reference__Group_4__1 : rule__Reference__Group_4__1__Impl ;
     public final void rule__Reference__Group_4__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4374:1: ( rule__Reference__Group_4__1__Impl )
-            // InternalModel2Blockly.g:4375:2: rule__Reference__Group_4__1__Impl
+            // InternalModel2Blockly.g:4420:1: ( rule__Reference__Group_4__1__Impl )
+            // InternalModel2Blockly.g:4421:2: rule__Reference__Group_4__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Reference__Group_4__1__Impl();
@@ -14285,21 +14433,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__Group_4__1__Impl"
-    // InternalModel2Blockly.g:4381:1: rule__Reference__Group_4__1__Impl : ( ( rule__Reference__OppositeNameAssignment_4_1 ) ) ;
+    // InternalModel2Blockly.g:4427:1: rule__Reference__Group_4__1__Impl : ( ( rule__Reference__OppositeNameAssignment_4_1 ) ) ;
     public final void rule__Reference__Group_4__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4385:1: ( ( ( rule__Reference__OppositeNameAssignment_4_1 ) ) )
-            // InternalModel2Blockly.g:4386:1: ( ( rule__Reference__OppositeNameAssignment_4_1 ) )
+            // InternalModel2Blockly.g:4431:1: ( ( ( rule__Reference__OppositeNameAssignment_4_1 ) ) )
+            // InternalModel2Blockly.g:4432:1: ( ( rule__Reference__OppositeNameAssignment_4_1 ) )
             {
-            // InternalModel2Blockly.g:4386:1: ( ( rule__Reference__OppositeNameAssignment_4_1 ) )
-            // InternalModel2Blockly.g:4387:2: ( rule__Reference__OppositeNameAssignment_4_1 )
+            // InternalModel2Blockly.g:4432:1: ( ( rule__Reference__OppositeNameAssignment_4_1 ) )
+            // InternalModel2Blockly.g:4433:2: ( rule__Reference__OppositeNameAssignment_4_1 )
             {
              before(grammarAccess.getReferenceAccess().getOppositeNameAssignment_4_1()); 
-            // InternalModel2Blockly.g:4388:2: ( rule__Reference__OppositeNameAssignment_4_1 )
-            // InternalModel2Blockly.g:4388:3: rule__Reference__OppositeNameAssignment_4_1
+            // InternalModel2Blockly.g:4434:2: ( rule__Reference__OppositeNameAssignment_4_1 )
+            // InternalModel2Blockly.g:4434:3: rule__Reference__OppositeNameAssignment_4_1
             {
             pushFollow(FOLLOW_2);
             rule__Reference__OppositeNameAssignment_4_1();
@@ -14332,14 +14480,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group__0"
-    // InternalModel2Blockly.g:4397:1: rule__ValueInput__Group__0 : rule__ValueInput__Group__0__Impl rule__ValueInput__Group__1 ;
+    // InternalModel2Blockly.g:4443:1: rule__ValueInput__Group__0 : rule__ValueInput__Group__0__Impl rule__ValueInput__Group__1 ;
     public final void rule__ValueInput__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4401:1: ( rule__ValueInput__Group__0__Impl rule__ValueInput__Group__1 )
-            // InternalModel2Blockly.g:4402:2: rule__ValueInput__Group__0__Impl rule__ValueInput__Group__1
+            // InternalModel2Blockly.g:4447:1: ( rule__ValueInput__Group__0__Impl rule__ValueInput__Group__1 )
+            // InternalModel2Blockly.g:4448:2: rule__ValueInput__Group__0__Impl rule__ValueInput__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__ValueInput__Group__0__Impl();
@@ -14370,17 +14518,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group__0__Impl"
-    // InternalModel2Blockly.g:4409:1: rule__ValueInput__Group__0__Impl : ( 'value' ) ;
+    // InternalModel2Blockly.g:4455:1: rule__ValueInput__Group__0__Impl : ( 'value' ) ;
     public final void rule__ValueInput__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4413:1: ( ( 'value' ) )
-            // InternalModel2Blockly.g:4414:1: ( 'value' )
+            // InternalModel2Blockly.g:4459:1: ( ( 'value' ) )
+            // InternalModel2Blockly.g:4460:1: ( 'value' )
             {
-            // InternalModel2Blockly.g:4414:1: ( 'value' )
-            // InternalModel2Blockly.g:4415:2: 'value'
+            // InternalModel2Blockly.g:4460:1: ( 'value' )
+            // InternalModel2Blockly.g:4461:2: 'value'
             {
              before(grammarAccess.getValueInputAccess().getValueKeyword_0()); 
             match(input,69,FOLLOW_2); 
@@ -14407,14 +14555,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group__1"
-    // InternalModel2Blockly.g:4424:1: rule__ValueInput__Group__1 : rule__ValueInput__Group__1__Impl rule__ValueInput__Group__2 ;
+    // InternalModel2Blockly.g:4470:1: rule__ValueInput__Group__1 : rule__ValueInput__Group__1__Impl rule__ValueInput__Group__2 ;
     public final void rule__ValueInput__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4428:1: ( rule__ValueInput__Group__1__Impl rule__ValueInput__Group__2 )
-            // InternalModel2Blockly.g:4429:2: rule__ValueInput__Group__1__Impl rule__ValueInput__Group__2
+            // InternalModel2Blockly.g:4474:1: ( rule__ValueInput__Group__1__Impl rule__ValueInput__Group__2 )
+            // InternalModel2Blockly.g:4475:2: rule__ValueInput__Group__1__Impl rule__ValueInput__Group__2
             {
             pushFollow(FOLLOW_4);
             rule__ValueInput__Group__1__Impl();
@@ -14445,21 +14593,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group__1__Impl"
-    // InternalModel2Blockly.g:4436:1: rule__ValueInput__Group__1__Impl : ( ( rule__ValueInput__TypeAssignment_1 ) ) ;
+    // InternalModel2Blockly.g:4482:1: rule__ValueInput__Group__1__Impl : ( ( rule__ValueInput__TypeAssignment_1 ) ) ;
     public final void rule__ValueInput__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4440:1: ( ( ( rule__ValueInput__TypeAssignment_1 ) ) )
-            // InternalModel2Blockly.g:4441:1: ( ( rule__ValueInput__TypeAssignment_1 ) )
+            // InternalModel2Blockly.g:4486:1: ( ( ( rule__ValueInput__TypeAssignment_1 ) ) )
+            // InternalModel2Blockly.g:4487:1: ( ( rule__ValueInput__TypeAssignment_1 ) )
             {
-            // InternalModel2Blockly.g:4441:1: ( ( rule__ValueInput__TypeAssignment_1 ) )
-            // InternalModel2Blockly.g:4442:2: ( rule__ValueInput__TypeAssignment_1 )
+            // InternalModel2Blockly.g:4487:1: ( ( rule__ValueInput__TypeAssignment_1 ) )
+            // InternalModel2Blockly.g:4488:2: ( rule__ValueInput__TypeAssignment_1 )
             {
              before(grammarAccess.getValueInputAccess().getTypeAssignment_1()); 
-            // InternalModel2Blockly.g:4443:2: ( rule__ValueInput__TypeAssignment_1 )
-            // InternalModel2Blockly.g:4443:3: rule__ValueInput__TypeAssignment_1
+            // InternalModel2Blockly.g:4489:2: ( rule__ValueInput__TypeAssignment_1 )
+            // InternalModel2Blockly.g:4489:3: rule__ValueInput__TypeAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__ValueInput__TypeAssignment_1();
@@ -14492,16 +14640,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group__2"
-    // InternalModel2Blockly.g:4451:1: rule__ValueInput__Group__2 : rule__ValueInput__Group__2__Impl rule__ValueInput__Group__3 ;
+    // InternalModel2Blockly.g:4497:1: rule__ValueInput__Group__2 : rule__ValueInput__Group__2__Impl rule__ValueInput__Group__3 ;
     public final void rule__ValueInput__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4455:1: ( rule__ValueInput__Group__2__Impl rule__ValueInput__Group__3 )
-            // InternalModel2Blockly.g:4456:2: rule__ValueInput__Group__2__Impl rule__ValueInput__Group__3
+            // InternalModel2Blockly.g:4501:1: ( rule__ValueInput__Group__2__Impl rule__ValueInput__Group__3 )
+            // InternalModel2Blockly.g:4502:2: rule__ValueInput__Group__2__Impl rule__ValueInput__Group__3
             {
-            pushFollow(FOLLOW_27);
+            pushFollow(FOLLOW_28);
             rule__ValueInput__Group__2__Impl();
 
             state._fsp--;
@@ -14530,21 +14678,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group__2__Impl"
-    // InternalModel2Blockly.g:4463:1: rule__ValueInput__Group__2__Impl : ( ( rule__ValueInput__NameAssignment_2 ) ) ;
+    // InternalModel2Blockly.g:4509:1: rule__ValueInput__Group__2__Impl : ( ( rule__ValueInput__NameAssignment_2 ) ) ;
     public final void rule__ValueInput__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4467:1: ( ( ( rule__ValueInput__NameAssignment_2 ) ) )
-            // InternalModel2Blockly.g:4468:1: ( ( rule__ValueInput__NameAssignment_2 ) )
+            // InternalModel2Blockly.g:4513:1: ( ( ( rule__ValueInput__NameAssignment_2 ) ) )
+            // InternalModel2Blockly.g:4514:1: ( ( rule__ValueInput__NameAssignment_2 ) )
             {
-            // InternalModel2Blockly.g:4468:1: ( ( rule__ValueInput__NameAssignment_2 ) )
-            // InternalModel2Blockly.g:4469:2: ( rule__ValueInput__NameAssignment_2 )
+            // InternalModel2Blockly.g:4514:1: ( ( rule__ValueInput__NameAssignment_2 ) )
+            // InternalModel2Blockly.g:4515:2: ( rule__ValueInput__NameAssignment_2 )
             {
              before(grammarAccess.getValueInputAccess().getNameAssignment_2()); 
-            // InternalModel2Blockly.g:4470:2: ( rule__ValueInput__NameAssignment_2 )
-            // InternalModel2Blockly.g:4470:3: rule__ValueInput__NameAssignment_2
+            // InternalModel2Blockly.g:4516:2: ( rule__ValueInput__NameAssignment_2 )
+            // InternalModel2Blockly.g:4516:3: rule__ValueInput__NameAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__ValueInput__NameAssignment_2();
@@ -14577,16 +14725,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group__3"
-    // InternalModel2Blockly.g:4478:1: rule__ValueInput__Group__3 : rule__ValueInput__Group__3__Impl rule__ValueInput__Group__4 ;
+    // InternalModel2Blockly.g:4524:1: rule__ValueInput__Group__3 : rule__ValueInput__Group__3__Impl rule__ValueInput__Group__4 ;
     public final void rule__ValueInput__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4482:1: ( rule__ValueInput__Group__3__Impl rule__ValueInput__Group__4 )
-            // InternalModel2Blockly.g:4483:2: rule__ValueInput__Group__3__Impl rule__ValueInput__Group__4
+            // InternalModel2Blockly.g:4528:1: ( rule__ValueInput__Group__3__Impl rule__ValueInput__Group__4 )
+            // InternalModel2Blockly.g:4529:2: rule__ValueInput__Group__3__Impl rule__ValueInput__Group__4
             {
-            pushFollow(FOLLOW_27);
+            pushFollow(FOLLOW_28);
             rule__ValueInput__Group__3__Impl();
 
             state._fsp--;
@@ -14615,29 +14763,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group__3__Impl"
-    // InternalModel2Blockly.g:4490:1: rule__ValueInput__Group__3__Impl : ( ( rule__ValueInput__Group_3__0 )? ) ;
+    // InternalModel2Blockly.g:4536:1: rule__ValueInput__Group__3__Impl : ( ( rule__ValueInput__Group_3__0 )? ) ;
     public final void rule__ValueInput__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4494:1: ( ( ( rule__ValueInput__Group_3__0 )? ) )
-            // InternalModel2Blockly.g:4495:1: ( ( rule__ValueInput__Group_3__0 )? )
+            // InternalModel2Blockly.g:4540:1: ( ( ( rule__ValueInput__Group_3__0 )? ) )
+            // InternalModel2Blockly.g:4541:1: ( ( rule__ValueInput__Group_3__0 )? )
             {
-            // InternalModel2Blockly.g:4495:1: ( ( rule__ValueInput__Group_3__0 )? )
-            // InternalModel2Blockly.g:4496:2: ( rule__ValueInput__Group_3__0 )?
+            // InternalModel2Blockly.g:4541:1: ( ( rule__ValueInput__Group_3__0 )? )
+            // InternalModel2Blockly.g:4542:2: ( rule__ValueInput__Group_3__0 )?
             {
              before(grammarAccess.getValueInputAccess().getGroup_3()); 
-            // InternalModel2Blockly.g:4497:2: ( rule__ValueInput__Group_3__0 )?
-            int alt62=2;
-            int LA62_0 = input.LA(1);
+            // InternalModel2Blockly.g:4543:2: ( rule__ValueInput__Group_3__0 )?
+            int alt63=2;
+            int LA63_0 = input.LA(1);
 
-            if ( (LA62_0==70) ) {
-                alt62=1;
+            if ( (LA63_0==70) ) {
+                alt63=1;
             }
-            switch (alt62) {
+            switch (alt63) {
                 case 1 :
-                    // InternalModel2Blockly.g:4497:3: rule__ValueInput__Group_3__0
+                    // InternalModel2Blockly.g:4543:3: rule__ValueInput__Group_3__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ValueInput__Group_3__0();
@@ -14673,14 +14821,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group__4"
-    // InternalModel2Blockly.g:4505:1: rule__ValueInput__Group__4 : rule__ValueInput__Group__4__Impl ;
+    // InternalModel2Blockly.g:4551:1: rule__ValueInput__Group__4 : rule__ValueInput__Group__4__Impl ;
     public final void rule__ValueInput__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4509:1: ( rule__ValueInput__Group__4__Impl )
-            // InternalModel2Blockly.g:4510:2: rule__ValueInput__Group__4__Impl
+            // InternalModel2Blockly.g:4555:1: ( rule__ValueInput__Group__4__Impl )
+            // InternalModel2Blockly.g:4556:2: rule__ValueInput__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ValueInput__Group__4__Impl();
@@ -14706,29 +14854,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group__4__Impl"
-    // InternalModel2Blockly.g:4516:1: rule__ValueInput__Group__4__Impl : ( ( rule__ValueInput__UiAssignment_4 )? ) ;
+    // InternalModel2Blockly.g:4562:1: rule__ValueInput__Group__4__Impl : ( ( rule__ValueInput__UiAssignment_4 )? ) ;
     public final void rule__ValueInput__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4520:1: ( ( ( rule__ValueInput__UiAssignment_4 )? ) )
-            // InternalModel2Blockly.g:4521:1: ( ( rule__ValueInput__UiAssignment_4 )? )
+            // InternalModel2Blockly.g:4566:1: ( ( ( rule__ValueInput__UiAssignment_4 )? ) )
+            // InternalModel2Blockly.g:4567:1: ( ( rule__ValueInput__UiAssignment_4 )? )
             {
-            // InternalModel2Blockly.g:4521:1: ( ( rule__ValueInput__UiAssignment_4 )? )
-            // InternalModel2Blockly.g:4522:2: ( rule__ValueInput__UiAssignment_4 )?
+            // InternalModel2Blockly.g:4567:1: ( ( rule__ValueInput__UiAssignment_4 )? )
+            // InternalModel2Blockly.g:4568:2: ( rule__ValueInput__UiAssignment_4 )?
             {
              before(grammarAccess.getValueInputAccess().getUiAssignment_4()); 
-            // InternalModel2Blockly.g:4523:2: ( rule__ValueInput__UiAssignment_4 )?
-            int alt63=2;
-            int LA63_0 = input.LA(1);
+            // InternalModel2Blockly.g:4569:2: ( rule__ValueInput__UiAssignment_4 )?
+            int alt64=2;
+            int LA64_0 = input.LA(1);
 
-            if ( ((LA63_0>=71 && LA63_0<=78)||(LA63_0>=98 && LA63_0<=99)) ) {
-                alt63=1;
+            if ( ((LA64_0>=71 && LA64_0<=78)||(LA64_0>=98 && LA64_0<=99)) ) {
+                alt64=1;
             }
-            switch (alt63) {
+            switch (alt64) {
                 case 1 :
-                    // InternalModel2Blockly.g:4523:3: rule__ValueInput__UiAssignment_4
+                    // InternalModel2Blockly.g:4569:3: rule__ValueInput__UiAssignment_4
                     {
                     pushFollow(FOLLOW_2);
                     rule__ValueInput__UiAssignment_4();
@@ -14764,14 +14912,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group_3__0"
-    // InternalModel2Blockly.g:4532:1: rule__ValueInput__Group_3__0 : rule__ValueInput__Group_3__0__Impl rule__ValueInput__Group_3__1 ;
+    // InternalModel2Blockly.g:4578:1: rule__ValueInput__Group_3__0 : rule__ValueInput__Group_3__0__Impl rule__ValueInput__Group_3__1 ;
     public final void rule__ValueInput__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4536:1: ( rule__ValueInput__Group_3__0__Impl rule__ValueInput__Group_3__1 )
-            // InternalModel2Blockly.g:4537:2: rule__ValueInput__Group_3__0__Impl rule__ValueInput__Group_3__1
+            // InternalModel2Blockly.g:4582:1: ( rule__ValueInput__Group_3__0__Impl rule__ValueInput__Group_3__1 )
+            // InternalModel2Blockly.g:4583:2: rule__ValueInput__Group_3__0__Impl rule__ValueInput__Group_3__1
             {
             pushFollow(FOLLOW_4);
             rule__ValueInput__Group_3__0__Impl();
@@ -14802,17 +14950,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group_3__0__Impl"
-    // InternalModel2Blockly.g:4544:1: rule__ValueInput__Group_3__0__Impl : ( 'shadow' ) ;
+    // InternalModel2Blockly.g:4590:1: rule__ValueInput__Group_3__0__Impl : ( 'shadow' ) ;
     public final void rule__ValueInput__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4548:1: ( ( 'shadow' ) )
-            // InternalModel2Blockly.g:4549:1: ( 'shadow' )
+            // InternalModel2Blockly.g:4594:1: ( ( 'shadow' ) )
+            // InternalModel2Blockly.g:4595:1: ( 'shadow' )
             {
-            // InternalModel2Blockly.g:4549:1: ( 'shadow' )
-            // InternalModel2Blockly.g:4550:2: 'shadow'
+            // InternalModel2Blockly.g:4595:1: ( 'shadow' )
+            // InternalModel2Blockly.g:4596:2: 'shadow'
             {
              before(grammarAccess.getValueInputAccess().getShadowKeyword_3_0()); 
             match(input,70,FOLLOW_2); 
@@ -14839,14 +14987,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group_3__1"
-    // InternalModel2Blockly.g:4559:1: rule__ValueInput__Group_3__1 : rule__ValueInput__Group_3__1__Impl ;
+    // InternalModel2Blockly.g:4605:1: rule__ValueInput__Group_3__1 : rule__ValueInput__Group_3__1__Impl ;
     public final void rule__ValueInput__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4563:1: ( rule__ValueInput__Group_3__1__Impl )
-            // InternalModel2Blockly.g:4564:2: rule__ValueInput__Group_3__1__Impl
+            // InternalModel2Blockly.g:4609:1: ( rule__ValueInput__Group_3__1__Impl )
+            // InternalModel2Blockly.g:4610:2: rule__ValueInput__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ValueInput__Group_3__1__Impl();
@@ -14872,21 +15020,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__Group_3__1__Impl"
-    // InternalModel2Blockly.g:4570:1: rule__ValueInput__Group_3__1__Impl : ( ( rule__ValueInput__ShadowTypeAssignment_3_1 ) ) ;
+    // InternalModel2Blockly.g:4616:1: rule__ValueInput__Group_3__1__Impl : ( ( rule__ValueInput__ShadowTypeAssignment_3_1 ) ) ;
     public final void rule__ValueInput__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4574:1: ( ( ( rule__ValueInput__ShadowTypeAssignment_3_1 ) ) )
-            // InternalModel2Blockly.g:4575:1: ( ( rule__ValueInput__ShadowTypeAssignment_3_1 ) )
+            // InternalModel2Blockly.g:4620:1: ( ( ( rule__ValueInput__ShadowTypeAssignment_3_1 ) ) )
+            // InternalModel2Blockly.g:4621:1: ( ( rule__ValueInput__ShadowTypeAssignment_3_1 ) )
             {
-            // InternalModel2Blockly.g:4575:1: ( ( rule__ValueInput__ShadowTypeAssignment_3_1 ) )
-            // InternalModel2Blockly.g:4576:2: ( rule__ValueInput__ShadowTypeAssignment_3_1 )
+            // InternalModel2Blockly.g:4621:1: ( ( rule__ValueInput__ShadowTypeAssignment_3_1 ) )
+            // InternalModel2Blockly.g:4622:2: ( rule__ValueInput__ShadowTypeAssignment_3_1 )
             {
              before(grammarAccess.getValueInputAccess().getShadowTypeAssignment_3_1()); 
-            // InternalModel2Blockly.g:4577:2: ( rule__ValueInput__ShadowTypeAssignment_3_1 )
-            // InternalModel2Blockly.g:4577:3: rule__ValueInput__ShadowTypeAssignment_3_1
+            // InternalModel2Blockly.g:4623:2: ( rule__ValueInput__ShadowTypeAssignment_3_1 )
+            // InternalModel2Blockly.g:4623:3: rule__ValueInput__ShadowTypeAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__ValueInput__ShadowTypeAssignment_3_1();
@@ -14919,16 +15067,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__Group__0"
-    // InternalModel2Blockly.g:4586:1: rule__Cardinality__Group__0 : rule__Cardinality__Group__0__Impl rule__Cardinality__Group__1 ;
+    // InternalModel2Blockly.g:4632:1: rule__Cardinality__Group__0 : rule__Cardinality__Group__0__Impl rule__Cardinality__Group__1 ;
     public final void rule__Cardinality__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4590:1: ( rule__Cardinality__Group__0__Impl rule__Cardinality__Group__1 )
-            // InternalModel2Blockly.g:4591:2: rule__Cardinality__Group__0__Impl rule__Cardinality__Group__1
+            // InternalModel2Blockly.g:4636:1: ( rule__Cardinality__Group__0__Impl rule__Cardinality__Group__1 )
+            // InternalModel2Blockly.g:4637:2: rule__Cardinality__Group__0__Impl rule__Cardinality__Group__1
             {
-            pushFollow(FOLLOW_12);
+            pushFollow(FOLLOW_23);
             rule__Cardinality__Group__0__Impl();
 
             state._fsp--;
@@ -14957,17 +15105,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__Group__0__Impl"
-    // InternalModel2Blockly.g:4598:1: rule__Cardinality__Group__0__Impl : ( '[' ) ;
+    // InternalModel2Blockly.g:4644:1: rule__Cardinality__Group__0__Impl : ( '[' ) ;
     public final void rule__Cardinality__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4602:1: ( ( '[' ) )
-            // InternalModel2Blockly.g:4603:1: ( '[' )
+            // InternalModel2Blockly.g:4648:1: ( ( '[' ) )
+            // InternalModel2Blockly.g:4649:1: ( '[' )
             {
-            // InternalModel2Blockly.g:4603:1: ( '[' )
-            // InternalModel2Blockly.g:4604:2: '['
+            // InternalModel2Blockly.g:4649:1: ( '[' )
+            // InternalModel2Blockly.g:4650:2: '['
             {
              before(grammarAccess.getCardinalityAccess().getLeftSquareBracketKeyword_0()); 
             match(input,64,FOLLOW_2); 
@@ -14994,16 +15142,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__Group__1"
-    // InternalModel2Blockly.g:4613:1: rule__Cardinality__Group__1 : rule__Cardinality__Group__1__Impl rule__Cardinality__Group__2 ;
+    // InternalModel2Blockly.g:4659:1: rule__Cardinality__Group__1 : rule__Cardinality__Group__1__Impl rule__Cardinality__Group__2 ;
     public final void rule__Cardinality__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4617:1: ( rule__Cardinality__Group__1__Impl rule__Cardinality__Group__2 )
-            // InternalModel2Blockly.g:4618:2: rule__Cardinality__Group__1__Impl rule__Cardinality__Group__2
+            // InternalModel2Blockly.g:4663:1: ( rule__Cardinality__Group__1__Impl rule__Cardinality__Group__2 )
+            // InternalModel2Blockly.g:4664:2: rule__Cardinality__Group__1__Impl rule__Cardinality__Group__2
             {
-            pushFollow(FOLLOW_24);
+            pushFollow(FOLLOW_25);
             rule__Cardinality__Group__1__Impl();
 
             state._fsp--;
@@ -15032,21 +15180,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__Group__1__Impl"
-    // InternalModel2Blockly.g:4625:1: rule__Cardinality__Group__1__Impl : ( ( rule__Cardinality__LowerAssignment_1 ) ) ;
+    // InternalModel2Blockly.g:4671:1: rule__Cardinality__Group__1__Impl : ( ( rule__Cardinality__LowerAssignment_1 ) ) ;
     public final void rule__Cardinality__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4629:1: ( ( ( rule__Cardinality__LowerAssignment_1 ) ) )
-            // InternalModel2Blockly.g:4630:1: ( ( rule__Cardinality__LowerAssignment_1 ) )
+            // InternalModel2Blockly.g:4675:1: ( ( ( rule__Cardinality__LowerAssignment_1 ) ) )
+            // InternalModel2Blockly.g:4676:1: ( ( rule__Cardinality__LowerAssignment_1 ) )
             {
-            // InternalModel2Blockly.g:4630:1: ( ( rule__Cardinality__LowerAssignment_1 ) )
-            // InternalModel2Blockly.g:4631:2: ( rule__Cardinality__LowerAssignment_1 )
+            // InternalModel2Blockly.g:4676:1: ( ( rule__Cardinality__LowerAssignment_1 ) )
+            // InternalModel2Blockly.g:4677:2: ( rule__Cardinality__LowerAssignment_1 )
             {
              before(grammarAccess.getCardinalityAccess().getLowerAssignment_1()); 
-            // InternalModel2Blockly.g:4632:2: ( rule__Cardinality__LowerAssignment_1 )
-            // InternalModel2Blockly.g:4632:3: rule__Cardinality__LowerAssignment_1
+            // InternalModel2Blockly.g:4678:2: ( rule__Cardinality__LowerAssignment_1 )
+            // InternalModel2Blockly.g:4678:3: rule__Cardinality__LowerAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__Cardinality__LowerAssignment_1();
@@ -15079,16 +15227,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__Group__2"
-    // InternalModel2Blockly.g:4640:1: rule__Cardinality__Group__2 : rule__Cardinality__Group__2__Impl rule__Cardinality__Group__3 ;
+    // InternalModel2Blockly.g:4686:1: rule__Cardinality__Group__2 : rule__Cardinality__Group__2__Impl rule__Cardinality__Group__3 ;
     public final void rule__Cardinality__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4644:1: ( rule__Cardinality__Group__2__Impl rule__Cardinality__Group__3 )
-            // InternalModel2Blockly.g:4645:2: rule__Cardinality__Group__2__Impl rule__Cardinality__Group__3
+            // InternalModel2Blockly.g:4690:1: ( rule__Cardinality__Group__2__Impl rule__Cardinality__Group__3 )
+            // InternalModel2Blockly.g:4691:2: rule__Cardinality__Group__2__Impl rule__Cardinality__Group__3
             {
-            pushFollow(FOLLOW_12);
+            pushFollow(FOLLOW_23);
             rule__Cardinality__Group__2__Impl();
 
             state._fsp--;
@@ -15117,17 +15265,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__Group__2__Impl"
-    // InternalModel2Blockly.g:4652:1: rule__Cardinality__Group__2__Impl : ( '..' ) ;
+    // InternalModel2Blockly.g:4698:1: rule__Cardinality__Group__2__Impl : ( '..' ) ;
     public final void rule__Cardinality__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4656:1: ( ( '..' ) )
-            // InternalModel2Blockly.g:4657:1: ( '..' )
+            // InternalModel2Blockly.g:4702:1: ( ( '..' ) )
+            // InternalModel2Blockly.g:4703:1: ( '..' )
             {
-            // InternalModel2Blockly.g:4657:1: ( '..' )
-            // InternalModel2Blockly.g:4658:2: '..'
+            // InternalModel2Blockly.g:4703:1: ( '..' )
+            // InternalModel2Blockly.g:4704:2: '..'
             {
              before(grammarAccess.getCardinalityAccess().getFullStopFullStopKeyword_2()); 
             match(input,65,FOLLOW_2); 
@@ -15154,16 +15302,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__Group__3"
-    // InternalModel2Blockly.g:4667:1: rule__Cardinality__Group__3 : rule__Cardinality__Group__3__Impl rule__Cardinality__Group__4 ;
+    // InternalModel2Blockly.g:4713:1: rule__Cardinality__Group__3 : rule__Cardinality__Group__3__Impl rule__Cardinality__Group__4 ;
     public final void rule__Cardinality__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4671:1: ( rule__Cardinality__Group__3__Impl rule__Cardinality__Group__4 )
-            // InternalModel2Blockly.g:4672:2: rule__Cardinality__Group__3__Impl rule__Cardinality__Group__4
+            // InternalModel2Blockly.g:4717:1: ( rule__Cardinality__Group__3__Impl rule__Cardinality__Group__4 )
+            // InternalModel2Blockly.g:4718:2: rule__Cardinality__Group__3__Impl rule__Cardinality__Group__4
             {
-            pushFollow(FOLLOW_25);
+            pushFollow(FOLLOW_26);
             rule__Cardinality__Group__3__Impl();
 
             state._fsp--;
@@ -15192,21 +15340,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__Group__3__Impl"
-    // InternalModel2Blockly.g:4679:1: rule__Cardinality__Group__3__Impl : ( ( rule__Cardinality__UpperAssignment_3 ) ) ;
+    // InternalModel2Blockly.g:4725:1: rule__Cardinality__Group__3__Impl : ( ( rule__Cardinality__UpperAssignment_3 ) ) ;
     public final void rule__Cardinality__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4683:1: ( ( ( rule__Cardinality__UpperAssignment_3 ) ) )
-            // InternalModel2Blockly.g:4684:1: ( ( rule__Cardinality__UpperAssignment_3 ) )
+            // InternalModel2Blockly.g:4729:1: ( ( ( rule__Cardinality__UpperAssignment_3 ) ) )
+            // InternalModel2Blockly.g:4730:1: ( ( rule__Cardinality__UpperAssignment_3 ) )
             {
-            // InternalModel2Blockly.g:4684:1: ( ( rule__Cardinality__UpperAssignment_3 ) )
-            // InternalModel2Blockly.g:4685:2: ( rule__Cardinality__UpperAssignment_3 )
+            // InternalModel2Blockly.g:4730:1: ( ( rule__Cardinality__UpperAssignment_3 ) )
+            // InternalModel2Blockly.g:4731:2: ( rule__Cardinality__UpperAssignment_3 )
             {
              before(grammarAccess.getCardinalityAccess().getUpperAssignment_3()); 
-            // InternalModel2Blockly.g:4686:2: ( rule__Cardinality__UpperAssignment_3 )
-            // InternalModel2Blockly.g:4686:3: rule__Cardinality__UpperAssignment_3
+            // InternalModel2Blockly.g:4732:2: ( rule__Cardinality__UpperAssignment_3 )
+            // InternalModel2Blockly.g:4732:3: rule__Cardinality__UpperAssignment_3
             {
             pushFollow(FOLLOW_2);
             rule__Cardinality__UpperAssignment_3();
@@ -15239,14 +15387,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__Group__4"
-    // InternalModel2Blockly.g:4694:1: rule__Cardinality__Group__4 : rule__Cardinality__Group__4__Impl ;
+    // InternalModel2Blockly.g:4740:1: rule__Cardinality__Group__4 : rule__Cardinality__Group__4__Impl ;
     public final void rule__Cardinality__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4698:1: ( rule__Cardinality__Group__4__Impl )
-            // InternalModel2Blockly.g:4699:2: rule__Cardinality__Group__4__Impl
+            // InternalModel2Blockly.g:4744:1: ( rule__Cardinality__Group__4__Impl )
+            // InternalModel2Blockly.g:4745:2: rule__Cardinality__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__Cardinality__Group__4__Impl();
@@ -15272,17 +15420,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__Group__4__Impl"
-    // InternalModel2Blockly.g:4705:1: rule__Cardinality__Group__4__Impl : ( ']' ) ;
+    // InternalModel2Blockly.g:4751:1: rule__Cardinality__Group__4__Impl : ( ']' ) ;
     public final void rule__Cardinality__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4709:1: ( ( ']' ) )
-            // InternalModel2Blockly.g:4710:1: ( ']' )
+            // InternalModel2Blockly.g:4755:1: ( ( ']' ) )
+            // InternalModel2Blockly.g:4756:1: ( ']' )
             {
-            // InternalModel2Blockly.g:4710:1: ( ']' )
-            // InternalModel2Blockly.g:4711:2: ']'
+            // InternalModel2Blockly.g:4756:1: ( ']' )
+            // InternalModel2Blockly.g:4757:2: ']'
             {
              before(grammarAccess.getCardinalityAccess().getRightSquareBracketKeyword_4()); 
             match(input,66,FOLLOW_2); 
@@ -15309,16 +15457,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_0__0"
-    // InternalModel2Blockly.g:4721:1: rule__UiOptions__Group_0__0 : rule__UiOptions__Group_0__0__Impl rule__UiOptions__Group_0__1 ;
+    // InternalModel2Blockly.g:4767:1: rule__UiOptions__Group_0__0 : rule__UiOptions__Group_0__0__Impl rule__UiOptions__Group_0__1 ;
     public final void rule__UiOptions__Group_0__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4725:1: ( rule__UiOptions__Group_0__0__Impl rule__UiOptions__Group_0__1 )
-            // InternalModel2Blockly.g:4726:2: rule__UiOptions__Group_0__0__Impl rule__UiOptions__Group_0__1
+            // InternalModel2Blockly.g:4771:1: ( rule__UiOptions__Group_0__0__Impl rule__UiOptions__Group_0__1 )
+            // InternalModel2Blockly.g:4772:2: rule__UiOptions__Group_0__0__Impl rule__UiOptions__Group_0__1
             {
-            pushFollow(FOLLOW_28);
+            pushFollow(FOLLOW_29);
             rule__UiOptions__Group_0__0__Impl();
 
             state._fsp--;
@@ -15347,17 +15495,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_0__0__Impl"
-    // InternalModel2Blockly.g:4733:1: rule__UiOptions__Group_0__0__Impl : ( 'widget' ) ;
+    // InternalModel2Blockly.g:4779:1: rule__UiOptions__Group_0__0__Impl : ( 'widget' ) ;
     public final void rule__UiOptions__Group_0__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4737:1: ( ( 'widget' ) )
-            // InternalModel2Blockly.g:4738:1: ( 'widget' )
+            // InternalModel2Blockly.g:4783:1: ( ( 'widget' ) )
+            // InternalModel2Blockly.g:4784:1: ( 'widget' )
             {
-            // InternalModel2Blockly.g:4738:1: ( 'widget' )
-            // InternalModel2Blockly.g:4739:2: 'widget'
+            // InternalModel2Blockly.g:4784:1: ( 'widget' )
+            // InternalModel2Blockly.g:4785:2: 'widget'
             {
              before(grammarAccess.getUiOptionsAccess().getWidgetKeyword_0_0()); 
             match(input,71,FOLLOW_2); 
@@ -15384,14 +15532,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_0__1"
-    // InternalModel2Blockly.g:4748:1: rule__UiOptions__Group_0__1 : rule__UiOptions__Group_0__1__Impl ;
+    // InternalModel2Blockly.g:4794:1: rule__UiOptions__Group_0__1 : rule__UiOptions__Group_0__1__Impl ;
     public final void rule__UiOptions__Group_0__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4752:1: ( rule__UiOptions__Group_0__1__Impl )
-            // InternalModel2Blockly.g:4753:2: rule__UiOptions__Group_0__1__Impl
+            // InternalModel2Blockly.g:4798:1: ( rule__UiOptions__Group_0__1__Impl )
+            // InternalModel2Blockly.g:4799:2: rule__UiOptions__Group_0__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__Group_0__1__Impl();
@@ -15417,21 +15565,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_0__1__Impl"
-    // InternalModel2Blockly.g:4759:1: rule__UiOptions__Group_0__1__Impl : ( ( rule__UiOptions__WidgetAssignment_0_1 ) ) ;
+    // InternalModel2Blockly.g:4805:1: rule__UiOptions__Group_0__1__Impl : ( ( rule__UiOptions__WidgetAssignment_0_1 ) ) ;
     public final void rule__UiOptions__Group_0__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4763:1: ( ( ( rule__UiOptions__WidgetAssignment_0_1 ) ) )
-            // InternalModel2Blockly.g:4764:1: ( ( rule__UiOptions__WidgetAssignment_0_1 ) )
+            // InternalModel2Blockly.g:4809:1: ( ( ( rule__UiOptions__WidgetAssignment_0_1 ) ) )
+            // InternalModel2Blockly.g:4810:1: ( ( rule__UiOptions__WidgetAssignment_0_1 ) )
             {
-            // InternalModel2Blockly.g:4764:1: ( ( rule__UiOptions__WidgetAssignment_0_1 ) )
-            // InternalModel2Blockly.g:4765:2: ( rule__UiOptions__WidgetAssignment_0_1 )
+            // InternalModel2Blockly.g:4810:1: ( ( rule__UiOptions__WidgetAssignment_0_1 ) )
+            // InternalModel2Blockly.g:4811:2: ( rule__UiOptions__WidgetAssignment_0_1 )
             {
              before(grammarAccess.getUiOptionsAccess().getWidgetAssignment_0_1()); 
-            // InternalModel2Blockly.g:4766:2: ( rule__UiOptions__WidgetAssignment_0_1 )
-            // InternalModel2Blockly.g:4766:3: rule__UiOptions__WidgetAssignment_0_1
+            // InternalModel2Blockly.g:4812:2: ( rule__UiOptions__WidgetAssignment_0_1 )
+            // InternalModel2Blockly.g:4812:3: rule__UiOptions__WidgetAssignment_0_1
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__WidgetAssignment_0_1();
@@ -15464,14 +15612,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_1__0"
-    // InternalModel2Blockly.g:4775:1: rule__UiOptions__Group_1__0 : rule__UiOptions__Group_1__0__Impl rule__UiOptions__Group_1__1 ;
+    // InternalModel2Blockly.g:4821:1: rule__UiOptions__Group_1__0 : rule__UiOptions__Group_1__0__Impl rule__UiOptions__Group_1__1 ;
     public final void rule__UiOptions__Group_1__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4779:1: ( rule__UiOptions__Group_1__0__Impl rule__UiOptions__Group_1__1 )
-            // InternalModel2Blockly.g:4780:2: rule__UiOptions__Group_1__0__Impl rule__UiOptions__Group_1__1
+            // InternalModel2Blockly.g:4825:1: ( rule__UiOptions__Group_1__0__Impl rule__UiOptions__Group_1__1 )
+            // InternalModel2Blockly.g:4826:2: rule__UiOptions__Group_1__0__Impl rule__UiOptions__Group_1__1
             {
             pushFollow(FOLLOW_10);
             rule__UiOptions__Group_1__0__Impl();
@@ -15502,17 +15650,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_1__0__Impl"
-    // InternalModel2Blockly.g:4787:1: rule__UiOptions__Group_1__0__Impl : ( 'uiLabel' ) ;
+    // InternalModel2Blockly.g:4833:1: rule__UiOptions__Group_1__0__Impl : ( 'uiLabel' ) ;
     public final void rule__UiOptions__Group_1__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4791:1: ( ( 'uiLabel' ) )
-            // InternalModel2Blockly.g:4792:1: ( 'uiLabel' )
+            // InternalModel2Blockly.g:4837:1: ( ( 'uiLabel' ) )
+            // InternalModel2Blockly.g:4838:1: ( 'uiLabel' )
             {
-            // InternalModel2Blockly.g:4792:1: ( 'uiLabel' )
-            // InternalModel2Blockly.g:4793:2: 'uiLabel'
+            // InternalModel2Blockly.g:4838:1: ( 'uiLabel' )
+            // InternalModel2Blockly.g:4839:2: 'uiLabel'
             {
              before(grammarAccess.getUiOptionsAccess().getUiLabelKeyword_1_0()); 
             match(input,72,FOLLOW_2); 
@@ -15539,14 +15687,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_1__1"
-    // InternalModel2Blockly.g:4802:1: rule__UiOptions__Group_1__1 : rule__UiOptions__Group_1__1__Impl ;
+    // InternalModel2Blockly.g:4848:1: rule__UiOptions__Group_1__1 : rule__UiOptions__Group_1__1__Impl ;
     public final void rule__UiOptions__Group_1__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4806:1: ( rule__UiOptions__Group_1__1__Impl )
-            // InternalModel2Blockly.g:4807:2: rule__UiOptions__Group_1__1__Impl
+            // InternalModel2Blockly.g:4852:1: ( rule__UiOptions__Group_1__1__Impl )
+            // InternalModel2Blockly.g:4853:2: rule__UiOptions__Group_1__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__Group_1__1__Impl();
@@ -15572,21 +15720,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_1__1__Impl"
-    // InternalModel2Blockly.g:4813:1: rule__UiOptions__Group_1__1__Impl : ( ( rule__UiOptions__UiLabelAssignment_1_1 ) ) ;
+    // InternalModel2Blockly.g:4859:1: rule__UiOptions__Group_1__1__Impl : ( ( rule__UiOptions__UiLabelAssignment_1_1 ) ) ;
     public final void rule__UiOptions__Group_1__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4817:1: ( ( ( rule__UiOptions__UiLabelAssignment_1_1 ) ) )
-            // InternalModel2Blockly.g:4818:1: ( ( rule__UiOptions__UiLabelAssignment_1_1 ) )
+            // InternalModel2Blockly.g:4863:1: ( ( ( rule__UiOptions__UiLabelAssignment_1_1 ) ) )
+            // InternalModel2Blockly.g:4864:1: ( ( rule__UiOptions__UiLabelAssignment_1_1 ) )
             {
-            // InternalModel2Blockly.g:4818:1: ( ( rule__UiOptions__UiLabelAssignment_1_1 ) )
-            // InternalModel2Blockly.g:4819:2: ( rule__UiOptions__UiLabelAssignment_1_1 )
+            // InternalModel2Blockly.g:4864:1: ( ( rule__UiOptions__UiLabelAssignment_1_1 ) )
+            // InternalModel2Blockly.g:4865:2: ( rule__UiOptions__UiLabelAssignment_1_1 )
             {
              before(grammarAccess.getUiOptionsAccess().getUiLabelAssignment_1_1()); 
-            // InternalModel2Blockly.g:4820:2: ( rule__UiOptions__UiLabelAssignment_1_1 )
-            // InternalModel2Blockly.g:4820:3: rule__UiOptions__UiLabelAssignment_1_1
+            // InternalModel2Blockly.g:4866:2: ( rule__UiOptions__UiLabelAssignment_1_1 )
+            // InternalModel2Blockly.g:4866:3: rule__UiOptions__UiLabelAssignment_1_1
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__UiLabelAssignment_1_1();
@@ -15619,14 +15767,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_2__0"
-    // InternalModel2Blockly.g:4829:1: rule__UiOptions__Group_2__0 : rule__UiOptions__Group_2__0__Impl rule__UiOptions__Group_2__1 ;
+    // InternalModel2Blockly.g:4875:1: rule__UiOptions__Group_2__0 : rule__UiOptions__Group_2__0__Impl rule__UiOptions__Group_2__1 ;
     public final void rule__UiOptions__Group_2__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4833:1: ( rule__UiOptions__Group_2__0__Impl rule__UiOptions__Group_2__1 )
-            // InternalModel2Blockly.g:4834:2: rule__UiOptions__Group_2__0__Impl rule__UiOptions__Group_2__1
+            // InternalModel2Blockly.g:4879:1: ( rule__UiOptions__Group_2__0__Impl rule__UiOptions__Group_2__1 )
+            // InternalModel2Blockly.g:4880:2: rule__UiOptions__Group_2__0__Impl rule__UiOptions__Group_2__1
             {
             pushFollow(FOLLOW_10);
             rule__UiOptions__Group_2__0__Impl();
@@ -15657,17 +15805,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_2__0__Impl"
-    // InternalModel2Blockly.g:4841:1: rule__UiOptions__Group_2__0__Impl : ( 'help' ) ;
+    // InternalModel2Blockly.g:4887:1: rule__UiOptions__Group_2__0__Impl : ( 'help' ) ;
     public final void rule__UiOptions__Group_2__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4845:1: ( ( 'help' ) )
-            // InternalModel2Blockly.g:4846:1: ( 'help' )
+            // InternalModel2Blockly.g:4891:1: ( ( 'help' ) )
+            // InternalModel2Blockly.g:4892:1: ( 'help' )
             {
-            // InternalModel2Blockly.g:4846:1: ( 'help' )
-            // InternalModel2Blockly.g:4847:2: 'help'
+            // InternalModel2Blockly.g:4892:1: ( 'help' )
+            // InternalModel2Blockly.g:4893:2: 'help'
             {
              before(grammarAccess.getUiOptionsAccess().getHelpKeyword_2_0()); 
             match(input,73,FOLLOW_2); 
@@ -15694,14 +15842,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_2__1"
-    // InternalModel2Blockly.g:4856:1: rule__UiOptions__Group_2__1 : rule__UiOptions__Group_2__1__Impl ;
+    // InternalModel2Blockly.g:4902:1: rule__UiOptions__Group_2__1 : rule__UiOptions__Group_2__1__Impl ;
     public final void rule__UiOptions__Group_2__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4860:1: ( rule__UiOptions__Group_2__1__Impl )
-            // InternalModel2Blockly.g:4861:2: rule__UiOptions__Group_2__1__Impl
+            // InternalModel2Blockly.g:4906:1: ( rule__UiOptions__Group_2__1__Impl )
+            // InternalModel2Blockly.g:4907:2: rule__UiOptions__Group_2__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__Group_2__1__Impl();
@@ -15727,21 +15875,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_2__1__Impl"
-    // InternalModel2Blockly.g:4867:1: rule__UiOptions__Group_2__1__Impl : ( ( rule__UiOptions__HelpAssignment_2_1 ) ) ;
+    // InternalModel2Blockly.g:4913:1: rule__UiOptions__Group_2__1__Impl : ( ( rule__UiOptions__HelpAssignment_2_1 ) ) ;
     public final void rule__UiOptions__Group_2__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4871:1: ( ( ( rule__UiOptions__HelpAssignment_2_1 ) ) )
-            // InternalModel2Blockly.g:4872:1: ( ( rule__UiOptions__HelpAssignment_2_1 ) )
+            // InternalModel2Blockly.g:4917:1: ( ( ( rule__UiOptions__HelpAssignment_2_1 ) ) )
+            // InternalModel2Blockly.g:4918:1: ( ( rule__UiOptions__HelpAssignment_2_1 ) )
             {
-            // InternalModel2Blockly.g:4872:1: ( ( rule__UiOptions__HelpAssignment_2_1 ) )
-            // InternalModel2Blockly.g:4873:2: ( rule__UiOptions__HelpAssignment_2_1 )
+            // InternalModel2Blockly.g:4918:1: ( ( rule__UiOptions__HelpAssignment_2_1 ) )
+            // InternalModel2Blockly.g:4919:2: ( rule__UiOptions__HelpAssignment_2_1 )
             {
              before(grammarAccess.getUiOptionsAccess().getHelpAssignment_2_1()); 
-            // InternalModel2Blockly.g:4874:2: ( rule__UiOptions__HelpAssignment_2_1 )
-            // InternalModel2Blockly.g:4874:3: rule__UiOptions__HelpAssignment_2_1
+            // InternalModel2Blockly.g:4920:2: ( rule__UiOptions__HelpAssignment_2_1 )
+            // InternalModel2Blockly.g:4920:3: rule__UiOptions__HelpAssignment_2_1
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__HelpAssignment_2_1();
@@ -15774,14 +15922,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_3__0"
-    // InternalModel2Blockly.g:4883:1: rule__UiOptions__Group_3__0 : rule__UiOptions__Group_3__0__Impl rule__UiOptions__Group_3__1 ;
+    // InternalModel2Blockly.g:4929:1: rule__UiOptions__Group_3__0 : rule__UiOptions__Group_3__0__Impl rule__UiOptions__Group_3__1 ;
     public final void rule__UiOptions__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4887:1: ( rule__UiOptions__Group_3__0__Impl rule__UiOptions__Group_3__1 )
-            // InternalModel2Blockly.g:4888:2: rule__UiOptions__Group_3__0__Impl rule__UiOptions__Group_3__1
+            // InternalModel2Blockly.g:4933:1: ( rule__UiOptions__Group_3__0__Impl rule__UiOptions__Group_3__1 )
+            // InternalModel2Blockly.g:4934:2: rule__UiOptions__Group_3__0__Impl rule__UiOptions__Group_3__1
             {
             pushFollow(FOLLOW_10);
             rule__UiOptions__Group_3__0__Impl();
@@ -15812,17 +15960,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_3__0__Impl"
-    // InternalModel2Blockly.g:4895:1: rule__UiOptions__Group_3__0__Impl : ( 'placeholder' ) ;
+    // InternalModel2Blockly.g:4941:1: rule__UiOptions__Group_3__0__Impl : ( 'placeholder' ) ;
     public final void rule__UiOptions__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4899:1: ( ( 'placeholder' ) )
-            // InternalModel2Blockly.g:4900:1: ( 'placeholder' )
+            // InternalModel2Blockly.g:4945:1: ( ( 'placeholder' ) )
+            // InternalModel2Blockly.g:4946:1: ( 'placeholder' )
             {
-            // InternalModel2Blockly.g:4900:1: ( 'placeholder' )
-            // InternalModel2Blockly.g:4901:2: 'placeholder'
+            // InternalModel2Blockly.g:4946:1: ( 'placeholder' )
+            // InternalModel2Blockly.g:4947:2: 'placeholder'
             {
              before(grammarAccess.getUiOptionsAccess().getPlaceholderKeyword_3_0()); 
             match(input,74,FOLLOW_2); 
@@ -15849,14 +15997,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_3__1"
-    // InternalModel2Blockly.g:4910:1: rule__UiOptions__Group_3__1 : rule__UiOptions__Group_3__1__Impl ;
+    // InternalModel2Blockly.g:4956:1: rule__UiOptions__Group_3__1 : rule__UiOptions__Group_3__1__Impl ;
     public final void rule__UiOptions__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4914:1: ( rule__UiOptions__Group_3__1__Impl )
-            // InternalModel2Blockly.g:4915:2: rule__UiOptions__Group_3__1__Impl
+            // InternalModel2Blockly.g:4960:1: ( rule__UiOptions__Group_3__1__Impl )
+            // InternalModel2Blockly.g:4961:2: rule__UiOptions__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__Group_3__1__Impl();
@@ -15882,21 +16030,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_3__1__Impl"
-    // InternalModel2Blockly.g:4921:1: rule__UiOptions__Group_3__1__Impl : ( ( rule__UiOptions__PlaceholderAssignment_3_1 ) ) ;
+    // InternalModel2Blockly.g:4967:1: rule__UiOptions__Group_3__1__Impl : ( ( rule__UiOptions__PlaceholderAssignment_3_1 ) ) ;
     public final void rule__UiOptions__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4925:1: ( ( ( rule__UiOptions__PlaceholderAssignment_3_1 ) ) )
-            // InternalModel2Blockly.g:4926:1: ( ( rule__UiOptions__PlaceholderAssignment_3_1 ) )
+            // InternalModel2Blockly.g:4971:1: ( ( ( rule__UiOptions__PlaceholderAssignment_3_1 ) ) )
+            // InternalModel2Blockly.g:4972:1: ( ( rule__UiOptions__PlaceholderAssignment_3_1 ) )
             {
-            // InternalModel2Blockly.g:4926:1: ( ( rule__UiOptions__PlaceholderAssignment_3_1 ) )
-            // InternalModel2Blockly.g:4927:2: ( rule__UiOptions__PlaceholderAssignment_3_1 )
+            // InternalModel2Blockly.g:4972:1: ( ( rule__UiOptions__PlaceholderAssignment_3_1 ) )
+            // InternalModel2Blockly.g:4973:2: ( rule__UiOptions__PlaceholderAssignment_3_1 )
             {
              before(grammarAccess.getUiOptionsAccess().getPlaceholderAssignment_3_1()); 
-            // InternalModel2Blockly.g:4928:2: ( rule__UiOptions__PlaceholderAssignment_3_1 )
-            // InternalModel2Blockly.g:4928:3: rule__UiOptions__PlaceholderAssignment_3_1
+            // InternalModel2Blockly.g:4974:2: ( rule__UiOptions__PlaceholderAssignment_3_1 )
+            // InternalModel2Blockly.g:4974:3: rule__UiOptions__PlaceholderAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__PlaceholderAssignment_3_1();
@@ -15929,14 +16077,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_4__0"
-    // InternalModel2Blockly.g:4937:1: rule__UiOptions__Group_4__0 : rule__UiOptions__Group_4__0__Impl rule__UiOptions__Group_4__1 ;
+    // InternalModel2Blockly.g:4983:1: rule__UiOptions__Group_4__0 : rule__UiOptions__Group_4__0__Impl rule__UiOptions__Group_4__1 ;
     public final void rule__UiOptions__Group_4__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4941:1: ( rule__UiOptions__Group_4__0__Impl rule__UiOptions__Group_4__1 )
-            // InternalModel2Blockly.g:4942:2: rule__UiOptions__Group_4__0__Impl rule__UiOptions__Group_4__1
+            // InternalModel2Blockly.g:4987:1: ( rule__UiOptions__Group_4__0__Impl rule__UiOptions__Group_4__1 )
+            // InternalModel2Blockly.g:4988:2: rule__UiOptions__Group_4__0__Impl rule__UiOptions__Group_4__1
             {
             pushFollow(FOLLOW_10);
             rule__UiOptions__Group_4__0__Impl();
@@ -15967,17 +16115,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_4__0__Impl"
-    // InternalModel2Blockly.g:4949:1: rule__UiOptions__Group_4__0__Impl : ( 'group' ) ;
+    // InternalModel2Blockly.g:4995:1: rule__UiOptions__Group_4__0__Impl : ( 'group' ) ;
     public final void rule__UiOptions__Group_4__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4953:1: ( ( 'group' ) )
-            // InternalModel2Blockly.g:4954:1: ( 'group' )
+            // InternalModel2Blockly.g:4999:1: ( ( 'group' ) )
+            // InternalModel2Blockly.g:5000:1: ( 'group' )
             {
-            // InternalModel2Blockly.g:4954:1: ( 'group' )
-            // InternalModel2Blockly.g:4955:2: 'group'
+            // InternalModel2Blockly.g:5000:1: ( 'group' )
+            // InternalModel2Blockly.g:5001:2: 'group'
             {
              before(grammarAccess.getUiOptionsAccess().getGroupKeyword_4_0()); 
             match(input,75,FOLLOW_2); 
@@ -16004,14 +16152,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_4__1"
-    // InternalModel2Blockly.g:4964:1: rule__UiOptions__Group_4__1 : rule__UiOptions__Group_4__1__Impl ;
+    // InternalModel2Blockly.g:5010:1: rule__UiOptions__Group_4__1 : rule__UiOptions__Group_4__1__Impl ;
     public final void rule__UiOptions__Group_4__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4968:1: ( rule__UiOptions__Group_4__1__Impl )
-            // InternalModel2Blockly.g:4969:2: rule__UiOptions__Group_4__1__Impl
+            // InternalModel2Blockly.g:5014:1: ( rule__UiOptions__Group_4__1__Impl )
+            // InternalModel2Blockly.g:5015:2: rule__UiOptions__Group_4__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__Group_4__1__Impl();
@@ -16037,21 +16185,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_4__1__Impl"
-    // InternalModel2Blockly.g:4975:1: rule__UiOptions__Group_4__1__Impl : ( ( rule__UiOptions__GroupAssignment_4_1 ) ) ;
+    // InternalModel2Blockly.g:5021:1: rule__UiOptions__Group_4__1__Impl : ( ( rule__UiOptions__GroupAssignment_4_1 ) ) ;
     public final void rule__UiOptions__Group_4__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4979:1: ( ( ( rule__UiOptions__GroupAssignment_4_1 ) ) )
-            // InternalModel2Blockly.g:4980:1: ( ( rule__UiOptions__GroupAssignment_4_1 ) )
+            // InternalModel2Blockly.g:5025:1: ( ( ( rule__UiOptions__GroupAssignment_4_1 ) ) )
+            // InternalModel2Blockly.g:5026:1: ( ( rule__UiOptions__GroupAssignment_4_1 ) )
             {
-            // InternalModel2Blockly.g:4980:1: ( ( rule__UiOptions__GroupAssignment_4_1 ) )
-            // InternalModel2Blockly.g:4981:2: ( rule__UiOptions__GroupAssignment_4_1 )
+            // InternalModel2Blockly.g:5026:1: ( ( rule__UiOptions__GroupAssignment_4_1 ) )
+            // InternalModel2Blockly.g:5027:2: ( rule__UiOptions__GroupAssignment_4_1 )
             {
              before(grammarAccess.getUiOptionsAccess().getGroupAssignment_4_1()); 
-            // InternalModel2Blockly.g:4982:2: ( rule__UiOptions__GroupAssignment_4_1 )
-            // InternalModel2Blockly.g:4982:3: rule__UiOptions__GroupAssignment_4_1
+            // InternalModel2Blockly.g:5028:2: ( rule__UiOptions__GroupAssignment_4_1 )
+            // InternalModel2Blockly.g:5028:3: rule__UiOptions__GroupAssignment_4_1
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__GroupAssignment_4_1();
@@ -16084,16 +16232,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_5__0"
-    // InternalModel2Blockly.g:4991:1: rule__UiOptions__Group_5__0 : rule__UiOptions__Group_5__0__Impl rule__UiOptions__Group_5__1 ;
+    // InternalModel2Blockly.g:5037:1: rule__UiOptions__Group_5__0 : rule__UiOptions__Group_5__0__Impl rule__UiOptions__Group_5__1 ;
     public final void rule__UiOptions__Group_5__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:4995:1: ( rule__UiOptions__Group_5__0__Impl rule__UiOptions__Group_5__1 )
-            // InternalModel2Blockly.g:4996:2: rule__UiOptions__Group_5__0__Impl rule__UiOptions__Group_5__1
+            // InternalModel2Blockly.g:5041:1: ( rule__UiOptions__Group_5__0__Impl rule__UiOptions__Group_5__1 )
+            // InternalModel2Blockly.g:5042:2: rule__UiOptions__Group_5__0__Impl rule__UiOptions__Group_5__1
             {
-            pushFollow(FOLLOW_12);
+            pushFollow(FOLLOW_23);
             rule__UiOptions__Group_5__0__Impl();
 
             state._fsp--;
@@ -16122,17 +16270,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_5__0__Impl"
-    // InternalModel2Blockly.g:5003:1: rule__UiOptions__Group_5__0__Impl : ( 'order' ) ;
+    // InternalModel2Blockly.g:5049:1: rule__UiOptions__Group_5__0__Impl : ( 'order' ) ;
     public final void rule__UiOptions__Group_5__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5007:1: ( ( 'order' ) )
-            // InternalModel2Blockly.g:5008:1: ( 'order' )
+            // InternalModel2Blockly.g:5053:1: ( ( 'order' ) )
+            // InternalModel2Blockly.g:5054:1: ( 'order' )
             {
-            // InternalModel2Blockly.g:5008:1: ( 'order' )
-            // InternalModel2Blockly.g:5009:2: 'order'
+            // InternalModel2Blockly.g:5054:1: ( 'order' )
+            // InternalModel2Blockly.g:5055:2: 'order'
             {
              before(grammarAccess.getUiOptionsAccess().getOrderKeyword_5_0()); 
             match(input,76,FOLLOW_2); 
@@ -16159,14 +16307,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_5__1"
-    // InternalModel2Blockly.g:5018:1: rule__UiOptions__Group_5__1 : rule__UiOptions__Group_5__1__Impl ;
+    // InternalModel2Blockly.g:5064:1: rule__UiOptions__Group_5__1 : rule__UiOptions__Group_5__1__Impl ;
     public final void rule__UiOptions__Group_5__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5022:1: ( rule__UiOptions__Group_5__1__Impl )
-            // InternalModel2Blockly.g:5023:2: rule__UiOptions__Group_5__1__Impl
+            // InternalModel2Blockly.g:5068:1: ( rule__UiOptions__Group_5__1__Impl )
+            // InternalModel2Blockly.g:5069:2: rule__UiOptions__Group_5__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__Group_5__1__Impl();
@@ -16192,21 +16340,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_5__1__Impl"
-    // InternalModel2Blockly.g:5029:1: rule__UiOptions__Group_5__1__Impl : ( ( rule__UiOptions__OrderAssignment_5_1 ) ) ;
+    // InternalModel2Blockly.g:5075:1: rule__UiOptions__Group_5__1__Impl : ( ( rule__UiOptions__OrderAssignment_5_1 ) ) ;
     public final void rule__UiOptions__Group_5__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5033:1: ( ( ( rule__UiOptions__OrderAssignment_5_1 ) ) )
-            // InternalModel2Blockly.g:5034:1: ( ( rule__UiOptions__OrderAssignment_5_1 ) )
+            // InternalModel2Blockly.g:5079:1: ( ( ( rule__UiOptions__OrderAssignment_5_1 ) ) )
+            // InternalModel2Blockly.g:5080:1: ( ( rule__UiOptions__OrderAssignment_5_1 ) )
             {
-            // InternalModel2Blockly.g:5034:1: ( ( rule__UiOptions__OrderAssignment_5_1 ) )
-            // InternalModel2Blockly.g:5035:2: ( rule__UiOptions__OrderAssignment_5_1 )
+            // InternalModel2Blockly.g:5080:1: ( ( rule__UiOptions__OrderAssignment_5_1 ) )
+            // InternalModel2Blockly.g:5081:2: ( rule__UiOptions__OrderAssignment_5_1 )
             {
              before(grammarAccess.getUiOptionsAccess().getOrderAssignment_5_1()); 
-            // InternalModel2Blockly.g:5036:2: ( rule__UiOptions__OrderAssignment_5_1 )
-            // InternalModel2Blockly.g:5036:3: rule__UiOptions__OrderAssignment_5_1
+            // InternalModel2Blockly.g:5082:2: ( rule__UiOptions__OrderAssignment_5_1 )
+            // InternalModel2Blockly.g:5082:3: rule__UiOptions__OrderAssignment_5_1
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__OrderAssignment_5_1();
@@ -16239,16 +16387,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_8__0"
-    // InternalModel2Blockly.g:5045:1: rule__UiOptions__Group_8__0 : rule__UiOptions__Group_8__0__Impl rule__UiOptions__Group_8__1 ;
+    // InternalModel2Blockly.g:5091:1: rule__UiOptions__Group_8__0 : rule__UiOptions__Group_8__0__Impl rule__UiOptions__Group_8__1 ;
     public final void rule__UiOptions__Group_8__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5049:1: ( rule__UiOptions__Group_8__0__Impl rule__UiOptions__Group_8__1 )
-            // InternalModel2Blockly.g:5050:2: rule__UiOptions__Group_8__0__Impl rule__UiOptions__Group_8__1
+            // InternalModel2Blockly.g:5095:1: ( rule__UiOptions__Group_8__0__Impl rule__UiOptions__Group_8__1 )
+            // InternalModel2Blockly.g:5096:2: rule__UiOptions__Group_8__0__Impl rule__UiOptions__Group_8__1
             {
-            pushFollow(FOLLOW_29);
+            pushFollow(FOLLOW_30);
             rule__UiOptions__Group_8__0__Impl();
 
             state._fsp--;
@@ -16277,17 +16425,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_8__0__Impl"
-    // InternalModel2Blockly.g:5057:1: rule__UiOptions__Group_8__0__Impl : ( 'variant' ) ;
+    // InternalModel2Blockly.g:5103:1: rule__UiOptions__Group_8__0__Impl : ( 'variant' ) ;
     public final void rule__UiOptions__Group_8__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5061:1: ( ( 'variant' ) )
-            // InternalModel2Blockly.g:5062:1: ( 'variant' )
+            // InternalModel2Blockly.g:5107:1: ( ( 'variant' ) )
+            // InternalModel2Blockly.g:5108:1: ( 'variant' )
             {
-            // InternalModel2Blockly.g:5062:1: ( 'variant' )
-            // InternalModel2Blockly.g:5063:2: 'variant'
+            // InternalModel2Blockly.g:5108:1: ( 'variant' )
+            // InternalModel2Blockly.g:5109:2: 'variant'
             {
              before(grammarAccess.getUiOptionsAccess().getVariantKeyword_8_0()); 
             match(input,77,FOLLOW_2); 
@@ -16314,14 +16462,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_8__1"
-    // InternalModel2Blockly.g:5072:1: rule__UiOptions__Group_8__1 : rule__UiOptions__Group_8__1__Impl ;
+    // InternalModel2Blockly.g:5118:1: rule__UiOptions__Group_8__1 : rule__UiOptions__Group_8__1__Impl ;
     public final void rule__UiOptions__Group_8__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5076:1: ( rule__UiOptions__Group_8__1__Impl )
-            // InternalModel2Blockly.g:5077:2: rule__UiOptions__Group_8__1__Impl
+            // InternalModel2Blockly.g:5122:1: ( rule__UiOptions__Group_8__1__Impl )
+            // InternalModel2Blockly.g:5123:2: rule__UiOptions__Group_8__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__Group_8__1__Impl();
@@ -16347,21 +16495,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_8__1__Impl"
-    // InternalModel2Blockly.g:5083:1: rule__UiOptions__Group_8__1__Impl : ( ( rule__UiOptions__VariantAssignment_8_1 ) ) ;
+    // InternalModel2Blockly.g:5129:1: rule__UiOptions__Group_8__1__Impl : ( ( rule__UiOptions__VariantAssignment_8_1 ) ) ;
     public final void rule__UiOptions__Group_8__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5087:1: ( ( ( rule__UiOptions__VariantAssignment_8_1 ) ) )
-            // InternalModel2Blockly.g:5088:1: ( ( rule__UiOptions__VariantAssignment_8_1 ) )
+            // InternalModel2Blockly.g:5133:1: ( ( ( rule__UiOptions__VariantAssignment_8_1 ) ) )
+            // InternalModel2Blockly.g:5134:1: ( ( rule__UiOptions__VariantAssignment_8_1 ) )
             {
-            // InternalModel2Blockly.g:5088:1: ( ( rule__UiOptions__VariantAssignment_8_1 ) )
-            // InternalModel2Blockly.g:5089:2: ( rule__UiOptions__VariantAssignment_8_1 )
+            // InternalModel2Blockly.g:5134:1: ( ( rule__UiOptions__VariantAssignment_8_1 ) )
+            // InternalModel2Blockly.g:5135:2: ( rule__UiOptions__VariantAssignment_8_1 )
             {
              before(grammarAccess.getUiOptionsAccess().getVariantAssignment_8_1()); 
-            // InternalModel2Blockly.g:5090:2: ( rule__UiOptions__VariantAssignment_8_1 )
-            // InternalModel2Blockly.g:5090:3: rule__UiOptions__VariantAssignment_8_1
+            // InternalModel2Blockly.g:5136:2: ( rule__UiOptions__VariantAssignment_8_1 )
+            // InternalModel2Blockly.g:5136:3: rule__UiOptions__VariantAssignment_8_1
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__VariantAssignment_8_1();
@@ -16394,14 +16542,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_9__0"
-    // InternalModel2Blockly.g:5099:1: rule__UiOptions__Group_9__0 : rule__UiOptions__Group_9__0__Impl rule__UiOptions__Group_9__1 ;
+    // InternalModel2Blockly.g:5145:1: rule__UiOptions__Group_9__0 : rule__UiOptions__Group_9__0__Impl rule__UiOptions__Group_9__1 ;
     public final void rule__UiOptions__Group_9__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5103:1: ( rule__UiOptions__Group_9__0__Impl rule__UiOptions__Group_9__1 )
-            // InternalModel2Blockly.g:5104:2: rule__UiOptions__Group_9__0__Impl rule__UiOptions__Group_9__1
+            // InternalModel2Blockly.g:5149:1: ( rule__UiOptions__Group_9__0__Impl rule__UiOptions__Group_9__1 )
+            // InternalModel2Blockly.g:5150:2: rule__UiOptions__Group_9__0__Impl rule__UiOptions__Group_9__1
             {
             pushFollow(FOLLOW_4);
             rule__UiOptions__Group_9__0__Impl();
@@ -16432,17 +16580,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_9__0__Impl"
-    // InternalModel2Blockly.g:5111:1: rule__UiOptions__Group_9__0__Impl : ( 'referenceLabelField' ) ;
+    // InternalModel2Blockly.g:5157:1: rule__UiOptions__Group_9__0__Impl : ( 'referenceLabelField' ) ;
     public final void rule__UiOptions__Group_9__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5115:1: ( ( 'referenceLabelField' ) )
-            // InternalModel2Blockly.g:5116:1: ( 'referenceLabelField' )
+            // InternalModel2Blockly.g:5161:1: ( ( 'referenceLabelField' ) )
+            // InternalModel2Blockly.g:5162:1: ( 'referenceLabelField' )
             {
-            // InternalModel2Blockly.g:5116:1: ( 'referenceLabelField' )
-            // InternalModel2Blockly.g:5117:2: 'referenceLabelField'
+            // InternalModel2Blockly.g:5162:1: ( 'referenceLabelField' )
+            // InternalModel2Blockly.g:5163:2: 'referenceLabelField'
             {
              before(grammarAccess.getUiOptionsAccess().getReferenceLabelFieldKeyword_9_0()); 
             match(input,78,FOLLOW_2); 
@@ -16469,14 +16617,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_9__1"
-    // InternalModel2Blockly.g:5126:1: rule__UiOptions__Group_9__1 : rule__UiOptions__Group_9__1__Impl ;
+    // InternalModel2Blockly.g:5172:1: rule__UiOptions__Group_9__1 : rule__UiOptions__Group_9__1__Impl ;
     public final void rule__UiOptions__Group_9__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5130:1: ( rule__UiOptions__Group_9__1__Impl )
-            // InternalModel2Blockly.g:5131:2: rule__UiOptions__Group_9__1__Impl
+            // InternalModel2Blockly.g:5176:1: ( rule__UiOptions__Group_9__1__Impl )
+            // InternalModel2Blockly.g:5177:2: rule__UiOptions__Group_9__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__Group_9__1__Impl();
@@ -16502,21 +16650,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__Group_9__1__Impl"
-    // InternalModel2Blockly.g:5137:1: rule__UiOptions__Group_9__1__Impl : ( ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 ) ) ;
+    // InternalModel2Blockly.g:5183:1: rule__UiOptions__Group_9__1__Impl : ( ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 ) ) ;
     public final void rule__UiOptions__Group_9__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5141:1: ( ( ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 ) ) )
-            // InternalModel2Blockly.g:5142:1: ( ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 ) )
+            // InternalModel2Blockly.g:5187:1: ( ( ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 ) ) )
+            // InternalModel2Blockly.g:5188:1: ( ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 ) )
             {
-            // InternalModel2Blockly.g:5142:1: ( ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 ) )
-            // InternalModel2Blockly.g:5143:2: ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 )
+            // InternalModel2Blockly.g:5188:1: ( ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 ) )
+            // InternalModel2Blockly.g:5189:2: ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 )
             {
              before(grammarAccess.getUiOptionsAccess().getReferenceLabelFieldAssignment_9_1()); 
-            // InternalModel2Blockly.g:5144:2: ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 )
-            // InternalModel2Blockly.g:5144:3: rule__UiOptions__ReferenceLabelFieldAssignment_9_1
+            // InternalModel2Blockly.g:5190:2: ( rule__UiOptions__ReferenceLabelFieldAssignment_9_1 )
+            // InternalModel2Blockly.g:5190:3: rule__UiOptions__ReferenceLabelFieldAssignment_9_1
             {
             pushFollow(FOLLOW_2);
             rule__UiOptions__ReferenceLabelFieldAssignment_9_1();
@@ -16549,16 +16697,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group__0"
-    // InternalModel2Blockly.g:5153:1: rule__EnumType__Group__0 : rule__EnumType__Group__0__Impl rule__EnumType__Group__1 ;
+    // InternalModel2Blockly.g:5199:1: rule__EnumType__Group__0 : rule__EnumType__Group__0__Impl rule__EnumType__Group__1 ;
     public final void rule__EnumType__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5157:1: ( rule__EnumType__Group__0__Impl rule__EnumType__Group__1 )
-            // InternalModel2Blockly.g:5158:2: rule__EnumType__Group__0__Impl rule__EnumType__Group__1
+            // InternalModel2Blockly.g:5203:1: ( rule__EnumType__Group__0__Impl rule__EnumType__Group__1 )
+            // InternalModel2Blockly.g:5204:2: rule__EnumType__Group__0__Impl rule__EnumType__Group__1
             {
-            pushFollow(FOLLOW_30);
+            pushFollow(FOLLOW_31);
             rule__EnumType__Group__0__Impl();
 
             state._fsp--;
@@ -16587,17 +16735,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group__0__Impl"
-    // InternalModel2Blockly.g:5165:1: rule__EnumType__Group__0__Impl : ( 'enum' ) ;
+    // InternalModel2Blockly.g:5211:1: rule__EnumType__Group__0__Impl : ( 'enum' ) ;
     public final void rule__EnumType__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5169:1: ( ( 'enum' ) )
-            // InternalModel2Blockly.g:5170:1: ( 'enum' )
+            // InternalModel2Blockly.g:5215:1: ( ( 'enum' ) )
+            // InternalModel2Blockly.g:5216:1: ( 'enum' )
             {
-            // InternalModel2Blockly.g:5170:1: ( 'enum' )
-            // InternalModel2Blockly.g:5171:2: 'enum'
+            // InternalModel2Blockly.g:5216:1: ( 'enum' )
+            // InternalModel2Blockly.g:5217:2: 'enum'
             {
              before(grammarAccess.getEnumTypeAccess().getEnumKeyword_0()); 
             match(input,79,FOLLOW_2); 
@@ -16624,14 +16772,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group__1"
-    // InternalModel2Blockly.g:5180:1: rule__EnumType__Group__1 : rule__EnumType__Group__1__Impl rule__EnumType__Group__2 ;
+    // InternalModel2Blockly.g:5226:1: rule__EnumType__Group__1 : rule__EnumType__Group__1__Impl rule__EnumType__Group__2 ;
     public final void rule__EnumType__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5184:1: ( rule__EnumType__Group__1__Impl rule__EnumType__Group__2 )
-            // InternalModel2Blockly.g:5185:2: rule__EnumType__Group__1__Impl rule__EnumType__Group__2
+            // InternalModel2Blockly.g:5230:1: ( rule__EnumType__Group__1__Impl rule__EnumType__Group__2 )
+            // InternalModel2Blockly.g:5231:2: rule__EnumType__Group__1__Impl rule__EnumType__Group__2
             {
             pushFollow(FOLLOW_4);
             rule__EnumType__Group__1__Impl();
@@ -16662,17 +16810,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group__1__Impl"
-    // InternalModel2Blockly.g:5192:1: rule__EnumType__Group__1__Impl : ( '{' ) ;
+    // InternalModel2Blockly.g:5238:1: rule__EnumType__Group__1__Impl : ( '{' ) ;
     public final void rule__EnumType__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5196:1: ( ( '{' ) )
-            // InternalModel2Blockly.g:5197:1: ( '{' )
+            // InternalModel2Blockly.g:5242:1: ( ( '{' ) )
+            // InternalModel2Blockly.g:5243:1: ( '{' )
             {
-            // InternalModel2Blockly.g:5197:1: ( '{' )
-            // InternalModel2Blockly.g:5198:2: '{'
+            // InternalModel2Blockly.g:5243:1: ( '{' )
+            // InternalModel2Blockly.g:5244:2: '{'
             {
              before(grammarAccess.getEnumTypeAccess().getLeftCurlyBracketKeyword_1()); 
             match(input,45,FOLLOW_2); 
@@ -16699,16 +16847,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group__2"
-    // InternalModel2Blockly.g:5207:1: rule__EnumType__Group__2 : rule__EnumType__Group__2__Impl rule__EnumType__Group__3 ;
+    // InternalModel2Blockly.g:5253:1: rule__EnumType__Group__2 : rule__EnumType__Group__2__Impl rule__EnumType__Group__3 ;
     public final void rule__EnumType__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5211:1: ( rule__EnumType__Group__2__Impl rule__EnumType__Group__3 )
-            // InternalModel2Blockly.g:5212:2: rule__EnumType__Group__2__Impl rule__EnumType__Group__3
+            // InternalModel2Blockly.g:5257:1: ( rule__EnumType__Group__2__Impl rule__EnumType__Group__3 )
+            // InternalModel2Blockly.g:5258:2: rule__EnumType__Group__2__Impl rule__EnumType__Group__3
             {
-            pushFollow(FOLLOW_31);
+            pushFollow(FOLLOW_32);
             rule__EnumType__Group__2__Impl();
 
             state._fsp--;
@@ -16737,21 +16885,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group__2__Impl"
-    // InternalModel2Blockly.g:5219:1: rule__EnumType__Group__2__Impl : ( ( rule__EnumType__LiteralsAssignment_2 ) ) ;
+    // InternalModel2Blockly.g:5265:1: rule__EnumType__Group__2__Impl : ( ( rule__EnumType__LiteralsAssignment_2 ) ) ;
     public final void rule__EnumType__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5223:1: ( ( ( rule__EnumType__LiteralsAssignment_2 ) ) )
-            // InternalModel2Blockly.g:5224:1: ( ( rule__EnumType__LiteralsAssignment_2 ) )
+            // InternalModel2Blockly.g:5269:1: ( ( ( rule__EnumType__LiteralsAssignment_2 ) ) )
+            // InternalModel2Blockly.g:5270:1: ( ( rule__EnumType__LiteralsAssignment_2 ) )
             {
-            // InternalModel2Blockly.g:5224:1: ( ( rule__EnumType__LiteralsAssignment_2 ) )
-            // InternalModel2Blockly.g:5225:2: ( rule__EnumType__LiteralsAssignment_2 )
+            // InternalModel2Blockly.g:5270:1: ( ( rule__EnumType__LiteralsAssignment_2 ) )
+            // InternalModel2Blockly.g:5271:2: ( rule__EnumType__LiteralsAssignment_2 )
             {
              before(grammarAccess.getEnumTypeAccess().getLiteralsAssignment_2()); 
-            // InternalModel2Blockly.g:5226:2: ( rule__EnumType__LiteralsAssignment_2 )
-            // InternalModel2Blockly.g:5226:3: rule__EnumType__LiteralsAssignment_2
+            // InternalModel2Blockly.g:5272:2: ( rule__EnumType__LiteralsAssignment_2 )
+            // InternalModel2Blockly.g:5272:3: rule__EnumType__LiteralsAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__EnumType__LiteralsAssignment_2();
@@ -16784,16 +16932,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group__3"
-    // InternalModel2Blockly.g:5234:1: rule__EnumType__Group__3 : rule__EnumType__Group__3__Impl rule__EnumType__Group__4 ;
+    // InternalModel2Blockly.g:5280:1: rule__EnumType__Group__3 : rule__EnumType__Group__3__Impl rule__EnumType__Group__4 ;
     public final void rule__EnumType__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5238:1: ( rule__EnumType__Group__3__Impl rule__EnumType__Group__4 )
-            // InternalModel2Blockly.g:5239:2: rule__EnumType__Group__3__Impl rule__EnumType__Group__4
+            // InternalModel2Blockly.g:5284:1: ( rule__EnumType__Group__3__Impl rule__EnumType__Group__4 )
+            // InternalModel2Blockly.g:5285:2: rule__EnumType__Group__3__Impl rule__EnumType__Group__4
             {
-            pushFollow(FOLLOW_31);
+            pushFollow(FOLLOW_32);
             rule__EnumType__Group__3__Impl();
 
             state._fsp--;
@@ -16822,35 +16970,35 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group__3__Impl"
-    // InternalModel2Blockly.g:5246:1: rule__EnumType__Group__3__Impl : ( ( rule__EnumType__Group_3__0 )* ) ;
+    // InternalModel2Blockly.g:5292:1: rule__EnumType__Group__3__Impl : ( ( rule__EnumType__Group_3__0 )* ) ;
     public final void rule__EnumType__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5250:1: ( ( ( rule__EnumType__Group_3__0 )* ) )
-            // InternalModel2Blockly.g:5251:1: ( ( rule__EnumType__Group_3__0 )* )
+            // InternalModel2Blockly.g:5296:1: ( ( ( rule__EnumType__Group_3__0 )* ) )
+            // InternalModel2Blockly.g:5297:1: ( ( rule__EnumType__Group_3__0 )* )
             {
-            // InternalModel2Blockly.g:5251:1: ( ( rule__EnumType__Group_3__0 )* )
-            // InternalModel2Blockly.g:5252:2: ( rule__EnumType__Group_3__0 )*
+            // InternalModel2Blockly.g:5297:1: ( ( rule__EnumType__Group_3__0 )* )
+            // InternalModel2Blockly.g:5298:2: ( rule__EnumType__Group_3__0 )*
             {
              before(grammarAccess.getEnumTypeAccess().getGroup_3()); 
-            // InternalModel2Blockly.g:5253:2: ( rule__EnumType__Group_3__0 )*
-            loop64:
+            // InternalModel2Blockly.g:5299:2: ( rule__EnumType__Group_3__0 )*
+            loop65:
             do {
-                int alt64=2;
-                int LA64_0 = input.LA(1);
+                int alt65=2;
+                int LA65_0 = input.LA(1);
 
-                if ( (LA64_0==80) ) {
-                    alt64=1;
+                if ( (LA65_0==80) ) {
+                    alt65=1;
                 }
 
 
-                switch (alt64) {
+                switch (alt65) {
             	case 1 :
-            	    // InternalModel2Blockly.g:5253:3: rule__EnumType__Group_3__0
+            	    // InternalModel2Blockly.g:5299:3: rule__EnumType__Group_3__0
             	    {
-            	    pushFollow(FOLLOW_32);
+            	    pushFollow(FOLLOW_33);
             	    rule__EnumType__Group_3__0();
 
             	    state._fsp--;
@@ -16860,7 +17008,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             	    break;
 
             	default :
-            	    break loop64;
+            	    break loop65;
                 }
             } while (true);
 
@@ -16887,14 +17035,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group__4"
-    // InternalModel2Blockly.g:5261:1: rule__EnumType__Group__4 : rule__EnumType__Group__4__Impl ;
+    // InternalModel2Blockly.g:5307:1: rule__EnumType__Group__4 : rule__EnumType__Group__4__Impl ;
     public final void rule__EnumType__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5265:1: ( rule__EnumType__Group__4__Impl )
-            // InternalModel2Blockly.g:5266:2: rule__EnumType__Group__4__Impl
+            // InternalModel2Blockly.g:5311:1: ( rule__EnumType__Group__4__Impl )
+            // InternalModel2Blockly.g:5312:2: rule__EnumType__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__EnumType__Group__4__Impl();
@@ -16920,17 +17068,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group__4__Impl"
-    // InternalModel2Blockly.g:5272:1: rule__EnumType__Group__4__Impl : ( '}' ) ;
+    // InternalModel2Blockly.g:5318:1: rule__EnumType__Group__4__Impl : ( '}' ) ;
     public final void rule__EnumType__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5276:1: ( ( '}' ) )
-            // InternalModel2Blockly.g:5277:1: ( '}' )
+            // InternalModel2Blockly.g:5322:1: ( ( '}' ) )
+            // InternalModel2Blockly.g:5323:1: ( '}' )
             {
-            // InternalModel2Blockly.g:5277:1: ( '}' )
-            // InternalModel2Blockly.g:5278:2: '}'
+            // InternalModel2Blockly.g:5323:1: ( '}' )
+            // InternalModel2Blockly.g:5324:2: '}'
             {
              before(grammarAccess.getEnumTypeAccess().getRightCurlyBracketKeyword_4()); 
             match(input,46,FOLLOW_2); 
@@ -16957,14 +17105,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group_3__0"
-    // InternalModel2Blockly.g:5288:1: rule__EnumType__Group_3__0 : rule__EnumType__Group_3__0__Impl rule__EnumType__Group_3__1 ;
+    // InternalModel2Blockly.g:5334:1: rule__EnumType__Group_3__0 : rule__EnumType__Group_3__0__Impl rule__EnumType__Group_3__1 ;
     public final void rule__EnumType__Group_3__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5292:1: ( rule__EnumType__Group_3__0__Impl rule__EnumType__Group_3__1 )
-            // InternalModel2Blockly.g:5293:2: rule__EnumType__Group_3__0__Impl rule__EnumType__Group_3__1
+            // InternalModel2Blockly.g:5338:1: ( rule__EnumType__Group_3__0__Impl rule__EnumType__Group_3__1 )
+            // InternalModel2Blockly.g:5339:2: rule__EnumType__Group_3__0__Impl rule__EnumType__Group_3__1
             {
             pushFollow(FOLLOW_4);
             rule__EnumType__Group_3__0__Impl();
@@ -16995,17 +17143,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group_3__0__Impl"
-    // InternalModel2Blockly.g:5300:1: rule__EnumType__Group_3__0__Impl : ( ',' ) ;
+    // InternalModel2Blockly.g:5346:1: rule__EnumType__Group_3__0__Impl : ( ',' ) ;
     public final void rule__EnumType__Group_3__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5304:1: ( ( ',' ) )
-            // InternalModel2Blockly.g:5305:1: ( ',' )
+            // InternalModel2Blockly.g:5350:1: ( ( ',' ) )
+            // InternalModel2Blockly.g:5351:1: ( ',' )
             {
-            // InternalModel2Blockly.g:5305:1: ( ',' )
-            // InternalModel2Blockly.g:5306:2: ','
+            // InternalModel2Blockly.g:5351:1: ( ',' )
+            // InternalModel2Blockly.g:5352:2: ','
             {
              before(grammarAccess.getEnumTypeAccess().getCommaKeyword_3_0()); 
             match(input,80,FOLLOW_2); 
@@ -17032,14 +17180,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group_3__1"
-    // InternalModel2Blockly.g:5315:1: rule__EnumType__Group_3__1 : rule__EnumType__Group_3__1__Impl ;
+    // InternalModel2Blockly.g:5361:1: rule__EnumType__Group_3__1 : rule__EnumType__Group_3__1__Impl ;
     public final void rule__EnumType__Group_3__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5319:1: ( rule__EnumType__Group_3__1__Impl )
-            // InternalModel2Blockly.g:5320:2: rule__EnumType__Group_3__1__Impl
+            // InternalModel2Blockly.g:5365:1: ( rule__EnumType__Group_3__1__Impl )
+            // InternalModel2Blockly.g:5366:2: rule__EnumType__Group_3__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__EnumType__Group_3__1__Impl();
@@ -17065,21 +17213,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__Group_3__1__Impl"
-    // InternalModel2Blockly.g:5326:1: rule__EnumType__Group_3__1__Impl : ( ( rule__EnumType__LiteralsAssignment_3_1 ) ) ;
+    // InternalModel2Blockly.g:5372:1: rule__EnumType__Group_3__1__Impl : ( ( rule__EnumType__LiteralsAssignment_3_1 ) ) ;
     public final void rule__EnumType__Group_3__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5330:1: ( ( ( rule__EnumType__LiteralsAssignment_3_1 ) ) )
-            // InternalModel2Blockly.g:5331:1: ( ( rule__EnumType__LiteralsAssignment_3_1 ) )
+            // InternalModel2Blockly.g:5376:1: ( ( ( rule__EnumType__LiteralsAssignment_3_1 ) ) )
+            // InternalModel2Blockly.g:5377:1: ( ( rule__EnumType__LiteralsAssignment_3_1 ) )
             {
-            // InternalModel2Blockly.g:5331:1: ( ( rule__EnumType__LiteralsAssignment_3_1 ) )
-            // InternalModel2Blockly.g:5332:2: ( rule__EnumType__LiteralsAssignment_3_1 )
+            // InternalModel2Blockly.g:5377:1: ( ( rule__EnumType__LiteralsAssignment_3_1 ) )
+            // InternalModel2Blockly.g:5378:2: ( rule__EnumType__LiteralsAssignment_3_1 )
             {
              before(grammarAccess.getEnumTypeAccess().getLiteralsAssignment_3_1()); 
-            // InternalModel2Blockly.g:5333:2: ( rule__EnumType__LiteralsAssignment_3_1 )
-            // InternalModel2Blockly.g:5333:3: rule__EnumType__LiteralsAssignment_3_1
+            // InternalModel2Blockly.g:5379:2: ( rule__EnumType__LiteralsAssignment_3_1 )
+            // InternalModel2Blockly.g:5379:3: rule__EnumType__LiteralsAssignment_3_1
             {
             pushFollow(FOLLOW_2);
             rule__EnumType__LiteralsAssignment_3_1();
@@ -17112,16 +17260,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumLiteral__Group__0"
-    // InternalModel2Blockly.g:5342:1: rule__EnumLiteral__Group__0 : rule__EnumLiteral__Group__0__Impl rule__EnumLiteral__Group__1 ;
+    // InternalModel2Blockly.g:5388:1: rule__EnumLiteral__Group__0 : rule__EnumLiteral__Group__0__Impl rule__EnumLiteral__Group__1 ;
     public final void rule__EnumLiteral__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5346:1: ( rule__EnumLiteral__Group__0__Impl rule__EnumLiteral__Group__1 )
-            // InternalModel2Blockly.g:5347:2: rule__EnumLiteral__Group__0__Impl rule__EnumLiteral__Group__1
+            // InternalModel2Blockly.g:5392:1: ( rule__EnumLiteral__Group__0__Impl rule__EnumLiteral__Group__1 )
+            // InternalModel2Blockly.g:5393:2: rule__EnumLiteral__Group__0__Impl rule__EnumLiteral__Group__1
             {
-            pushFollow(FOLLOW_33);
+            pushFollow(FOLLOW_34);
             rule__EnumLiteral__Group__0__Impl();
 
             state._fsp--;
@@ -17150,21 +17298,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumLiteral__Group__0__Impl"
-    // InternalModel2Blockly.g:5354:1: rule__EnumLiteral__Group__0__Impl : ( ( rule__EnumLiteral__NameAssignment_0 ) ) ;
+    // InternalModel2Blockly.g:5400:1: rule__EnumLiteral__Group__0__Impl : ( ( rule__EnumLiteral__NameAssignment_0 ) ) ;
     public final void rule__EnumLiteral__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5358:1: ( ( ( rule__EnumLiteral__NameAssignment_0 ) ) )
-            // InternalModel2Blockly.g:5359:1: ( ( rule__EnumLiteral__NameAssignment_0 ) )
+            // InternalModel2Blockly.g:5404:1: ( ( ( rule__EnumLiteral__NameAssignment_0 ) ) )
+            // InternalModel2Blockly.g:5405:1: ( ( rule__EnumLiteral__NameAssignment_0 ) )
             {
-            // InternalModel2Blockly.g:5359:1: ( ( rule__EnumLiteral__NameAssignment_0 ) )
-            // InternalModel2Blockly.g:5360:2: ( rule__EnumLiteral__NameAssignment_0 )
+            // InternalModel2Blockly.g:5405:1: ( ( rule__EnumLiteral__NameAssignment_0 ) )
+            // InternalModel2Blockly.g:5406:2: ( rule__EnumLiteral__NameAssignment_0 )
             {
              before(grammarAccess.getEnumLiteralAccess().getNameAssignment_0()); 
-            // InternalModel2Blockly.g:5361:2: ( rule__EnumLiteral__NameAssignment_0 )
-            // InternalModel2Blockly.g:5361:3: rule__EnumLiteral__NameAssignment_0
+            // InternalModel2Blockly.g:5407:2: ( rule__EnumLiteral__NameAssignment_0 )
+            // InternalModel2Blockly.g:5407:3: rule__EnumLiteral__NameAssignment_0
             {
             pushFollow(FOLLOW_2);
             rule__EnumLiteral__NameAssignment_0();
@@ -17197,14 +17345,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumLiteral__Group__1"
-    // InternalModel2Blockly.g:5369:1: rule__EnumLiteral__Group__1 : rule__EnumLiteral__Group__1__Impl ;
+    // InternalModel2Blockly.g:5415:1: rule__EnumLiteral__Group__1 : rule__EnumLiteral__Group__1__Impl ;
     public final void rule__EnumLiteral__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5373:1: ( rule__EnumLiteral__Group__1__Impl )
-            // InternalModel2Blockly.g:5374:2: rule__EnumLiteral__Group__1__Impl
+            // InternalModel2Blockly.g:5419:1: ( rule__EnumLiteral__Group__1__Impl )
+            // InternalModel2Blockly.g:5420:2: rule__EnumLiteral__Group__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__EnumLiteral__Group__1__Impl();
@@ -17230,29 +17378,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumLiteral__Group__1__Impl"
-    // InternalModel2Blockly.g:5380:1: rule__EnumLiteral__Group__1__Impl : ( ( rule__EnumLiteral__Group_1__0 )? ) ;
+    // InternalModel2Blockly.g:5426:1: rule__EnumLiteral__Group__1__Impl : ( ( rule__EnumLiteral__Group_1__0 )? ) ;
     public final void rule__EnumLiteral__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5384:1: ( ( ( rule__EnumLiteral__Group_1__0 )? ) )
-            // InternalModel2Blockly.g:5385:1: ( ( rule__EnumLiteral__Group_1__0 )? )
+            // InternalModel2Blockly.g:5430:1: ( ( ( rule__EnumLiteral__Group_1__0 )? ) )
+            // InternalModel2Blockly.g:5431:1: ( ( rule__EnumLiteral__Group_1__0 )? )
             {
-            // InternalModel2Blockly.g:5385:1: ( ( rule__EnumLiteral__Group_1__0 )? )
-            // InternalModel2Blockly.g:5386:2: ( rule__EnumLiteral__Group_1__0 )?
+            // InternalModel2Blockly.g:5431:1: ( ( rule__EnumLiteral__Group_1__0 )? )
+            // InternalModel2Blockly.g:5432:2: ( rule__EnumLiteral__Group_1__0 )?
             {
              before(grammarAccess.getEnumLiteralAccess().getGroup_1()); 
-            // InternalModel2Blockly.g:5387:2: ( rule__EnumLiteral__Group_1__0 )?
-            int alt65=2;
-            int LA65_0 = input.LA(1);
+            // InternalModel2Blockly.g:5433:2: ( rule__EnumLiteral__Group_1__0 )?
+            int alt66=2;
+            int LA66_0 = input.LA(1);
 
-            if ( (LA65_0==81) ) {
-                alt65=1;
+            if ( (LA66_0==81) ) {
+                alt66=1;
             }
-            switch (alt65) {
+            switch (alt66) {
                 case 1 :
-                    // InternalModel2Blockly.g:5387:3: rule__EnumLiteral__Group_1__0
+                    // InternalModel2Blockly.g:5433:3: rule__EnumLiteral__Group_1__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__EnumLiteral__Group_1__0();
@@ -17288,14 +17436,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumLiteral__Group_1__0"
-    // InternalModel2Blockly.g:5396:1: rule__EnumLiteral__Group_1__0 : rule__EnumLiteral__Group_1__0__Impl rule__EnumLiteral__Group_1__1 ;
+    // InternalModel2Blockly.g:5442:1: rule__EnumLiteral__Group_1__0 : rule__EnumLiteral__Group_1__0__Impl rule__EnumLiteral__Group_1__1 ;
     public final void rule__EnumLiteral__Group_1__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5400:1: ( rule__EnumLiteral__Group_1__0__Impl rule__EnumLiteral__Group_1__1 )
-            // InternalModel2Blockly.g:5401:2: rule__EnumLiteral__Group_1__0__Impl rule__EnumLiteral__Group_1__1
+            // InternalModel2Blockly.g:5446:1: ( rule__EnumLiteral__Group_1__0__Impl rule__EnumLiteral__Group_1__1 )
+            // InternalModel2Blockly.g:5447:2: rule__EnumLiteral__Group_1__0__Impl rule__EnumLiteral__Group_1__1
             {
             pushFollow(FOLLOW_10);
             rule__EnumLiteral__Group_1__0__Impl();
@@ -17326,17 +17474,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumLiteral__Group_1__0__Impl"
-    // InternalModel2Blockly.g:5408:1: rule__EnumLiteral__Group_1__0__Impl : ( '=' ) ;
+    // InternalModel2Blockly.g:5454:1: rule__EnumLiteral__Group_1__0__Impl : ( '=' ) ;
     public final void rule__EnumLiteral__Group_1__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5412:1: ( ( '=' ) )
-            // InternalModel2Blockly.g:5413:1: ( '=' )
+            // InternalModel2Blockly.g:5458:1: ( ( '=' ) )
+            // InternalModel2Blockly.g:5459:1: ( '=' )
             {
-            // InternalModel2Blockly.g:5413:1: ( '=' )
-            // InternalModel2Blockly.g:5414:2: '='
+            // InternalModel2Blockly.g:5459:1: ( '=' )
+            // InternalModel2Blockly.g:5460:2: '='
             {
              before(grammarAccess.getEnumLiteralAccess().getEqualsSignKeyword_1_0()); 
             match(input,81,FOLLOW_2); 
@@ -17363,14 +17511,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumLiteral__Group_1__1"
-    // InternalModel2Blockly.g:5423:1: rule__EnumLiteral__Group_1__1 : rule__EnumLiteral__Group_1__1__Impl ;
+    // InternalModel2Blockly.g:5469:1: rule__EnumLiteral__Group_1__1 : rule__EnumLiteral__Group_1__1__Impl ;
     public final void rule__EnumLiteral__Group_1__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5427:1: ( rule__EnumLiteral__Group_1__1__Impl )
-            // InternalModel2Blockly.g:5428:2: rule__EnumLiteral__Group_1__1__Impl
+            // InternalModel2Blockly.g:5473:1: ( rule__EnumLiteral__Group_1__1__Impl )
+            // InternalModel2Blockly.g:5474:2: rule__EnumLiteral__Group_1__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__EnumLiteral__Group_1__1__Impl();
@@ -17396,21 +17544,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumLiteral__Group_1__1__Impl"
-    // InternalModel2Blockly.g:5434:1: rule__EnumLiteral__Group_1__1__Impl : ( ( rule__EnumLiteral__LabelAssignment_1_1 ) ) ;
+    // InternalModel2Blockly.g:5480:1: rule__EnumLiteral__Group_1__1__Impl : ( ( rule__EnumLiteral__LabelAssignment_1_1 ) ) ;
     public final void rule__EnumLiteral__Group_1__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5438:1: ( ( ( rule__EnumLiteral__LabelAssignment_1_1 ) ) )
-            // InternalModel2Blockly.g:5439:1: ( ( rule__EnumLiteral__LabelAssignment_1_1 ) )
+            // InternalModel2Blockly.g:5484:1: ( ( ( rule__EnumLiteral__LabelAssignment_1_1 ) ) )
+            // InternalModel2Blockly.g:5485:1: ( ( rule__EnumLiteral__LabelAssignment_1_1 ) )
             {
-            // InternalModel2Blockly.g:5439:1: ( ( rule__EnumLiteral__LabelAssignment_1_1 ) )
-            // InternalModel2Blockly.g:5440:2: ( rule__EnumLiteral__LabelAssignment_1_1 )
+            // InternalModel2Blockly.g:5485:1: ( ( rule__EnumLiteral__LabelAssignment_1_1 ) )
+            // InternalModel2Blockly.g:5486:2: ( rule__EnumLiteral__LabelAssignment_1_1 )
             {
              before(grammarAccess.getEnumLiteralAccess().getLabelAssignment_1_1()); 
-            // InternalModel2Blockly.g:5441:2: ( rule__EnumLiteral__LabelAssignment_1_1 )
-            // InternalModel2Blockly.g:5441:3: rule__EnumLiteral__LabelAssignment_1_1
+            // InternalModel2Blockly.g:5487:2: ( rule__EnumLiteral__LabelAssignment_1_1 )
+            // InternalModel2Blockly.g:5487:3: rule__EnumLiteral__LabelAssignment_1_1
             {
             pushFollow(FOLLOW_2);
             rule__EnumLiteral__LabelAssignment_1_1();
@@ -17443,14 +17591,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__0"
-    // InternalModel2Blockly.g:5450:1: rule__ConstraintDef__Group__0 : rule__ConstraintDef__Group__0__Impl rule__ConstraintDef__Group__1 ;
+    // InternalModel2Blockly.g:5496:1: rule__ConstraintDef__Group__0 : rule__ConstraintDef__Group__0__Impl rule__ConstraintDef__Group__1 ;
     public final void rule__ConstraintDef__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5454:1: ( rule__ConstraintDef__Group__0__Impl rule__ConstraintDef__Group__1 )
-            // InternalModel2Blockly.g:5455:2: rule__ConstraintDef__Group__0__Impl rule__ConstraintDef__Group__1
+            // InternalModel2Blockly.g:5500:1: ( rule__ConstraintDef__Group__0__Impl rule__ConstraintDef__Group__1 )
+            // InternalModel2Blockly.g:5501:2: rule__ConstraintDef__Group__0__Impl rule__ConstraintDef__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__ConstraintDef__Group__0__Impl();
@@ -17481,17 +17629,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__0__Impl"
-    // InternalModel2Blockly.g:5462:1: rule__ConstraintDef__Group__0__Impl : ( 'constraint' ) ;
+    // InternalModel2Blockly.g:5508:1: rule__ConstraintDef__Group__0__Impl : ( 'constraint' ) ;
     public final void rule__ConstraintDef__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5466:1: ( ( 'constraint' ) )
-            // InternalModel2Blockly.g:5467:1: ( 'constraint' )
+            // InternalModel2Blockly.g:5512:1: ( ( 'constraint' ) )
+            // InternalModel2Blockly.g:5513:1: ( 'constraint' )
             {
-            // InternalModel2Blockly.g:5467:1: ( 'constraint' )
-            // InternalModel2Blockly.g:5468:2: 'constraint'
+            // InternalModel2Blockly.g:5513:1: ( 'constraint' )
+            // InternalModel2Blockly.g:5514:2: 'constraint'
             {
              before(grammarAccess.getConstraintDefAccess().getConstraintKeyword_0()); 
             match(input,82,FOLLOW_2); 
@@ -17518,16 +17666,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__1"
-    // InternalModel2Blockly.g:5477:1: rule__ConstraintDef__Group__1 : rule__ConstraintDef__Group__1__Impl rule__ConstraintDef__Group__2 ;
+    // InternalModel2Blockly.g:5523:1: rule__ConstraintDef__Group__1 : rule__ConstraintDef__Group__1__Impl rule__ConstraintDef__Group__2 ;
     public final void rule__ConstraintDef__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5481:1: ( rule__ConstraintDef__Group__1__Impl rule__ConstraintDef__Group__2 )
-            // InternalModel2Blockly.g:5482:2: rule__ConstraintDef__Group__1__Impl rule__ConstraintDef__Group__2
+            // InternalModel2Blockly.g:5527:1: ( rule__ConstraintDef__Group__1__Impl rule__ConstraintDef__Group__2 )
+            // InternalModel2Blockly.g:5528:2: rule__ConstraintDef__Group__1__Impl rule__ConstraintDef__Group__2
             {
-            pushFollow(FOLLOW_34);
+            pushFollow(FOLLOW_35);
             rule__ConstraintDef__Group__1__Impl();
 
             state._fsp--;
@@ -17556,21 +17704,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__1__Impl"
-    // InternalModel2Blockly.g:5489:1: rule__ConstraintDef__Group__1__Impl : ( ( rule__ConstraintDef__NameAssignment_1 ) ) ;
+    // InternalModel2Blockly.g:5535:1: rule__ConstraintDef__Group__1__Impl : ( ( rule__ConstraintDef__NameAssignment_1 ) ) ;
     public final void rule__ConstraintDef__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5493:1: ( ( ( rule__ConstraintDef__NameAssignment_1 ) ) )
-            // InternalModel2Blockly.g:5494:1: ( ( rule__ConstraintDef__NameAssignment_1 ) )
+            // InternalModel2Blockly.g:5539:1: ( ( ( rule__ConstraintDef__NameAssignment_1 ) ) )
+            // InternalModel2Blockly.g:5540:1: ( ( rule__ConstraintDef__NameAssignment_1 ) )
             {
-            // InternalModel2Blockly.g:5494:1: ( ( rule__ConstraintDef__NameAssignment_1 ) )
-            // InternalModel2Blockly.g:5495:2: ( rule__ConstraintDef__NameAssignment_1 )
+            // InternalModel2Blockly.g:5540:1: ( ( rule__ConstraintDef__NameAssignment_1 ) )
+            // InternalModel2Blockly.g:5541:2: ( rule__ConstraintDef__NameAssignment_1 )
             {
              before(grammarAccess.getConstraintDefAccess().getNameAssignment_1()); 
-            // InternalModel2Blockly.g:5496:2: ( rule__ConstraintDef__NameAssignment_1 )
-            // InternalModel2Blockly.g:5496:3: rule__ConstraintDef__NameAssignment_1
+            // InternalModel2Blockly.g:5542:2: ( rule__ConstraintDef__NameAssignment_1 )
+            // InternalModel2Blockly.g:5542:3: rule__ConstraintDef__NameAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__ConstraintDef__NameAssignment_1();
@@ -17603,14 +17751,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__2"
-    // InternalModel2Blockly.g:5504:1: rule__ConstraintDef__Group__2 : rule__ConstraintDef__Group__2__Impl rule__ConstraintDef__Group__3 ;
+    // InternalModel2Blockly.g:5550:1: rule__ConstraintDef__Group__2 : rule__ConstraintDef__Group__2__Impl rule__ConstraintDef__Group__3 ;
     public final void rule__ConstraintDef__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5508:1: ( rule__ConstraintDef__Group__2__Impl rule__ConstraintDef__Group__3 )
-            // InternalModel2Blockly.g:5509:2: rule__ConstraintDef__Group__2__Impl rule__ConstraintDef__Group__3
+            // InternalModel2Blockly.g:5554:1: ( rule__ConstraintDef__Group__2__Impl rule__ConstraintDef__Group__3 )
+            // InternalModel2Blockly.g:5555:2: rule__ConstraintDef__Group__2__Impl rule__ConstraintDef__Group__3
             {
             pushFollow(FOLLOW_4);
             rule__ConstraintDef__Group__2__Impl();
@@ -17641,17 +17789,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__2__Impl"
-    // InternalModel2Blockly.g:5516:1: rule__ConstraintDef__Group__2__Impl : ( 'on' ) ;
+    // InternalModel2Blockly.g:5562:1: rule__ConstraintDef__Group__2__Impl : ( 'on' ) ;
     public final void rule__ConstraintDef__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5520:1: ( ( 'on' ) )
-            // InternalModel2Blockly.g:5521:1: ( 'on' )
+            // InternalModel2Blockly.g:5566:1: ( ( 'on' ) )
+            // InternalModel2Blockly.g:5567:1: ( 'on' )
             {
-            // InternalModel2Blockly.g:5521:1: ( 'on' )
-            // InternalModel2Blockly.g:5522:2: 'on'
+            // InternalModel2Blockly.g:5567:1: ( 'on' )
+            // InternalModel2Blockly.g:5568:2: 'on'
             {
              before(grammarAccess.getConstraintDefAccess().getOnKeyword_2()); 
             match(input,83,FOLLOW_2); 
@@ -17678,14 +17826,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__3"
-    // InternalModel2Blockly.g:5531:1: rule__ConstraintDef__Group__3 : rule__ConstraintDef__Group__3__Impl rule__ConstraintDef__Group__4 ;
+    // InternalModel2Blockly.g:5577:1: rule__ConstraintDef__Group__3 : rule__ConstraintDef__Group__3__Impl rule__ConstraintDef__Group__4 ;
     public final void rule__ConstraintDef__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5535:1: ( rule__ConstraintDef__Group__3__Impl rule__ConstraintDef__Group__4 )
-            // InternalModel2Blockly.g:5536:2: rule__ConstraintDef__Group__3__Impl rule__ConstraintDef__Group__4
+            // InternalModel2Blockly.g:5581:1: ( rule__ConstraintDef__Group__3__Impl rule__ConstraintDef__Group__4 )
+            // InternalModel2Blockly.g:5582:2: rule__ConstraintDef__Group__3__Impl rule__ConstraintDef__Group__4
             {
             pushFollow(FOLLOW_20);
             rule__ConstraintDef__Group__3__Impl();
@@ -17716,21 +17864,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__3__Impl"
-    // InternalModel2Blockly.g:5543:1: rule__ConstraintDef__Group__3__Impl : ( ( rule__ConstraintDef__TargetAssignment_3 ) ) ;
+    // InternalModel2Blockly.g:5589:1: rule__ConstraintDef__Group__3__Impl : ( ( rule__ConstraintDef__TargetAssignment_3 ) ) ;
     public final void rule__ConstraintDef__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5547:1: ( ( ( rule__ConstraintDef__TargetAssignment_3 ) ) )
-            // InternalModel2Blockly.g:5548:1: ( ( rule__ConstraintDef__TargetAssignment_3 ) )
+            // InternalModel2Blockly.g:5593:1: ( ( ( rule__ConstraintDef__TargetAssignment_3 ) ) )
+            // InternalModel2Blockly.g:5594:1: ( ( rule__ConstraintDef__TargetAssignment_3 ) )
             {
-            // InternalModel2Blockly.g:5548:1: ( ( rule__ConstraintDef__TargetAssignment_3 ) )
-            // InternalModel2Blockly.g:5549:2: ( rule__ConstraintDef__TargetAssignment_3 )
+            // InternalModel2Blockly.g:5594:1: ( ( rule__ConstraintDef__TargetAssignment_3 ) )
+            // InternalModel2Blockly.g:5595:2: ( rule__ConstraintDef__TargetAssignment_3 )
             {
              before(grammarAccess.getConstraintDefAccess().getTargetAssignment_3()); 
-            // InternalModel2Blockly.g:5550:2: ( rule__ConstraintDef__TargetAssignment_3 )
-            // InternalModel2Blockly.g:5550:3: rule__ConstraintDef__TargetAssignment_3
+            // InternalModel2Blockly.g:5596:2: ( rule__ConstraintDef__TargetAssignment_3 )
+            // InternalModel2Blockly.g:5596:3: rule__ConstraintDef__TargetAssignment_3
             {
             pushFollow(FOLLOW_2);
             rule__ConstraintDef__TargetAssignment_3();
@@ -17763,16 +17911,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__4"
-    // InternalModel2Blockly.g:5558:1: rule__ConstraintDef__Group__4 : rule__ConstraintDef__Group__4__Impl rule__ConstraintDef__Group__5 ;
+    // InternalModel2Blockly.g:5604:1: rule__ConstraintDef__Group__4 : rule__ConstraintDef__Group__4__Impl rule__ConstraintDef__Group__5 ;
     public final void rule__ConstraintDef__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5562:1: ( rule__ConstraintDef__Group__4__Impl rule__ConstraintDef__Group__5 )
-            // InternalModel2Blockly.g:5563:2: rule__ConstraintDef__Group__4__Impl rule__ConstraintDef__Group__5
+            // InternalModel2Blockly.g:5608:1: ( rule__ConstraintDef__Group__4__Impl rule__ConstraintDef__Group__5 )
+            // InternalModel2Blockly.g:5609:2: rule__ConstraintDef__Group__4__Impl rule__ConstraintDef__Group__5
             {
-            pushFollow(FOLLOW_35);
+            pushFollow(FOLLOW_36);
             rule__ConstraintDef__Group__4__Impl();
 
             state._fsp--;
@@ -17801,17 +17949,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__4__Impl"
-    // InternalModel2Blockly.g:5570:1: rule__ConstraintDef__Group__4__Impl : ( ':' ) ;
+    // InternalModel2Blockly.g:5616:1: rule__ConstraintDef__Group__4__Impl : ( ':' ) ;
     public final void rule__ConstraintDef__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5574:1: ( ( ':' ) )
-            // InternalModel2Blockly.g:5575:1: ( ':' )
+            // InternalModel2Blockly.g:5620:1: ( ( ':' ) )
+            // InternalModel2Blockly.g:5621:1: ( ':' )
             {
-            // InternalModel2Blockly.g:5575:1: ( ':' )
-            // InternalModel2Blockly.g:5576:2: ':'
+            // InternalModel2Blockly.g:5621:1: ( ':' )
+            // InternalModel2Blockly.g:5622:2: ':'
             {
              before(grammarAccess.getConstraintDefAccess().getColonKeyword_4()); 
             match(input,56,FOLLOW_2); 
@@ -17838,16 +17986,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__5"
-    // InternalModel2Blockly.g:5585:1: rule__ConstraintDef__Group__5 : rule__ConstraintDef__Group__5__Impl rule__ConstraintDef__Group__6 ;
+    // InternalModel2Blockly.g:5631:1: rule__ConstraintDef__Group__5 : rule__ConstraintDef__Group__5__Impl rule__ConstraintDef__Group__6 ;
     public final void rule__ConstraintDef__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5589:1: ( rule__ConstraintDef__Group__5__Impl rule__ConstraintDef__Group__6 )
-            // InternalModel2Blockly.g:5590:2: rule__ConstraintDef__Group__5__Impl rule__ConstraintDef__Group__6
+            // InternalModel2Blockly.g:5635:1: ( rule__ConstraintDef__Group__5__Impl rule__ConstraintDef__Group__6 )
+            // InternalModel2Blockly.g:5636:2: rule__ConstraintDef__Group__5__Impl rule__ConstraintDef__Group__6
             {
-            pushFollow(FOLLOW_36);
+            pushFollow(FOLLOW_37);
             rule__ConstraintDef__Group__5__Impl();
 
             state._fsp--;
@@ -17876,17 +18024,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__5__Impl"
-    // InternalModel2Blockly.g:5597:1: rule__ConstraintDef__Group__5__Impl : ( 'must' ) ;
+    // InternalModel2Blockly.g:5643:1: rule__ConstraintDef__Group__5__Impl : ( 'must' ) ;
     public final void rule__ConstraintDef__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5601:1: ( ( 'must' ) )
-            // InternalModel2Blockly.g:5602:1: ( 'must' )
+            // InternalModel2Blockly.g:5647:1: ( ( 'must' ) )
+            // InternalModel2Blockly.g:5648:1: ( 'must' )
             {
-            // InternalModel2Blockly.g:5602:1: ( 'must' )
-            // InternalModel2Blockly.g:5603:2: 'must'
+            // InternalModel2Blockly.g:5648:1: ( 'must' )
+            // InternalModel2Blockly.g:5649:2: 'must'
             {
              before(grammarAccess.getConstraintDefAccess().getMustKeyword_5()); 
             match(input,84,FOLLOW_2); 
@@ -17913,14 +18061,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__6"
-    // InternalModel2Blockly.g:5612:1: rule__ConstraintDef__Group__6 : rule__ConstraintDef__Group__6__Impl rule__ConstraintDef__Group__7 ;
+    // InternalModel2Blockly.g:5658:1: rule__ConstraintDef__Group__6 : rule__ConstraintDef__Group__6__Impl rule__ConstraintDef__Group__7 ;
     public final void rule__ConstraintDef__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5616:1: ( rule__ConstraintDef__Group__6__Impl rule__ConstraintDef__Group__7 )
-            // InternalModel2Blockly.g:5617:2: rule__ConstraintDef__Group__6__Impl rule__ConstraintDef__Group__7
+            // InternalModel2Blockly.g:5662:1: ( rule__ConstraintDef__Group__6__Impl rule__ConstraintDef__Group__7 )
+            // InternalModel2Blockly.g:5663:2: rule__ConstraintDef__Group__6__Impl rule__ConstraintDef__Group__7
             {
             pushFollow(FOLLOW_4);
             rule__ConstraintDef__Group__6__Impl();
@@ -17951,17 +18099,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__6__Impl"
-    // InternalModel2Blockly.g:5624:1: rule__ConstraintDef__Group__6__Impl : ( 'follow' ) ;
+    // InternalModel2Blockly.g:5670:1: rule__ConstraintDef__Group__6__Impl : ( 'follow' ) ;
     public final void rule__ConstraintDef__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5628:1: ( ( 'follow' ) )
-            // InternalModel2Blockly.g:5629:1: ( 'follow' )
+            // InternalModel2Blockly.g:5674:1: ( ( 'follow' ) )
+            // InternalModel2Blockly.g:5675:1: ( 'follow' )
             {
-            // InternalModel2Blockly.g:5629:1: ( 'follow' )
-            // InternalModel2Blockly.g:5630:2: 'follow'
+            // InternalModel2Blockly.g:5675:1: ( 'follow' )
+            // InternalModel2Blockly.g:5676:2: 'follow'
             {
              before(grammarAccess.getConstraintDefAccess().getFollowKeyword_6()); 
             match(input,85,FOLLOW_2); 
@@ -17988,14 +18136,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__7"
-    // InternalModel2Blockly.g:5639:1: rule__ConstraintDef__Group__7 : rule__ConstraintDef__Group__7__Impl ;
+    // InternalModel2Blockly.g:5685:1: rule__ConstraintDef__Group__7 : rule__ConstraintDef__Group__7__Impl ;
     public final void rule__ConstraintDef__Group__7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5643:1: ( rule__ConstraintDef__Group__7__Impl )
-            // InternalModel2Blockly.g:5644:2: rule__ConstraintDef__Group__7__Impl
+            // InternalModel2Blockly.g:5689:1: ( rule__ConstraintDef__Group__7__Impl )
+            // InternalModel2Blockly.g:5690:2: rule__ConstraintDef__Group__7__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ConstraintDef__Group__7__Impl();
@@ -18021,21 +18169,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__Group__7__Impl"
-    // InternalModel2Blockly.g:5650:1: rule__ConstraintDef__Group__7__Impl : ( ( rule__ConstraintDef__PredecessorAssignment_7 ) ) ;
+    // InternalModel2Blockly.g:5696:1: rule__ConstraintDef__Group__7__Impl : ( ( rule__ConstraintDef__PredecessorAssignment_7 ) ) ;
     public final void rule__ConstraintDef__Group__7__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5654:1: ( ( ( rule__ConstraintDef__PredecessorAssignment_7 ) ) )
-            // InternalModel2Blockly.g:5655:1: ( ( rule__ConstraintDef__PredecessorAssignment_7 ) )
+            // InternalModel2Blockly.g:5700:1: ( ( ( rule__ConstraintDef__PredecessorAssignment_7 ) ) )
+            // InternalModel2Blockly.g:5701:1: ( ( rule__ConstraintDef__PredecessorAssignment_7 ) )
             {
-            // InternalModel2Blockly.g:5655:1: ( ( rule__ConstraintDef__PredecessorAssignment_7 ) )
-            // InternalModel2Blockly.g:5656:2: ( rule__ConstraintDef__PredecessorAssignment_7 )
+            // InternalModel2Blockly.g:5701:1: ( ( rule__ConstraintDef__PredecessorAssignment_7 ) )
+            // InternalModel2Blockly.g:5702:2: ( rule__ConstraintDef__PredecessorAssignment_7 )
             {
              before(grammarAccess.getConstraintDefAccess().getPredecessorAssignment_7()); 
-            // InternalModel2Blockly.g:5657:2: ( rule__ConstraintDef__PredecessorAssignment_7 )
-            // InternalModel2Blockly.g:5657:3: rule__ConstraintDef__PredecessorAssignment_7
+            // InternalModel2Blockly.g:5703:2: ( rule__ConstraintDef__PredecessorAssignment_7 )
+            // InternalModel2Blockly.g:5703:3: rule__ConstraintDef__PredecessorAssignment_7
             {
             pushFollow(FOLLOW_2);
             rule__ConstraintDef__PredecessorAssignment_7();
@@ -18068,14 +18216,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__0"
-    // InternalModel2Blockly.g:5666:1: rule__ValidationDef__Group__0 : rule__ValidationDef__Group__0__Impl rule__ValidationDef__Group__1 ;
+    // InternalModel2Blockly.g:5712:1: rule__ValidationDef__Group__0 : rule__ValidationDef__Group__0__Impl rule__ValidationDef__Group__1 ;
     public final void rule__ValidationDef__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5670:1: ( rule__ValidationDef__Group__0__Impl rule__ValidationDef__Group__1 )
-            // InternalModel2Blockly.g:5671:2: rule__ValidationDef__Group__0__Impl rule__ValidationDef__Group__1
+            // InternalModel2Blockly.g:5716:1: ( rule__ValidationDef__Group__0__Impl rule__ValidationDef__Group__1 )
+            // InternalModel2Blockly.g:5717:2: rule__ValidationDef__Group__0__Impl rule__ValidationDef__Group__1
             {
             pushFollow(FOLLOW_4);
             rule__ValidationDef__Group__0__Impl();
@@ -18106,17 +18254,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__0__Impl"
-    // InternalModel2Blockly.g:5678:1: rule__ValidationDef__Group__0__Impl : ( 'validation' ) ;
+    // InternalModel2Blockly.g:5724:1: rule__ValidationDef__Group__0__Impl : ( 'validation' ) ;
     public final void rule__ValidationDef__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5682:1: ( ( 'validation' ) )
-            // InternalModel2Blockly.g:5683:1: ( 'validation' )
+            // InternalModel2Blockly.g:5728:1: ( ( 'validation' ) )
+            // InternalModel2Blockly.g:5729:1: ( 'validation' )
             {
-            // InternalModel2Blockly.g:5683:1: ( 'validation' )
-            // InternalModel2Blockly.g:5684:2: 'validation'
+            // InternalModel2Blockly.g:5729:1: ( 'validation' )
+            // InternalModel2Blockly.g:5730:2: 'validation'
             {
              before(grammarAccess.getValidationDefAccess().getValidationKeyword_0()); 
             match(input,86,FOLLOW_2); 
@@ -18143,16 +18291,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__1"
-    // InternalModel2Blockly.g:5693:1: rule__ValidationDef__Group__1 : rule__ValidationDef__Group__1__Impl rule__ValidationDef__Group__2 ;
+    // InternalModel2Blockly.g:5739:1: rule__ValidationDef__Group__1 : rule__ValidationDef__Group__1__Impl rule__ValidationDef__Group__2 ;
     public final void rule__ValidationDef__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5697:1: ( rule__ValidationDef__Group__1__Impl rule__ValidationDef__Group__2 )
-            // InternalModel2Blockly.g:5698:2: rule__ValidationDef__Group__1__Impl rule__ValidationDef__Group__2
+            // InternalModel2Blockly.g:5743:1: ( rule__ValidationDef__Group__1__Impl rule__ValidationDef__Group__2 )
+            // InternalModel2Blockly.g:5744:2: rule__ValidationDef__Group__1__Impl rule__ValidationDef__Group__2
             {
-            pushFollow(FOLLOW_34);
+            pushFollow(FOLLOW_35);
             rule__ValidationDef__Group__1__Impl();
 
             state._fsp--;
@@ -18181,21 +18329,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__1__Impl"
-    // InternalModel2Blockly.g:5705:1: rule__ValidationDef__Group__1__Impl : ( ( rule__ValidationDef__NameAssignment_1 ) ) ;
+    // InternalModel2Blockly.g:5751:1: rule__ValidationDef__Group__1__Impl : ( ( rule__ValidationDef__NameAssignment_1 ) ) ;
     public final void rule__ValidationDef__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5709:1: ( ( ( rule__ValidationDef__NameAssignment_1 ) ) )
-            // InternalModel2Blockly.g:5710:1: ( ( rule__ValidationDef__NameAssignment_1 ) )
+            // InternalModel2Blockly.g:5755:1: ( ( ( rule__ValidationDef__NameAssignment_1 ) ) )
+            // InternalModel2Blockly.g:5756:1: ( ( rule__ValidationDef__NameAssignment_1 ) )
             {
-            // InternalModel2Blockly.g:5710:1: ( ( rule__ValidationDef__NameAssignment_1 ) )
-            // InternalModel2Blockly.g:5711:2: ( rule__ValidationDef__NameAssignment_1 )
+            // InternalModel2Blockly.g:5756:1: ( ( rule__ValidationDef__NameAssignment_1 ) )
+            // InternalModel2Blockly.g:5757:2: ( rule__ValidationDef__NameAssignment_1 )
             {
              before(grammarAccess.getValidationDefAccess().getNameAssignment_1()); 
-            // InternalModel2Blockly.g:5712:2: ( rule__ValidationDef__NameAssignment_1 )
-            // InternalModel2Blockly.g:5712:3: rule__ValidationDef__NameAssignment_1
+            // InternalModel2Blockly.g:5758:2: ( rule__ValidationDef__NameAssignment_1 )
+            // InternalModel2Blockly.g:5758:3: rule__ValidationDef__NameAssignment_1
             {
             pushFollow(FOLLOW_2);
             rule__ValidationDef__NameAssignment_1();
@@ -18228,14 +18376,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__2"
-    // InternalModel2Blockly.g:5720:1: rule__ValidationDef__Group__2 : rule__ValidationDef__Group__2__Impl rule__ValidationDef__Group__3 ;
+    // InternalModel2Blockly.g:5766:1: rule__ValidationDef__Group__2 : rule__ValidationDef__Group__2__Impl rule__ValidationDef__Group__3 ;
     public final void rule__ValidationDef__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5724:1: ( rule__ValidationDef__Group__2__Impl rule__ValidationDef__Group__3 )
-            // InternalModel2Blockly.g:5725:2: rule__ValidationDef__Group__2__Impl rule__ValidationDef__Group__3
+            // InternalModel2Blockly.g:5770:1: ( rule__ValidationDef__Group__2__Impl rule__ValidationDef__Group__3 )
+            // InternalModel2Blockly.g:5771:2: rule__ValidationDef__Group__2__Impl rule__ValidationDef__Group__3
             {
             pushFollow(FOLLOW_4);
             rule__ValidationDef__Group__2__Impl();
@@ -18266,17 +18414,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__2__Impl"
-    // InternalModel2Blockly.g:5732:1: rule__ValidationDef__Group__2__Impl : ( 'on' ) ;
+    // InternalModel2Blockly.g:5778:1: rule__ValidationDef__Group__2__Impl : ( 'on' ) ;
     public final void rule__ValidationDef__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5736:1: ( ( 'on' ) )
-            // InternalModel2Blockly.g:5737:1: ( 'on' )
+            // InternalModel2Blockly.g:5782:1: ( ( 'on' ) )
+            // InternalModel2Blockly.g:5783:1: ( 'on' )
             {
-            // InternalModel2Blockly.g:5737:1: ( 'on' )
-            // InternalModel2Blockly.g:5738:2: 'on'
+            // InternalModel2Blockly.g:5783:1: ( 'on' )
+            // InternalModel2Blockly.g:5784:2: 'on'
             {
              before(grammarAccess.getValidationDefAccess().getOnKeyword_2()); 
             match(input,83,FOLLOW_2); 
@@ -18303,14 +18451,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__3"
-    // InternalModel2Blockly.g:5747:1: rule__ValidationDef__Group__3 : rule__ValidationDef__Group__3__Impl rule__ValidationDef__Group__4 ;
+    // InternalModel2Blockly.g:5793:1: rule__ValidationDef__Group__3 : rule__ValidationDef__Group__3__Impl rule__ValidationDef__Group__4 ;
     public final void rule__ValidationDef__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5751:1: ( rule__ValidationDef__Group__3__Impl rule__ValidationDef__Group__4 )
-            // InternalModel2Blockly.g:5752:2: rule__ValidationDef__Group__3__Impl rule__ValidationDef__Group__4
+            // InternalModel2Blockly.g:5797:1: ( rule__ValidationDef__Group__3__Impl rule__ValidationDef__Group__4 )
+            // InternalModel2Blockly.g:5798:2: rule__ValidationDef__Group__3__Impl rule__ValidationDef__Group__4
             {
             pushFollow(FOLLOW_20);
             rule__ValidationDef__Group__3__Impl();
@@ -18341,21 +18489,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__3__Impl"
-    // InternalModel2Blockly.g:5759:1: rule__ValidationDef__Group__3__Impl : ( ( rule__ValidationDef__TargetAssignment_3 ) ) ;
+    // InternalModel2Blockly.g:5805:1: rule__ValidationDef__Group__3__Impl : ( ( rule__ValidationDef__TargetAssignment_3 ) ) ;
     public final void rule__ValidationDef__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5763:1: ( ( ( rule__ValidationDef__TargetAssignment_3 ) ) )
-            // InternalModel2Blockly.g:5764:1: ( ( rule__ValidationDef__TargetAssignment_3 ) )
+            // InternalModel2Blockly.g:5809:1: ( ( ( rule__ValidationDef__TargetAssignment_3 ) ) )
+            // InternalModel2Blockly.g:5810:1: ( ( rule__ValidationDef__TargetAssignment_3 ) )
             {
-            // InternalModel2Blockly.g:5764:1: ( ( rule__ValidationDef__TargetAssignment_3 ) )
-            // InternalModel2Blockly.g:5765:2: ( rule__ValidationDef__TargetAssignment_3 )
+            // InternalModel2Blockly.g:5810:1: ( ( rule__ValidationDef__TargetAssignment_3 ) )
+            // InternalModel2Blockly.g:5811:2: ( rule__ValidationDef__TargetAssignment_3 )
             {
              before(grammarAccess.getValidationDefAccess().getTargetAssignment_3()); 
-            // InternalModel2Blockly.g:5766:2: ( rule__ValidationDef__TargetAssignment_3 )
-            // InternalModel2Blockly.g:5766:3: rule__ValidationDef__TargetAssignment_3
+            // InternalModel2Blockly.g:5812:2: ( rule__ValidationDef__TargetAssignment_3 )
+            // InternalModel2Blockly.g:5812:3: rule__ValidationDef__TargetAssignment_3
             {
             pushFollow(FOLLOW_2);
             rule__ValidationDef__TargetAssignment_3();
@@ -18388,16 +18536,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__4"
-    // InternalModel2Blockly.g:5774:1: rule__ValidationDef__Group__4 : rule__ValidationDef__Group__4__Impl rule__ValidationDef__Group__5 ;
+    // InternalModel2Blockly.g:5820:1: rule__ValidationDef__Group__4 : rule__ValidationDef__Group__4__Impl rule__ValidationDef__Group__5 ;
     public final void rule__ValidationDef__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5778:1: ( rule__ValidationDef__Group__4__Impl rule__ValidationDef__Group__5 )
-            // InternalModel2Blockly.g:5779:2: rule__ValidationDef__Group__4__Impl rule__ValidationDef__Group__5
+            // InternalModel2Blockly.g:5824:1: ( rule__ValidationDef__Group__4__Impl rule__ValidationDef__Group__5 )
+            // InternalModel2Blockly.g:5825:2: rule__ValidationDef__Group__4__Impl rule__ValidationDef__Group__5
             {
-            pushFollow(FOLLOW_37);
+            pushFollow(FOLLOW_38);
             rule__ValidationDef__Group__4__Impl();
 
             state._fsp--;
@@ -18426,17 +18574,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__4__Impl"
-    // InternalModel2Blockly.g:5786:1: rule__ValidationDef__Group__4__Impl : ( ':' ) ;
+    // InternalModel2Blockly.g:5832:1: rule__ValidationDef__Group__4__Impl : ( ':' ) ;
     public final void rule__ValidationDef__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5790:1: ( ( ':' ) )
-            // InternalModel2Blockly.g:5791:1: ( ':' )
+            // InternalModel2Blockly.g:5836:1: ( ( ':' ) )
+            // InternalModel2Blockly.g:5837:1: ( ':' )
             {
-            // InternalModel2Blockly.g:5791:1: ( ':' )
-            // InternalModel2Blockly.g:5792:2: ':'
+            // InternalModel2Blockly.g:5837:1: ( ':' )
+            // InternalModel2Blockly.g:5838:2: ':'
             {
              before(grammarAccess.getValidationDefAccess().getColonKeyword_4()); 
             match(input,56,FOLLOW_2); 
@@ -18463,14 +18611,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__5"
-    // InternalModel2Blockly.g:5801:1: rule__ValidationDef__Group__5 : rule__ValidationDef__Group__5__Impl rule__ValidationDef__Group__6 ;
+    // InternalModel2Blockly.g:5847:1: rule__ValidationDef__Group__5 : rule__ValidationDef__Group__5__Impl rule__ValidationDef__Group__6 ;
     public final void rule__ValidationDef__Group__5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5805:1: ( rule__ValidationDef__Group__5__Impl rule__ValidationDef__Group__6 )
-            // InternalModel2Blockly.g:5806:2: rule__ValidationDef__Group__5__Impl rule__ValidationDef__Group__6
+            // InternalModel2Blockly.g:5851:1: ( rule__ValidationDef__Group__5__Impl rule__ValidationDef__Group__6 )
+            // InternalModel2Blockly.g:5852:2: rule__ValidationDef__Group__5__Impl rule__ValidationDef__Group__6
             {
             pushFollow(FOLLOW_10);
             rule__ValidationDef__Group__5__Impl();
@@ -18501,21 +18649,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__5__Impl"
-    // InternalModel2Blockly.g:5813:1: rule__ValidationDef__Group__5__Impl : ( ( rule__ValidationDef__KindAssignment_5 ) ) ;
+    // InternalModel2Blockly.g:5859:1: rule__ValidationDef__Group__5__Impl : ( ( rule__ValidationDef__KindAssignment_5 ) ) ;
     public final void rule__ValidationDef__Group__5__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5817:1: ( ( ( rule__ValidationDef__KindAssignment_5 ) ) )
-            // InternalModel2Blockly.g:5818:1: ( ( rule__ValidationDef__KindAssignment_5 ) )
+            // InternalModel2Blockly.g:5863:1: ( ( ( rule__ValidationDef__KindAssignment_5 ) ) )
+            // InternalModel2Blockly.g:5864:1: ( ( rule__ValidationDef__KindAssignment_5 ) )
             {
-            // InternalModel2Blockly.g:5818:1: ( ( rule__ValidationDef__KindAssignment_5 ) )
-            // InternalModel2Blockly.g:5819:2: ( rule__ValidationDef__KindAssignment_5 )
+            // InternalModel2Blockly.g:5864:1: ( ( rule__ValidationDef__KindAssignment_5 ) )
+            // InternalModel2Blockly.g:5865:2: ( rule__ValidationDef__KindAssignment_5 )
             {
              before(grammarAccess.getValidationDefAccess().getKindAssignment_5()); 
-            // InternalModel2Blockly.g:5820:2: ( rule__ValidationDef__KindAssignment_5 )
-            // InternalModel2Blockly.g:5820:3: rule__ValidationDef__KindAssignment_5
+            // InternalModel2Blockly.g:5866:2: ( rule__ValidationDef__KindAssignment_5 )
+            // InternalModel2Blockly.g:5866:3: rule__ValidationDef__KindAssignment_5
             {
             pushFollow(FOLLOW_2);
             rule__ValidationDef__KindAssignment_5();
@@ -18548,16 +18696,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__6"
-    // InternalModel2Blockly.g:5828:1: rule__ValidationDef__Group__6 : rule__ValidationDef__Group__6__Impl rule__ValidationDef__Group__7 ;
+    // InternalModel2Blockly.g:5874:1: rule__ValidationDef__Group__6 : rule__ValidationDef__Group__6__Impl rule__ValidationDef__Group__7 ;
     public final void rule__ValidationDef__Group__6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5832:1: ( rule__ValidationDef__Group__6__Impl rule__ValidationDef__Group__7 )
-            // InternalModel2Blockly.g:5833:2: rule__ValidationDef__Group__6__Impl rule__ValidationDef__Group__7
+            // InternalModel2Blockly.g:5878:1: ( rule__ValidationDef__Group__6__Impl rule__ValidationDef__Group__7 )
+            // InternalModel2Blockly.g:5879:2: rule__ValidationDef__Group__6__Impl rule__ValidationDef__Group__7
             {
-            pushFollow(FOLLOW_38);
+            pushFollow(FOLLOW_39);
             rule__ValidationDef__Group__6__Impl();
 
             state._fsp--;
@@ -18586,21 +18734,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__6__Impl"
-    // InternalModel2Blockly.g:5840:1: rule__ValidationDef__Group__6__Impl : ( ( rule__ValidationDef__ExpressionAssignment_6 ) ) ;
+    // InternalModel2Blockly.g:5886:1: rule__ValidationDef__Group__6__Impl : ( ( rule__ValidationDef__ExpressionAssignment_6 ) ) ;
     public final void rule__ValidationDef__Group__6__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5844:1: ( ( ( rule__ValidationDef__ExpressionAssignment_6 ) ) )
-            // InternalModel2Blockly.g:5845:1: ( ( rule__ValidationDef__ExpressionAssignment_6 ) )
+            // InternalModel2Blockly.g:5890:1: ( ( ( rule__ValidationDef__ExpressionAssignment_6 ) ) )
+            // InternalModel2Blockly.g:5891:1: ( ( rule__ValidationDef__ExpressionAssignment_6 ) )
             {
-            // InternalModel2Blockly.g:5845:1: ( ( rule__ValidationDef__ExpressionAssignment_6 ) )
-            // InternalModel2Blockly.g:5846:2: ( rule__ValidationDef__ExpressionAssignment_6 )
+            // InternalModel2Blockly.g:5891:1: ( ( rule__ValidationDef__ExpressionAssignment_6 ) )
+            // InternalModel2Blockly.g:5892:2: ( rule__ValidationDef__ExpressionAssignment_6 )
             {
              before(grammarAccess.getValidationDefAccess().getExpressionAssignment_6()); 
-            // InternalModel2Blockly.g:5847:2: ( rule__ValidationDef__ExpressionAssignment_6 )
-            // InternalModel2Blockly.g:5847:3: rule__ValidationDef__ExpressionAssignment_6
+            // InternalModel2Blockly.g:5893:2: ( rule__ValidationDef__ExpressionAssignment_6 )
+            // InternalModel2Blockly.g:5893:3: rule__ValidationDef__ExpressionAssignment_6
             {
             pushFollow(FOLLOW_2);
             rule__ValidationDef__ExpressionAssignment_6();
@@ -18633,14 +18781,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__7"
-    // InternalModel2Blockly.g:5855:1: rule__ValidationDef__Group__7 : rule__ValidationDef__Group__7__Impl ;
+    // InternalModel2Blockly.g:5901:1: rule__ValidationDef__Group__7 : rule__ValidationDef__Group__7__Impl ;
     public final void rule__ValidationDef__Group__7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5859:1: ( rule__ValidationDef__Group__7__Impl )
-            // InternalModel2Blockly.g:5860:2: rule__ValidationDef__Group__7__Impl
+            // InternalModel2Blockly.g:5905:1: ( rule__ValidationDef__Group__7__Impl )
+            // InternalModel2Blockly.g:5906:2: rule__ValidationDef__Group__7__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ValidationDef__Group__7__Impl();
@@ -18666,29 +18814,29 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group__7__Impl"
-    // InternalModel2Blockly.g:5866:1: rule__ValidationDef__Group__7__Impl : ( ( rule__ValidationDef__Group_7__0 )? ) ;
+    // InternalModel2Blockly.g:5912:1: rule__ValidationDef__Group__7__Impl : ( ( rule__ValidationDef__Group_7__0 )? ) ;
     public final void rule__ValidationDef__Group__7__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5870:1: ( ( ( rule__ValidationDef__Group_7__0 )? ) )
-            // InternalModel2Blockly.g:5871:1: ( ( rule__ValidationDef__Group_7__0 )? )
+            // InternalModel2Blockly.g:5916:1: ( ( ( rule__ValidationDef__Group_7__0 )? ) )
+            // InternalModel2Blockly.g:5917:1: ( ( rule__ValidationDef__Group_7__0 )? )
             {
-            // InternalModel2Blockly.g:5871:1: ( ( rule__ValidationDef__Group_7__0 )? )
-            // InternalModel2Blockly.g:5872:2: ( rule__ValidationDef__Group_7__0 )?
+            // InternalModel2Blockly.g:5917:1: ( ( rule__ValidationDef__Group_7__0 )? )
+            // InternalModel2Blockly.g:5918:2: ( rule__ValidationDef__Group_7__0 )?
             {
              before(grammarAccess.getValidationDefAccess().getGroup_7()); 
-            // InternalModel2Blockly.g:5873:2: ( rule__ValidationDef__Group_7__0 )?
-            int alt66=2;
-            int LA66_0 = input.LA(1);
+            // InternalModel2Blockly.g:5919:2: ( rule__ValidationDef__Group_7__0 )?
+            int alt67=2;
+            int LA67_0 = input.LA(1);
 
-            if ( (LA66_0==87) ) {
-                alt66=1;
+            if ( (LA67_0==87) ) {
+                alt67=1;
             }
-            switch (alt66) {
+            switch (alt67) {
                 case 1 :
-                    // InternalModel2Blockly.g:5873:3: rule__ValidationDef__Group_7__0
+                    // InternalModel2Blockly.g:5919:3: rule__ValidationDef__Group_7__0
                     {
                     pushFollow(FOLLOW_2);
                     rule__ValidationDef__Group_7__0();
@@ -18724,14 +18872,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group_7__0"
-    // InternalModel2Blockly.g:5882:1: rule__ValidationDef__Group_7__0 : rule__ValidationDef__Group_7__0__Impl rule__ValidationDef__Group_7__1 ;
+    // InternalModel2Blockly.g:5928:1: rule__ValidationDef__Group_7__0 : rule__ValidationDef__Group_7__0__Impl rule__ValidationDef__Group_7__1 ;
     public final void rule__ValidationDef__Group_7__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5886:1: ( rule__ValidationDef__Group_7__0__Impl rule__ValidationDef__Group_7__1 )
-            // InternalModel2Blockly.g:5887:2: rule__ValidationDef__Group_7__0__Impl rule__ValidationDef__Group_7__1
+            // InternalModel2Blockly.g:5932:1: ( rule__ValidationDef__Group_7__0__Impl rule__ValidationDef__Group_7__1 )
+            // InternalModel2Blockly.g:5933:2: rule__ValidationDef__Group_7__0__Impl rule__ValidationDef__Group_7__1
             {
             pushFollow(FOLLOW_10);
             rule__ValidationDef__Group_7__0__Impl();
@@ -18762,17 +18910,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group_7__0__Impl"
-    // InternalModel2Blockly.g:5894:1: rule__ValidationDef__Group_7__0__Impl : ( 'errorMessage' ) ;
+    // InternalModel2Blockly.g:5940:1: rule__ValidationDef__Group_7__0__Impl : ( 'errorMessage' ) ;
     public final void rule__ValidationDef__Group_7__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5898:1: ( ( 'errorMessage' ) )
-            // InternalModel2Blockly.g:5899:1: ( 'errorMessage' )
+            // InternalModel2Blockly.g:5944:1: ( ( 'errorMessage' ) )
+            // InternalModel2Blockly.g:5945:1: ( 'errorMessage' )
             {
-            // InternalModel2Blockly.g:5899:1: ( 'errorMessage' )
-            // InternalModel2Blockly.g:5900:2: 'errorMessage'
+            // InternalModel2Blockly.g:5945:1: ( 'errorMessage' )
+            // InternalModel2Blockly.g:5946:2: 'errorMessage'
             {
              before(grammarAccess.getValidationDefAccess().getErrorMessageKeyword_7_0()); 
             match(input,87,FOLLOW_2); 
@@ -18799,14 +18947,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group_7__1"
-    // InternalModel2Blockly.g:5909:1: rule__ValidationDef__Group_7__1 : rule__ValidationDef__Group_7__1__Impl ;
+    // InternalModel2Blockly.g:5955:1: rule__ValidationDef__Group_7__1 : rule__ValidationDef__Group_7__1__Impl ;
     public final void rule__ValidationDef__Group_7__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5913:1: ( rule__ValidationDef__Group_7__1__Impl )
-            // InternalModel2Blockly.g:5914:2: rule__ValidationDef__Group_7__1__Impl
+            // InternalModel2Blockly.g:5959:1: ( rule__ValidationDef__Group_7__1__Impl )
+            // InternalModel2Blockly.g:5960:2: rule__ValidationDef__Group_7__1__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ValidationDef__Group_7__1__Impl();
@@ -18832,21 +18980,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__Group_7__1__Impl"
-    // InternalModel2Blockly.g:5920:1: rule__ValidationDef__Group_7__1__Impl : ( ( rule__ValidationDef__MessageAssignment_7_1 ) ) ;
+    // InternalModel2Blockly.g:5966:1: rule__ValidationDef__Group_7__1__Impl : ( ( rule__ValidationDef__MessageAssignment_7_1 ) ) ;
     public final void rule__ValidationDef__Group_7__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5924:1: ( ( ( rule__ValidationDef__MessageAssignment_7_1 ) ) )
-            // InternalModel2Blockly.g:5925:1: ( ( rule__ValidationDef__MessageAssignment_7_1 ) )
+            // InternalModel2Blockly.g:5970:1: ( ( ( rule__ValidationDef__MessageAssignment_7_1 ) ) )
+            // InternalModel2Blockly.g:5971:1: ( ( rule__ValidationDef__MessageAssignment_7_1 ) )
             {
-            // InternalModel2Blockly.g:5925:1: ( ( rule__ValidationDef__MessageAssignment_7_1 ) )
-            // InternalModel2Blockly.g:5926:2: ( rule__ValidationDef__MessageAssignment_7_1 )
+            // InternalModel2Blockly.g:5971:1: ( ( rule__ValidationDef__MessageAssignment_7_1 ) )
+            // InternalModel2Blockly.g:5972:2: ( rule__ValidationDef__MessageAssignment_7_1 )
             {
              before(grammarAccess.getValidationDefAccess().getMessageAssignment_7_1()); 
-            // InternalModel2Blockly.g:5927:2: ( rule__ValidationDef__MessageAssignment_7_1 )
-            // InternalModel2Blockly.g:5927:3: rule__ValidationDef__MessageAssignment_7_1
+            // InternalModel2Blockly.g:5973:2: ( rule__ValidationDef__MessageAssignment_7_1 )
+            // InternalModel2Blockly.g:5973:3: rule__ValidationDef__MessageAssignment_7_1
             {
             pushFollow(FOLLOW_2);
             rule__ValidationDef__MessageAssignment_7_1();
@@ -18879,16 +19027,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__WorkspaceConfig__Group__0"
-    // InternalModel2Blockly.g:5936:1: rule__WorkspaceConfig__Group__0 : rule__WorkspaceConfig__Group__0__Impl rule__WorkspaceConfig__Group__1 ;
+    // InternalModel2Blockly.g:5982:1: rule__WorkspaceConfig__Group__0 : rule__WorkspaceConfig__Group__0__Impl rule__WorkspaceConfig__Group__1 ;
     public final void rule__WorkspaceConfig__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5940:1: ( rule__WorkspaceConfig__Group__0__Impl rule__WorkspaceConfig__Group__1 )
-            // InternalModel2Blockly.g:5941:2: rule__WorkspaceConfig__Group__0__Impl rule__WorkspaceConfig__Group__1
+            // InternalModel2Blockly.g:5986:1: ( rule__WorkspaceConfig__Group__0__Impl rule__WorkspaceConfig__Group__1 )
+            // InternalModel2Blockly.g:5987:2: rule__WorkspaceConfig__Group__0__Impl rule__WorkspaceConfig__Group__1
             {
-            pushFollow(FOLLOW_30);
+            pushFollow(FOLLOW_31);
             rule__WorkspaceConfig__Group__0__Impl();
 
             state._fsp--;
@@ -18917,17 +19065,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__WorkspaceConfig__Group__0__Impl"
-    // InternalModel2Blockly.g:5948:1: rule__WorkspaceConfig__Group__0__Impl : ( 'workspace' ) ;
+    // InternalModel2Blockly.g:5994:1: rule__WorkspaceConfig__Group__0__Impl : ( 'workspace' ) ;
     public final void rule__WorkspaceConfig__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5952:1: ( ( 'workspace' ) )
-            // InternalModel2Blockly.g:5953:1: ( 'workspace' )
+            // InternalModel2Blockly.g:5998:1: ( ( 'workspace' ) )
+            // InternalModel2Blockly.g:5999:1: ( 'workspace' )
             {
-            // InternalModel2Blockly.g:5953:1: ( 'workspace' )
-            // InternalModel2Blockly.g:5954:2: 'workspace'
+            // InternalModel2Blockly.g:5999:1: ( 'workspace' )
+            // InternalModel2Blockly.g:6000:2: 'workspace'
             {
              before(grammarAccess.getWorkspaceConfigAccess().getWorkspaceKeyword_0()); 
             match(input,88,FOLLOW_2); 
@@ -18954,16 +19102,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__WorkspaceConfig__Group__1"
-    // InternalModel2Blockly.g:5963:1: rule__WorkspaceConfig__Group__1 : rule__WorkspaceConfig__Group__1__Impl rule__WorkspaceConfig__Group__2 ;
+    // InternalModel2Blockly.g:6009:1: rule__WorkspaceConfig__Group__1 : rule__WorkspaceConfig__Group__1__Impl rule__WorkspaceConfig__Group__2 ;
     public final void rule__WorkspaceConfig__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5967:1: ( rule__WorkspaceConfig__Group__1__Impl rule__WorkspaceConfig__Group__2 )
-            // InternalModel2Blockly.g:5968:2: rule__WorkspaceConfig__Group__1__Impl rule__WorkspaceConfig__Group__2
+            // InternalModel2Blockly.g:6013:1: ( rule__WorkspaceConfig__Group__1__Impl rule__WorkspaceConfig__Group__2 )
+            // InternalModel2Blockly.g:6014:2: rule__WorkspaceConfig__Group__1__Impl rule__WorkspaceConfig__Group__2
             {
-            pushFollow(FOLLOW_39);
+            pushFollow(FOLLOW_40);
             rule__WorkspaceConfig__Group__1__Impl();
 
             state._fsp--;
@@ -18992,17 +19140,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__WorkspaceConfig__Group__1__Impl"
-    // InternalModel2Blockly.g:5975:1: rule__WorkspaceConfig__Group__1__Impl : ( '{' ) ;
+    // InternalModel2Blockly.g:6021:1: rule__WorkspaceConfig__Group__1__Impl : ( '{' ) ;
     public final void rule__WorkspaceConfig__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5979:1: ( ( '{' ) )
-            // InternalModel2Blockly.g:5980:1: ( '{' )
+            // InternalModel2Blockly.g:6025:1: ( ( '{' ) )
+            // InternalModel2Blockly.g:6026:1: ( '{' )
             {
-            // InternalModel2Blockly.g:5980:1: ( '{' )
-            // InternalModel2Blockly.g:5981:2: '{'
+            // InternalModel2Blockly.g:6026:1: ( '{' )
+            // InternalModel2Blockly.g:6027:2: '{'
             {
              before(grammarAccess.getWorkspaceConfigAccess().getLeftCurlyBracketKeyword_1()); 
             match(input,45,FOLLOW_2); 
@@ -19029,16 +19177,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__WorkspaceConfig__Group__2"
-    // InternalModel2Blockly.g:5990:1: rule__WorkspaceConfig__Group__2 : rule__WorkspaceConfig__Group__2__Impl rule__WorkspaceConfig__Group__3 ;
+    // InternalModel2Blockly.g:6036:1: rule__WorkspaceConfig__Group__2 : rule__WorkspaceConfig__Group__2__Impl rule__WorkspaceConfig__Group__3 ;
     public final void rule__WorkspaceConfig__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:5994:1: ( rule__WorkspaceConfig__Group__2__Impl rule__WorkspaceConfig__Group__3 )
-            // InternalModel2Blockly.g:5995:2: rule__WorkspaceConfig__Group__2__Impl rule__WorkspaceConfig__Group__3
+            // InternalModel2Blockly.g:6040:1: ( rule__WorkspaceConfig__Group__2__Impl rule__WorkspaceConfig__Group__3 )
+            // InternalModel2Blockly.g:6041:2: rule__WorkspaceConfig__Group__2__Impl rule__WorkspaceConfig__Group__3
             {
-            pushFollow(FOLLOW_39);
+            pushFollow(FOLLOW_40);
             rule__WorkspaceConfig__Group__2__Impl();
 
             state._fsp--;
@@ -19067,35 +19215,35 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__WorkspaceConfig__Group__2__Impl"
-    // InternalModel2Blockly.g:6002:1: rule__WorkspaceConfig__Group__2__Impl : ( ( rule__WorkspaceConfig__OptionsAssignment_2 )* ) ;
+    // InternalModel2Blockly.g:6048:1: rule__WorkspaceConfig__Group__2__Impl : ( ( rule__WorkspaceConfig__OptionsAssignment_2 )* ) ;
     public final void rule__WorkspaceConfig__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6006:1: ( ( ( rule__WorkspaceConfig__OptionsAssignment_2 )* ) )
-            // InternalModel2Blockly.g:6007:1: ( ( rule__WorkspaceConfig__OptionsAssignment_2 )* )
+            // InternalModel2Blockly.g:6052:1: ( ( ( rule__WorkspaceConfig__OptionsAssignment_2 )* ) )
+            // InternalModel2Blockly.g:6053:1: ( ( rule__WorkspaceConfig__OptionsAssignment_2 )* )
             {
-            // InternalModel2Blockly.g:6007:1: ( ( rule__WorkspaceConfig__OptionsAssignment_2 )* )
-            // InternalModel2Blockly.g:6008:2: ( rule__WorkspaceConfig__OptionsAssignment_2 )*
+            // InternalModel2Blockly.g:6053:1: ( ( rule__WorkspaceConfig__OptionsAssignment_2 )* )
+            // InternalModel2Blockly.g:6054:2: ( rule__WorkspaceConfig__OptionsAssignment_2 )*
             {
              before(grammarAccess.getWorkspaceConfigAccess().getOptionsAssignment_2()); 
-            // InternalModel2Blockly.g:6009:2: ( rule__WorkspaceConfig__OptionsAssignment_2 )*
-            loop67:
+            // InternalModel2Blockly.g:6055:2: ( rule__WorkspaceConfig__OptionsAssignment_2 )*
+            loop68:
             do {
-                int alt67=2;
-                int LA67_0 = input.LA(1);
+                int alt68=2;
+                int LA68_0 = input.LA(1);
 
-                if ( (LA67_0==RULE_ID) ) {
-                    alt67=1;
+                if ( (LA68_0==RULE_ID) ) {
+                    alt68=1;
                 }
 
 
-                switch (alt67) {
+                switch (alt68) {
             	case 1 :
-            	    // InternalModel2Blockly.g:6009:3: rule__WorkspaceConfig__OptionsAssignment_2
+            	    // InternalModel2Blockly.g:6055:3: rule__WorkspaceConfig__OptionsAssignment_2
             	    {
-            	    pushFollow(FOLLOW_40);
+            	    pushFollow(FOLLOW_41);
             	    rule__WorkspaceConfig__OptionsAssignment_2();
 
             	    state._fsp--;
@@ -19105,7 +19253,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             	    break;
 
             	default :
-            	    break loop67;
+            	    break loop68;
                 }
             } while (true);
 
@@ -19132,14 +19280,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__WorkspaceConfig__Group__3"
-    // InternalModel2Blockly.g:6017:1: rule__WorkspaceConfig__Group__3 : rule__WorkspaceConfig__Group__3__Impl ;
+    // InternalModel2Blockly.g:6063:1: rule__WorkspaceConfig__Group__3 : rule__WorkspaceConfig__Group__3__Impl ;
     public final void rule__WorkspaceConfig__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6021:1: ( rule__WorkspaceConfig__Group__3__Impl )
-            // InternalModel2Blockly.g:6022:2: rule__WorkspaceConfig__Group__3__Impl
+            // InternalModel2Blockly.g:6067:1: ( rule__WorkspaceConfig__Group__3__Impl )
+            // InternalModel2Blockly.g:6068:2: rule__WorkspaceConfig__Group__3__Impl
             {
             pushFollow(FOLLOW_2);
             rule__WorkspaceConfig__Group__3__Impl();
@@ -19165,17 +19313,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__WorkspaceConfig__Group__3__Impl"
-    // InternalModel2Blockly.g:6028:1: rule__WorkspaceConfig__Group__3__Impl : ( '}' ) ;
+    // InternalModel2Blockly.g:6074:1: rule__WorkspaceConfig__Group__3__Impl : ( '}' ) ;
     public final void rule__WorkspaceConfig__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6032:1: ( ( '}' ) )
-            // InternalModel2Blockly.g:6033:1: ( '}' )
+            // InternalModel2Blockly.g:6078:1: ( ( '}' ) )
+            // InternalModel2Blockly.g:6079:1: ( '}' )
             {
-            // InternalModel2Blockly.g:6033:1: ( '}' )
-            // InternalModel2Blockly.g:6034:2: '}'
+            // InternalModel2Blockly.g:6079:1: ( '}' )
+            // InternalModel2Blockly.g:6080:2: '}'
             {
              before(grammarAccess.getWorkspaceConfigAccess().getRightCurlyBracketKeyword_3()); 
             match(input,46,FOLLOW_2); 
@@ -19202,14 +19350,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__StringOption__Group__0"
-    // InternalModel2Blockly.g:6044:1: rule__StringOption__Group__0 : rule__StringOption__Group__0__Impl rule__StringOption__Group__1 ;
+    // InternalModel2Blockly.g:6090:1: rule__StringOption__Group__0 : rule__StringOption__Group__0__Impl rule__StringOption__Group__1 ;
     public final void rule__StringOption__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6048:1: ( rule__StringOption__Group__0__Impl rule__StringOption__Group__1 )
-            // InternalModel2Blockly.g:6049:2: rule__StringOption__Group__0__Impl rule__StringOption__Group__1
+            // InternalModel2Blockly.g:6094:1: ( rule__StringOption__Group__0__Impl rule__StringOption__Group__1 )
+            // InternalModel2Blockly.g:6095:2: rule__StringOption__Group__0__Impl rule__StringOption__Group__1
             {
             pushFollow(FOLLOW_20);
             rule__StringOption__Group__0__Impl();
@@ -19240,21 +19388,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__StringOption__Group__0__Impl"
-    // InternalModel2Blockly.g:6056:1: rule__StringOption__Group__0__Impl : ( ( rule__StringOption__KeyAssignment_0 ) ) ;
+    // InternalModel2Blockly.g:6102:1: rule__StringOption__Group__0__Impl : ( ( rule__StringOption__KeyAssignment_0 ) ) ;
     public final void rule__StringOption__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6060:1: ( ( ( rule__StringOption__KeyAssignment_0 ) ) )
-            // InternalModel2Blockly.g:6061:1: ( ( rule__StringOption__KeyAssignment_0 ) )
+            // InternalModel2Blockly.g:6106:1: ( ( ( rule__StringOption__KeyAssignment_0 ) ) )
+            // InternalModel2Blockly.g:6107:1: ( ( rule__StringOption__KeyAssignment_0 ) )
             {
-            // InternalModel2Blockly.g:6061:1: ( ( rule__StringOption__KeyAssignment_0 ) )
-            // InternalModel2Blockly.g:6062:2: ( rule__StringOption__KeyAssignment_0 )
+            // InternalModel2Blockly.g:6107:1: ( ( rule__StringOption__KeyAssignment_0 ) )
+            // InternalModel2Blockly.g:6108:2: ( rule__StringOption__KeyAssignment_0 )
             {
              before(grammarAccess.getStringOptionAccess().getKeyAssignment_0()); 
-            // InternalModel2Blockly.g:6063:2: ( rule__StringOption__KeyAssignment_0 )
-            // InternalModel2Blockly.g:6063:3: rule__StringOption__KeyAssignment_0
+            // InternalModel2Blockly.g:6109:2: ( rule__StringOption__KeyAssignment_0 )
+            // InternalModel2Blockly.g:6109:3: rule__StringOption__KeyAssignment_0
             {
             pushFollow(FOLLOW_2);
             rule__StringOption__KeyAssignment_0();
@@ -19287,14 +19435,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__StringOption__Group__1"
-    // InternalModel2Blockly.g:6071:1: rule__StringOption__Group__1 : rule__StringOption__Group__1__Impl rule__StringOption__Group__2 ;
+    // InternalModel2Blockly.g:6117:1: rule__StringOption__Group__1 : rule__StringOption__Group__1__Impl rule__StringOption__Group__2 ;
     public final void rule__StringOption__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6075:1: ( rule__StringOption__Group__1__Impl rule__StringOption__Group__2 )
-            // InternalModel2Blockly.g:6076:2: rule__StringOption__Group__1__Impl rule__StringOption__Group__2
+            // InternalModel2Blockly.g:6121:1: ( rule__StringOption__Group__1__Impl rule__StringOption__Group__2 )
+            // InternalModel2Blockly.g:6122:2: rule__StringOption__Group__1__Impl rule__StringOption__Group__2
             {
             pushFollow(FOLLOW_10);
             rule__StringOption__Group__1__Impl();
@@ -19325,17 +19473,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__StringOption__Group__1__Impl"
-    // InternalModel2Blockly.g:6083:1: rule__StringOption__Group__1__Impl : ( ':' ) ;
+    // InternalModel2Blockly.g:6129:1: rule__StringOption__Group__1__Impl : ( ':' ) ;
     public final void rule__StringOption__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6087:1: ( ( ':' ) )
-            // InternalModel2Blockly.g:6088:1: ( ':' )
+            // InternalModel2Blockly.g:6133:1: ( ( ':' ) )
+            // InternalModel2Blockly.g:6134:1: ( ':' )
             {
-            // InternalModel2Blockly.g:6088:1: ( ':' )
-            // InternalModel2Blockly.g:6089:2: ':'
+            // InternalModel2Blockly.g:6134:1: ( ':' )
+            // InternalModel2Blockly.g:6135:2: ':'
             {
              before(grammarAccess.getStringOptionAccess().getColonKeyword_1()); 
             match(input,56,FOLLOW_2); 
@@ -19362,14 +19510,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__StringOption__Group__2"
-    // InternalModel2Blockly.g:6098:1: rule__StringOption__Group__2 : rule__StringOption__Group__2__Impl ;
+    // InternalModel2Blockly.g:6144:1: rule__StringOption__Group__2 : rule__StringOption__Group__2__Impl ;
     public final void rule__StringOption__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6102:1: ( rule__StringOption__Group__2__Impl )
-            // InternalModel2Blockly.g:6103:2: rule__StringOption__Group__2__Impl
+            // InternalModel2Blockly.g:6148:1: ( rule__StringOption__Group__2__Impl )
+            // InternalModel2Blockly.g:6149:2: rule__StringOption__Group__2__Impl
             {
             pushFollow(FOLLOW_2);
             rule__StringOption__Group__2__Impl();
@@ -19395,21 +19543,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__StringOption__Group__2__Impl"
-    // InternalModel2Blockly.g:6109:1: rule__StringOption__Group__2__Impl : ( ( rule__StringOption__ValueAssignment_2 ) ) ;
+    // InternalModel2Blockly.g:6155:1: rule__StringOption__Group__2__Impl : ( ( rule__StringOption__ValueAssignment_2 ) ) ;
     public final void rule__StringOption__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6113:1: ( ( ( rule__StringOption__ValueAssignment_2 ) ) )
-            // InternalModel2Blockly.g:6114:1: ( ( rule__StringOption__ValueAssignment_2 ) )
+            // InternalModel2Blockly.g:6159:1: ( ( ( rule__StringOption__ValueAssignment_2 ) ) )
+            // InternalModel2Blockly.g:6160:1: ( ( rule__StringOption__ValueAssignment_2 ) )
             {
-            // InternalModel2Blockly.g:6114:1: ( ( rule__StringOption__ValueAssignment_2 ) )
-            // InternalModel2Blockly.g:6115:2: ( rule__StringOption__ValueAssignment_2 )
+            // InternalModel2Blockly.g:6160:1: ( ( rule__StringOption__ValueAssignment_2 ) )
+            // InternalModel2Blockly.g:6161:2: ( rule__StringOption__ValueAssignment_2 )
             {
              before(grammarAccess.getStringOptionAccess().getValueAssignment_2()); 
-            // InternalModel2Blockly.g:6116:2: ( rule__StringOption__ValueAssignment_2 )
-            // InternalModel2Blockly.g:6116:3: rule__StringOption__ValueAssignment_2
+            // InternalModel2Blockly.g:6162:2: ( rule__StringOption__ValueAssignment_2 )
+            // InternalModel2Blockly.g:6162:3: rule__StringOption__ValueAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__StringOption__ValueAssignment_2();
@@ -19442,14 +19590,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__IntOption__Group__0"
-    // InternalModel2Blockly.g:6125:1: rule__IntOption__Group__0 : rule__IntOption__Group__0__Impl rule__IntOption__Group__1 ;
+    // InternalModel2Blockly.g:6171:1: rule__IntOption__Group__0 : rule__IntOption__Group__0__Impl rule__IntOption__Group__1 ;
     public final void rule__IntOption__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6129:1: ( rule__IntOption__Group__0__Impl rule__IntOption__Group__1 )
-            // InternalModel2Blockly.g:6130:2: rule__IntOption__Group__0__Impl rule__IntOption__Group__1
+            // InternalModel2Blockly.g:6175:1: ( rule__IntOption__Group__0__Impl rule__IntOption__Group__1 )
+            // InternalModel2Blockly.g:6176:2: rule__IntOption__Group__0__Impl rule__IntOption__Group__1
             {
             pushFollow(FOLLOW_20);
             rule__IntOption__Group__0__Impl();
@@ -19480,21 +19628,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__IntOption__Group__0__Impl"
-    // InternalModel2Blockly.g:6137:1: rule__IntOption__Group__0__Impl : ( ( rule__IntOption__KeyAssignment_0 ) ) ;
+    // InternalModel2Blockly.g:6183:1: rule__IntOption__Group__0__Impl : ( ( rule__IntOption__KeyAssignment_0 ) ) ;
     public final void rule__IntOption__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6141:1: ( ( ( rule__IntOption__KeyAssignment_0 ) ) )
-            // InternalModel2Blockly.g:6142:1: ( ( rule__IntOption__KeyAssignment_0 ) )
+            // InternalModel2Blockly.g:6187:1: ( ( ( rule__IntOption__KeyAssignment_0 ) ) )
+            // InternalModel2Blockly.g:6188:1: ( ( rule__IntOption__KeyAssignment_0 ) )
             {
-            // InternalModel2Blockly.g:6142:1: ( ( rule__IntOption__KeyAssignment_0 ) )
-            // InternalModel2Blockly.g:6143:2: ( rule__IntOption__KeyAssignment_0 )
+            // InternalModel2Blockly.g:6188:1: ( ( rule__IntOption__KeyAssignment_0 ) )
+            // InternalModel2Blockly.g:6189:2: ( rule__IntOption__KeyAssignment_0 )
             {
              before(grammarAccess.getIntOptionAccess().getKeyAssignment_0()); 
-            // InternalModel2Blockly.g:6144:2: ( rule__IntOption__KeyAssignment_0 )
-            // InternalModel2Blockly.g:6144:3: rule__IntOption__KeyAssignment_0
+            // InternalModel2Blockly.g:6190:2: ( rule__IntOption__KeyAssignment_0 )
+            // InternalModel2Blockly.g:6190:3: rule__IntOption__KeyAssignment_0
             {
             pushFollow(FOLLOW_2);
             rule__IntOption__KeyAssignment_0();
@@ -19527,16 +19675,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__IntOption__Group__1"
-    // InternalModel2Blockly.g:6152:1: rule__IntOption__Group__1 : rule__IntOption__Group__1__Impl rule__IntOption__Group__2 ;
+    // InternalModel2Blockly.g:6198:1: rule__IntOption__Group__1 : rule__IntOption__Group__1__Impl rule__IntOption__Group__2 ;
     public final void rule__IntOption__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6156:1: ( rule__IntOption__Group__1__Impl rule__IntOption__Group__2 )
-            // InternalModel2Blockly.g:6157:2: rule__IntOption__Group__1__Impl rule__IntOption__Group__2
+            // InternalModel2Blockly.g:6202:1: ( rule__IntOption__Group__1__Impl rule__IntOption__Group__2 )
+            // InternalModel2Blockly.g:6203:2: rule__IntOption__Group__1__Impl rule__IntOption__Group__2
             {
-            pushFollow(FOLLOW_12);
+            pushFollow(FOLLOW_23);
             rule__IntOption__Group__1__Impl();
 
             state._fsp--;
@@ -19565,17 +19713,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__IntOption__Group__1__Impl"
-    // InternalModel2Blockly.g:6164:1: rule__IntOption__Group__1__Impl : ( ':' ) ;
+    // InternalModel2Blockly.g:6210:1: rule__IntOption__Group__1__Impl : ( ':' ) ;
     public final void rule__IntOption__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6168:1: ( ( ':' ) )
-            // InternalModel2Blockly.g:6169:1: ( ':' )
+            // InternalModel2Blockly.g:6214:1: ( ( ':' ) )
+            // InternalModel2Blockly.g:6215:1: ( ':' )
             {
-            // InternalModel2Blockly.g:6169:1: ( ':' )
-            // InternalModel2Blockly.g:6170:2: ':'
+            // InternalModel2Blockly.g:6215:1: ( ':' )
+            // InternalModel2Blockly.g:6216:2: ':'
             {
              before(grammarAccess.getIntOptionAccess().getColonKeyword_1()); 
             match(input,56,FOLLOW_2); 
@@ -19602,14 +19750,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__IntOption__Group__2"
-    // InternalModel2Blockly.g:6179:1: rule__IntOption__Group__2 : rule__IntOption__Group__2__Impl ;
+    // InternalModel2Blockly.g:6225:1: rule__IntOption__Group__2 : rule__IntOption__Group__2__Impl ;
     public final void rule__IntOption__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6183:1: ( rule__IntOption__Group__2__Impl )
-            // InternalModel2Blockly.g:6184:2: rule__IntOption__Group__2__Impl
+            // InternalModel2Blockly.g:6229:1: ( rule__IntOption__Group__2__Impl )
+            // InternalModel2Blockly.g:6230:2: rule__IntOption__Group__2__Impl
             {
             pushFollow(FOLLOW_2);
             rule__IntOption__Group__2__Impl();
@@ -19635,21 +19783,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__IntOption__Group__2__Impl"
-    // InternalModel2Blockly.g:6190:1: rule__IntOption__Group__2__Impl : ( ( rule__IntOption__ValueAssignment_2 ) ) ;
+    // InternalModel2Blockly.g:6236:1: rule__IntOption__Group__2__Impl : ( ( rule__IntOption__ValueAssignment_2 ) ) ;
     public final void rule__IntOption__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6194:1: ( ( ( rule__IntOption__ValueAssignment_2 ) ) )
-            // InternalModel2Blockly.g:6195:1: ( ( rule__IntOption__ValueAssignment_2 ) )
+            // InternalModel2Blockly.g:6240:1: ( ( ( rule__IntOption__ValueAssignment_2 ) ) )
+            // InternalModel2Blockly.g:6241:1: ( ( rule__IntOption__ValueAssignment_2 ) )
             {
-            // InternalModel2Blockly.g:6195:1: ( ( rule__IntOption__ValueAssignment_2 ) )
-            // InternalModel2Blockly.g:6196:2: ( rule__IntOption__ValueAssignment_2 )
+            // InternalModel2Blockly.g:6241:1: ( ( rule__IntOption__ValueAssignment_2 ) )
+            // InternalModel2Blockly.g:6242:2: ( rule__IntOption__ValueAssignment_2 )
             {
              before(grammarAccess.getIntOptionAccess().getValueAssignment_2()); 
-            // InternalModel2Blockly.g:6197:2: ( rule__IntOption__ValueAssignment_2 )
-            // InternalModel2Blockly.g:6197:3: rule__IntOption__ValueAssignment_2
+            // InternalModel2Blockly.g:6243:2: ( rule__IntOption__ValueAssignment_2 )
+            // InternalModel2Blockly.g:6243:3: rule__IntOption__ValueAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__IntOption__ValueAssignment_2();
@@ -19682,14 +19830,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__BoolOption__Group__0"
-    // InternalModel2Blockly.g:6206:1: rule__BoolOption__Group__0 : rule__BoolOption__Group__0__Impl rule__BoolOption__Group__1 ;
+    // InternalModel2Blockly.g:6252:1: rule__BoolOption__Group__0 : rule__BoolOption__Group__0__Impl rule__BoolOption__Group__1 ;
     public final void rule__BoolOption__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6210:1: ( rule__BoolOption__Group__0__Impl rule__BoolOption__Group__1 )
-            // InternalModel2Blockly.g:6211:2: rule__BoolOption__Group__0__Impl rule__BoolOption__Group__1
+            // InternalModel2Blockly.g:6256:1: ( rule__BoolOption__Group__0__Impl rule__BoolOption__Group__1 )
+            // InternalModel2Blockly.g:6257:2: rule__BoolOption__Group__0__Impl rule__BoolOption__Group__1
             {
             pushFollow(FOLLOW_20);
             rule__BoolOption__Group__0__Impl();
@@ -19720,21 +19868,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__BoolOption__Group__0__Impl"
-    // InternalModel2Blockly.g:6218:1: rule__BoolOption__Group__0__Impl : ( ( rule__BoolOption__KeyAssignment_0 ) ) ;
+    // InternalModel2Blockly.g:6264:1: rule__BoolOption__Group__0__Impl : ( ( rule__BoolOption__KeyAssignment_0 ) ) ;
     public final void rule__BoolOption__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6222:1: ( ( ( rule__BoolOption__KeyAssignment_0 ) ) )
-            // InternalModel2Blockly.g:6223:1: ( ( rule__BoolOption__KeyAssignment_0 ) )
+            // InternalModel2Blockly.g:6268:1: ( ( ( rule__BoolOption__KeyAssignment_0 ) ) )
+            // InternalModel2Blockly.g:6269:1: ( ( rule__BoolOption__KeyAssignment_0 ) )
             {
-            // InternalModel2Blockly.g:6223:1: ( ( rule__BoolOption__KeyAssignment_0 ) )
-            // InternalModel2Blockly.g:6224:2: ( rule__BoolOption__KeyAssignment_0 )
+            // InternalModel2Blockly.g:6269:1: ( ( rule__BoolOption__KeyAssignment_0 ) )
+            // InternalModel2Blockly.g:6270:2: ( rule__BoolOption__KeyAssignment_0 )
             {
              before(grammarAccess.getBoolOptionAccess().getKeyAssignment_0()); 
-            // InternalModel2Blockly.g:6225:2: ( rule__BoolOption__KeyAssignment_0 )
-            // InternalModel2Blockly.g:6225:3: rule__BoolOption__KeyAssignment_0
+            // InternalModel2Blockly.g:6271:2: ( rule__BoolOption__KeyAssignment_0 )
+            // InternalModel2Blockly.g:6271:3: rule__BoolOption__KeyAssignment_0
             {
             pushFollow(FOLLOW_2);
             rule__BoolOption__KeyAssignment_0();
@@ -19767,14 +19915,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__BoolOption__Group__1"
-    // InternalModel2Blockly.g:6233:1: rule__BoolOption__Group__1 : rule__BoolOption__Group__1__Impl rule__BoolOption__Group__2 ;
+    // InternalModel2Blockly.g:6279:1: rule__BoolOption__Group__1 : rule__BoolOption__Group__1__Impl rule__BoolOption__Group__2 ;
     public final void rule__BoolOption__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6237:1: ( rule__BoolOption__Group__1__Impl rule__BoolOption__Group__2 )
-            // InternalModel2Blockly.g:6238:2: rule__BoolOption__Group__1__Impl rule__BoolOption__Group__2
+            // InternalModel2Blockly.g:6283:1: ( rule__BoolOption__Group__1__Impl rule__BoolOption__Group__2 )
+            // InternalModel2Blockly.g:6284:2: rule__BoolOption__Group__1__Impl rule__BoolOption__Group__2
             {
             pushFollow(FOLLOW_19);
             rule__BoolOption__Group__1__Impl();
@@ -19805,17 +19953,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__BoolOption__Group__1__Impl"
-    // InternalModel2Blockly.g:6245:1: rule__BoolOption__Group__1__Impl : ( ':' ) ;
+    // InternalModel2Blockly.g:6291:1: rule__BoolOption__Group__1__Impl : ( ':' ) ;
     public final void rule__BoolOption__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6249:1: ( ( ':' ) )
-            // InternalModel2Blockly.g:6250:1: ( ':' )
+            // InternalModel2Blockly.g:6295:1: ( ( ':' ) )
+            // InternalModel2Blockly.g:6296:1: ( ':' )
             {
-            // InternalModel2Blockly.g:6250:1: ( ':' )
-            // InternalModel2Blockly.g:6251:2: ':'
+            // InternalModel2Blockly.g:6296:1: ( ':' )
+            // InternalModel2Blockly.g:6297:2: ':'
             {
              before(grammarAccess.getBoolOptionAccess().getColonKeyword_1()); 
             match(input,56,FOLLOW_2); 
@@ -19842,14 +19990,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__BoolOption__Group__2"
-    // InternalModel2Blockly.g:6260:1: rule__BoolOption__Group__2 : rule__BoolOption__Group__2__Impl ;
+    // InternalModel2Blockly.g:6306:1: rule__BoolOption__Group__2 : rule__BoolOption__Group__2__Impl ;
     public final void rule__BoolOption__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6264:1: ( rule__BoolOption__Group__2__Impl )
-            // InternalModel2Blockly.g:6265:2: rule__BoolOption__Group__2__Impl
+            // InternalModel2Blockly.g:6310:1: ( rule__BoolOption__Group__2__Impl )
+            // InternalModel2Blockly.g:6311:2: rule__BoolOption__Group__2__Impl
             {
             pushFollow(FOLLOW_2);
             rule__BoolOption__Group__2__Impl();
@@ -19875,21 +20023,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__BoolOption__Group__2__Impl"
-    // InternalModel2Blockly.g:6271:1: rule__BoolOption__Group__2__Impl : ( ( rule__BoolOption__ValueAssignment_2 ) ) ;
+    // InternalModel2Blockly.g:6317:1: rule__BoolOption__Group__2__Impl : ( ( rule__BoolOption__ValueAssignment_2 ) ) ;
     public final void rule__BoolOption__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6275:1: ( ( ( rule__BoolOption__ValueAssignment_2 ) ) )
-            // InternalModel2Blockly.g:6276:1: ( ( rule__BoolOption__ValueAssignment_2 ) )
+            // InternalModel2Blockly.g:6321:1: ( ( ( rule__BoolOption__ValueAssignment_2 ) ) )
+            // InternalModel2Blockly.g:6322:1: ( ( rule__BoolOption__ValueAssignment_2 ) )
             {
-            // InternalModel2Blockly.g:6276:1: ( ( rule__BoolOption__ValueAssignment_2 ) )
-            // InternalModel2Blockly.g:6277:2: ( rule__BoolOption__ValueAssignment_2 )
+            // InternalModel2Blockly.g:6322:1: ( ( rule__BoolOption__ValueAssignment_2 ) )
+            // InternalModel2Blockly.g:6323:2: ( rule__BoolOption__ValueAssignment_2 )
             {
              before(grammarAccess.getBoolOptionAccess().getValueAssignment_2()); 
-            // InternalModel2Blockly.g:6278:2: ( rule__BoolOption__ValueAssignment_2 )
-            // InternalModel2Blockly.g:6278:3: rule__BoolOption__ValueAssignment_2
+            // InternalModel2Blockly.g:6324:2: ( rule__BoolOption__ValueAssignment_2 )
+            // InternalModel2Blockly.g:6324:3: rule__BoolOption__ValueAssignment_2
             {
             pushFollow(FOLLOW_2);
             rule__BoolOption__ValueAssignment_2();
@@ -19922,14 +20070,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__Group__0"
-    // InternalModel2Blockly.g:6287:1: rule__ObjectOption__Group__0 : rule__ObjectOption__Group__0__Impl rule__ObjectOption__Group__1 ;
+    // InternalModel2Blockly.g:6333:1: rule__ObjectOption__Group__0 : rule__ObjectOption__Group__0__Impl rule__ObjectOption__Group__1 ;
     public final void rule__ObjectOption__Group__0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6291:1: ( rule__ObjectOption__Group__0__Impl rule__ObjectOption__Group__1 )
-            // InternalModel2Blockly.g:6292:2: rule__ObjectOption__Group__0__Impl rule__ObjectOption__Group__1
+            // InternalModel2Blockly.g:6337:1: ( rule__ObjectOption__Group__0__Impl rule__ObjectOption__Group__1 )
+            // InternalModel2Blockly.g:6338:2: rule__ObjectOption__Group__0__Impl rule__ObjectOption__Group__1
             {
             pushFollow(FOLLOW_20);
             rule__ObjectOption__Group__0__Impl();
@@ -19960,21 +20108,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__Group__0__Impl"
-    // InternalModel2Blockly.g:6299:1: rule__ObjectOption__Group__0__Impl : ( ( rule__ObjectOption__KeyAssignment_0 ) ) ;
+    // InternalModel2Blockly.g:6345:1: rule__ObjectOption__Group__0__Impl : ( ( rule__ObjectOption__KeyAssignment_0 ) ) ;
     public final void rule__ObjectOption__Group__0__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6303:1: ( ( ( rule__ObjectOption__KeyAssignment_0 ) ) )
-            // InternalModel2Blockly.g:6304:1: ( ( rule__ObjectOption__KeyAssignment_0 ) )
+            // InternalModel2Blockly.g:6349:1: ( ( ( rule__ObjectOption__KeyAssignment_0 ) ) )
+            // InternalModel2Blockly.g:6350:1: ( ( rule__ObjectOption__KeyAssignment_0 ) )
             {
-            // InternalModel2Blockly.g:6304:1: ( ( rule__ObjectOption__KeyAssignment_0 ) )
-            // InternalModel2Blockly.g:6305:2: ( rule__ObjectOption__KeyAssignment_0 )
+            // InternalModel2Blockly.g:6350:1: ( ( rule__ObjectOption__KeyAssignment_0 ) )
+            // InternalModel2Blockly.g:6351:2: ( rule__ObjectOption__KeyAssignment_0 )
             {
              before(grammarAccess.getObjectOptionAccess().getKeyAssignment_0()); 
-            // InternalModel2Blockly.g:6306:2: ( rule__ObjectOption__KeyAssignment_0 )
-            // InternalModel2Blockly.g:6306:3: rule__ObjectOption__KeyAssignment_0
+            // InternalModel2Blockly.g:6352:2: ( rule__ObjectOption__KeyAssignment_0 )
+            // InternalModel2Blockly.g:6352:3: rule__ObjectOption__KeyAssignment_0
             {
             pushFollow(FOLLOW_2);
             rule__ObjectOption__KeyAssignment_0();
@@ -20007,16 +20155,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__Group__1"
-    // InternalModel2Blockly.g:6314:1: rule__ObjectOption__Group__1 : rule__ObjectOption__Group__1__Impl rule__ObjectOption__Group__2 ;
+    // InternalModel2Blockly.g:6360:1: rule__ObjectOption__Group__1 : rule__ObjectOption__Group__1__Impl rule__ObjectOption__Group__2 ;
     public final void rule__ObjectOption__Group__1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6318:1: ( rule__ObjectOption__Group__1__Impl rule__ObjectOption__Group__2 )
-            // InternalModel2Blockly.g:6319:2: rule__ObjectOption__Group__1__Impl rule__ObjectOption__Group__2
+            // InternalModel2Blockly.g:6364:1: ( rule__ObjectOption__Group__1__Impl rule__ObjectOption__Group__2 )
+            // InternalModel2Blockly.g:6365:2: rule__ObjectOption__Group__1__Impl rule__ObjectOption__Group__2
             {
-            pushFollow(FOLLOW_30);
+            pushFollow(FOLLOW_31);
             rule__ObjectOption__Group__1__Impl();
 
             state._fsp--;
@@ -20045,17 +20193,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__Group__1__Impl"
-    // InternalModel2Blockly.g:6326:1: rule__ObjectOption__Group__1__Impl : ( ':' ) ;
+    // InternalModel2Blockly.g:6372:1: rule__ObjectOption__Group__1__Impl : ( ':' ) ;
     public final void rule__ObjectOption__Group__1__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6330:1: ( ( ':' ) )
-            // InternalModel2Blockly.g:6331:1: ( ':' )
+            // InternalModel2Blockly.g:6376:1: ( ( ':' ) )
+            // InternalModel2Blockly.g:6377:1: ( ':' )
             {
-            // InternalModel2Blockly.g:6331:1: ( ':' )
-            // InternalModel2Blockly.g:6332:2: ':'
+            // InternalModel2Blockly.g:6377:1: ( ':' )
+            // InternalModel2Blockly.g:6378:2: ':'
             {
              before(grammarAccess.getObjectOptionAccess().getColonKeyword_1()); 
             match(input,56,FOLLOW_2); 
@@ -20082,16 +20230,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__Group__2"
-    // InternalModel2Blockly.g:6341:1: rule__ObjectOption__Group__2 : rule__ObjectOption__Group__2__Impl rule__ObjectOption__Group__3 ;
+    // InternalModel2Blockly.g:6387:1: rule__ObjectOption__Group__2 : rule__ObjectOption__Group__2__Impl rule__ObjectOption__Group__3 ;
     public final void rule__ObjectOption__Group__2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6345:1: ( rule__ObjectOption__Group__2__Impl rule__ObjectOption__Group__3 )
-            // InternalModel2Blockly.g:6346:2: rule__ObjectOption__Group__2__Impl rule__ObjectOption__Group__3
+            // InternalModel2Blockly.g:6391:1: ( rule__ObjectOption__Group__2__Impl rule__ObjectOption__Group__3 )
+            // InternalModel2Blockly.g:6392:2: rule__ObjectOption__Group__2__Impl rule__ObjectOption__Group__3
             {
-            pushFollow(FOLLOW_39);
+            pushFollow(FOLLOW_40);
             rule__ObjectOption__Group__2__Impl();
 
             state._fsp--;
@@ -20120,17 +20268,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__Group__2__Impl"
-    // InternalModel2Blockly.g:6353:1: rule__ObjectOption__Group__2__Impl : ( '{' ) ;
+    // InternalModel2Blockly.g:6399:1: rule__ObjectOption__Group__2__Impl : ( '{' ) ;
     public final void rule__ObjectOption__Group__2__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6357:1: ( ( '{' ) )
-            // InternalModel2Blockly.g:6358:1: ( '{' )
+            // InternalModel2Blockly.g:6403:1: ( ( '{' ) )
+            // InternalModel2Blockly.g:6404:1: ( '{' )
             {
-            // InternalModel2Blockly.g:6358:1: ( '{' )
-            // InternalModel2Blockly.g:6359:2: '{'
+            // InternalModel2Blockly.g:6404:1: ( '{' )
+            // InternalModel2Blockly.g:6405:2: '{'
             {
              before(grammarAccess.getObjectOptionAccess().getLeftCurlyBracketKeyword_2()); 
             match(input,45,FOLLOW_2); 
@@ -20157,16 +20305,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__Group__3"
-    // InternalModel2Blockly.g:6368:1: rule__ObjectOption__Group__3 : rule__ObjectOption__Group__3__Impl rule__ObjectOption__Group__4 ;
+    // InternalModel2Blockly.g:6414:1: rule__ObjectOption__Group__3 : rule__ObjectOption__Group__3__Impl rule__ObjectOption__Group__4 ;
     public final void rule__ObjectOption__Group__3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6372:1: ( rule__ObjectOption__Group__3__Impl rule__ObjectOption__Group__4 )
-            // InternalModel2Blockly.g:6373:2: rule__ObjectOption__Group__3__Impl rule__ObjectOption__Group__4
+            // InternalModel2Blockly.g:6418:1: ( rule__ObjectOption__Group__3__Impl rule__ObjectOption__Group__4 )
+            // InternalModel2Blockly.g:6419:2: rule__ObjectOption__Group__3__Impl rule__ObjectOption__Group__4
             {
-            pushFollow(FOLLOW_39);
+            pushFollow(FOLLOW_40);
             rule__ObjectOption__Group__3__Impl();
 
             state._fsp--;
@@ -20195,35 +20343,35 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__Group__3__Impl"
-    // InternalModel2Blockly.g:6380:1: rule__ObjectOption__Group__3__Impl : ( ( rule__ObjectOption__EntriesAssignment_3 )* ) ;
+    // InternalModel2Blockly.g:6426:1: rule__ObjectOption__Group__3__Impl : ( ( rule__ObjectOption__EntriesAssignment_3 )* ) ;
     public final void rule__ObjectOption__Group__3__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6384:1: ( ( ( rule__ObjectOption__EntriesAssignment_3 )* ) )
-            // InternalModel2Blockly.g:6385:1: ( ( rule__ObjectOption__EntriesAssignment_3 )* )
+            // InternalModel2Blockly.g:6430:1: ( ( ( rule__ObjectOption__EntriesAssignment_3 )* ) )
+            // InternalModel2Blockly.g:6431:1: ( ( rule__ObjectOption__EntriesAssignment_3 )* )
             {
-            // InternalModel2Blockly.g:6385:1: ( ( rule__ObjectOption__EntriesAssignment_3 )* )
-            // InternalModel2Blockly.g:6386:2: ( rule__ObjectOption__EntriesAssignment_3 )*
+            // InternalModel2Blockly.g:6431:1: ( ( rule__ObjectOption__EntriesAssignment_3 )* )
+            // InternalModel2Blockly.g:6432:2: ( rule__ObjectOption__EntriesAssignment_3 )*
             {
              before(grammarAccess.getObjectOptionAccess().getEntriesAssignment_3()); 
-            // InternalModel2Blockly.g:6387:2: ( rule__ObjectOption__EntriesAssignment_3 )*
-            loop68:
+            // InternalModel2Blockly.g:6433:2: ( rule__ObjectOption__EntriesAssignment_3 )*
+            loop69:
             do {
-                int alt68=2;
-                int LA68_0 = input.LA(1);
+                int alt69=2;
+                int LA69_0 = input.LA(1);
 
-                if ( (LA68_0==RULE_ID) ) {
-                    alt68=1;
+                if ( (LA69_0==RULE_ID) ) {
+                    alt69=1;
                 }
 
 
-                switch (alt68) {
+                switch (alt69) {
             	case 1 :
-            	    // InternalModel2Blockly.g:6387:3: rule__ObjectOption__EntriesAssignment_3
+            	    // InternalModel2Blockly.g:6433:3: rule__ObjectOption__EntriesAssignment_3
             	    {
-            	    pushFollow(FOLLOW_40);
+            	    pushFollow(FOLLOW_41);
             	    rule__ObjectOption__EntriesAssignment_3();
 
             	    state._fsp--;
@@ -20233,7 +20381,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
             	    break;
 
             	default :
-            	    break loop68;
+            	    break loop69;
                 }
             } while (true);
 
@@ -20260,14 +20408,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__Group__4"
-    // InternalModel2Blockly.g:6395:1: rule__ObjectOption__Group__4 : rule__ObjectOption__Group__4__Impl ;
+    // InternalModel2Blockly.g:6441:1: rule__ObjectOption__Group__4 : rule__ObjectOption__Group__4__Impl ;
     public final void rule__ObjectOption__Group__4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6399:1: ( rule__ObjectOption__Group__4__Impl )
-            // InternalModel2Blockly.g:6400:2: rule__ObjectOption__Group__4__Impl
+            // InternalModel2Blockly.g:6445:1: ( rule__ObjectOption__Group__4__Impl )
+            // InternalModel2Blockly.g:6446:2: rule__ObjectOption__Group__4__Impl
             {
             pushFollow(FOLLOW_2);
             rule__ObjectOption__Group__4__Impl();
@@ -20293,17 +20441,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__Group__4__Impl"
-    // InternalModel2Blockly.g:6406:1: rule__ObjectOption__Group__4__Impl : ( '}' ) ;
+    // InternalModel2Blockly.g:6452:1: rule__ObjectOption__Group__4__Impl : ( '}' ) ;
     public final void rule__ObjectOption__Group__4__Impl() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6410:1: ( ( '}' ) )
-            // InternalModel2Blockly.g:6411:1: ( '}' )
+            // InternalModel2Blockly.g:6456:1: ( ( '}' ) )
+            // InternalModel2Blockly.g:6457:1: ( '}' )
             {
-            // InternalModel2Blockly.g:6411:1: ( '}' )
-            // InternalModel2Blockly.g:6412:2: '}'
+            // InternalModel2Blockly.g:6457:1: ( '}' )
+            // InternalModel2Blockly.g:6458:2: '}'
             {
              before(grammarAccess.getObjectOptionAccess().getRightCurlyBracketKeyword_4()); 
             match(input,46,FOLLOW_2); 
@@ -20330,17 +20478,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__NameAssignment_1"
-    // InternalModel2Blockly.g:6422:1: rule__DomainModel__NameAssignment_1 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:6468:1: rule__DomainModel__NameAssignment_1 : ( RULE_ID ) ;
     public final void rule__DomainModel__NameAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6426:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:6427:2: ( RULE_ID )
+            // InternalModel2Blockly.g:6472:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:6473:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:6427:2: ( RULE_ID )
-            // InternalModel2Blockly.g:6428:3: RULE_ID
+            // InternalModel2Blockly.g:6473:2: ( RULE_ID )
+            // InternalModel2Blockly.g:6474:3: RULE_ID
             {
              before(grammarAccess.getDomainModelAccess().getNameIDTerminalRuleCall_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -20367,17 +20515,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__CodeLanguageAssignment_2_1"
-    // InternalModel2Blockly.g:6437:1: rule__DomainModel__CodeLanguageAssignment_2_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6483:1: rule__DomainModel__CodeLanguageAssignment_2_1 : ( RULE_STRING ) ;
     public final void rule__DomainModel__CodeLanguageAssignment_2_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6441:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6442:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6487:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6488:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6442:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6443:3: RULE_STRING
+            // InternalModel2Blockly.g:6488:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6489:3: RULE_STRING
             {
              before(grammarAccess.getDomainModelAccess().getCodeLanguageSTRINGTerminalRuleCall_2_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -20404,17 +20552,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__CodeFileExtensionAssignment_3_1"
-    // InternalModel2Blockly.g:6452:1: rule__DomainModel__CodeFileExtensionAssignment_3_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6498:1: rule__DomainModel__CodeFileExtensionAssignment_3_1 : ( RULE_STRING ) ;
     public final void rule__DomainModel__CodeFileExtensionAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6456:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6457:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6502:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6503:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6457:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6458:3: RULE_STRING
+            // InternalModel2Blockly.g:6503:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6504:3: RULE_STRING
             {
              before(grammarAccess.getDomainModelAccess().getCodeFileExtensionSTRINGTerminalRuleCall_3_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -20441,17 +20589,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__RuntimeKindAssignment_4_1"
-    // InternalModel2Blockly.g:6467:1: rule__DomainModel__RuntimeKindAssignment_4_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6513:1: rule__DomainModel__RuntimeKindAssignment_4_1 : ( RULE_STRING ) ;
     public final void rule__DomainModel__RuntimeKindAssignment_4_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6471:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6472:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6517:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6518:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6472:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6473:3: RULE_STRING
+            // InternalModel2Blockly.g:6518:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6519:3: RULE_STRING
             {
              before(grammarAccess.getDomainModelAccess().getRuntimeKindSTRINGTerminalRuleCall_4_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -20478,17 +20626,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__WorkspaceAssignment_5"
-    // InternalModel2Blockly.g:6482:1: rule__DomainModel__WorkspaceAssignment_5 : ( ruleWorkspaceConfig ) ;
+    // InternalModel2Blockly.g:6528:1: rule__DomainModel__WorkspaceAssignment_5 : ( ruleWorkspaceConfig ) ;
     public final void rule__DomainModel__WorkspaceAssignment_5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6486:1: ( ( ruleWorkspaceConfig ) )
-            // InternalModel2Blockly.g:6487:2: ( ruleWorkspaceConfig )
+            // InternalModel2Blockly.g:6532:1: ( ( ruleWorkspaceConfig ) )
+            // InternalModel2Blockly.g:6533:2: ( ruleWorkspaceConfig )
             {
-            // InternalModel2Blockly.g:6487:2: ( ruleWorkspaceConfig )
-            // InternalModel2Blockly.g:6488:3: ruleWorkspaceConfig
+            // InternalModel2Blockly.g:6533:2: ( ruleWorkspaceConfig )
+            // InternalModel2Blockly.g:6534:3: ruleWorkspaceConfig
             {
              before(grammarAccess.getDomainModelAccess().getWorkspaceWorkspaceConfigParserRuleCall_5_0()); 
             pushFollow(FOLLOW_2);
@@ -20519,17 +20667,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__CategoriesAssignment_6"
-    // InternalModel2Blockly.g:6497:1: rule__DomainModel__CategoriesAssignment_6 : ( ruleCategoryDef ) ;
+    // InternalModel2Blockly.g:6543:1: rule__DomainModel__CategoriesAssignment_6 : ( ruleCategoryDef ) ;
     public final void rule__DomainModel__CategoriesAssignment_6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6501:1: ( ( ruleCategoryDef ) )
-            // InternalModel2Blockly.g:6502:2: ( ruleCategoryDef )
+            // InternalModel2Blockly.g:6547:1: ( ( ruleCategoryDef ) )
+            // InternalModel2Blockly.g:6548:2: ( ruleCategoryDef )
             {
-            // InternalModel2Blockly.g:6502:2: ( ruleCategoryDef )
-            // InternalModel2Blockly.g:6503:3: ruleCategoryDef
+            // InternalModel2Blockly.g:6548:2: ( ruleCategoryDef )
+            // InternalModel2Blockly.g:6549:3: ruleCategoryDef
             {
              before(grammarAccess.getDomainModelAccess().getCategoriesCategoryDefParserRuleCall_6_0()); 
             pushFollow(FOLLOW_2);
@@ -20560,17 +20708,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__ClassesAssignment_7"
-    // InternalModel2Blockly.g:6512:1: rule__DomainModel__ClassesAssignment_7 : ( ruleClassDef ) ;
+    // InternalModel2Blockly.g:6558:1: rule__DomainModel__ClassesAssignment_7 : ( ruleClassDef ) ;
     public final void rule__DomainModel__ClassesAssignment_7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6516:1: ( ( ruleClassDef ) )
-            // InternalModel2Blockly.g:6517:2: ( ruleClassDef )
+            // InternalModel2Blockly.g:6562:1: ( ( ruleClassDef ) )
+            // InternalModel2Blockly.g:6563:2: ( ruleClassDef )
             {
-            // InternalModel2Blockly.g:6517:2: ( ruleClassDef )
-            // InternalModel2Blockly.g:6518:3: ruleClassDef
+            // InternalModel2Blockly.g:6563:2: ( ruleClassDef )
+            // InternalModel2Blockly.g:6564:3: ruleClassDef
             {
              before(grammarAccess.getDomainModelAccess().getClassesClassDefParserRuleCall_7_0()); 
             pushFollow(FOLLOW_2);
@@ -20601,17 +20749,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__ConstraintsAssignment_8"
-    // InternalModel2Blockly.g:6527:1: rule__DomainModel__ConstraintsAssignment_8 : ( ruleConstraintDef ) ;
+    // InternalModel2Blockly.g:6573:1: rule__DomainModel__ConstraintsAssignment_8 : ( ruleConstraintDef ) ;
     public final void rule__DomainModel__ConstraintsAssignment_8() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6531:1: ( ( ruleConstraintDef ) )
-            // InternalModel2Blockly.g:6532:2: ( ruleConstraintDef )
+            // InternalModel2Blockly.g:6577:1: ( ( ruleConstraintDef ) )
+            // InternalModel2Blockly.g:6578:2: ( ruleConstraintDef )
             {
-            // InternalModel2Blockly.g:6532:2: ( ruleConstraintDef )
-            // InternalModel2Blockly.g:6533:3: ruleConstraintDef
+            // InternalModel2Blockly.g:6578:2: ( ruleConstraintDef )
+            // InternalModel2Blockly.g:6579:3: ruleConstraintDef
             {
              before(grammarAccess.getDomainModelAccess().getConstraintsConstraintDefParserRuleCall_8_0()); 
             pushFollow(FOLLOW_2);
@@ -20642,17 +20790,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__DomainModel__ValidationsAssignment_9"
-    // InternalModel2Blockly.g:6542:1: rule__DomainModel__ValidationsAssignment_9 : ( ruleValidationDef ) ;
+    // InternalModel2Blockly.g:6588:1: rule__DomainModel__ValidationsAssignment_9 : ( ruleValidationDef ) ;
     public final void rule__DomainModel__ValidationsAssignment_9() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6546:1: ( ( ruleValidationDef ) )
-            // InternalModel2Blockly.g:6547:2: ( ruleValidationDef )
+            // InternalModel2Blockly.g:6592:1: ( ( ruleValidationDef ) )
+            // InternalModel2Blockly.g:6593:2: ( ruleValidationDef )
             {
-            // InternalModel2Blockly.g:6547:2: ( ruleValidationDef )
-            // InternalModel2Blockly.g:6548:3: ruleValidationDef
+            // InternalModel2Blockly.g:6593:2: ( ruleValidationDef )
+            // InternalModel2Blockly.g:6594:3: ruleValidationDef
             {
              before(grammarAccess.getDomainModelAccess().getValidationsValidationDefParserRuleCall_9_0()); 
             pushFollow(FOLLOW_2);
@@ -20683,17 +20831,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__NameAssignment_1"
-    // InternalModel2Blockly.g:6557:1: rule__CategoryDef__NameAssignment_1 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:6603:1: rule__CategoryDef__NameAssignment_1 : ( RULE_ID ) ;
     public final void rule__CategoryDef__NameAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6561:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:6562:2: ( RULE_ID )
+            // InternalModel2Blockly.g:6607:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:6608:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:6562:2: ( RULE_ID )
-            // InternalModel2Blockly.g:6563:3: RULE_ID
+            // InternalModel2Blockly.g:6608:2: ( RULE_ID )
+            // InternalModel2Blockly.g:6609:3: RULE_ID
             {
              before(grammarAccess.getCategoryDefAccess().getNameIDTerminalRuleCall_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -20720,17 +20868,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__LabelAssignment_2_1"
-    // InternalModel2Blockly.g:6572:1: rule__CategoryDef__LabelAssignment_2_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6618:1: rule__CategoryDef__LabelAssignment_2_1 : ( RULE_STRING ) ;
     public final void rule__CategoryDef__LabelAssignment_2_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6576:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6577:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6622:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6623:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6577:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6578:3: RULE_STRING
+            // InternalModel2Blockly.g:6623:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6624:3: RULE_STRING
             {
              before(grammarAccess.getCategoryDefAccess().getLabelSTRINGTerminalRuleCall_2_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -20757,26 +20905,25 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__ColourAssignment_3_1"
-    // InternalModel2Blockly.g:6587:1: rule__CategoryDef__ColourAssignment_3_1 : ( RULE_INT ) ;
+    // InternalModel2Blockly.g:6633:1: rule__CategoryDef__ColourAssignment_3_1 : ( ruleColourValue ) ;
     public final void rule__CategoryDef__ColourAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6591:1: ( ( RULE_INT ) )
-            // InternalModel2Blockly.g:6592:2: ( RULE_INT )
+            // InternalModel2Blockly.g:6637:1: ( ( ruleColourValue ) )
+            // InternalModel2Blockly.g:6638:2: ( ruleColourValue )
             {
-            // InternalModel2Blockly.g:6592:2: ( RULE_INT )
-            // InternalModel2Blockly.g:6593:3: RULE_INT
+            // InternalModel2Blockly.g:6638:2: ( ruleColourValue )
+            // InternalModel2Blockly.g:6639:3: ruleColourValue
             {
-             before(grammarAccess.getCategoryDefAccess().getColourINTTerminalRuleCall_3_1_0()); 
-            int colourTokenType = input.LA(1);
-            if ( colourTokenType==RULE_INT||colourTokenType==RULE_ID ) {
-            	match(input,colourTokenType,FOLLOW_2);
-            } else {
-            	match(input,RULE_INT,FOLLOW_2);
-            }
-             after(grammarAccess.getCategoryDefAccess().getColourINTTerminalRuleCall_3_1_0()); 
+             before(grammarAccess.getCategoryDefAccess().getColourColourValueParserRuleCall_3_1_0()); 
+            pushFollow(FOLLOW_2);
+            ruleColourValue();
+
+            state._fsp--;
+
+             after(grammarAccess.getCategoryDefAccess().getColourColourValueParserRuleCall_3_1_0()); 
 
             }
 
@@ -20799,17 +20946,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__CategoryDef__SubcategoriesAssignment_4_1"
-    // InternalModel2Blockly.g:6602:1: rule__CategoryDef__SubcategoriesAssignment_4_1 : ( ruleCategoryDef ) ;
+    // InternalModel2Blockly.g:6648:1: rule__CategoryDef__SubcategoriesAssignment_4_1 : ( ruleCategoryDef ) ;
     public final void rule__CategoryDef__SubcategoriesAssignment_4_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6606:1: ( ( ruleCategoryDef ) )
-            // InternalModel2Blockly.g:6607:2: ( ruleCategoryDef )
+            // InternalModel2Blockly.g:6652:1: ( ( ruleCategoryDef ) )
+            // InternalModel2Blockly.g:6653:2: ( ruleCategoryDef )
             {
-            // InternalModel2Blockly.g:6607:2: ( ruleCategoryDef )
-            // InternalModel2Blockly.g:6608:3: ruleCategoryDef
+            // InternalModel2Blockly.g:6653:2: ( ruleCategoryDef )
+            // InternalModel2Blockly.g:6654:3: ruleCategoryDef
             {
              before(grammarAccess.getCategoryDefAccess().getSubcategoriesCategoryDefParserRuleCall_4_1_0()); 
             pushFollow(FOLLOW_2);
@@ -20840,21 +20987,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__AbstractAssignment_0"
-    // InternalModel2Blockly.g:6617:1: rule__ClassDef__AbstractAssignment_0 : ( ( 'abstract' ) ) ;
+    // InternalModel2Blockly.g:6663:1: rule__ClassDef__AbstractAssignment_0 : ( ( 'abstract' ) ) ;
     public final void rule__ClassDef__AbstractAssignment_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6621:1: ( ( ( 'abstract' ) ) )
-            // InternalModel2Blockly.g:6622:2: ( ( 'abstract' ) )
+            // InternalModel2Blockly.g:6667:1: ( ( ( 'abstract' ) ) )
+            // InternalModel2Blockly.g:6668:2: ( ( 'abstract' ) )
             {
-            // InternalModel2Blockly.g:6622:2: ( ( 'abstract' ) )
-            // InternalModel2Blockly.g:6623:3: ( 'abstract' )
+            // InternalModel2Blockly.g:6668:2: ( ( 'abstract' ) )
+            // InternalModel2Blockly.g:6669:3: ( 'abstract' )
             {
              before(grammarAccess.getClassDefAccess().getAbstractAbstractKeyword_0_0()); 
-            // InternalModel2Blockly.g:6624:3: ( 'abstract' )
-            // InternalModel2Blockly.g:6625:4: 'abstract'
+            // InternalModel2Blockly.g:6670:3: ( 'abstract' )
+            // InternalModel2Blockly.g:6671:4: 'abstract'
             {
              before(grammarAccess.getClassDefAccess().getAbstractAbstractKeyword_0_0()); 
             match(input,89,FOLLOW_2); 
@@ -20885,21 +21032,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__OutputAssignment_1_0"
-    // InternalModel2Blockly.g:6636:1: rule__ClassDef__OutputAssignment_1_0 : ( ( 'output' ) ) ;
+    // InternalModel2Blockly.g:6682:1: rule__ClassDef__OutputAssignment_1_0 : ( ( 'output' ) ) ;
     public final void rule__ClassDef__OutputAssignment_1_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6640:1: ( ( ( 'output' ) ) )
-            // InternalModel2Blockly.g:6641:2: ( ( 'output' ) )
+            // InternalModel2Blockly.g:6686:1: ( ( ( 'output' ) ) )
+            // InternalModel2Blockly.g:6687:2: ( ( 'output' ) )
             {
-            // InternalModel2Blockly.g:6641:2: ( ( 'output' ) )
-            // InternalModel2Blockly.g:6642:3: ( 'output' )
+            // InternalModel2Blockly.g:6687:2: ( ( 'output' ) )
+            // InternalModel2Blockly.g:6688:3: ( 'output' )
             {
              before(grammarAccess.getClassDefAccess().getOutputOutputKeyword_1_0_0()); 
-            // InternalModel2Blockly.g:6643:3: ( 'output' )
-            // InternalModel2Blockly.g:6644:4: 'output'
+            // InternalModel2Blockly.g:6689:3: ( 'output' )
+            // InternalModel2Blockly.g:6690:4: 'output'
             {
              before(grammarAccess.getClassDefAccess().getOutputOutputKeyword_1_0_0()); 
             match(input,90,FOLLOW_2); 
@@ -20930,21 +21077,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__OutputTypeAssignment_1_1_1"
-    // InternalModel2Blockly.g:6655:1: rule__ClassDef__OutputTypeAssignment_1_1_1 : ( ( RULE_ID ) ) ;
+    // InternalModel2Blockly.g:6701:1: rule__ClassDef__OutputTypeAssignment_1_1_1 : ( ( RULE_ID ) ) ;
     public final void rule__ClassDef__OutputTypeAssignment_1_1_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6659:1: ( ( ( RULE_ID ) ) )
-            // InternalModel2Blockly.g:6660:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:6705:1: ( ( ( RULE_ID ) ) )
+            // InternalModel2Blockly.g:6706:2: ( ( RULE_ID ) )
             {
-            // InternalModel2Blockly.g:6660:2: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:6661:3: ( RULE_ID )
+            // InternalModel2Blockly.g:6706:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:6707:3: ( RULE_ID )
             {
              before(grammarAccess.getClassDefAccess().getOutputTypeClassDefCrossReference_1_1_1_0()); 
-            // InternalModel2Blockly.g:6662:3: ( RULE_ID )
-            // InternalModel2Blockly.g:6663:4: RULE_ID
+            // InternalModel2Blockly.g:6708:3: ( RULE_ID )
+            // InternalModel2Blockly.g:6709:4: RULE_ID
             {
              before(grammarAccess.getClassDefAccess().getOutputTypeClassDefIDTerminalRuleCall_1_1_1_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -20975,17 +21122,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__NameAssignment_3"
-    // InternalModel2Blockly.g:6674:1: rule__ClassDef__NameAssignment_3 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:6720:1: rule__ClassDef__NameAssignment_3 : ( RULE_ID ) ;
     public final void rule__ClassDef__NameAssignment_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6678:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:6679:2: ( RULE_ID )
+            // InternalModel2Blockly.g:6724:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:6725:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:6679:2: ( RULE_ID )
-            // InternalModel2Blockly.g:6680:3: RULE_ID
+            // InternalModel2Blockly.g:6725:2: ( RULE_ID )
+            // InternalModel2Blockly.g:6726:3: RULE_ID
             {
              before(grammarAccess.getClassDefAccess().getNameIDTerminalRuleCall_3_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -21012,21 +21159,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__SuperClassAssignment_4_1"
-    // InternalModel2Blockly.g:6689:1: rule__ClassDef__SuperClassAssignment_4_1 : ( ( RULE_ID ) ) ;
+    // InternalModel2Blockly.g:6735:1: rule__ClassDef__SuperClassAssignment_4_1 : ( ( RULE_ID ) ) ;
     public final void rule__ClassDef__SuperClassAssignment_4_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6693:1: ( ( ( RULE_ID ) ) )
-            // InternalModel2Blockly.g:6694:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:6739:1: ( ( ( RULE_ID ) ) )
+            // InternalModel2Blockly.g:6740:2: ( ( RULE_ID ) )
             {
-            // InternalModel2Blockly.g:6694:2: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:6695:3: ( RULE_ID )
+            // InternalModel2Blockly.g:6740:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:6741:3: ( RULE_ID )
             {
              before(grammarAccess.getClassDefAccess().getSuperClassClassDefCrossReference_4_1_0()); 
-            // InternalModel2Blockly.g:6696:3: ( RULE_ID )
-            // InternalModel2Blockly.g:6697:4: RULE_ID
+            // InternalModel2Blockly.g:6742:3: ( RULE_ID )
+            // InternalModel2Blockly.g:6743:4: RULE_ID
             {
              before(grammarAccess.getClassDefAccess().getSuperClassClassDefIDTerminalRuleCall_4_1_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -21057,21 +21204,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__CategoryAssignment_5_1"
-    // InternalModel2Blockly.g:6708:1: rule__ClassDef__CategoryAssignment_5_1 : ( ( RULE_ID ) ) ;
+    // InternalModel2Blockly.g:6754:1: rule__ClassDef__CategoryAssignment_5_1 : ( ( RULE_ID ) ) ;
     public final void rule__ClassDef__CategoryAssignment_5_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6712:1: ( ( ( RULE_ID ) ) )
-            // InternalModel2Blockly.g:6713:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:6758:1: ( ( ( RULE_ID ) ) )
+            // InternalModel2Blockly.g:6759:2: ( ( RULE_ID ) )
             {
-            // InternalModel2Blockly.g:6713:2: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:6714:3: ( RULE_ID )
+            // InternalModel2Blockly.g:6759:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:6760:3: ( RULE_ID )
             {
              before(grammarAccess.getClassDefAccess().getCategoryCategoryDefCrossReference_5_1_0()); 
-            // InternalModel2Blockly.g:6715:3: ( RULE_ID )
-            // InternalModel2Blockly.g:6716:4: RULE_ID
+            // InternalModel2Blockly.g:6761:3: ( RULE_ID )
+            // InternalModel2Blockly.g:6762:4: RULE_ID
             {
              before(grammarAccess.getClassDefAccess().getCategoryCategoryDefIDTerminalRuleCall_5_1_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -21102,26 +21249,25 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__ColourAssignment_6_1"
-    // InternalModel2Blockly.g:6727:1: rule__ClassDef__ColourAssignment_6_1 : ( RULE_INT ) ;
+    // InternalModel2Blockly.g:6773:1: rule__ClassDef__ColourAssignment_6_1 : ( ruleColourValue ) ;
     public final void rule__ClassDef__ColourAssignment_6_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6731:1: ( ( RULE_INT ) )
-            // InternalModel2Blockly.g:6732:2: ( RULE_INT )
+            // InternalModel2Blockly.g:6777:1: ( ( ruleColourValue ) )
+            // InternalModel2Blockly.g:6778:2: ( ruleColourValue )
             {
-            // InternalModel2Blockly.g:6732:2: ( RULE_INT )
-            // InternalModel2Blockly.g:6733:3: RULE_INT
+            // InternalModel2Blockly.g:6778:2: ( ruleColourValue )
+            // InternalModel2Blockly.g:6779:3: ruleColourValue
             {
-             before(grammarAccess.getClassDefAccess().getColourINTTerminalRuleCall_6_1_0()); 
-            int colourTokenType = input.LA(1);
-            if ( colourTokenType==RULE_INT||colourTokenType==RULE_ID ) {
-            	match(input,colourTokenType,FOLLOW_2);
-            } else {
-            	match(input,RULE_INT,FOLLOW_2);
-            }
-             after(grammarAccess.getClassDefAccess().getColourINTTerminalRuleCall_6_1_0()); 
+             before(grammarAccess.getClassDefAccess().getColourColourValueParserRuleCall_6_1_0()); 
+            pushFollow(FOLLOW_2);
+            ruleColourValue();
+
+            state._fsp--;
+
+             after(grammarAccess.getClassDefAccess().getColourColourValueParserRuleCall_6_1_0()); 
 
             }
 
@@ -21144,17 +21290,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__LabelAssignment_7_1"
-    // InternalModel2Blockly.g:6742:1: rule__ClassDef__LabelAssignment_7_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6788:1: rule__ClassDef__LabelAssignment_7_1 : ( RULE_STRING ) ;
     public final void rule__ClassDef__LabelAssignment_7_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6746:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6747:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6792:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6793:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6747:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6748:3: RULE_STRING
+            // InternalModel2Blockly.g:6793:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6794:3: RULE_STRING
             {
              before(grammarAccess.getClassDefAccess().getLabelSTRINGTerminalRuleCall_7_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -21181,17 +21327,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__Message0Assignment_8_1"
-    // InternalModel2Blockly.g:6757:1: rule__ClassDef__Message0Assignment_8_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6803:1: rule__ClassDef__Message0Assignment_8_1 : ( RULE_STRING ) ;
     public final void rule__ClassDef__Message0Assignment_8_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6761:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6762:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6807:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6808:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6762:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6763:3: RULE_STRING
+            // InternalModel2Blockly.g:6808:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6809:3: RULE_STRING
             {
              before(grammarAccess.getClassDefAccess().getMessage0STRINGTerminalRuleCall_8_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -21218,17 +21364,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__TooltipAssignment_9_1"
-    // InternalModel2Blockly.g:6772:1: rule__ClassDef__TooltipAssignment_9_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6818:1: rule__ClassDef__TooltipAssignment_9_1 : ( RULE_STRING ) ;
     public final void rule__ClassDef__TooltipAssignment_9_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6776:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6777:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6822:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6823:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6777:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6778:3: RULE_STRING
+            // InternalModel2Blockly.g:6823:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6824:3: RULE_STRING
             {
              before(grammarAccess.getClassDefAccess().getTooltipSTRINGTerminalRuleCall_9_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -21255,17 +21401,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__HelpUrlAssignment_10_1"
-    // InternalModel2Blockly.g:6787:1: rule__ClassDef__HelpUrlAssignment_10_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6833:1: rule__ClassDef__HelpUrlAssignment_10_1 : ( RULE_STRING ) ;
     public final void rule__ClassDef__HelpUrlAssignment_10_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6791:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6792:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6837:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6838:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6792:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6793:3: RULE_STRING
+            // InternalModel2Blockly.g:6838:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6839:3: RULE_STRING
             {
              before(grammarAccess.getClassDefAccess().getHelpUrlSTRINGTerminalRuleCall_10_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -21292,17 +21438,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__InputsInlineAssignment_11_1"
-    // InternalModel2Blockly.g:6802:1: rule__ClassDef__InputsInlineAssignment_11_1 : ( ruleBoolVal ) ;
+    // InternalModel2Blockly.g:6848:1: rule__ClassDef__InputsInlineAssignment_11_1 : ( ruleBoolVal ) ;
     public final void rule__ClassDef__InputsInlineAssignment_11_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6806:1: ( ( ruleBoolVal ) )
-            // InternalModel2Blockly.g:6807:2: ( ruleBoolVal )
+            // InternalModel2Blockly.g:6852:1: ( ( ruleBoolVal ) )
+            // InternalModel2Blockly.g:6853:2: ( ruleBoolVal )
             {
-            // InternalModel2Blockly.g:6807:2: ( ruleBoolVal )
-            // InternalModel2Blockly.g:6808:3: ruleBoolVal
+            // InternalModel2Blockly.g:6853:2: ( ruleBoolVal )
+            // InternalModel2Blockly.g:6854:3: ruleBoolVal
             {
              before(grammarAccess.getClassDefAccess().getInputsInlineBoolValEnumRuleCall_11_1_0()); 
             pushFollow(FOLLOW_2);
@@ -21333,21 +21479,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__InlineAssignment_12"
-    // InternalModel2Blockly.g:6817:1: rule__ClassDef__InlineAssignment_12 : ( ( 'inline' ) ) ;
+    // InternalModel2Blockly.g:6863:1: rule__ClassDef__InlineAssignment_12 : ( ( 'inline' ) ) ;
     public final void rule__ClassDef__InlineAssignment_12() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6821:1: ( ( ( 'inline' ) ) )
-            // InternalModel2Blockly.g:6822:2: ( ( 'inline' ) )
+            // InternalModel2Blockly.g:6867:1: ( ( ( 'inline' ) ) )
+            // InternalModel2Blockly.g:6868:2: ( ( 'inline' ) )
             {
-            // InternalModel2Blockly.g:6822:2: ( ( 'inline' ) )
-            // InternalModel2Blockly.g:6823:3: ( 'inline' )
+            // InternalModel2Blockly.g:6868:2: ( ( 'inline' ) )
+            // InternalModel2Blockly.g:6869:3: ( 'inline' )
             {
              before(grammarAccess.getClassDefAccess().getInlineInlineKeyword_12_0()); 
-            // InternalModel2Blockly.g:6824:3: ( 'inline' )
-            // InternalModel2Blockly.g:6825:4: 'inline'
+            // InternalModel2Blockly.g:6870:3: ( 'inline' )
+            // InternalModel2Blockly.g:6871:4: 'inline'
             {
              before(grammarAccess.getClassDefAccess().getInlineInlineKeyword_12_0()); 
             match(input,91,FOLLOW_2); 
@@ -21378,17 +21524,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__CodeTemplateAssignment_13_1"
-    // InternalModel2Blockly.g:6836:1: rule__ClassDef__CodeTemplateAssignment_13_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6882:1: rule__ClassDef__CodeTemplateAssignment_13_1 : ( RULE_STRING ) ;
     public final void rule__ClassDef__CodeTemplateAssignment_13_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6840:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6841:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6886:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6887:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6841:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6842:3: RULE_STRING
+            // InternalModel2Blockly.g:6887:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6888:3: RULE_STRING
             {
              before(grammarAccess.getClassDefAccess().getCodeTemplateSTRINGTerminalRuleCall_13_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -21415,17 +21561,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ClassDef__FeaturesAssignment_15"
-    // InternalModel2Blockly.g:6851:1: rule__ClassDef__FeaturesAssignment_15 : ( ruleFeature ) ;
+    // InternalModel2Blockly.g:6897:1: rule__ClassDef__FeaturesAssignment_15 : ( ruleFeature ) ;
     public final void rule__ClassDef__FeaturesAssignment_15() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6855:1: ( ( ruleFeature ) )
-            // InternalModel2Blockly.g:6856:2: ( ruleFeature )
+            // InternalModel2Blockly.g:6901:1: ( ( ruleFeature ) )
+            // InternalModel2Blockly.g:6902:2: ( ruleFeature )
             {
-            // InternalModel2Blockly.g:6856:2: ( ruleFeature )
-            // InternalModel2Blockly.g:6857:3: ruleFeature
+            // InternalModel2Blockly.g:6902:2: ( ruleFeature )
+            // InternalModel2Blockly.g:6903:3: ruleFeature
             {
              before(grammarAccess.getClassDefAccess().getFeaturesFeatureParserRuleCall_15_0()); 
             pushFollow(FOLLOW_2);
@@ -21456,17 +21602,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__NameAssignment_1"
-    // InternalModel2Blockly.g:6866:1: rule__Attribute__NameAssignment_1 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:6912:1: rule__Attribute__NameAssignment_1 : ( RULE_ID ) ;
     public final void rule__Attribute__NameAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6870:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:6871:2: ( RULE_ID )
+            // InternalModel2Blockly.g:6916:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:6917:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:6871:2: ( RULE_ID )
-            // InternalModel2Blockly.g:6872:3: RULE_ID
+            // InternalModel2Blockly.g:6917:2: ( RULE_ID )
+            // InternalModel2Blockly.g:6918:3: RULE_ID
             {
              before(grammarAccess.getAttributeAccess().getNameIDTerminalRuleCall_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -21493,17 +21639,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__TypeAssignment_3"
-    // InternalModel2Blockly.g:6881:1: rule__Attribute__TypeAssignment_3 : ( ruleAttributeType ) ;
+    // InternalModel2Blockly.g:6927:1: rule__Attribute__TypeAssignment_3 : ( ruleAttributeType ) ;
     public final void rule__Attribute__TypeAssignment_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6885:1: ( ( ruleAttributeType ) )
-            // InternalModel2Blockly.g:6886:2: ( ruleAttributeType )
+            // InternalModel2Blockly.g:6931:1: ( ( ruleAttributeType ) )
+            // InternalModel2Blockly.g:6932:2: ( ruleAttributeType )
             {
-            // InternalModel2Blockly.g:6886:2: ( ruleAttributeType )
-            // InternalModel2Blockly.g:6887:3: ruleAttributeType
+            // InternalModel2Blockly.g:6932:2: ( ruleAttributeType )
+            // InternalModel2Blockly.g:6933:3: ruleAttributeType
             {
              before(grammarAccess.getAttributeAccess().getTypeAttributeTypeParserRuleCall_3_0()); 
             pushFollow(FOLLOW_2);
@@ -21534,17 +21680,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__CardinalityAssignment_4"
-    // InternalModel2Blockly.g:6896:1: rule__Attribute__CardinalityAssignment_4 : ( ruleCardinality ) ;
+    // InternalModel2Blockly.g:6942:1: rule__Attribute__CardinalityAssignment_4 : ( ruleCardinality ) ;
     public final void rule__Attribute__CardinalityAssignment_4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6900:1: ( ( ruleCardinality ) )
-            // InternalModel2Blockly.g:6901:2: ( ruleCardinality )
+            // InternalModel2Blockly.g:6946:1: ( ( ruleCardinality ) )
+            // InternalModel2Blockly.g:6947:2: ( ruleCardinality )
             {
-            // InternalModel2Blockly.g:6901:2: ( ruleCardinality )
-            // InternalModel2Blockly.g:6902:3: ruleCardinality
+            // InternalModel2Blockly.g:6947:2: ( ruleCardinality )
+            // InternalModel2Blockly.g:6948:3: ruleCardinality
             {
              before(grammarAccess.getAttributeAccess().getCardinalityCardinalityParserRuleCall_4_0()); 
             pushFollow(FOLLOW_2);
@@ -21575,17 +21721,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__DefaultValueAssignment_5_1"
-    // InternalModel2Blockly.g:6911:1: rule__Attribute__DefaultValueAssignment_5_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6957:1: rule__Attribute__DefaultValueAssignment_5_1 : ( RULE_STRING ) ;
     public final void rule__Attribute__DefaultValueAssignment_5_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6915:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6916:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6961:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6962:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6916:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6917:3: RULE_STRING
+            // InternalModel2Blockly.g:6962:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6963:3: RULE_STRING
             {
              before(grammarAccess.getAttributeAccess().getDefaultValueSTRINGTerminalRuleCall_5_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -21612,17 +21758,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__MinAssignment_6_1"
-    // InternalModel2Blockly.g:6926:1: rule__Attribute__MinAssignment_6_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6972:1: rule__Attribute__MinAssignment_6_1 : ( RULE_STRING ) ;
     public final void rule__Attribute__MinAssignment_6_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6930:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6931:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6976:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6977:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6931:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6932:3: RULE_STRING
+            // InternalModel2Blockly.g:6977:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6978:3: RULE_STRING
             {
              before(grammarAccess.getAttributeAccess().getMinSTRINGTerminalRuleCall_6_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -21649,17 +21795,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__MaxAssignment_7_1"
-    // InternalModel2Blockly.g:6941:1: rule__Attribute__MaxAssignment_7_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:6987:1: rule__Attribute__MaxAssignment_7_1 : ( RULE_STRING ) ;
     public final void rule__Attribute__MaxAssignment_7_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6945:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6946:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6991:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:6992:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6946:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6947:3: RULE_STRING
+            // InternalModel2Blockly.g:6992:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:6993:3: RULE_STRING
             {
              before(grammarAccess.getAttributeAccess().getMaxSTRINGTerminalRuleCall_7_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -21686,17 +21832,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__ImageUrlAssignment_8_1"
-    // InternalModel2Blockly.g:6956:1: rule__Attribute__ImageUrlAssignment_8_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:7002:1: rule__Attribute__ImageUrlAssignment_8_1 : ( RULE_STRING ) ;
     public final void rule__Attribute__ImageUrlAssignment_8_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6960:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:6961:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7006:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:7007:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:6961:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:6962:3: RULE_STRING
+            // InternalModel2Blockly.g:7007:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7008:3: RULE_STRING
             {
              before(grammarAccess.getAttributeAccess().getImageUrlSTRINGTerminalRuleCall_8_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -21723,17 +21869,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__ImageWidthAssignment_9_1"
-    // InternalModel2Blockly.g:6971:1: rule__Attribute__ImageWidthAssignment_9_1 : ( RULE_INT ) ;
+    // InternalModel2Blockly.g:7017:1: rule__Attribute__ImageWidthAssignment_9_1 : ( RULE_INT ) ;
     public final void rule__Attribute__ImageWidthAssignment_9_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6975:1: ( ( RULE_INT ) )
-            // InternalModel2Blockly.g:6976:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7021:1: ( ( RULE_INT ) )
+            // InternalModel2Blockly.g:7022:2: ( RULE_INT )
             {
-            // InternalModel2Blockly.g:6976:2: ( RULE_INT )
-            // InternalModel2Blockly.g:6977:3: RULE_INT
+            // InternalModel2Blockly.g:7022:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7023:3: RULE_INT
             {
              before(grammarAccess.getAttributeAccess().getImageWidthINTTerminalRuleCall_9_1_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -21760,17 +21906,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__ImageHeightAssignment_10_1"
-    // InternalModel2Blockly.g:6986:1: rule__Attribute__ImageHeightAssignment_10_1 : ( RULE_INT ) ;
+    // InternalModel2Blockly.g:7032:1: rule__Attribute__ImageHeightAssignment_10_1 : ( RULE_INT ) ;
     public final void rule__Attribute__ImageHeightAssignment_10_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:6990:1: ( ( RULE_INT ) )
-            // InternalModel2Blockly.g:6991:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7036:1: ( ( RULE_INT ) )
+            // InternalModel2Blockly.g:7037:2: ( RULE_INT )
             {
-            // InternalModel2Blockly.g:6991:2: ( RULE_INT )
-            // InternalModel2Blockly.g:6992:3: RULE_INT
+            // InternalModel2Blockly.g:7037:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7038:3: RULE_INT
             {
              before(grammarAccess.getAttributeAccess().getImageHeightINTTerminalRuleCall_10_1_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -21797,17 +21943,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__ImageAltAssignment_11_1"
-    // InternalModel2Blockly.g:7001:1: rule__Attribute__ImageAltAssignment_11_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:7047:1: rule__Attribute__ImageAltAssignment_11_1 : ( RULE_STRING ) ;
     public final void rule__Attribute__ImageAltAssignment_11_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7005:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:7006:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7051:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:7052:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:7006:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:7007:3: RULE_STRING
+            // InternalModel2Blockly.g:7052:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7053:3: RULE_STRING
             {
              before(grammarAccess.getAttributeAccess().getImageAltSTRINGTerminalRuleCall_11_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -21834,21 +21980,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__RequiredAssignment_12"
-    // InternalModel2Blockly.g:7016:1: rule__Attribute__RequiredAssignment_12 : ( ( 'required' ) ) ;
+    // InternalModel2Blockly.g:7062:1: rule__Attribute__RequiredAssignment_12 : ( ( 'required' ) ) ;
     public final void rule__Attribute__RequiredAssignment_12() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7020:1: ( ( ( 'required' ) ) )
-            // InternalModel2Blockly.g:7021:2: ( ( 'required' ) )
+            // InternalModel2Blockly.g:7066:1: ( ( ( 'required' ) ) )
+            // InternalModel2Blockly.g:7067:2: ( ( 'required' ) )
             {
-            // InternalModel2Blockly.g:7021:2: ( ( 'required' ) )
-            // InternalModel2Blockly.g:7022:3: ( 'required' )
+            // InternalModel2Blockly.g:7067:2: ( ( 'required' ) )
+            // InternalModel2Blockly.g:7068:3: ( 'required' )
             {
              before(grammarAccess.getAttributeAccess().getRequiredRequiredKeyword_12_0()); 
-            // InternalModel2Blockly.g:7023:3: ( 'required' )
-            // InternalModel2Blockly.g:7024:4: 'required'
+            // InternalModel2Blockly.g:7069:3: ( 'required' )
+            // InternalModel2Blockly.g:7070:4: 'required'
             {
              before(grammarAccess.getAttributeAccess().getRequiredRequiredKeyword_12_0()); 
             match(input,92,FOLLOW_2); 
@@ -21879,21 +22025,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__IdAssignment_13"
-    // InternalModel2Blockly.g:7035:1: rule__Attribute__IdAssignment_13 : ( ( 'modelId' ) ) ;
+    // InternalModel2Blockly.g:7081:1: rule__Attribute__IdAssignment_13 : ( ( 'modelId' ) ) ;
     public final void rule__Attribute__IdAssignment_13() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7039:1: ( ( ( 'modelId' ) ) )
-            // InternalModel2Blockly.g:7040:2: ( ( 'modelId' ) )
+            // InternalModel2Blockly.g:7085:1: ( ( ( 'modelId' ) ) )
+            // InternalModel2Blockly.g:7086:2: ( ( 'modelId' ) )
             {
-            // InternalModel2Blockly.g:7040:2: ( ( 'modelId' ) )
-            // InternalModel2Blockly.g:7041:3: ( 'modelId' )
+            // InternalModel2Blockly.g:7086:2: ( ( 'modelId' ) )
+            // InternalModel2Blockly.g:7087:3: ( 'modelId' )
             {
              before(grammarAccess.getAttributeAccess().getIdModelIdKeyword_13_0()); 
-            // InternalModel2Blockly.g:7042:3: ( 'modelId' )
-            // InternalModel2Blockly.g:7043:4: 'modelId'
+            // InternalModel2Blockly.g:7088:3: ( 'modelId' )
+            // InternalModel2Blockly.g:7089:4: 'modelId'
             {
              before(grammarAccess.getAttributeAccess().getIdModelIdKeyword_13_0()); 
             match(input,93,FOLLOW_2); 
@@ -21924,21 +22070,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__UniqueAssignment_14"
-    // InternalModel2Blockly.g:7054:1: rule__Attribute__UniqueAssignment_14 : ( ( 'unique' ) ) ;
+    // InternalModel2Blockly.g:7100:1: rule__Attribute__UniqueAssignment_14 : ( ( 'unique' ) ) ;
     public final void rule__Attribute__UniqueAssignment_14() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7058:1: ( ( ( 'unique' ) ) )
-            // InternalModel2Blockly.g:7059:2: ( ( 'unique' ) )
+            // InternalModel2Blockly.g:7104:1: ( ( ( 'unique' ) ) )
+            // InternalModel2Blockly.g:7105:2: ( ( 'unique' ) )
             {
-            // InternalModel2Blockly.g:7059:2: ( ( 'unique' ) )
-            // InternalModel2Blockly.g:7060:3: ( 'unique' )
+            // InternalModel2Blockly.g:7105:2: ( ( 'unique' ) )
+            // InternalModel2Blockly.g:7106:3: ( 'unique' )
             {
              before(grammarAccess.getAttributeAccess().getUniqueUniqueKeyword_14_0()); 
-            // InternalModel2Blockly.g:7061:3: ( 'unique' )
-            // InternalModel2Blockly.g:7062:4: 'unique'
+            // InternalModel2Blockly.g:7107:3: ( 'unique' )
+            // InternalModel2Blockly.g:7108:4: 'unique'
             {
              before(grammarAccess.getAttributeAccess().getUniqueUniqueKeyword_14_0()); 
             match(input,94,FOLLOW_2); 
@@ -21969,21 +22115,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__NonUniqueAssignment_15"
-    // InternalModel2Blockly.g:7073:1: rule__Attribute__NonUniqueAssignment_15 : ( ( 'nonUnique' ) ) ;
+    // InternalModel2Blockly.g:7119:1: rule__Attribute__NonUniqueAssignment_15 : ( ( 'nonUnique' ) ) ;
     public final void rule__Attribute__NonUniqueAssignment_15() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7077:1: ( ( ( 'nonUnique' ) ) )
-            // InternalModel2Blockly.g:7078:2: ( ( 'nonUnique' ) )
+            // InternalModel2Blockly.g:7123:1: ( ( ( 'nonUnique' ) ) )
+            // InternalModel2Blockly.g:7124:2: ( ( 'nonUnique' ) )
             {
-            // InternalModel2Blockly.g:7078:2: ( ( 'nonUnique' ) )
-            // InternalModel2Blockly.g:7079:3: ( 'nonUnique' )
+            // InternalModel2Blockly.g:7124:2: ( ( 'nonUnique' ) )
+            // InternalModel2Blockly.g:7125:3: ( 'nonUnique' )
             {
              before(grammarAccess.getAttributeAccess().getNonUniqueNonUniqueKeyword_15_0()); 
-            // InternalModel2Blockly.g:7080:3: ( 'nonUnique' )
-            // InternalModel2Blockly.g:7081:4: 'nonUnique'
+            // InternalModel2Blockly.g:7126:3: ( 'nonUnique' )
+            // InternalModel2Blockly.g:7127:4: 'nonUnique'
             {
              before(grammarAccess.getAttributeAccess().getNonUniqueNonUniqueKeyword_15_0()); 
             match(input,95,FOLLOW_2); 
@@ -22014,21 +22160,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__OrderedAssignment_16"
-    // InternalModel2Blockly.g:7092:1: rule__Attribute__OrderedAssignment_16 : ( ( 'ordered' ) ) ;
+    // InternalModel2Blockly.g:7138:1: rule__Attribute__OrderedAssignment_16 : ( ( 'ordered' ) ) ;
     public final void rule__Attribute__OrderedAssignment_16() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7096:1: ( ( ( 'ordered' ) ) )
-            // InternalModel2Blockly.g:7097:2: ( ( 'ordered' ) )
+            // InternalModel2Blockly.g:7142:1: ( ( ( 'ordered' ) ) )
+            // InternalModel2Blockly.g:7143:2: ( ( 'ordered' ) )
             {
-            // InternalModel2Blockly.g:7097:2: ( ( 'ordered' ) )
-            // InternalModel2Blockly.g:7098:3: ( 'ordered' )
+            // InternalModel2Blockly.g:7143:2: ( ( 'ordered' ) )
+            // InternalModel2Blockly.g:7144:3: ( 'ordered' )
             {
              before(grammarAccess.getAttributeAccess().getOrderedOrderedKeyword_16_0()); 
-            // InternalModel2Blockly.g:7099:3: ( 'ordered' )
-            // InternalModel2Blockly.g:7100:4: 'ordered'
+            // InternalModel2Blockly.g:7145:3: ( 'ordered' )
+            // InternalModel2Blockly.g:7146:4: 'ordered'
             {
              before(grammarAccess.getAttributeAccess().getOrderedOrderedKeyword_16_0()); 
             match(input,96,FOLLOW_2); 
@@ -22059,21 +22205,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__UnorderedAssignment_17"
-    // InternalModel2Blockly.g:7111:1: rule__Attribute__UnorderedAssignment_17 : ( ( 'unordered' ) ) ;
+    // InternalModel2Blockly.g:7157:1: rule__Attribute__UnorderedAssignment_17 : ( ( 'unordered' ) ) ;
     public final void rule__Attribute__UnorderedAssignment_17() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7115:1: ( ( ( 'unordered' ) ) )
-            // InternalModel2Blockly.g:7116:2: ( ( 'unordered' ) )
+            // InternalModel2Blockly.g:7161:1: ( ( ( 'unordered' ) ) )
+            // InternalModel2Blockly.g:7162:2: ( ( 'unordered' ) )
             {
-            // InternalModel2Blockly.g:7116:2: ( ( 'unordered' ) )
-            // InternalModel2Blockly.g:7117:3: ( 'unordered' )
+            // InternalModel2Blockly.g:7162:2: ( ( 'unordered' ) )
+            // InternalModel2Blockly.g:7163:3: ( 'unordered' )
             {
              before(grammarAccess.getAttributeAccess().getUnorderedUnorderedKeyword_17_0()); 
-            // InternalModel2Blockly.g:7118:3: ( 'unordered' )
-            // InternalModel2Blockly.g:7119:4: 'unordered'
+            // InternalModel2Blockly.g:7164:3: ( 'unordered' )
+            // InternalModel2Blockly.g:7165:4: 'unordered'
             {
              before(grammarAccess.getAttributeAccess().getUnorderedUnorderedKeyword_17_0()); 
             match(input,97,FOLLOW_2); 
@@ -22104,17 +22250,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Attribute__UiAssignment_18"
-    // InternalModel2Blockly.g:7130:1: rule__Attribute__UiAssignment_18 : ( ruleUiOptions ) ;
+    // InternalModel2Blockly.g:7176:1: rule__Attribute__UiAssignment_18 : ( ruleUiOptions ) ;
     public final void rule__Attribute__UiAssignment_18() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7134:1: ( ( ruleUiOptions ) )
-            // InternalModel2Blockly.g:7135:2: ( ruleUiOptions )
+            // InternalModel2Blockly.g:7180:1: ( ( ruleUiOptions ) )
+            // InternalModel2Blockly.g:7181:2: ( ruleUiOptions )
             {
-            // InternalModel2Blockly.g:7135:2: ( ruleUiOptions )
-            // InternalModel2Blockly.g:7136:3: ruleUiOptions
+            // InternalModel2Blockly.g:7181:2: ( ruleUiOptions )
+            // InternalModel2Blockly.g:7182:3: ruleUiOptions
             {
              before(grammarAccess.getAttributeAccess().getUiUiOptionsParserRuleCall_18_0()); 
             pushFollow(FOLLOW_2);
@@ -22145,21 +22291,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__TypeAssignment_1"
-    // InternalModel2Blockly.g:7145:1: rule__Containment__TypeAssignment_1 : ( ( RULE_ID ) ) ;
+    // InternalModel2Blockly.g:7191:1: rule__Containment__TypeAssignment_1 : ( ( RULE_ID ) ) ;
     public final void rule__Containment__TypeAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7149:1: ( ( ( RULE_ID ) ) )
-            // InternalModel2Blockly.g:7150:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7195:1: ( ( ( RULE_ID ) ) )
+            // InternalModel2Blockly.g:7196:2: ( ( RULE_ID ) )
             {
-            // InternalModel2Blockly.g:7150:2: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7151:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7196:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7197:3: ( RULE_ID )
             {
              before(grammarAccess.getContainmentAccess().getTypeClassDefCrossReference_1_0()); 
-            // InternalModel2Blockly.g:7152:3: ( RULE_ID )
-            // InternalModel2Blockly.g:7153:4: RULE_ID
+            // InternalModel2Blockly.g:7198:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7199:4: RULE_ID
             {
              before(grammarAccess.getContainmentAccess().getTypeClassDefIDTerminalRuleCall_1_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -22190,17 +22336,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__NameAssignment_2"
-    // InternalModel2Blockly.g:7164:1: rule__Containment__NameAssignment_2 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7210:1: rule__Containment__NameAssignment_2 : ( RULE_ID ) ;
     public final void rule__Containment__NameAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7168:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7169:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7214:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7215:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7169:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7170:3: RULE_ID
+            // InternalModel2Blockly.g:7215:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7216:3: RULE_ID
             {
              before(grammarAccess.getContainmentAccess().getNameIDTerminalRuleCall_2_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -22227,17 +22373,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__LowerAssignment_3_1"
-    // InternalModel2Blockly.g:7179:1: rule__Containment__LowerAssignment_3_1 : ( RULE_INT ) ;
+    // InternalModel2Blockly.g:7225:1: rule__Containment__LowerAssignment_3_1 : ( RULE_INT ) ;
     public final void rule__Containment__LowerAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7183:1: ( ( RULE_INT ) )
-            // InternalModel2Blockly.g:7184:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7229:1: ( ( RULE_INT ) )
+            // InternalModel2Blockly.g:7230:2: ( RULE_INT )
             {
-            // InternalModel2Blockly.g:7184:2: ( RULE_INT )
-            // InternalModel2Blockly.g:7185:3: RULE_INT
+            // InternalModel2Blockly.g:7230:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7231:3: RULE_INT
             {
              before(grammarAccess.getContainmentAccess().getLowerINTTerminalRuleCall_3_1_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -22264,17 +22410,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__UpperAssignment_3_3"
-    // InternalModel2Blockly.g:7194:1: rule__Containment__UpperAssignment_3_3 : ( RULE_INT ) ;
+    // InternalModel2Blockly.g:7240:1: rule__Containment__UpperAssignment_3_3 : ( RULE_INT ) ;
     public final void rule__Containment__UpperAssignment_3_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7198:1: ( ( RULE_INT ) )
-            // InternalModel2Blockly.g:7199:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7244:1: ( ( RULE_INT ) )
+            // InternalModel2Blockly.g:7245:2: ( RULE_INT )
             {
-            // InternalModel2Blockly.g:7199:2: ( RULE_INT )
-            // InternalModel2Blockly.g:7200:3: RULE_INT
+            // InternalModel2Blockly.g:7245:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7246:3: RULE_INT
             {
              before(grammarAccess.getContainmentAccess().getUpperINTTerminalRuleCall_3_3_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -22301,17 +22447,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Containment__UiAssignment_4"
-    // InternalModel2Blockly.g:7209:1: rule__Containment__UiAssignment_4 : ( ruleUiOptions ) ;
+    // InternalModel2Blockly.g:7255:1: rule__Containment__UiAssignment_4 : ( ruleUiOptions ) ;
     public final void rule__Containment__UiAssignment_4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7213:1: ( ( ruleUiOptions ) )
-            // InternalModel2Blockly.g:7214:2: ( ruleUiOptions )
+            // InternalModel2Blockly.g:7259:1: ( ( ruleUiOptions ) )
+            // InternalModel2Blockly.g:7260:2: ( ruleUiOptions )
             {
-            // InternalModel2Blockly.g:7214:2: ( ruleUiOptions )
-            // InternalModel2Blockly.g:7215:3: ruleUiOptions
+            // InternalModel2Blockly.g:7260:2: ( ruleUiOptions )
+            // InternalModel2Blockly.g:7261:3: ruleUiOptions
             {
              before(grammarAccess.getContainmentAccess().getUiUiOptionsParserRuleCall_4_0()); 
             pushFollow(FOLLOW_2);
@@ -22342,21 +22488,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__TypeAssignment_1"
-    // InternalModel2Blockly.g:7224:1: rule__Reference__TypeAssignment_1 : ( ( RULE_ID ) ) ;
+    // InternalModel2Blockly.g:7270:1: rule__Reference__TypeAssignment_1 : ( ( RULE_ID ) ) ;
     public final void rule__Reference__TypeAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7228:1: ( ( ( RULE_ID ) ) )
-            // InternalModel2Blockly.g:7229:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7274:1: ( ( ( RULE_ID ) ) )
+            // InternalModel2Blockly.g:7275:2: ( ( RULE_ID ) )
             {
-            // InternalModel2Blockly.g:7229:2: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7230:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7275:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7276:3: ( RULE_ID )
             {
              before(grammarAccess.getReferenceAccess().getTypeClassDefCrossReference_1_0()); 
-            // InternalModel2Blockly.g:7231:3: ( RULE_ID )
-            // InternalModel2Blockly.g:7232:4: RULE_ID
+            // InternalModel2Blockly.g:7277:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7278:4: RULE_ID
             {
              before(grammarAccess.getReferenceAccess().getTypeClassDefIDTerminalRuleCall_1_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -22387,17 +22533,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__NameAssignment_2"
-    // InternalModel2Blockly.g:7243:1: rule__Reference__NameAssignment_2 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7289:1: rule__Reference__NameAssignment_2 : ( RULE_ID ) ;
     public final void rule__Reference__NameAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7247:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7248:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7293:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7294:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7248:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7249:3: RULE_ID
+            // InternalModel2Blockly.g:7294:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7295:3: RULE_ID
             {
              before(grammarAccess.getReferenceAccess().getNameIDTerminalRuleCall_2_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -22424,17 +22570,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__CardinalityAssignment_3"
-    // InternalModel2Blockly.g:7258:1: rule__Reference__CardinalityAssignment_3 : ( ruleCardinality ) ;
+    // InternalModel2Blockly.g:7304:1: rule__Reference__CardinalityAssignment_3 : ( ruleCardinality ) ;
     public final void rule__Reference__CardinalityAssignment_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7262:1: ( ( ruleCardinality ) )
-            // InternalModel2Blockly.g:7263:2: ( ruleCardinality )
+            // InternalModel2Blockly.g:7308:1: ( ( ruleCardinality ) )
+            // InternalModel2Blockly.g:7309:2: ( ruleCardinality )
             {
-            // InternalModel2Blockly.g:7263:2: ( ruleCardinality )
-            // InternalModel2Blockly.g:7264:3: ruleCardinality
+            // InternalModel2Blockly.g:7309:2: ( ruleCardinality )
+            // InternalModel2Blockly.g:7310:3: ruleCardinality
             {
              before(grammarAccess.getReferenceAccess().getCardinalityCardinalityParserRuleCall_3_0()); 
             pushFollow(FOLLOW_2);
@@ -22465,17 +22611,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__OppositeNameAssignment_4_1"
-    // InternalModel2Blockly.g:7273:1: rule__Reference__OppositeNameAssignment_4_1 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7319:1: rule__Reference__OppositeNameAssignment_4_1 : ( RULE_ID ) ;
     public final void rule__Reference__OppositeNameAssignment_4_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7277:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7278:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7323:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7324:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7278:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7279:3: RULE_ID
+            // InternalModel2Blockly.g:7324:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7325:3: RULE_ID
             {
              before(grammarAccess.getReferenceAccess().getOppositeNameIDTerminalRuleCall_4_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -22502,21 +22648,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__RequiredAssignment_5"
-    // InternalModel2Blockly.g:7288:1: rule__Reference__RequiredAssignment_5 : ( ( 'required' ) ) ;
+    // InternalModel2Blockly.g:7334:1: rule__Reference__RequiredAssignment_5 : ( ( 'required' ) ) ;
     public final void rule__Reference__RequiredAssignment_5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7292:1: ( ( ( 'required' ) ) )
-            // InternalModel2Blockly.g:7293:2: ( ( 'required' ) )
+            // InternalModel2Blockly.g:7338:1: ( ( ( 'required' ) ) )
+            // InternalModel2Blockly.g:7339:2: ( ( 'required' ) )
             {
-            // InternalModel2Blockly.g:7293:2: ( ( 'required' ) )
-            // InternalModel2Blockly.g:7294:3: ( 'required' )
+            // InternalModel2Blockly.g:7339:2: ( ( 'required' ) )
+            // InternalModel2Blockly.g:7340:3: ( 'required' )
             {
              before(grammarAccess.getReferenceAccess().getRequiredRequiredKeyword_5_0()); 
-            // InternalModel2Blockly.g:7295:3: ( 'required' )
-            // InternalModel2Blockly.g:7296:4: 'required'
+            // InternalModel2Blockly.g:7341:3: ( 'required' )
+            // InternalModel2Blockly.g:7342:4: 'required'
             {
              before(grammarAccess.getReferenceAccess().getRequiredRequiredKeyword_5_0()); 
             match(input,92,FOLLOW_2); 
@@ -22547,21 +22693,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__UniqueAssignment_6"
-    // InternalModel2Blockly.g:7307:1: rule__Reference__UniqueAssignment_6 : ( ( 'unique' ) ) ;
+    // InternalModel2Blockly.g:7353:1: rule__Reference__UniqueAssignment_6 : ( ( 'unique' ) ) ;
     public final void rule__Reference__UniqueAssignment_6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7311:1: ( ( ( 'unique' ) ) )
-            // InternalModel2Blockly.g:7312:2: ( ( 'unique' ) )
+            // InternalModel2Blockly.g:7357:1: ( ( ( 'unique' ) ) )
+            // InternalModel2Blockly.g:7358:2: ( ( 'unique' ) )
             {
-            // InternalModel2Blockly.g:7312:2: ( ( 'unique' ) )
-            // InternalModel2Blockly.g:7313:3: ( 'unique' )
+            // InternalModel2Blockly.g:7358:2: ( ( 'unique' ) )
+            // InternalModel2Blockly.g:7359:3: ( 'unique' )
             {
              before(grammarAccess.getReferenceAccess().getUniqueUniqueKeyword_6_0()); 
-            // InternalModel2Blockly.g:7314:3: ( 'unique' )
-            // InternalModel2Blockly.g:7315:4: 'unique'
+            // InternalModel2Blockly.g:7360:3: ( 'unique' )
+            // InternalModel2Blockly.g:7361:4: 'unique'
             {
              before(grammarAccess.getReferenceAccess().getUniqueUniqueKeyword_6_0()); 
             match(input,94,FOLLOW_2); 
@@ -22592,21 +22738,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__NonUniqueAssignment_7"
-    // InternalModel2Blockly.g:7326:1: rule__Reference__NonUniqueAssignment_7 : ( ( 'nonUnique' ) ) ;
+    // InternalModel2Blockly.g:7372:1: rule__Reference__NonUniqueAssignment_7 : ( ( 'nonUnique' ) ) ;
     public final void rule__Reference__NonUniqueAssignment_7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7330:1: ( ( ( 'nonUnique' ) ) )
-            // InternalModel2Blockly.g:7331:2: ( ( 'nonUnique' ) )
+            // InternalModel2Blockly.g:7376:1: ( ( ( 'nonUnique' ) ) )
+            // InternalModel2Blockly.g:7377:2: ( ( 'nonUnique' ) )
             {
-            // InternalModel2Blockly.g:7331:2: ( ( 'nonUnique' ) )
-            // InternalModel2Blockly.g:7332:3: ( 'nonUnique' )
+            // InternalModel2Blockly.g:7377:2: ( ( 'nonUnique' ) )
+            // InternalModel2Blockly.g:7378:3: ( 'nonUnique' )
             {
              before(grammarAccess.getReferenceAccess().getNonUniqueNonUniqueKeyword_7_0()); 
-            // InternalModel2Blockly.g:7333:3: ( 'nonUnique' )
-            // InternalModel2Blockly.g:7334:4: 'nonUnique'
+            // InternalModel2Blockly.g:7379:3: ( 'nonUnique' )
+            // InternalModel2Blockly.g:7380:4: 'nonUnique'
             {
              before(grammarAccess.getReferenceAccess().getNonUniqueNonUniqueKeyword_7_0()); 
             match(input,95,FOLLOW_2); 
@@ -22637,21 +22783,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__OrderedAssignment_8"
-    // InternalModel2Blockly.g:7345:1: rule__Reference__OrderedAssignment_8 : ( ( 'ordered' ) ) ;
+    // InternalModel2Blockly.g:7391:1: rule__Reference__OrderedAssignment_8 : ( ( 'ordered' ) ) ;
     public final void rule__Reference__OrderedAssignment_8() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7349:1: ( ( ( 'ordered' ) ) )
-            // InternalModel2Blockly.g:7350:2: ( ( 'ordered' ) )
+            // InternalModel2Blockly.g:7395:1: ( ( ( 'ordered' ) ) )
+            // InternalModel2Blockly.g:7396:2: ( ( 'ordered' ) )
             {
-            // InternalModel2Blockly.g:7350:2: ( ( 'ordered' ) )
-            // InternalModel2Blockly.g:7351:3: ( 'ordered' )
+            // InternalModel2Blockly.g:7396:2: ( ( 'ordered' ) )
+            // InternalModel2Blockly.g:7397:3: ( 'ordered' )
             {
              before(grammarAccess.getReferenceAccess().getOrderedOrderedKeyword_8_0()); 
-            // InternalModel2Blockly.g:7352:3: ( 'ordered' )
-            // InternalModel2Blockly.g:7353:4: 'ordered'
+            // InternalModel2Blockly.g:7398:3: ( 'ordered' )
+            // InternalModel2Blockly.g:7399:4: 'ordered'
             {
              before(grammarAccess.getReferenceAccess().getOrderedOrderedKeyword_8_0()); 
             match(input,96,FOLLOW_2); 
@@ -22682,21 +22828,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__UnorderedAssignment_9"
-    // InternalModel2Blockly.g:7364:1: rule__Reference__UnorderedAssignment_9 : ( ( 'unordered' ) ) ;
+    // InternalModel2Blockly.g:7410:1: rule__Reference__UnorderedAssignment_9 : ( ( 'unordered' ) ) ;
     public final void rule__Reference__UnorderedAssignment_9() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7368:1: ( ( ( 'unordered' ) ) )
-            // InternalModel2Blockly.g:7369:2: ( ( 'unordered' ) )
+            // InternalModel2Blockly.g:7414:1: ( ( ( 'unordered' ) ) )
+            // InternalModel2Blockly.g:7415:2: ( ( 'unordered' ) )
             {
-            // InternalModel2Blockly.g:7369:2: ( ( 'unordered' ) )
-            // InternalModel2Blockly.g:7370:3: ( 'unordered' )
+            // InternalModel2Blockly.g:7415:2: ( ( 'unordered' ) )
+            // InternalModel2Blockly.g:7416:3: ( 'unordered' )
             {
              before(grammarAccess.getReferenceAccess().getUnorderedUnorderedKeyword_9_0()); 
-            // InternalModel2Blockly.g:7371:3: ( 'unordered' )
-            // InternalModel2Blockly.g:7372:4: 'unordered'
+            // InternalModel2Blockly.g:7417:3: ( 'unordered' )
+            // InternalModel2Blockly.g:7418:4: 'unordered'
             {
              before(grammarAccess.getReferenceAccess().getUnorderedUnorderedKeyword_9_0()); 
             match(input,97,FOLLOW_2); 
@@ -22727,17 +22873,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Reference__UiAssignment_10"
-    // InternalModel2Blockly.g:7383:1: rule__Reference__UiAssignment_10 : ( ruleUiOptions ) ;
+    // InternalModel2Blockly.g:7429:1: rule__Reference__UiAssignment_10 : ( ruleUiOptions ) ;
     public final void rule__Reference__UiAssignment_10() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7387:1: ( ( ruleUiOptions ) )
-            // InternalModel2Blockly.g:7388:2: ( ruleUiOptions )
+            // InternalModel2Blockly.g:7433:1: ( ( ruleUiOptions ) )
+            // InternalModel2Blockly.g:7434:2: ( ruleUiOptions )
             {
-            // InternalModel2Blockly.g:7388:2: ( ruleUiOptions )
-            // InternalModel2Blockly.g:7389:3: ruleUiOptions
+            // InternalModel2Blockly.g:7434:2: ( ruleUiOptions )
+            // InternalModel2Blockly.g:7435:3: ruleUiOptions
             {
              before(grammarAccess.getReferenceAccess().getUiUiOptionsParserRuleCall_10_0()); 
             pushFollow(FOLLOW_2);
@@ -22768,21 +22914,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__TypeAssignment_1"
-    // InternalModel2Blockly.g:7398:1: rule__ValueInput__TypeAssignment_1 : ( ( RULE_ID ) ) ;
+    // InternalModel2Blockly.g:7444:1: rule__ValueInput__TypeAssignment_1 : ( ( RULE_ID ) ) ;
     public final void rule__ValueInput__TypeAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7402:1: ( ( ( RULE_ID ) ) )
-            // InternalModel2Blockly.g:7403:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7448:1: ( ( ( RULE_ID ) ) )
+            // InternalModel2Blockly.g:7449:2: ( ( RULE_ID ) )
             {
-            // InternalModel2Blockly.g:7403:2: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7404:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7449:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7450:3: ( RULE_ID )
             {
              before(grammarAccess.getValueInputAccess().getTypeClassDefCrossReference_1_0()); 
-            // InternalModel2Blockly.g:7405:3: ( RULE_ID )
-            // InternalModel2Blockly.g:7406:4: RULE_ID
+            // InternalModel2Blockly.g:7451:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7452:4: RULE_ID
             {
              before(grammarAccess.getValueInputAccess().getTypeClassDefIDTerminalRuleCall_1_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -22813,17 +22959,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__NameAssignment_2"
-    // InternalModel2Blockly.g:7417:1: rule__ValueInput__NameAssignment_2 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7463:1: rule__ValueInput__NameAssignment_2 : ( RULE_ID ) ;
     public final void rule__ValueInput__NameAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7421:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7422:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7467:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7468:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7422:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7423:3: RULE_ID
+            // InternalModel2Blockly.g:7468:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7469:3: RULE_ID
             {
              before(grammarAccess.getValueInputAccess().getNameIDTerminalRuleCall_2_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -22850,21 +22996,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__ShadowTypeAssignment_3_1"
-    // InternalModel2Blockly.g:7432:1: rule__ValueInput__ShadowTypeAssignment_3_1 : ( ( RULE_ID ) ) ;
+    // InternalModel2Blockly.g:7478:1: rule__ValueInput__ShadowTypeAssignment_3_1 : ( ( RULE_ID ) ) ;
     public final void rule__ValueInput__ShadowTypeAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7436:1: ( ( ( RULE_ID ) ) )
-            // InternalModel2Blockly.g:7437:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7482:1: ( ( ( RULE_ID ) ) )
+            // InternalModel2Blockly.g:7483:2: ( ( RULE_ID ) )
             {
-            // InternalModel2Blockly.g:7437:2: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7438:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7483:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7484:3: ( RULE_ID )
             {
              before(grammarAccess.getValueInputAccess().getShadowTypeClassDefCrossReference_3_1_0()); 
-            // InternalModel2Blockly.g:7439:3: ( RULE_ID )
-            // InternalModel2Blockly.g:7440:4: RULE_ID
+            // InternalModel2Blockly.g:7485:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7486:4: RULE_ID
             {
              before(grammarAccess.getValueInputAccess().getShadowTypeClassDefIDTerminalRuleCall_3_1_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -22895,17 +23041,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValueInput__UiAssignment_4"
-    // InternalModel2Blockly.g:7451:1: rule__ValueInput__UiAssignment_4 : ( ruleUiOptions ) ;
+    // InternalModel2Blockly.g:7497:1: rule__ValueInput__UiAssignment_4 : ( ruleUiOptions ) ;
     public final void rule__ValueInput__UiAssignment_4() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7455:1: ( ( ruleUiOptions ) )
-            // InternalModel2Blockly.g:7456:2: ( ruleUiOptions )
+            // InternalModel2Blockly.g:7501:1: ( ( ruleUiOptions ) )
+            // InternalModel2Blockly.g:7502:2: ( ruleUiOptions )
             {
-            // InternalModel2Blockly.g:7456:2: ( ruleUiOptions )
-            // InternalModel2Blockly.g:7457:3: ruleUiOptions
+            // InternalModel2Blockly.g:7502:2: ( ruleUiOptions )
+            // InternalModel2Blockly.g:7503:3: ruleUiOptions
             {
              before(grammarAccess.getValueInputAccess().getUiUiOptionsParserRuleCall_4_0()); 
             pushFollow(FOLLOW_2);
@@ -22936,17 +23082,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__LowerAssignment_1"
-    // InternalModel2Blockly.g:7466:1: rule__Cardinality__LowerAssignment_1 : ( RULE_INT ) ;
+    // InternalModel2Blockly.g:7512:1: rule__Cardinality__LowerAssignment_1 : ( RULE_INT ) ;
     public final void rule__Cardinality__LowerAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7470:1: ( ( RULE_INT ) )
-            // InternalModel2Blockly.g:7471:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7516:1: ( ( RULE_INT ) )
+            // InternalModel2Blockly.g:7517:2: ( RULE_INT )
             {
-            // InternalModel2Blockly.g:7471:2: ( RULE_INT )
-            // InternalModel2Blockly.g:7472:3: RULE_INT
+            // InternalModel2Blockly.g:7517:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7518:3: RULE_INT
             {
              before(grammarAccess.getCardinalityAccess().getLowerINTTerminalRuleCall_1_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -22973,17 +23119,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__Cardinality__UpperAssignment_3"
-    // InternalModel2Blockly.g:7481:1: rule__Cardinality__UpperAssignment_3 : ( RULE_INT ) ;
+    // InternalModel2Blockly.g:7527:1: rule__Cardinality__UpperAssignment_3 : ( RULE_INT ) ;
     public final void rule__Cardinality__UpperAssignment_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7485:1: ( ( RULE_INT ) )
-            // InternalModel2Blockly.g:7486:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7531:1: ( ( RULE_INT ) )
+            // InternalModel2Blockly.g:7532:2: ( RULE_INT )
             {
-            // InternalModel2Blockly.g:7486:2: ( RULE_INT )
-            // InternalModel2Blockly.g:7487:3: RULE_INT
+            // InternalModel2Blockly.g:7532:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7533:3: RULE_INT
             {
              before(grammarAccess.getCardinalityAccess().getUpperINTTerminalRuleCall_3_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -23010,17 +23156,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__WidgetAssignment_0_1"
-    // InternalModel2Blockly.g:7496:1: rule__UiOptions__WidgetAssignment_0_1 : ( ruleUiWidget ) ;
+    // InternalModel2Blockly.g:7542:1: rule__UiOptions__WidgetAssignment_0_1 : ( ruleUiWidget ) ;
     public final void rule__UiOptions__WidgetAssignment_0_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7500:1: ( ( ruleUiWidget ) )
-            // InternalModel2Blockly.g:7501:2: ( ruleUiWidget )
+            // InternalModel2Blockly.g:7546:1: ( ( ruleUiWidget ) )
+            // InternalModel2Blockly.g:7547:2: ( ruleUiWidget )
             {
-            // InternalModel2Blockly.g:7501:2: ( ruleUiWidget )
-            // InternalModel2Blockly.g:7502:3: ruleUiWidget
+            // InternalModel2Blockly.g:7547:2: ( ruleUiWidget )
+            // InternalModel2Blockly.g:7548:3: ruleUiWidget
             {
              before(grammarAccess.getUiOptionsAccess().getWidgetUiWidgetEnumRuleCall_0_1_0()); 
             pushFollow(FOLLOW_2);
@@ -23051,17 +23197,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__UiLabelAssignment_1_1"
-    // InternalModel2Blockly.g:7511:1: rule__UiOptions__UiLabelAssignment_1_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:7557:1: rule__UiOptions__UiLabelAssignment_1_1 : ( RULE_STRING ) ;
     public final void rule__UiOptions__UiLabelAssignment_1_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7515:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:7516:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7561:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:7562:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:7516:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:7517:3: RULE_STRING
+            // InternalModel2Blockly.g:7562:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7563:3: RULE_STRING
             {
              before(grammarAccess.getUiOptionsAccess().getUiLabelSTRINGTerminalRuleCall_1_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -23088,17 +23234,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__HelpAssignment_2_1"
-    // InternalModel2Blockly.g:7526:1: rule__UiOptions__HelpAssignment_2_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:7572:1: rule__UiOptions__HelpAssignment_2_1 : ( RULE_STRING ) ;
     public final void rule__UiOptions__HelpAssignment_2_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7530:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:7531:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7576:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:7577:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:7531:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:7532:3: RULE_STRING
+            // InternalModel2Blockly.g:7577:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7578:3: RULE_STRING
             {
              before(grammarAccess.getUiOptionsAccess().getHelpSTRINGTerminalRuleCall_2_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -23125,17 +23271,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__PlaceholderAssignment_3_1"
-    // InternalModel2Blockly.g:7541:1: rule__UiOptions__PlaceholderAssignment_3_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:7587:1: rule__UiOptions__PlaceholderAssignment_3_1 : ( RULE_STRING ) ;
     public final void rule__UiOptions__PlaceholderAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7545:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:7546:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7591:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:7592:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:7546:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:7547:3: RULE_STRING
+            // InternalModel2Blockly.g:7592:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7593:3: RULE_STRING
             {
              before(grammarAccess.getUiOptionsAccess().getPlaceholderSTRINGTerminalRuleCall_3_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -23162,17 +23308,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__GroupAssignment_4_1"
-    // InternalModel2Blockly.g:7556:1: rule__UiOptions__GroupAssignment_4_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:7602:1: rule__UiOptions__GroupAssignment_4_1 : ( RULE_STRING ) ;
     public final void rule__UiOptions__GroupAssignment_4_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7560:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:7561:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7606:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:7607:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:7561:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:7562:3: RULE_STRING
+            // InternalModel2Blockly.g:7607:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7608:3: RULE_STRING
             {
              before(grammarAccess.getUiOptionsAccess().getGroupSTRINGTerminalRuleCall_4_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -23199,17 +23345,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__OrderAssignment_5_1"
-    // InternalModel2Blockly.g:7571:1: rule__UiOptions__OrderAssignment_5_1 : ( RULE_INT ) ;
+    // InternalModel2Blockly.g:7617:1: rule__UiOptions__OrderAssignment_5_1 : ( RULE_INT ) ;
     public final void rule__UiOptions__OrderAssignment_5_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7575:1: ( ( RULE_INT ) )
-            // InternalModel2Blockly.g:7576:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7621:1: ( ( RULE_INT ) )
+            // InternalModel2Blockly.g:7622:2: ( RULE_INT )
             {
-            // InternalModel2Blockly.g:7576:2: ( RULE_INT )
-            // InternalModel2Blockly.g:7577:3: RULE_INT
+            // InternalModel2Blockly.g:7622:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7623:3: RULE_INT
             {
              before(grammarAccess.getUiOptionsAccess().getOrderINTTerminalRuleCall_5_1_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -23236,21 +23382,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__UiReadonlyAssignment_6"
-    // InternalModel2Blockly.g:7586:1: rule__UiOptions__UiReadonlyAssignment_6 : ( ( 'readonly' ) ) ;
+    // InternalModel2Blockly.g:7632:1: rule__UiOptions__UiReadonlyAssignment_6 : ( ( 'readonly' ) ) ;
     public final void rule__UiOptions__UiReadonlyAssignment_6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7590:1: ( ( ( 'readonly' ) ) )
-            // InternalModel2Blockly.g:7591:2: ( ( 'readonly' ) )
+            // InternalModel2Blockly.g:7636:1: ( ( ( 'readonly' ) ) )
+            // InternalModel2Blockly.g:7637:2: ( ( 'readonly' ) )
             {
-            // InternalModel2Blockly.g:7591:2: ( ( 'readonly' ) )
-            // InternalModel2Blockly.g:7592:3: ( 'readonly' )
+            // InternalModel2Blockly.g:7637:2: ( ( 'readonly' ) )
+            // InternalModel2Blockly.g:7638:3: ( 'readonly' )
             {
              before(grammarAccess.getUiOptionsAccess().getUiReadonlyReadonlyKeyword_6_0()); 
-            // InternalModel2Blockly.g:7593:3: ( 'readonly' )
-            // InternalModel2Blockly.g:7594:4: 'readonly'
+            // InternalModel2Blockly.g:7639:3: ( 'readonly' )
+            // InternalModel2Blockly.g:7640:4: 'readonly'
             {
              before(grammarAccess.getUiOptionsAccess().getUiReadonlyReadonlyKeyword_6_0()); 
             match(input,98,FOLLOW_2); 
@@ -23281,21 +23427,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__UiHiddenAssignment_7"
-    // InternalModel2Blockly.g:7605:1: rule__UiOptions__UiHiddenAssignment_7 : ( ( 'hidden' ) ) ;
+    // InternalModel2Blockly.g:7651:1: rule__UiOptions__UiHiddenAssignment_7 : ( ( 'hidden' ) ) ;
     public final void rule__UiOptions__UiHiddenAssignment_7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7609:1: ( ( ( 'hidden' ) ) )
-            // InternalModel2Blockly.g:7610:2: ( ( 'hidden' ) )
+            // InternalModel2Blockly.g:7655:1: ( ( ( 'hidden' ) ) )
+            // InternalModel2Blockly.g:7656:2: ( ( 'hidden' ) )
             {
-            // InternalModel2Blockly.g:7610:2: ( ( 'hidden' ) )
-            // InternalModel2Blockly.g:7611:3: ( 'hidden' )
+            // InternalModel2Blockly.g:7656:2: ( ( 'hidden' ) )
+            // InternalModel2Blockly.g:7657:3: ( 'hidden' )
             {
              before(grammarAccess.getUiOptionsAccess().getUiHiddenHiddenKeyword_7_0()); 
-            // InternalModel2Blockly.g:7612:3: ( 'hidden' )
-            // InternalModel2Blockly.g:7613:4: 'hidden'
+            // InternalModel2Blockly.g:7658:3: ( 'hidden' )
+            // InternalModel2Blockly.g:7659:4: 'hidden'
             {
              before(grammarAccess.getUiOptionsAccess().getUiHiddenHiddenKeyword_7_0()); 
             match(input,99,FOLLOW_2); 
@@ -23326,17 +23472,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__VariantAssignment_8_1"
-    // InternalModel2Blockly.g:7624:1: rule__UiOptions__VariantAssignment_8_1 : ( ruleUiVariant ) ;
+    // InternalModel2Blockly.g:7670:1: rule__UiOptions__VariantAssignment_8_1 : ( ruleUiVariant ) ;
     public final void rule__UiOptions__VariantAssignment_8_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7628:1: ( ( ruleUiVariant ) )
-            // InternalModel2Blockly.g:7629:2: ( ruleUiVariant )
+            // InternalModel2Blockly.g:7674:1: ( ( ruleUiVariant ) )
+            // InternalModel2Blockly.g:7675:2: ( ruleUiVariant )
             {
-            // InternalModel2Blockly.g:7629:2: ( ruleUiVariant )
-            // InternalModel2Blockly.g:7630:3: ruleUiVariant
+            // InternalModel2Blockly.g:7675:2: ( ruleUiVariant )
+            // InternalModel2Blockly.g:7676:3: ruleUiVariant
             {
              before(grammarAccess.getUiOptionsAccess().getVariantUiVariantEnumRuleCall_8_1_0()); 
             pushFollow(FOLLOW_2);
@@ -23367,17 +23513,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__UiOptions__ReferenceLabelFieldAssignment_9_1"
-    // InternalModel2Blockly.g:7639:1: rule__UiOptions__ReferenceLabelFieldAssignment_9_1 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7685:1: rule__UiOptions__ReferenceLabelFieldAssignment_9_1 : ( RULE_ID ) ;
     public final void rule__UiOptions__ReferenceLabelFieldAssignment_9_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7643:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7644:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7689:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7690:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7644:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7645:3: RULE_ID
+            // InternalModel2Blockly.g:7690:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7691:3: RULE_ID
             {
              before(grammarAccess.getUiOptionsAccess().getReferenceLabelFieldIDTerminalRuleCall_9_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -23404,17 +23550,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__SimpleType__TypeNameAssignment"
-    // InternalModel2Blockly.g:7654:1: rule__SimpleType__TypeNameAssignment : ( ruleSimpleTypeName ) ;
+    // InternalModel2Blockly.g:7700:1: rule__SimpleType__TypeNameAssignment : ( ruleSimpleTypeName ) ;
     public final void rule__SimpleType__TypeNameAssignment() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7658:1: ( ( ruleSimpleTypeName ) )
-            // InternalModel2Blockly.g:7659:2: ( ruleSimpleTypeName )
+            // InternalModel2Blockly.g:7704:1: ( ( ruleSimpleTypeName ) )
+            // InternalModel2Blockly.g:7705:2: ( ruleSimpleTypeName )
             {
-            // InternalModel2Blockly.g:7659:2: ( ruleSimpleTypeName )
-            // InternalModel2Blockly.g:7660:3: ruleSimpleTypeName
+            // InternalModel2Blockly.g:7705:2: ( ruleSimpleTypeName )
+            // InternalModel2Blockly.g:7706:3: ruleSimpleTypeName
             {
              before(grammarAccess.getSimpleTypeAccess().getTypeNameSimpleTypeNameEnumRuleCall_0()); 
             pushFollow(FOLLOW_2);
@@ -23445,17 +23591,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__LiteralsAssignment_2"
-    // InternalModel2Blockly.g:7669:1: rule__EnumType__LiteralsAssignment_2 : ( ruleEnumLiteral ) ;
+    // InternalModel2Blockly.g:7715:1: rule__EnumType__LiteralsAssignment_2 : ( ruleEnumLiteral ) ;
     public final void rule__EnumType__LiteralsAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7673:1: ( ( ruleEnumLiteral ) )
-            // InternalModel2Blockly.g:7674:2: ( ruleEnumLiteral )
+            // InternalModel2Blockly.g:7719:1: ( ( ruleEnumLiteral ) )
+            // InternalModel2Blockly.g:7720:2: ( ruleEnumLiteral )
             {
-            // InternalModel2Blockly.g:7674:2: ( ruleEnumLiteral )
-            // InternalModel2Blockly.g:7675:3: ruleEnumLiteral
+            // InternalModel2Blockly.g:7720:2: ( ruleEnumLiteral )
+            // InternalModel2Blockly.g:7721:3: ruleEnumLiteral
             {
              before(grammarAccess.getEnumTypeAccess().getLiteralsEnumLiteralParserRuleCall_2_0()); 
             pushFollow(FOLLOW_2);
@@ -23486,17 +23632,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumType__LiteralsAssignment_3_1"
-    // InternalModel2Blockly.g:7684:1: rule__EnumType__LiteralsAssignment_3_1 : ( ruleEnumLiteral ) ;
+    // InternalModel2Blockly.g:7730:1: rule__EnumType__LiteralsAssignment_3_1 : ( ruleEnumLiteral ) ;
     public final void rule__EnumType__LiteralsAssignment_3_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7688:1: ( ( ruleEnumLiteral ) )
-            // InternalModel2Blockly.g:7689:2: ( ruleEnumLiteral )
+            // InternalModel2Blockly.g:7734:1: ( ( ruleEnumLiteral ) )
+            // InternalModel2Blockly.g:7735:2: ( ruleEnumLiteral )
             {
-            // InternalModel2Blockly.g:7689:2: ( ruleEnumLiteral )
-            // InternalModel2Blockly.g:7690:3: ruleEnumLiteral
+            // InternalModel2Blockly.g:7735:2: ( ruleEnumLiteral )
+            // InternalModel2Blockly.g:7736:3: ruleEnumLiteral
             {
              before(grammarAccess.getEnumTypeAccess().getLiteralsEnumLiteralParserRuleCall_3_1_0()); 
             pushFollow(FOLLOW_2);
@@ -23527,17 +23673,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumLiteral__NameAssignment_0"
-    // InternalModel2Blockly.g:7699:1: rule__EnumLiteral__NameAssignment_0 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7745:1: rule__EnumLiteral__NameAssignment_0 : ( RULE_ID ) ;
     public final void rule__EnumLiteral__NameAssignment_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7703:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7704:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7749:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7750:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7704:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7705:3: RULE_ID
+            // InternalModel2Blockly.g:7750:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7751:3: RULE_ID
             {
              before(grammarAccess.getEnumLiteralAccess().getNameIDTerminalRuleCall_0_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -23564,17 +23710,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__EnumLiteral__LabelAssignment_1_1"
-    // InternalModel2Blockly.g:7714:1: rule__EnumLiteral__LabelAssignment_1_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:7760:1: rule__EnumLiteral__LabelAssignment_1_1 : ( RULE_STRING ) ;
     public final void rule__EnumLiteral__LabelAssignment_1_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7718:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:7719:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7764:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:7765:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:7719:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:7720:3: RULE_STRING
+            // InternalModel2Blockly.g:7765:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7766:3: RULE_STRING
             {
              before(grammarAccess.getEnumLiteralAccess().getLabelSTRINGTerminalRuleCall_1_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -23601,17 +23747,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__NameAssignment_1"
-    // InternalModel2Blockly.g:7729:1: rule__ConstraintDef__NameAssignment_1 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7775:1: rule__ConstraintDef__NameAssignment_1 : ( RULE_ID ) ;
     public final void rule__ConstraintDef__NameAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7733:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7734:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7779:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7780:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7734:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7735:3: RULE_ID
+            // InternalModel2Blockly.g:7780:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7781:3: RULE_ID
             {
              before(grammarAccess.getConstraintDefAccess().getNameIDTerminalRuleCall_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -23638,21 +23784,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__TargetAssignment_3"
-    // InternalModel2Blockly.g:7744:1: rule__ConstraintDef__TargetAssignment_3 : ( ( RULE_ID ) ) ;
+    // InternalModel2Blockly.g:7790:1: rule__ConstraintDef__TargetAssignment_3 : ( ( RULE_ID ) ) ;
     public final void rule__ConstraintDef__TargetAssignment_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7748:1: ( ( ( RULE_ID ) ) )
-            // InternalModel2Blockly.g:7749:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7794:1: ( ( ( RULE_ID ) ) )
+            // InternalModel2Blockly.g:7795:2: ( ( RULE_ID ) )
             {
-            // InternalModel2Blockly.g:7749:2: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7750:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7795:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7796:3: ( RULE_ID )
             {
              before(grammarAccess.getConstraintDefAccess().getTargetClassDefCrossReference_3_0()); 
-            // InternalModel2Blockly.g:7751:3: ( RULE_ID )
-            // InternalModel2Blockly.g:7752:4: RULE_ID
+            // InternalModel2Blockly.g:7797:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7798:4: RULE_ID
             {
              before(grammarAccess.getConstraintDefAccess().getTargetClassDefIDTerminalRuleCall_3_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -23683,21 +23829,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ConstraintDef__PredecessorAssignment_7"
-    // InternalModel2Blockly.g:7763:1: rule__ConstraintDef__PredecessorAssignment_7 : ( ( RULE_ID ) ) ;
+    // InternalModel2Blockly.g:7809:1: rule__ConstraintDef__PredecessorAssignment_7 : ( ( RULE_ID ) ) ;
     public final void rule__ConstraintDef__PredecessorAssignment_7() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7767:1: ( ( ( RULE_ID ) ) )
-            // InternalModel2Blockly.g:7768:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7813:1: ( ( ( RULE_ID ) ) )
+            // InternalModel2Blockly.g:7814:2: ( ( RULE_ID ) )
             {
-            // InternalModel2Blockly.g:7768:2: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7769:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7814:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7815:3: ( RULE_ID )
             {
              before(grammarAccess.getConstraintDefAccess().getPredecessorClassDefCrossReference_7_0()); 
-            // InternalModel2Blockly.g:7770:3: ( RULE_ID )
-            // InternalModel2Blockly.g:7771:4: RULE_ID
+            // InternalModel2Blockly.g:7816:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7817:4: RULE_ID
             {
              before(grammarAccess.getConstraintDefAccess().getPredecessorClassDefIDTerminalRuleCall_7_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -23728,17 +23874,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__NameAssignment_1"
-    // InternalModel2Blockly.g:7782:1: rule__ValidationDef__NameAssignment_1 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7828:1: rule__ValidationDef__NameAssignment_1 : ( RULE_ID ) ;
     public final void rule__ValidationDef__NameAssignment_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7786:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7787:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7832:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7833:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7787:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7788:3: RULE_ID
+            // InternalModel2Blockly.g:7833:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7834:3: RULE_ID
             {
              before(grammarAccess.getValidationDefAccess().getNameIDTerminalRuleCall_1_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -23765,21 +23911,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__TargetAssignment_3"
-    // InternalModel2Blockly.g:7797:1: rule__ValidationDef__TargetAssignment_3 : ( ( RULE_ID ) ) ;
+    // InternalModel2Blockly.g:7843:1: rule__ValidationDef__TargetAssignment_3 : ( ( RULE_ID ) ) ;
     public final void rule__ValidationDef__TargetAssignment_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7801:1: ( ( ( RULE_ID ) ) )
-            // InternalModel2Blockly.g:7802:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7847:1: ( ( ( RULE_ID ) ) )
+            // InternalModel2Blockly.g:7848:2: ( ( RULE_ID ) )
             {
-            // InternalModel2Blockly.g:7802:2: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7803:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7848:2: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7849:3: ( RULE_ID )
             {
              before(grammarAccess.getValidationDefAccess().getTargetClassDefCrossReference_3_0()); 
-            // InternalModel2Blockly.g:7804:3: ( RULE_ID )
-            // InternalModel2Blockly.g:7805:4: RULE_ID
+            // InternalModel2Blockly.g:7850:3: ( RULE_ID )
+            // InternalModel2Blockly.g:7851:4: RULE_ID
             {
              before(grammarAccess.getValidationDefAccess().getTargetClassDefIDTerminalRuleCall_3_0_1()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -23810,17 +23956,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__KindAssignment_5"
-    // InternalModel2Blockly.g:7816:1: rule__ValidationDef__KindAssignment_5 : ( ruleValidationKind ) ;
+    // InternalModel2Blockly.g:7862:1: rule__ValidationDef__KindAssignment_5 : ( ruleValidationKind ) ;
     public final void rule__ValidationDef__KindAssignment_5() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7820:1: ( ( ruleValidationKind ) )
-            // InternalModel2Blockly.g:7821:2: ( ruleValidationKind )
+            // InternalModel2Blockly.g:7866:1: ( ( ruleValidationKind ) )
+            // InternalModel2Blockly.g:7867:2: ( ruleValidationKind )
             {
-            // InternalModel2Blockly.g:7821:2: ( ruleValidationKind )
-            // InternalModel2Blockly.g:7822:3: ruleValidationKind
+            // InternalModel2Blockly.g:7867:2: ( ruleValidationKind )
+            // InternalModel2Blockly.g:7868:3: ruleValidationKind
             {
              before(grammarAccess.getValidationDefAccess().getKindValidationKindEnumRuleCall_5_0()); 
             pushFollow(FOLLOW_2);
@@ -23851,17 +23997,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__ExpressionAssignment_6"
-    // InternalModel2Blockly.g:7831:1: rule__ValidationDef__ExpressionAssignment_6 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:7877:1: rule__ValidationDef__ExpressionAssignment_6 : ( RULE_STRING ) ;
     public final void rule__ValidationDef__ExpressionAssignment_6() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7835:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:7836:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7881:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:7882:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:7836:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:7837:3: RULE_STRING
+            // InternalModel2Blockly.g:7882:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7883:3: RULE_STRING
             {
              before(grammarAccess.getValidationDefAccess().getExpressionSTRINGTerminalRuleCall_6_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -23888,17 +24034,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ValidationDef__MessageAssignment_7_1"
-    // InternalModel2Blockly.g:7846:1: rule__ValidationDef__MessageAssignment_7_1 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:7892:1: rule__ValidationDef__MessageAssignment_7_1 : ( RULE_STRING ) ;
     public final void rule__ValidationDef__MessageAssignment_7_1() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7850:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:7851:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7896:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:7897:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:7851:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:7852:3: RULE_STRING
+            // InternalModel2Blockly.g:7897:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7898:3: RULE_STRING
             {
              before(grammarAccess.getValidationDefAccess().getMessageSTRINGTerminalRuleCall_7_1_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -23925,17 +24071,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__WorkspaceConfig__OptionsAssignment_2"
-    // InternalModel2Blockly.g:7861:1: rule__WorkspaceConfig__OptionsAssignment_2 : ( ruleWorkspaceOption ) ;
+    // InternalModel2Blockly.g:7907:1: rule__WorkspaceConfig__OptionsAssignment_2 : ( ruleWorkspaceOption ) ;
     public final void rule__WorkspaceConfig__OptionsAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7865:1: ( ( ruleWorkspaceOption ) )
-            // InternalModel2Blockly.g:7866:2: ( ruleWorkspaceOption )
+            // InternalModel2Blockly.g:7911:1: ( ( ruleWorkspaceOption ) )
+            // InternalModel2Blockly.g:7912:2: ( ruleWorkspaceOption )
             {
-            // InternalModel2Blockly.g:7866:2: ( ruleWorkspaceOption )
-            // InternalModel2Blockly.g:7867:3: ruleWorkspaceOption
+            // InternalModel2Blockly.g:7912:2: ( ruleWorkspaceOption )
+            // InternalModel2Blockly.g:7913:3: ruleWorkspaceOption
             {
              before(grammarAccess.getWorkspaceConfigAccess().getOptionsWorkspaceOptionParserRuleCall_2_0()); 
             pushFollow(FOLLOW_2);
@@ -23966,17 +24112,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__StringOption__KeyAssignment_0"
-    // InternalModel2Blockly.g:7876:1: rule__StringOption__KeyAssignment_0 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7922:1: rule__StringOption__KeyAssignment_0 : ( RULE_ID ) ;
     public final void rule__StringOption__KeyAssignment_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7880:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7881:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7926:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7927:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7881:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7882:3: RULE_ID
+            // InternalModel2Blockly.g:7927:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7928:3: RULE_ID
             {
              before(grammarAccess.getStringOptionAccess().getKeyIDTerminalRuleCall_0_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -24003,17 +24149,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__StringOption__ValueAssignment_2"
-    // InternalModel2Blockly.g:7891:1: rule__StringOption__ValueAssignment_2 : ( RULE_STRING ) ;
+    // InternalModel2Blockly.g:7937:1: rule__StringOption__ValueAssignment_2 : ( RULE_STRING ) ;
     public final void rule__StringOption__ValueAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7895:1: ( ( RULE_STRING ) )
-            // InternalModel2Blockly.g:7896:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7941:1: ( ( RULE_STRING ) )
+            // InternalModel2Blockly.g:7942:2: ( RULE_STRING )
             {
-            // InternalModel2Blockly.g:7896:2: ( RULE_STRING )
-            // InternalModel2Blockly.g:7897:3: RULE_STRING
+            // InternalModel2Blockly.g:7942:2: ( RULE_STRING )
+            // InternalModel2Blockly.g:7943:3: RULE_STRING
             {
              before(grammarAccess.getStringOptionAccess().getValueSTRINGTerminalRuleCall_2_0()); 
             match(input,RULE_STRING,FOLLOW_2); 
@@ -24040,17 +24186,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__IntOption__KeyAssignment_0"
-    // InternalModel2Blockly.g:7906:1: rule__IntOption__KeyAssignment_0 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7952:1: rule__IntOption__KeyAssignment_0 : ( RULE_ID ) ;
     public final void rule__IntOption__KeyAssignment_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7910:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7911:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7956:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7957:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7911:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7912:3: RULE_ID
+            // InternalModel2Blockly.g:7957:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7958:3: RULE_ID
             {
              before(grammarAccess.getIntOptionAccess().getKeyIDTerminalRuleCall_0_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -24077,17 +24223,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__IntOption__ValueAssignment_2"
-    // InternalModel2Blockly.g:7921:1: rule__IntOption__ValueAssignment_2 : ( RULE_INT ) ;
+    // InternalModel2Blockly.g:7967:1: rule__IntOption__ValueAssignment_2 : ( RULE_INT ) ;
     public final void rule__IntOption__ValueAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7925:1: ( ( RULE_INT ) )
-            // InternalModel2Blockly.g:7926:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7971:1: ( ( RULE_INT ) )
+            // InternalModel2Blockly.g:7972:2: ( RULE_INT )
             {
-            // InternalModel2Blockly.g:7926:2: ( RULE_INT )
-            // InternalModel2Blockly.g:7927:3: RULE_INT
+            // InternalModel2Blockly.g:7972:2: ( RULE_INT )
+            // InternalModel2Blockly.g:7973:3: RULE_INT
             {
              before(grammarAccess.getIntOptionAccess().getValueINTTerminalRuleCall_2_0()); 
             match(input,RULE_INT,FOLLOW_2); 
@@ -24114,17 +24260,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__BoolOption__KeyAssignment_0"
-    // InternalModel2Blockly.g:7936:1: rule__BoolOption__KeyAssignment_0 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:7982:1: rule__BoolOption__KeyAssignment_0 : ( RULE_ID ) ;
     public final void rule__BoolOption__KeyAssignment_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7940:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7941:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7986:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:7987:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7941:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7942:3: RULE_ID
+            // InternalModel2Blockly.g:7987:2: ( RULE_ID )
+            // InternalModel2Blockly.g:7988:3: RULE_ID
             {
              before(grammarAccess.getBoolOptionAccess().getKeyIDTerminalRuleCall_0_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -24151,17 +24297,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__BoolOption__ValueAssignment_2"
-    // InternalModel2Blockly.g:7951:1: rule__BoolOption__ValueAssignment_2 : ( ruleBoolVal ) ;
+    // InternalModel2Blockly.g:7997:1: rule__BoolOption__ValueAssignment_2 : ( ruleBoolVal ) ;
     public final void rule__BoolOption__ValueAssignment_2() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7955:1: ( ( ruleBoolVal ) )
-            // InternalModel2Blockly.g:7956:2: ( ruleBoolVal )
+            // InternalModel2Blockly.g:8001:1: ( ( ruleBoolVal ) )
+            // InternalModel2Blockly.g:8002:2: ( ruleBoolVal )
             {
-            // InternalModel2Blockly.g:7956:2: ( ruleBoolVal )
-            // InternalModel2Blockly.g:7957:3: ruleBoolVal
+            // InternalModel2Blockly.g:8002:2: ( ruleBoolVal )
+            // InternalModel2Blockly.g:8003:3: ruleBoolVal
             {
              before(grammarAccess.getBoolOptionAccess().getValueBoolValEnumRuleCall_2_0()); 
             pushFollow(FOLLOW_2);
@@ -24192,17 +24338,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__KeyAssignment_0"
-    // InternalModel2Blockly.g:7966:1: rule__ObjectOption__KeyAssignment_0 : ( RULE_ID ) ;
+    // InternalModel2Blockly.g:8012:1: rule__ObjectOption__KeyAssignment_0 : ( RULE_ID ) ;
     public final void rule__ObjectOption__KeyAssignment_0() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7970:1: ( ( RULE_ID ) )
-            // InternalModel2Blockly.g:7971:2: ( RULE_ID )
+            // InternalModel2Blockly.g:8016:1: ( ( RULE_ID ) )
+            // InternalModel2Blockly.g:8017:2: ( RULE_ID )
             {
-            // InternalModel2Blockly.g:7971:2: ( RULE_ID )
-            // InternalModel2Blockly.g:7972:3: RULE_ID
+            // InternalModel2Blockly.g:8017:2: ( RULE_ID )
+            // InternalModel2Blockly.g:8018:3: RULE_ID
             {
              before(grammarAccess.getObjectOptionAccess().getKeyIDTerminalRuleCall_0_0()); 
             match(input,RULE_ID,FOLLOW_2); 
@@ -24229,17 +24375,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
 
 
     // $ANTLR start "rule__ObjectOption__EntriesAssignment_3"
-    // InternalModel2Blockly.g:7981:1: rule__ObjectOption__EntriesAssignment_3 : ( ruleWorkspaceOption ) ;
+    // InternalModel2Blockly.g:8027:1: rule__ObjectOption__EntriesAssignment_3 : ( ruleWorkspaceOption ) ;
     public final void rule__ObjectOption__EntriesAssignment_3() throws RecognitionException {
 
         		int stackSize = keepStackSize();
         	
         try {
-            // InternalModel2Blockly.g:7985:1: ( ( ruleWorkspaceOption ) )
-            // InternalModel2Blockly.g:7986:2: ( ruleWorkspaceOption )
+            // InternalModel2Blockly.g:8031:1: ( ( ruleWorkspaceOption ) )
+            // InternalModel2Blockly.g:8032:2: ( ruleWorkspaceOption )
             {
-            // InternalModel2Blockly.g:7986:2: ( ruleWorkspaceOption )
-            // InternalModel2Blockly.g:7987:3: ruleWorkspaceOption
+            // InternalModel2Blockly.g:8032:2: ( ruleWorkspaceOption )
+            // InternalModel2Blockly.g:8033:3: ruleWorkspaceOption
             {
              before(grammarAccess.getObjectOptionAccess().getEntriesWorkspaceOptionParserRuleCall_3_0()); 
             pushFollow(FOLLOW_2);
@@ -24276,15 +24422,15 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
     public static final BitSet FOLLOW_1 = new BitSet(new long[]{0x0000000000000000L});
     public static final BitSet FOLLOW_2 = new BitSet(new long[]{0x0000000000000002L});
     public static final BitSet FOLLOW_3 = new BitSet(new long[]{0x0000000000000002L,0x0000000C00007F80L});
-    public static final BitSet FOLLOW_4 = new BitSet(new long[]{0x0000000000000010L});
+    public static final BitSet FOLLOW_4 = new BitSet(new long[]{0x0000000000000020L});
     public static final BitSet FOLLOW_5 = new BitSet(new long[]{0x00009E0000000000L,0x0000000007440000L});
     public static final BitSet FOLLOW_6 = new BitSet(new long[]{0x0000100000000002L});
     public static final BitSet FOLLOW_7 = new BitSet(new long[]{0x0000800000000002L,0x0000000006000000L});
     public static final BitSet FOLLOW_8 = new BitSet(new long[]{0x0000000000000002L,0x0000000000040000L});
     public static final BitSet FOLLOW_9 = new BitSet(new long[]{0x0000000000000002L,0x0000000000400000L});
-    public static final BitSet FOLLOW_10 = new BitSet(new long[]{0x0000000000000020L});
+    public static final BitSet FOLLOW_10 = new BitSet(new long[]{0x0000000000000040L});
     public static final BitSet FOLLOW_11 = new BitSet(new long[]{0x0000200300000000L});
-    public static final BitSet FOLLOW_12 = new BitSet(new long[]{0x0000000000000040L});
+    public static final BitSet FOLLOW_12 = new BitSet(new long[]{0x0000000000000030L});
     public static final BitSet FOLLOW_13 = new BitSet(new long[]{0x0000500000000000L});
     public static final BitSet FOLLOW_14 = new BitSet(new long[]{0x0000800000000000L,0x0000000006000000L});
     public static final BitSet FOLLOW_15 = new BitSet(new long[]{0x007E300300000000L,0x0000000008000000L});
@@ -24295,23 +24441,24 @@ public class InternalModel2BlocklyParser extends AbstractInternalContentAssistPa
     public static final BitSet FOLLOW_20 = new BitSet(new long[]{0x0100000000000000L});
     public static final BitSet FOLLOW_21 = new BitSet(new long[]{0x00000003F0300000L,0x0000000000008000L});
     public static final BitSet FOLLOW_22 = new BitSet(new long[]{0x7E00000002000000L,0x0000000FF0007F81L});
-    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000000000000000L,0x0000000C00007F81L});
-    public static final BitSet FOLLOW_24 = new BitSet(new long[]{0x0000000000000000L,0x0000000000000002L});
-    public static final BitSet FOLLOW_25 = new BitSet(new long[]{0x0000000000000000L,0x0000000000000004L});
-    public static final BitSet FOLLOW_26 = new BitSet(new long[]{0x0000000000000000L,0x0000000FD0007F91L});
-    public static final BitSet FOLLOW_27 = new BitSet(new long[]{0x0000000000000000L,0x0000000C00007FC0L});
-    public static final BitSet FOLLOW_28 = new BitSet(new long[]{0x0000000001FFF800L});
-    public static final BitSet FOLLOW_29 = new BitSet(new long[]{0x000000000E000000L});
-    public static final BitSet FOLLOW_30 = new BitSet(new long[]{0x0000200000000000L});
-    public static final BitSet FOLLOW_31 = new BitSet(new long[]{0x0000400000000000L,0x0000000000010000L});
-    public static final BitSet FOLLOW_32 = new BitSet(new long[]{0x0000000000000002L,0x0000000000010000L});
-    public static final BitSet FOLLOW_33 = new BitSet(new long[]{0x0000000000000000L,0x0000000000020000L});
-    public static final BitSet FOLLOW_34 = new BitSet(new long[]{0x0000000000000000L,0x0000000000080000L});
-    public static final BitSet FOLLOW_35 = new BitSet(new long[]{0x0000000000000000L,0x0000000000100000L});
-    public static final BitSet FOLLOW_36 = new BitSet(new long[]{0x0000000000000000L,0x0000000000200000L});
-    public static final BitSet FOLLOW_37 = new BitSet(new long[]{0x0000003C00000000L});
-    public static final BitSet FOLLOW_38 = new BitSet(new long[]{0x0000000000000000L,0x0000000000800000L});
-    public static final BitSet FOLLOW_39 = new BitSet(new long[]{0x0000400000000010L});
-    public static final BitSet FOLLOW_40 = new BitSet(new long[]{0x0000000000000012L});
+    public static final BitSet FOLLOW_23 = new BitSet(new long[]{0x0000000000000010L});
+    public static final BitSet FOLLOW_24 = new BitSet(new long[]{0x0000000000000000L,0x0000000C00007F81L});
+    public static final BitSet FOLLOW_25 = new BitSet(new long[]{0x0000000000000000L,0x0000000000000002L});
+    public static final BitSet FOLLOW_26 = new BitSet(new long[]{0x0000000000000000L,0x0000000000000004L});
+    public static final BitSet FOLLOW_27 = new BitSet(new long[]{0x0000000000000000L,0x0000000FD0007F91L});
+    public static final BitSet FOLLOW_28 = new BitSet(new long[]{0x0000000000000000L,0x0000000C00007FC0L});
+    public static final BitSet FOLLOW_29 = new BitSet(new long[]{0x0000000001FFF800L});
+    public static final BitSet FOLLOW_30 = new BitSet(new long[]{0x000000000E000000L});
+    public static final BitSet FOLLOW_31 = new BitSet(new long[]{0x0000200000000000L});
+    public static final BitSet FOLLOW_32 = new BitSet(new long[]{0x0000400000000000L,0x0000000000010000L});
+    public static final BitSet FOLLOW_33 = new BitSet(new long[]{0x0000000000000002L,0x0000000000010000L});
+    public static final BitSet FOLLOW_34 = new BitSet(new long[]{0x0000000000000000L,0x0000000000020000L});
+    public static final BitSet FOLLOW_35 = new BitSet(new long[]{0x0000000000000000L,0x0000000000080000L});
+    public static final BitSet FOLLOW_36 = new BitSet(new long[]{0x0000000000000000L,0x0000000000100000L});
+    public static final BitSet FOLLOW_37 = new BitSet(new long[]{0x0000000000000000L,0x0000000000200000L});
+    public static final BitSet FOLLOW_38 = new BitSet(new long[]{0x0000003C00000000L});
+    public static final BitSet FOLLOW_39 = new BitSet(new long[]{0x0000000000000000L,0x0000000000800000L});
+    public static final BitSet FOLLOW_40 = new BitSet(new long[]{0x0000400000000020L});
+    public static final BitSet FOLLOW_41 = new BitSet(new long[]{0x0000000000000022L});
 
 }

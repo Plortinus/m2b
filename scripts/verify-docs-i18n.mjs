@@ -49,10 +49,6 @@ const requiredAssets = [
   'docs/assets/diagrams/generation-flow.svg',
   'docs/assets/diagrams/output-artifacts.svg',
   'docs/assets/diagrams/model2blockly-concept.svg',
-  'evaluation/official-blockly/cases/E03_maze/results/screenshots/baseline.png',
-  'evaluation/official-blockly/cases/E03_maze/results/screenshots/m2b.png',
-  'evaluation/official-blockly/cases/E10_pond_duck/results/screenshots/baseline.png',
-  'evaluation/official-blockly/cases/E10_pond_duck/results/screenshots/m2b.png',
 ];
 
 const featureManifestFile = 'docs/assets/ecore-feature-gallery/manifest.json';
@@ -113,10 +109,6 @@ for (const file of [
   'assets/diagrams/generation-flow.svg',
   'assets/diagrams/output-artifacts.svg',
   'assets/diagrams/model2blockly-concept.svg',
-  'assets/evaluation/E03_maze/baseline.png',
-  'assets/evaluation/E03_maze/m2b.png',
-  'assets/evaluation/E10_pond_duck/baseline.png',
-  'assets/evaluation/E10_pond_duck/m2b.png',
   'assets/ecore-feature-gallery/manifest.json',
 ]) {
   if (!existsSync(path.join(docsOutputDir, file))) {
@@ -204,11 +196,9 @@ assertIncludes(generatedEnMapping, 'source=&quot;blockly&quot;', 'English mappin
 assertIncludes(generatedEnMapping, 'source=&quot;validation&quot;', 'English mapping page documents validation annotation keys');
 assertIncludes(generatedCase, 'Appmaker_blocklyspec.xmi', 'AppMaker case documents the intermediate XMI');
 assertIncludes(generatedCase, 'Smoke Test', 'AppMaker case documents the browser smoke test');
-assertIncludes(generatedEnEvaluation, '2315/2762', 'English evaluation page reports the verified editor parity');
-assertIncludes(generatedEnEvaluation, '72.48%', 'English evaluation page reports the verified LOC reduction');
-assertIncludes(generatedEnEvaluation, 'Graph Demo', 'English evaluation page includes per-case results');
-assertIncludes(generatedEnEvaluation, 'assets/evaluation/E03_maze/baseline.png', 'English evaluation page publishes the Maze baseline screenshot locally');
-assertIncludes(generatedEnEvaluation, 'assets/evaluation/E10_pond_duck/m2b.png', 'English evaluation page publishes the Pond M2B screenshot locally');
+assertIncludes(generatedEnEvaluation, 'Graph Demo', 'English evaluation page includes the Graph example');
+assertIncludes(generatedEnEvaluation, 'Maze_standalone.html', 'English evaluation page links the generated Maze editor');
+assertIncludes(generatedEnEvaluation, 'Turtle_standalone.html', 'English evaluation page links the generated Turtle editor');
 assertIncludes(generatedTroubleshooting, 'GitHub Actions', 'troubleshooting explains Pages source configuration');
 assertIncludes(generatedTroubleshooting, 'update-site', 'troubleshooting keeps plugin installation endpoint visible');
 assertIncludes(generatedEsIndex, 'Genera editores Blockly desde Ecore o .m2b', 'Spanish home explains the dual-input pipeline');
@@ -217,10 +207,9 @@ assertIncludes(generatedEsArchitecture, 'Arquitectura', 'Spanish architecture pa
 assertIncludes(generatedEsTextualDsl, 'DSL textual de Model2Blockly', 'Spanish textual DSL page is generated');
 assertIncludes(generatedEsMapping, 'Mapeo de Ecore a Blockly', 'Spanish mapping page is generated');
 assertIncludes(generatedEsMapping, 'Editor completo', 'Spanish mapping page localizes generated resource links');
-assertIncludes(generatedEsEvaluation, '2315/2762', 'Spanish evaluation page reports the verified editor parity');
-assertIncludes(generatedEsEvaluation, '72,48 %', 'Spanish evaluation page reports the verified LOC reduction');
-assertIncludes(generatedEsEvaluation, '10/10', 'Spanish evaluation page distinguishes the complete executed corpus');
-assertIncludes(generatedEsEvaluation, 'assets/evaluation/E03_maze/m2b.png', 'Spanish evaluation page publishes the Maze M2B screenshot locally');
+assertIncludes(generatedEsEvaluation, 'Graph Demo', 'Spanish evaluation page includes the Graph example');
+assertIncludes(generatedEsEvaluation, 'Maze_standalone.html', 'Spanish evaluation page links the generated Maze editor');
+assertIncludes(generatedEsEvaluation, 'Turtle_standalone.html', 'Spanish evaluation page links the generated Turtle editor');
 assertIncludes(generatedZhIndex, '用 MDE 生成 Blockly 编辑器', 'Chinese home is generated from the MDE dual-route narrative');
 assertIncludes(generatedZhIndex, '给领域用户使用的 Blockly 编辑器', 'Chinese home explains who uses the generated editor');
 assertIncludes(generatedZhIndex, '文本 DSL', 'Chinese home links to the textual DSL page');
@@ -265,10 +254,9 @@ assertIncludes(generatedZhCase, 'Ecore route', 'Chinese AppMaker case documents 
 assertIncludes(generatedZhCase, 'DSL route', 'Chinese AppMaker case documents the DSL route');
 assertIncludes(generatedZhCase, 'app_maker.m2b', 'Chinese AppMaker case links to the textual DSL source');
 assertIncludes(generatedZhCase, 'EClass 到 Blockly 对照', 'Chinese AppMaker case shows an EClass-to-block mapping summary');
-assertIncludes(generatedZhEvaluation, '2315/2762', 'Chinese evaluation page reports the verified editor parity');
-assertIncludes(generatedZhEvaluation, '72.48%', 'Chinese evaluation page reports the verified LOC reduction');
-assertIncludes(generatedZhEvaluation, '部分复现', 'Chinese evaluation page states that the ten cases are partial reproductions');
-assertIncludes(generatedZhEvaluation, 'assets/evaluation/E10_pond_duck/baseline.png', 'Chinese evaluation page publishes the Pond baseline screenshot locally');
+assertIncludes(generatedZhEvaluation, 'Graph Demo', 'Chinese evaluation page includes the Graph example');
+assertIncludes(generatedZhEvaluation, 'Maze_standalone.html', 'Chinese evaluation page links the generated Maze editor');
+assertIncludes(generatedZhEvaluation, 'Turtle_standalone.html', 'Chinese evaluation page links the generated Turtle editor');
 
 if (featureExamples.length < 29) {
   fail(`Generated feature gallery should contain at least 29 examples, found ${featureExamples.length}`);

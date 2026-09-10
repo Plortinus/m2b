@@ -145,14 +145,18 @@ class EcoreAdapterTest {
 		EPackage pkg = makePackage("robot");
 		pkg.getEAnnotations().add(codeAnnotation("language", "javascript", "fileExtension", "js"));
 		EClass move = makeClass(pkg, "Move");
-		move.getEAnnotations().add(codeAnnotation("template", "move({{steps}});"));
+		move.getEAnnotations().add(codeAnnotation(
+				"template", "move({{steps}});",
+				"template.python", "move({{steps}})"));
 		makeAttribute(move, "steps", p.getEInt());
 
 		BlocklyEditorSpec spec = EcoreAdapter.fromEPackage(pkg);
 
 		assertEquals("javascript", spec.getCodeLanguage());
 		assertEquals("js", spec.getCodeFileExtension());
-		assertEquals("move({{steps}});", spec.getBlockTypes().get(0).getCodeTemplate());
+		var templates = CodeTemplateBundle.decode(spec.getBlockTypes().get(0).getCodeTemplate());
+		assertEquals("move({{steps}});", templates.get("default"));
+		assertEquals("move({{steps}})", templates.get("python"));
 	}
 
 	@Test
@@ -933,6 +937,24 @@ class EcoreAdapterTest {
 				.filter(b -> b.getTypeName().equals("Say")).findFirst().orElse(null);
 		assertEquals("Statement", sayBt.getCategoryName(),
 				"Say should be directly in Statement category");
+	}
+
+	@Test
+	@DisplayName("A concrete inheritance root shares its category with its children")
+	void testConcreteRootAutoCategoryDoesNotDuplicateCategory() {
+		EPackage pkg = makePackage("test");
+		EClass state = makeClass(pkg, "State");
+		EClass compositeState = makeClass(pkg, "CompositeState");
+		compositeState.getESuperTypes().add(state);
+
+		BlocklyEditorSpec spec = EcoreAdapter.fromEPackage(pkg);
+
+		assertEquals(1, spec.getCategories().size());
+		assertEquals("State", spec.getCategories().get(0).getName());
+		assertEquals("State", spec.getBlockTypes().stream()
+				.filter(block -> block.getTypeName().equals("State"))
+				.findFirst().orElseThrow().getCategoryName());
+		assertDoesNotThrow(() -> BlocklyEditorSpecValidator.validate(spec).throwIfErrors());
 	}
 
 	@Test

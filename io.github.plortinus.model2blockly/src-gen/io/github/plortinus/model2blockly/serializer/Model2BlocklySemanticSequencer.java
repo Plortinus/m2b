@@ -198,7 +198,7 @@ public class Model2BlocklySemanticSequencer extends AbstractDelegatingSemanticSe
 	 *     CategoryDef returns CategoryDef
 	 *
 	 * Constraint:
-	 *     (name=ID label=STRING? colour=INT? subcategories+=CategoryDef*)
+	 *     (name=ID label=STRING? colour=ColourValue? subcategories+=CategoryDef*)
 	 * </pre>
 	 */
 	protected void sequence_CategoryDef(ISerializationContext context, CategoryDef semanticObject) {
@@ -218,7 +218,7 @@ public class Model2BlocklySemanticSequencer extends AbstractDelegatingSemanticSe
 	 *         name=ID 
 	 *         superClass=[ClassDef|ID]? 
 	 *         category=[CategoryDef|ID]? 
-	 *         colour=INT? 
+	 *         colour=ColourValue? 
 	 *         label=STRING? 
 	 *         message0=STRING? 
 	 *         tooltip=STRING? 

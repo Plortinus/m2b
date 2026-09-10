@@ -3,8 +3,12 @@
 	<head>
 		<meta charset="UTF-8">
 		<title>Appmaker — Blockly Editor</title>
-		<script src="https://unpkg.com/blockly/blockly.min.js"></script>
-		<script src="https://unpkg.com/blockly/javascript_compressed.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/blockly.min.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/javascript_compressed.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/python_compressed.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/lua_compressed.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/php_compressed.js"></script>
+			<script src="https://unpkg.com/blockly@13.1.1/dart_compressed.js"></script>
 		<style>
 			:root{color-scheme:light;--bg:#f4f6f8;--surface:#fff;--panel:#fbfcfe;--text:#17202a;--muted:#5d6875;--line:#d9dee7;--accent:#1f6feb;--accent-strong:#174ea6;--success:#15803d;--warning:#8a5a00;--danger:#b42318}
 			*{box-sizing:border-box}
@@ -58,6 +62,12 @@
 			.tab-content{flex:1;display:none;margin:0 10px 10px;padding:10px;overflow:auto;font-size:.85em;border:1px solid var(--line);border-top:0;border-radius:0 0 6px 6px;min-height:0}
 			.tab-content.active{display:block}
 			#modelView{background:#fff;font-family:Arial,sans-serif}
+				#codeView{padding:0;background:#172033;color:#d4d4d4;font-size:.82em;overflow:hidden}
+				.code-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid #33405a;background:#202b42;color:#e6edf7;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+				.code-toolbar label{display:flex;align-items:center;gap:7px;font-size:.82rem;font-weight:650}
+				.code-toolbar select{border:1px solid #52627e;border-radius:5px;background:#172033;color:#fff;padding:5px 28px 5px 8px}
+				.code-toolbar button{padding:5px 9px;background:#2b3a58;border-color:#52627e;color:#fff}
+				#codeOutput{height:calc(100% - 46px);min-height:220px;margin:0;padding:12px;overflow:auto;color:#d4d4d4;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;tab-size:2}
 			#jsonView{background:#f5f5f5;font-family:monospace;white-space:pre-wrap}
 			#runtimeView{background:#172033;color:#d4d4d4;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82em;white-space:pre-wrap}
 			.model-node{margin:4px 0;padding:8px 12px;border-radius:6px;border-left:4px solid #4285f4}
@@ -82,6 +92,14 @@
 			.reference-dialog-row input{margin:0}
 			.reference-dialog-empty{padding:18px 0;color:#777;text-align:center}
 			.reference-dialog-textarea{margin:12px 16px 0;min-height:160px;resize:vertical;border:1px solid #dadce0;border-radius:4px;padding:8px;font:13px/1.4 monospace}
+			.multivalue-list{display:flex;flex-direction:column;gap:6px}
+			.multivalue-row{padding:0}
+			.multivalue-control{box-sizing:border-box;flex:1;min-width:0;border:1px solid #dadce0;border-radius:4px;padding:7px 8px;background:#fff;color:#202124}
+			.multivalue-control[type="color"]{min-height:36px;padding:3px}
+			.multivalue-icon-button{width:32px;height:32px;border:1px solid #dadce0;border-radius:4px;background:#fff;cursor:pointer;font-size:16px;line-height:1}
+			.multivalue-errors{min-height:0;margin:0 16px;color:#b3261e;font-size:.82em;line-height:1.4}
+			.multivalue-errors:not(:empty){padding:8px 0}
+			.multivalue-hint{padding:6px 16px 10px;color:#666;font-size:.8em}
 			.reference-dialog-actions{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid #e0e0e0}
 			.reference-dialog-actions button{border:1px solid #dadce0;background:#fff;border-radius:4px;padding:7px 12px;cursor:pointer;font-weight:bold}
 			.reference-dialog-actions .reference-dialog-primary{background:#1a73e8;border-color:#1a73e8;color:#fff}
@@ -231,6 +249,7 @@
 			</div>
 			<div id="tabs">
 				<button class="active" data-tab="model" onclick="switchTab('model')">Model</button>
+				<button data-tab="code" onclick="switchTab('code')">Code</button>
 				<button data-tab="preview" onclick="switchTab('preview')">Preview</button>
 				<button data-tab="issues" onclick="switchTab('issues')">Issues <span id="issuesBadge"></span></button>
 				<button data-tab="json" data-developer-only="true" onclick="switchTab('json')">JSON</button>
@@ -238,6 +257,21 @@
 				<button data-tab="runtime" data-developer-only="true" onclick="switchTab('runtime')">Runtime</button>
 			</div>
 			<div id="modelView" class="tab-content active"></div>
+				<div id="codeView" class="tab-content">
+					<div class="code-toolbar">
+						<label for="codeLanguageSelect">Format
+							<select id="codeLanguageSelect" onchange="setCodeLanguage(this.value)">
+								<option value="javascript">JavaScript</option>
+								<option value="python">Python</option>
+								<option value="lua">Lua</option>
+								<option value="php">PHP</option>
+								<option value="dart">Dart</option>
+							</select>
+						</label>
+						<button type="button" onclick="exportCode()">Export</button>
+					</div>
+					<pre id="codeOutput"></pre>
+				</div>
 			<div id="previewView" class="tab-content"></div>
 				<div id="jsonView" class="tab-content"></div>
 				<div id="issuesView" class="tab-content"></div>
@@ -255,15 +289,167 @@
 		
 		(function() {
 		  if (typeof Blockly === 'undefined' || !Blockly.FieldTextInput || !Blockly.fieldRegistry) return;
+		
+		  function hasRegisteredField(type) {
+		    return Blockly.fieldRegistry.getClass && Blockly.fieldRegistry.getClass(type);
+		  }
+		
+		  // Blockly distributes colour and angle fields as optional plugins.  Generated
+		  // editors provide small compatible fallbacks so these widgets also work when
+		  // only the core Blockly bundle is loaded.
+		  if (!hasRegisteredField('field_colour')) {
+		    class FieldColourFallback extends Blockly.FieldTextInput {
+		      constructor(value, validator, config) {
+		        super(value || '#ff0000', validator, config);
+		      }
+		      static fromJson(options) {
+		        return new FieldColourFallback(options.colour || '#ff0000', undefined, options);
+		      }
+		      doClassValidation_(value) {
+		        var colour = String(value || '').trim().toLowerCase();
+		        return /^#[0-9a-f]{6}$/.test(colour) ? colour : null;
+		      }
+		      showEditor_() {
+		        var field = this;
+		        var picker = document.createElement('input');
+		        picker.type = 'color';
+		        picker.value = this.getValue();
+		        picker.setAttribute('aria-label', this.name || 'Colour');
+		        picker.style.position = 'fixed';
+		        picker.style.left = '-1000px';
+		        picker.addEventListener('input', function() { field.setValue(picker.value); });
+		        picker.addEventListener('change', function() {
+		          field.setValue(picker.value);
+		          picker.remove();
+		        });
+		        picker.addEventListener('blur', function() {
+		          window.setTimeout(function() { picker.remove(); }, 0);
+		        });
+		        document.body.appendChild(picker);
+		        picker.click();
+		      }
+		    }
+		    Blockly.fieldRegistry.register('field_colour', FieldColourFallback);
+		  }
+		
+		  if (!hasRegisteredField('field_angle') && Blockly.FieldNumber) {
+		    class FieldAngleFallback extends Blockly.FieldNumber {
+		      constructor(value, validator, config) {
+		        super(value === null || value === undefined ? 90 : value, 0, 360, 1, validator, config);
+		      }
+		      static fromJson(options) {
+		        return new FieldAngleFallback(options.angle === undefined ? 90 : options.angle, undefined, options);
+		      }
+		    }
+		    Blockly.fieldRegistry.register('field_angle', FieldAngleFallback);
+		  }
+		
 		  if (Blockly.fieldRegistry.getClass && Blockly.fieldRegistry.getClass('field_reference_multiselect')) return;
 		
 		function parseReferenceMultiValue(value) {
 		    if (Array.isArray(value)) return value;
 		    if (value === null || value === undefined) return [];
-		    return String(value).split(/[,\n]/).map(function(part) { return part.trim(); }).filter(function(part) { return part.length > 0; });
+		    var text = String(value).trim();
+		    if (!text) return [];
+		    if (text.charAt(0) === '[') {
+		      try {
+		        var parsed = JSON.parse(text);
+		        if (Array.isArray(parsed)) return parsed;
+		      } catch (ignored) {}
+		    }
+		    return text.split(/[,\n]/).map(function(part) { return part.trim(); }).filter(function(part) { return part.length > 0; });
 		  }
 		  window.parseReferenceMultiValue = parseReferenceMultiValue;
 		  window.parseBlocklyListField = parseReferenceMultiValue;
+		
+		  function normalizedMultiValueType(type) {
+		    return String(type || 'TEXT').trim().toUpperCase();
+		  }
+		
+		  function coerceMultiValueItem(value, type) {
+		    var itemType = normalizedMultiValueType(type);
+		    if (itemType === 'INTEGER' || itemType === 'ANGLE') {
+		      if (typeof value === 'number' && Number.isInteger(value)) return value;
+		      var integerText = String(value === null || value === undefined ? '' : value).trim();
+		      if (/^[+-]?\d+$/.test(integerText)) return Number(integerText);
+		      return value;
+		    }
+		    if (itemType === 'FLOAT') {
+		      if (typeof value === 'number' && Number.isFinite(value)) return value;
+		      var floatText = String(value === null || value === undefined ? '' : value).trim();
+		      if (floatText !== '' && Number.isFinite(Number(floatText))) return Number(floatText);
+		      return value;
+		    }
+		    if (itemType === 'BOOLEAN') {
+		      if (value === true || value === false) return value;
+		      var booleanText = String(value === null || value === undefined ? '' : value).trim().toLowerCase();
+		      if (booleanText === 'true' || booleanText === '1' || booleanText === 'yes') return true;
+		      if (booleanText === 'false' || booleanText === '0' || booleanText === 'no') return false;
+		      return value;
+		    }
+		    return value === null || value === undefined ? '' : String(value);
+		  }
+		
+		  function parseBlocklyTypedListField(value, type) {
+		    return parseReferenceMultiValue(value).map(function(item) {
+		      return coerceMultiValueItem(item, type);
+		    });
+		  }
+		  window.parseBlocklyTypedListField = parseBlocklyTypedListField;
+		
+		  function multiValueItemLabel(field, value) {
+		    if (normalizedMultiValueType(field.itemTypeName_) === 'DROPDOWN') {
+		      var match = (field.itemOptions_ || []).find(function(option) {
+		        return String(option[1]) === String(value);
+		      });
+		      if (match) return String(match[0]);
+		    }
+		    if (typeof value === 'boolean') return value ? 'true' : 'false';
+		    return String(value);
+		  }
+		
+		  function multiValueValidationErrors(field, values) {
+		    var errors = [];
+		    var type = normalizedMultiValueType(field.itemTypeName_);
+		    var min = field.itemMin_ === '' || field.itemMin_ === null || field.itemMin_ === undefined
+		      ? null : Number(field.itemMin_);
+		    var max = field.itemMax_ === '' || field.itemMax_ === null || field.itemMax_ === undefined
+		      ? null : Number(field.itemMax_);
+		    var lower = Number(field.lowerBound_ || 0);
+		    var upper = Number(field.upperBound_ || 0);
+		    if (values.length < lower) errors.push('At least ' + lower + ' value(s) are required.');
+		    if (upper > 0 && values.length > upper) errors.push('At most ' + upper + ' value(s) are allowed.');
+		    var allowed = (field.itemOptions_ || []).map(function(option) { return String(option[1]); });
+		    values.forEach(function(value, index) {
+		      var label = 'Value ' + (index + 1);
+		      if (type === 'INTEGER' && !(typeof value === 'number' && Number.isInteger(value))) {
+		        errors.push(label + ' must be an integer.');
+		      } else if (type === 'FLOAT' && !(typeof value === 'number' && Number.isFinite(value))) {
+		        errors.push(label + ' must be a number.');
+		      } else if (type === 'BOOLEAN' && typeof value !== 'boolean') {
+		        errors.push(label + ' must be true or false.');
+		      } else if (type === 'DROPDOWN' && allowed.indexOf(String(value)) === -1) {
+		        errors.push(label + ' is not one of the permitted enumeration values.');
+		      } else if (type === 'COLOUR' && !/^#[0-9a-f]{6}$/i.test(String(value))) {
+		        errors.push(label + ' must be a six-digit colour such as #1a73e8.');
+		      } else if (type === 'ANGLE' && !(typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 360)) {
+		        errors.push(label + ' must be an integer from 0 to 360.');
+		      }
+		      if ((type === 'INTEGER' || type === 'FLOAT' || type === 'ANGLE') && typeof value === 'number') {
+		        if (Number.isFinite(min) && value < min) errors.push(label + ' must be at least ' + min + '.');
+		        if (Number.isFinite(max) && value > max) errors.push(label + ' must be at most ' + max + '.');
+		      }
+		    });
+		    if (field.unique_) {
+		      var seen = new Set();
+		      values.forEach(function(value) {
+		        var key = typeof value + ':' + JSON.stringify(value);
+		        if (seen.has(key) && errors.indexOf('Values must be unique.') === -1) errors.push('Values must be unique.');
+		        seen.add(key);
+		      });
+		    }
+		    return errors;
+		  }
 		
 		  function closeMultiValueDialog() {
 		    var existing = document.getElementById('multiValueDialog');
@@ -272,7 +458,7 @@
 		
 		  window.openMultiValueDialog = function(field) {
 		    closeMultiValueDialog();
-		    var values = parseReferenceMultiValue(field.getValue());
+		    var values = parseBlocklyTypedListField(field.getValue(), field.itemTypeName_);
 		    var overlay = document.createElement('div');
 		    overlay.id = 'multiValueDialog';
 		    overlay.className = 'reference-dialog-backdrop';
@@ -280,23 +466,116 @@
 		    panel.className = 'reference-dialog-panel';
 		    var title = document.createElement('div');
 		    title.className = 'reference-dialog-title';
-		    title.textContent = 'Edit ' + (field.name || 'values');
+		    title.textContent = 'Edit ' + (field.label_ || field.name || 'values');
 		    panel.appendChild(title);
-		    var input = document.createElement('textarea');
-		    input.className = 'reference-dialog-textarea';
-		    input.rows = 8;
-		    input.value = values.join('\\n');
-		    panel.appendChild(input);
+		    var list = document.createElement('div');
+		    list.className = 'reference-dialog-list multivalue-list';
+		    panel.appendChild(list);
+		    var errorBox = document.createElement('div');
+		    errorBox.className = 'multivalue-errors';
+		    panel.appendChild(errorBox);
 		    var hint = document.createElement('div');
-		    hint.className = 'reference-dialog-empty';
-		    hint.textContent = 'One value per line. Values are stored as a comma-separated list.';
+		    hint.className = 'multivalue-hint';
+		    var normalizedType = normalizedMultiValueType(field.itemTypeName_);
+		    var typeLabel = normalizedType === 'DROPDOWN' ? 'enum' : normalizedType.toLowerCase();
+		    var bounds = (field.lowerBound_ || 0) + '..' + (field.upperBound_ > 0 ? field.upperBound_ : '*');
+		    var range = field.itemMin_ !== '' || field.itemMax_ !== ''
+		      ? ' Value range: ' + (field.itemMin_ !== '' ? field.itemMin_ : '-∞')
+		        + '..' + (field.itemMax_ !== '' ? field.itemMax_ : '∞') + '.'
+		      : '';
+		    hint.textContent = 'Element type: ' + typeLabel + '. Cardinality: ' + bounds + '.' + range;
 		    panel.appendChild(hint);
+		
+		    function createValueControl(value) {
+		      var type = normalizedMultiValueType(field.itemTypeName_);
+		      var control;
+		      if (type === 'BOOLEAN' || type === 'DROPDOWN') {
+		        control = document.createElement('select');
+		        var options = type === 'BOOLEAN'
+		          ? [['true', 'true'], ['false', 'false']]
+		          : (field.itemOptions_ || []);
+		        options.forEach(function(option) {
+		          var item = document.createElement('option');
+		          item.textContent = String(option[0]);
+		          item.value = String(option[1]);
+		          control.appendChild(item);
+		        });
+		        control.value = typeof value === 'boolean' ? String(value) : String(value === undefined ? '' : value);
+		      } else {
+		        control = document.createElement('input');
+		        control.type = type === 'COLOUR' ? 'color'
+		          : (type === 'INTEGER' || type === 'FLOAT' || type === 'ANGLE' ? 'number' : 'text');
+		        if (type === 'INTEGER') control.step = '1';
+		        if (type === 'FLOAT') control.step = 'any';
+		        if (type === 'ANGLE') {
+		          control.step = '1';
+		          control.min = '0';
+		          control.max = '360';
+		        }
+		        if ((type === 'INTEGER' || type === 'FLOAT') && field.itemMin_ !== '') control.min = field.itemMin_;
+		        if ((type === 'INTEGER' || type === 'FLOAT') && field.itemMax_ !== '') control.max = field.itemMax_;
+		        var nextValue = value === null || value === undefined ? '' : String(value);
+		        if (type === 'COLOUR' && !/^#[0-9a-f]{6}$/i.test(nextValue)) nextValue = '#000000';
+		        control.value = nextValue;
+		      }
+		      control.className = 'multivalue-control';
+		      return control;
+		    }
+		
+		    function addRow(value) {
+		      var row = document.createElement('div');
+		      row.className = 'reference-dialog-row multivalue-row';
+		      var control = createValueControl(value);
+		      row.__multiValueControl = control;
+		      row.appendChild(control);
+		      if (field.ordered_) {
+		        var upBtn = document.createElement('button');
+		        upBtn.type = 'button';
+		        upBtn.className = 'multivalue-icon-button';
+		        upBtn.title = 'Move up';
+		        upBtn.textContent = '↑';
+		        upBtn.addEventListener('click', function() {
+		          if (row.previousElementSibling) list.insertBefore(row, row.previousElementSibling);
+		        });
+		        row.appendChild(upBtn);
+		        var downBtn = document.createElement('button');
+		        downBtn.type = 'button';
+		        downBtn.className = 'multivalue-icon-button';
+		        downBtn.title = 'Move down';
+		        downBtn.textContent = '↓';
+		        downBtn.addEventListener('click', function() {
+		          if (row.nextElementSibling) list.insertBefore(row.nextElementSibling, row);
+		        });
+		        row.appendChild(downBtn);
+		      }
+		      var removeBtn = document.createElement('button');
+		      removeBtn.type = 'button';
+		      removeBtn.className = 'multivalue-icon-button';
+		      removeBtn.title = 'Remove';
+		      removeBtn.textContent = '×';
+		      removeBtn.addEventListener('click', function() { row.remove(); });
+		      row.appendChild(removeBtn);
+		      list.appendChild(row);
+		      return control;
+		    }
+		
+		    values.forEach(addRow);
 		    var actions = document.createElement('div');
 		    actions.className = 'reference-dialog-actions';
 		    var clearBtn = document.createElement('button');
 		    clearBtn.type = 'button';
 		    clearBtn.textContent = 'Clear';
-		    clearBtn.addEventListener('click', function() { input.value = ''; });
+		    clearBtn.addEventListener('click', function() {
+		      list.innerHTML = '';
+		      errorBox.textContent = '';
+		    });
+		    var addBtn = document.createElement('button');
+		    addBtn.type = 'button';
+		    addBtn.textContent = 'Add value';
+		    addBtn.addEventListener('click', function() {
+		      var control = addRow(normalizedMultiValueType(field.itemTypeName_) === 'BOOLEAN' ? false : '');
+		      control.focus();
+		    });
 		    var cancelBtn = document.createElement('button');
 		    cancelBtn.type = 'button';
 		    cancelBtn.textContent = 'Cancel';
@@ -306,12 +585,24 @@
 		    applyBtn.className = 'reference-dialog-primary';
 		    applyBtn.textContent = 'Apply';
 		    applyBtn.addEventListener('click', function() {
-		      field.setValue(parseReferenceMultiValue(input.value).join(', '));
+		      var nextValues = Array.from(list.children).map(function(row) {
+		        var control = row.__multiValueControl;
+		        return coerceMultiValueItem(control ? control.value : '', field.itemTypeName_);
+		      }).filter(function(value) {
+		        return !(typeof value === 'string' && value.trim() === '');
+		      });
+		      var errors = multiValueValidationErrors(field, nextValues);
+		      if (errors.length) {
+		        errorBox.textContent = errors.join(' ');
+		        return;
+		      }
+		      field.setValue(JSON.stringify(nextValues));
 		      if (typeof applyValidationWarnings === 'function') applyValidationWarnings(referenceWorkspaceForField(field));
 		      if (typeof updateOutput === 'function') updateOutput();
 		      closeMultiValueDialog();
 		    });
 		    actions.appendChild(clearBtn);
+		    actions.appendChild(addBtn);
 		    actions.appendChild(cancelBtn);
 		    actions.appendChild(applyBtn);
 		    panel.appendChild(actions);
@@ -320,7 +611,8 @@
 		      if (event.target === overlay) closeMultiValueDialog();
 		    });
 		    document.body.appendChild(overlay);
-		    input.focus();
+		    var firstControl = list.querySelector('.multivalue-control');
+		    (firstControl || addBtn).focus();
 		  };
 		
 		  function referenceLabelForBlock(block, labelField) {
@@ -467,23 +759,42 @@
 		
 		  class FieldMultiValue extends Blockly.FieldTextInput {
 		    constructor(value, validator, config) {
-		      super(value || '', validator, config);
+		      super('', validator, config);
+		      config = config || {};
+				      this.itemTypeName_ = config.itemType || 'TEXT';
+				      this.label_ = config.label || '';
+		      this.itemOptions_ = Array.isArray(config.options) ? config.options : [];
+		      this.itemMin_ = config.min === undefined || config.min === null ? '' : config.min;
+		      this.itemMax_ = config.max === undefined || config.max === null ? '' : config.max;
+		      this.lowerBound_ = Number(config.lowerBound || 0);
+		      this.upperBound_ = Number(config.upperBound || 0);
+		      this.unique_ = config.unique !== false;
+		      this.ordered_ = config.ordered !== false;
+		      this.setValue(value || '');
 		    }
 		    static fromJson(options) {
 		      return new FieldMultiValue(options.text || '', undefined, options);
 		    }
 		    doClassValidation_(value) {
-		      if (value === null || value === undefined) return '';
-		      return parseReferenceMultiValue(value).join(', ');
+		      if (value === null || value === undefined || value === '') return '[]';
+		      return JSON.stringify(parseBlocklyTypedListField(value, this.itemTypeName_));
 		    }
 		    getDisplayText_() {
-		      var values = parseReferenceMultiValue(this.getValue());
+		      var values = parseBlocklyTypedListField(this.getValue(), this.itemTypeName_);
 		      if (!values.length) return '(empty)';
-		      if (values.length <= 2) return values.join(', ');
+		      if (values.length <= 2) return values.map(function(value) {
+		        return multiValueItemLabel(this, value);
+		      }, this).join(', ');
 		      return values.length + ' values';
 		    }
 		    showEditor_() {
 		      window.openMultiValueDialog(this);
+		    }
+		    getValidationErrors() {
+		      return multiValueValidationErrors(
+		        this,
+		        parseBlocklyTypedListField(this.getValue(), this.itemTypeName_)
+		      );
 		    }
 		  }
 		  Blockly.fieldRegistry.register('field_multivalue', FieldMultiValue);
@@ -492,15 +803,24 @@
 		{
 			"type": "App",
 			"message0": "App %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "name", "text": "Task Tracker"}, {"type": "field_dropdown", "name": "theme", "options": [["light", "light"], ["dark", "dark"], ["system", "system"]]}, {"type": "input_statement", "name": "dataSources", "check": "DataSource"}, {"type": "input_statement", "name": "pages", "check": "Page"}],
+							"args0": [{"type": "field_input", "name": "name", "text": "Task Tracker"}, {"type": "field_dropdown", "name": "theme", "options": [["light", "light"], ["dark", "dark"], ["system", "system"]]}, {"type": "input_statement", "name": "dataSources", "check": "DataSource"}, {"type": "input_statement", "name": "pages", "check": "Page"}],
 			"colour": 260,
 			"tooltip": "Root low-code app model containing data sources and pages.",
 			"helpUrl": ""
 		},
 		{
+			"type": "Page",
+			"message0": "Page %1 %2 %3 %4 %5 %6 %7 %8",
+							"args0": [{"type": "field_input", "name": "title", "text": "Home"}, {"type": "field_input", "name": "route", "text": "/home"}, {"type": "field_dropdown", "name": "layout", "options": [["column", "column"], ["row", "row"], ["grid", "grid"], ["tabs", "tabs"]]}, {"type": "field_dropdown", "name": "navigationStyle", "options": [["standard", "standard"], ["none", "none"], ["bottomTabs", "bottomTabs"], ["drawer", "drawer"]]}, {"type": "field_colour", "name": "backgroundColor", "colour": "#ffffff"}, {"type": "field_checkbox", "name": "scrollable", "checked": true}, {"type": "input_statement", "name": "components", "check": "Component"}, {"type": "input_statement", "name": "onEnter", "check": "Action"}],
+			"previousStatement": "Page", "nextStatement": "Page",
+			"colour": 260,
+			"tooltip": "A navigable page with design settings, components and optional lifecycle actions.",
+			"helpUrl": ""
+		},
+		{
 			"type": "DataSource",
 			"message0": "Data source %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "name", "text": "tasks"}, {"type": "field_input", "name": "url", "text": "https://example.com/api/tasks"}, {"type": "field_dropdown", "name": "method", "options": [["get", "get"], ["post", "post"], ["put", "put"], ["delete", "delete"]]}, {"type": "field_checkbox", "name": "cacheEnabled", "checked": true}],
+							"args0": [{"type": "field_input", "name": "name", "text": "tasks"}, {"type": "field_input", "name": "url", "text": "https://example.com/api/tasks"}, {"type": "field_dropdown", "name": "method", "options": [["get", "get"], ["post", "post"], ["put", "put"], ["delete", "delete"]]}, {"type": "field_checkbox", "name": "cacheEnabled", "checked": true}],
 			"previousStatement": "DataSource", "nextStatement": "DataSource",
 			"inputsInline": true,
 			"colour": 210,
@@ -508,18 +828,9 @@
 			"helpUrl": ""
 		},
 		{
-			"type": "Page",
-			"message0": "Page %1 %2 %3 %4 %5 %6 %7 %8",
-			"args0": [{"type": "field_input", "name": "title", "text": "Home"}, {"type": "field_input", "name": "route", "text": "/home"}, {"type": "field_dropdown", "name": "layout", "options": [["column", "column"], ["row", "row"], ["grid", "grid"], ["tabs", "tabs"]]}, {"type": "field_dropdown", "name": "navigationStyle", "options": [["standard", "standard"], ["none", "none"], ["bottomTabs", "bottomTabs"], ["drawer", "drawer"]]}, {"type": "field_colour", "name": "backgroundColor", "colour": "#ffffff"}, {"type": "field_checkbox", "name": "scrollable", "checked": true}, {"type": "input_statement", "name": "components", "check": "Component"}, {"type": "input_statement", "name": "onEnter", "check": "Action"}],
-			"previousStatement": "Page", "nextStatement": "Page",
-			"colour": 260,
-			"tooltip": "A navigable page with design settings, components and optional lifecycle actions.",
-			"helpUrl": ""
-		},
-		{
 			"type": "TextLabel",
 			"message0": "Text %1 %2 %3",
-			"args0": [{"type": "input_value", "name": "content", "check": "TextExpression"}, {"type": "field_dropdown", "name": "textStyle", "options": [["title", "title"], ["subtitle", "subtitle"], ["body", "body"], ["caption", "caption"]]}, {"type": "field_dropdown", "name": "alignment", "options": [["start", "start"], ["center", "center"], ["end", "end"]]}],
+							"args0": [{"type": "input_value", "name": "content", "check": "TextExpression"}, {"type": "field_dropdown", "name": "textStyle", "options": [["title", "title"], ["subtitle", "subtitle"], ["body", "body"], ["caption", "caption"]]}, {"type": "field_dropdown", "name": "alignment", "options": [["start", "start"], ["center", "center"], ["end", "end"]]}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Static or computed text component.",
@@ -528,7 +839,7 @@
 		{
 			"type": "Button",
 			"message0": "Button %1 %2 %3",
-			"args0": [{"type": "field_input", "name": "labelText", "text": "Save"}, {"type": "field_dropdown", "name": "style", "options": [["primary", "primary"], ["secondary", "secondary"], ["danger", "danger"], ["ghost", "ghost"]]}, {"type": "input_statement", "name": "onClick", "check": "Action"}],
+							"args0": [{"type": "field_input", "name": "labelText", "text": "Save"}, {"type": "field_dropdown", "name": "style", "options": [["primary", "primary"], ["secondary", "secondary"], ["danger", "danger"], ["ghost", "ghost"]]}, {"type": "input_statement", "name": "onClick", "check": "Action"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Button component with click actions.",
@@ -537,7 +848,7 @@
 		{
 			"type": "TextInput",
 			"message0": "Text input %1 %2 %3 %4 %5",
-			"args0": [{"type": "field_input", "name": "name", "text": "taskTitle"}, {"type": "field_input", "name": "labelText", "text": "Task title"}, {"type": "field_input", "name": "hint", "text": "What needs to be done?"}, {"type": "field_dropdown", "name": "inputType", "options": [["plainText", "plainText"], ["email", "email"], ["password", "password"], ["numeric", "numeric"]]}, {"type": "field_checkbox", "name": "mandatory", "checked": true}],
+							"args0": [{"type": "field_input", "name": "name", "text": "taskTitle"}, {"type": "field_input", "name": "labelText", "text": "Task title"}, {"type": "field_input", "name": "hint", "text": "What needs to be done?"}, {"type": "field_dropdown", "name": "inputType", "options": [["plainText", "plainText"], ["email", "email"], ["password", "password"], ["numeric", "numeric"]]}, {"type": "field_checkbox", "name": "mandatory", "checked": true}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 160,
@@ -547,7 +858,7 @@
 		{
 			"type": "TextArea",
 			"message0": "Text area %1 %2 %3 %4 %5",
-			"args0": [{"type": "field_input", "name": "name", "text": "notes"}, {"type": "field_input", "name": "labelText", "text": "Notes"}, {"type": "field_input", "name": "hint", "text": "Add details"}, {"type": "field_number", "name": "rows", "value": 4, "precision": 1, "min": 2, "max": 12}, {"type": "field_checkbox", "name": "mandatory", "checked": false}],
+							"args0": [{"type": "field_input", "name": "name", "text": "notes"}, {"type": "field_input", "name": "labelText", "text": "Notes"}, {"type": "field_input", "name": "hint", "text": "Add details"}, {"type": "field_number", "name": "rows", "value": 4, "precision": 1, "min": 2, "max": 12}, {"type": "field_checkbox", "name": "mandatory", "checked": false}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Multi-line text input component.",
@@ -556,7 +867,7 @@
 		{
 			"type": "ImageView",
 			"message0": "Image %1 %2 %3",
-			"args0": [{"type": "input_value", "name": "url", "check": "TextExpression"}, {"type": "field_input", "name": "altText", "text": "Preview"}, {"type": "field_dropdown", "name": "fit", "options": [["cover", "cover"], ["contain", "contain"], ["fill", "fill"]]}],
+							"args0": [{"type": "input_value", "name": "url", "check": "TextExpression"}, {"type": "field_input", "name": "altText", "text": "Preview"}, {"type": "field_dropdown", "name": "fit", "options": [["cover", "cover"], ["contain", "contain"], ["fill", "fill"]]}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Image component with a dynamic URL expression.",
@@ -565,7 +876,7 @@
 		{
 			"type": "ListView",
 			"message0": "List view %1 %2 %3",
-			"args0": [{"type": "field_dropdown", "name": "source", "options": [["(none)", ""]]}, {"type": "input_value", "name": "itemTitle", "check": "TextExpression"}, {"type": "field_input", "name": "emptyText", "text": "No items yet"}],
+							"args0": [{"type": "field_dropdown", "name": "source", "options": [["(none)", ""]]}, {"type": "input_value", "name": "itemTitle", "check": "TextExpression"}, {"type": "field_input", "name": "emptyText", "text": "No items yet"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "List component backed by a data source.",
@@ -574,7 +885,7 @@
 		{
 			"type": "ToggleSwitch",
 			"message0": "Switch %1 %2 %3",
-			"args0": [{"type": "field_input", "name": "name", "text": "notifyMe"}, {"type": "field_input", "name": "labelText", "text": "Notify me"}, {"type": "field_checkbox", "name": "defaultOn", "checked": false}],
+							"args0": [{"type": "field_input", "name": "name", "text": "notifyMe"}, {"type": "field_input", "name": "labelText", "text": "Notify me"}, {"type": "field_checkbox", "name": "defaultOn", "checked": false}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 160,
@@ -584,7 +895,7 @@
 		{
 			"type": "SelectInput",
 			"message0": "Select %1 %2 %3 %4 %5",
-			"args0": [{"type": "field_input", "name": "name", "text": "priority"}, {"type": "field_input", "name": "labelText", "text": "Priority"}, {"type": "field_input", "name": "optionsText", "text": "Low\nMedium\nHigh"}, {"type": "field_input", "name": "initialValue", "text": "Medium"}, {"type": "field_checkbox", "name": "mandatory", "checked": false}],
+							"args0": [{"type": "field_input", "name": "name", "text": "priority"}, {"type": "field_input", "name": "labelText", "text": "Priority"}, {"type": "field_input", "name": "optionsText", "text": "Low\nMedium\nHigh"}, {"type": "field_input", "name": "initialValue", "text": "Medium"}, {"type": "field_checkbox", "name": "mandatory", "checked": false}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Select/dropdown input component.",
@@ -593,7 +904,7 @@
 		{
 			"type": "CheckboxInput",
 			"message0": "Checkbox %1 %2 %3",
-			"args0": [{"type": "field_input", "name": "name", "text": "acceptedTerms"}, {"type": "field_input", "name": "labelText", "text": "I agree"}, {"type": "field_checkbox", "name": "defaultChecked", "checked": false}],
+							"args0": [{"type": "field_input", "name": "name", "text": "acceptedTerms"}, {"type": "field_input", "name": "labelText", "text": "I agree"}, {"type": "field_checkbox", "name": "defaultChecked", "checked": false}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 160,
@@ -603,7 +914,7 @@
 		{
 			"type": "RadioGroup",
 			"message0": "Radio group %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "name", "text": "status"}, {"type": "field_input", "name": "labelText", "text": "Status"}, {"type": "field_input", "name": "optionsText", "text": "Open\nIn progress\nDone"}, {"type": "field_input", "name": "initialValue", "text": "Open"}],
+							"args0": [{"type": "field_input", "name": "name", "text": "status"}, {"type": "field_input", "name": "labelText", "text": "Status"}, {"type": "field_input", "name": "optionsText", "text": "Open\nIn progress\nDone"}, {"type": "field_input", "name": "initialValue", "text": "Open"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Radio group input component.",
@@ -612,7 +923,7 @@
 		{
 			"type": "NumberInput",
 			"message0": "Number input %1 %2 %3 %4 %5 %6",
-			"args0": [{"type": "field_input", "name": "name", "text": "estimate"}, {"type": "field_input", "name": "labelText", "text": "Estimate"}, {"type": "field_number", "name": "initialValue", "value": 1, "precision": 1}, {"type": "field_number", "name": "minValue", "value": 0, "precision": 1}, {"type": "field_number", "name": "maxValue", "value": 100, "precision": 1}, {"type": "field_number", "name": "stepValue", "value": 1, "precision": 1}],
+							"args0": [{"type": "field_input", "name": "name", "text": "estimate"}, {"type": "field_input", "name": "labelText", "text": "Estimate"}, {"type": "field_number", "name": "initialValue", "value": 1, "precision": 1}, {"type": "field_number", "name": "minValue", "value": 0, "precision": 1}, {"type": "field_number", "name": "maxValue", "value": 100, "precision": 1}, {"type": "field_number", "name": "stepValue", "value": 1, "precision": 1}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Numeric input component.",
@@ -621,7 +932,7 @@
 		{
 			"type": "SliderInput",
 			"message0": "Slider %1 %2 %3 %4 %5 %6",
-			"args0": [{"type": "field_input", "name": "name", "text": "progress"}, {"type": "field_input", "name": "labelText", "text": "Progress"}, {"type": "field_number", "name": "initialValue", "value": 50, "precision": 1}, {"type": "field_number", "name": "minValue", "value": 0, "precision": 1}, {"type": "field_number", "name": "maxValue", "value": 100, "precision": 1}, {"type": "field_number", "name": "stepValue", "value": 5, "precision": 1}],
+							"args0": [{"type": "field_input", "name": "name", "text": "progress"}, {"type": "field_input", "name": "labelText", "text": "Progress"}, {"type": "field_number", "name": "initialValue", "value": 50, "precision": 1}, {"type": "field_number", "name": "minValue", "value": 0, "precision": 1}, {"type": "field_number", "name": "maxValue", "value": 100, "precision": 1}, {"type": "field_number", "name": "stepValue", "value": 5, "precision": 1}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Range slider input component.",
@@ -630,7 +941,7 @@
 		{
 			"type": "DateInput",
 			"message0": "Date input %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "name", "text": "dueDate"}, {"type": "field_input", "name": "labelText", "text": "Due date"}, {"type": "field_input", "name": "initialValue", "text": "2026-06-14"}, {"type": "field_checkbox", "name": "mandatory", "checked": false}],
+							"args0": [{"type": "field_input", "name": "name", "text": "dueDate"}, {"type": "field_input", "name": "labelText", "text": "Due date"}, {"type": "field_input", "name": "initialValue", "text": "2026-06-14"}, {"type": "field_checkbox", "name": "mandatory", "checked": false}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Date input component.",
@@ -639,7 +950,7 @@
 		{
 			"type": "TimeInput",
 			"message0": "Time input %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "name", "text": "reminderTime"}, {"type": "field_input", "name": "labelText", "text": "Reminder time"}, {"type": "field_input", "name": "initialValue", "text": "09:00"}, {"type": "field_checkbox", "name": "mandatory", "checked": false}],
+							"args0": [{"type": "field_input", "name": "name", "text": "reminderTime"}, {"type": "field_input", "name": "labelText", "text": "Reminder time"}, {"type": "field_input", "name": "initialValue", "text": "09:00"}, {"type": "field_checkbox", "name": "mandatory", "checked": false}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Time input component.",
@@ -648,7 +959,7 @@
 		{
 			"type": "FileUpload",
 			"message0": "File upload %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "name", "text": "attachment"}, {"type": "field_input", "name": "labelText", "text": "Attachment"}, {"type": "field_input", "name": "acceptTypes", "text": ".png,.jpg,.pdf"}, {"type": "field_checkbox", "name": "multipleFiles", "checked": false}],
+							"args0": [{"type": "field_input", "name": "name", "text": "attachment"}, {"type": "field_input", "name": "labelText", "text": "Attachment"}, {"type": "field_input", "name": "acceptTypes", "text": ".png,.jpg,.pdf"}, {"type": "field_checkbox", "name": "multipleFiles", "checked": false}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "File upload input component.",
@@ -657,16 +968,25 @@
 		{
 			"type": "TableView",
 			"message0": "Table %1 %2 %3",
-			"args0": [{"type": "field_dropdown", "name": "source", "options": [["(none)", ""]]}, {"type": "field_input", "name": "columnsText", "text": "title\nstatus\nsubtitle"}, {"type": "field_input", "name": "emptyText", "text": "No rows"}],
+							"args0": [{"type": "field_dropdown", "name": "source", "options": [["(none)", ""]]}, {"type": "field_input", "name": "columnsText", "text": "title\nstatus\nsubtitle"}, {"type": "field_input", "name": "emptyText", "text": "No rows"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 160,
 			"tooltip": "Table component backed by a data source.",
 			"helpUrl": ""
 		},
 		{
+			"type": "Toast",
+			"message0": "Toast %1 %2",
+							"args0": [{"type": "input_value", "name": "message", "check": "TextExpression"}, {"type": "field_dropdown", "name": "tone", "options": [["info", "info"], ["success", "success"], ["warning", "warning"], ["error", "error"]]}],
+			"previousStatement": "Component", "nextStatement": "Component",
+			"colour": 160,
+			"tooltip": "Toast message component.",
+			"helpUrl": ""
+		},
+		{
 			"type": "Container",
 			"message0": "Container %1 %2 %3 %4",
-			"args0": [{"type": "field_dropdown", "name": "layout", "options": [["column", "column"], ["row", "row"], ["wrap", "wrap"]]}, {"type": "field_number", "name": "gap", "value": 12, "precision": 1, "min": 0, "max": 64}, {"type": "field_number", "name": "padding", "value": 16, "precision": 1, "min": 0, "max": 96}, {"type": "input_statement", "name": "children", "check": "Component"}],
+							"args0": [{"type": "field_dropdown", "name": "layout", "options": [["column", "column"], ["row", "row"], ["wrap", "wrap"]]}, {"type": "field_number", "name": "gap", "value": 12, "precision": 1, "min": 0, "max": 64}, {"type": "field_number", "name": "padding", "value": 16, "precision": 1, "min": 0, "max": 96}, {"type": "input_statement", "name": "children", "check": "Component"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 120,
 			"tooltip": "Layout container for grouping child components.",
@@ -675,7 +995,7 @@
 		{
 			"type": "Card",
 			"message0": "Card %1 %2",
-			"args0": [{"type": "field_input", "name": "title", "text": "Details"}, {"type": "input_statement", "name": "children", "check": "Component"}],
+							"args0": [{"type": "field_input", "name": "title", "text": "Details"}, {"type": "input_statement", "name": "children", "check": "Component"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 120,
 			"tooltip": "Card container with a title and child components.",
@@ -684,7 +1004,7 @@
 		{
 			"type": "Form",
 			"message0": "Form %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "title", "text": "Task form"}, {"type": "field_dropdown", "name": "endpoint", "options": [["(none)", ""]]}, {"type": "input_statement", "name": "children", "check": "Component"}, {"type": "input_statement", "name": "onSubmit", "check": "Action"}],
+							"args0": [{"type": "field_input", "name": "title", "text": "Task form"}, {"type": "field_dropdown", "name": "endpoint", "options": [["(none)", ""]]}, {"type": "input_statement", "name": "children", "check": "Component"}, {"type": "input_statement", "name": "onSubmit", "check": "Action"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 120,
 			"tooltip": "Form container with fields and submit actions.",
@@ -693,7 +1013,7 @@
 		{
 			"type": "TabsView",
 			"message0": "Tabs %1",
-			"args0": [{"type": "input_statement", "name": "panels", "check": "TabPanel"}],
+							"args0": [{"type": "input_statement", "name": "panels", "check": "TabPanel"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 120,
 			"tooltip": "Tabbed container component.",
@@ -702,7 +1022,7 @@
 		{
 			"type": "TabPanel",
 			"message0": "Tab panel %1 %2",
-			"args0": [{"type": "field_input", "name": "title", "text": "Details"}, {"type": "input_statement", "name": "children", "check": "Component"}],
+							"args0": [{"type": "field_input", "name": "title", "text": "Details"}, {"type": "input_statement", "name": "children", "check": "Component"}],
 			"previousStatement": "TabPanel", "nextStatement": "TabPanel",
 			"colour": 120,
 			"tooltip": "Single tab panel inside a Tabs component.",
@@ -711,25 +1031,16 @@
 		{
 			"type": "Modal",
 			"message0": "Modal %1 %2 %3 %4",
-			"args0": [{"type": "field_input", "name": "title", "text": "Confirm"}, {"type": "field_input", "name": "triggerText", "text": "Open modal"}, {"type": "field_checkbox", "name": "openByDefault", "checked": false}, {"type": "input_statement", "name": "children", "check": "Component"}],
+							"args0": [{"type": "field_input", "name": "title", "text": "Confirm"}, {"type": "field_input", "name": "triggerText", "text": "Open modal"}, {"type": "field_checkbox", "name": "openByDefault", "checked": false}, {"type": "input_statement", "name": "children", "check": "Component"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"colour": 120,
 			"tooltip": "Modal dialog component.",
 			"helpUrl": ""
 		},
 		{
-			"type": "Toast",
-			"message0": "Toast %1 %2",
-			"args0": [{"type": "input_value", "name": "message", "check": "TextExpression"}, {"type": "field_dropdown", "name": "tone", "options": [["info", "info"], ["success", "success"], ["warning", "warning"], ["error", "error"]]}],
-			"previousStatement": "Component", "nextStatement": "Component",
-			"colour": 160,
-			"tooltip": "Toast message component.",
-			"helpUrl": ""
-		},
-		{
 			"type": "Divider",
 			"message0": "Divider %1 %2",
-			"args0": [{"type": "field_number", "name": "thickness", "value": 1, "precision": 1, "min": 1, "max": 8}, {"type": "field_colour", "name": "dividerColor", "colour": "#e5e7eb"}],
+							"args0": [{"type": "field_number", "name": "thickness", "value": 1, "precision": 1, "min": 1, "max": 8}, {"type": "field_colour", "name": "dividerColor", "colour": "#e5e7eb"}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 120,
@@ -739,7 +1050,7 @@
 		{
 			"type": "Spacer",
 			"message0": "Spacer %1",
-			"args0": [{"type": "field_number", "name": "size", "value": 16, "precision": 1, "min": 0, "max": 128}],
+							"args0": [{"type": "field_number", "name": "size", "value": 16, "precision": 1, "min": 0, "max": 128}],
 			"previousStatement": "Component", "nextStatement": "Component",
 			"inputsInline": true,
 			"colour": 120,
@@ -749,7 +1060,7 @@
 		{
 			"type": "Navigate",
 			"message0": "Navigate %1",
-			"args0": [{"type": "field_dropdown", "name": "target", "options": [["(none)", ""]]}],
+							"args0": [{"type": "field_dropdown", "name": "target", "options": [["(none)", ""]]}],
 			"previousStatement": "Action", "nextStatement": "Action",
 			"inputsInline": true,
 			"colour": 30,
@@ -759,7 +1070,7 @@
 		{
 			"type": "Alert",
 			"message0": "Alert %1",
-			"args0": [{"type": "input_value", "name": "message", "check": "TextExpression"}],
+							"args0": [{"type": "input_value", "name": "message", "check": "TextExpression"}],
 			"previousStatement": "Action", "nextStatement": "Action",
 			"colour": 30,
 			"tooltip": "Show a message to the user.",
@@ -768,7 +1079,7 @@
 		{
 			"type": "SubmitForm",
 			"message0": "Submit form %1 %2",
-			"args0": [{"type": "field_dropdown", "name": "endpoint", "options": [["(none)", ""]]}, {"type": "field_dropdown", "name": "successTarget", "options": [["(none)", ""]]}],
+							"args0": [{"type": "field_dropdown", "name": "endpoint", "options": [["(none)", ""]]}, {"type": "field_dropdown", "name": "successTarget", "options": [["(none)", ""]]}],
 			"previousStatement": "Action", "nextStatement": "Action",
 			"colour": 30,
 			"tooltip": "Submit form data to a data source and optionally navigate.",
@@ -777,7 +1088,7 @@
 		{
 			"type": "SetInputValue",
 			"message0": "Set input value %1 %2",
-			"args0": [{"type": "field_dropdown", "name": "input", "options": [["(none)", ""]]}, {"type": "input_value", "name": "newValue", "check": "TextExpression"}],
+							"args0": [{"type": "field_dropdown", "name": "input", "options": [["(none)", ""]]}, {"type": "input_value", "name": "newValue", "check": "TextExpression"}],
 			"previousStatement": "Action", "nextStatement": "Action",
 			"colour": 30,
 			"tooltip": "Set a text input value from an expression.",
@@ -786,7 +1097,7 @@
 		{
 			"type": "OpenUrl",
 			"message0": "Open URL %1",
-			"args0": [{"type": "input_value", "name": "url", "check": "TextExpression"}],
+							"args0": [{"type": "input_value", "name": "url", "check": "TextExpression"}],
 			"previousStatement": "Action", "nextStatement": "Action",
 			"colour": 30,
 			"tooltip": "Open an external URL.",
@@ -795,7 +1106,7 @@
 		{
 			"type": "TextLiteral",
 			"message0": "Text %1",
-			"args0": [{"type": "field_input", "name": "content", "text": "Saved!"}],
+							"args0": [{"type": "field_input", "name": "content", "text": "Saved!"}],
 			"output": "TextExpression",
 			"inputsInline": true,
 			"colour": 230,
@@ -805,7 +1116,7 @@
 		{
 			"type": "InputValue",
 			"message0": "Input value %1",
-			"args0": [{"type": "field_dropdown", "name": "input", "options": [["(none)", ""]]}],
+							"args0": [{"type": "field_dropdown", "name": "input", "options": [["(none)", ""]]}],
 			"output": "TextExpression",
 			"colour": 230,
 			"tooltip": "Read the current value from a text input.",
@@ -814,7 +1125,7 @@
 		{
 			"type": "DataField",
 			"message0": "Data field %1",
-			"args0": [{"type": "field_input", "name": "fieldName", "text": "title"}],
+							"args0": [{"type": "field_input", "name": "fieldName", "text": "title"}],
 			"output": "TextExpression",
 			"inputsInline": true,
 			"colour": 230,
@@ -824,7 +1135,7 @@
 		{
 			"type": "JoinText",
 			"message0": "Join text %1 %2",
-			"args0": [{"type": "input_value", "name": "left", "check": "TextExpression"}, {"type": "input_value", "name": "right", "check": "TextExpression"}],
+							"args0": [{"type": "input_value", "name": "left", "check": "TextExpression"}, {"type": "input_value", "name": "right", "check": "TextExpression"}],
 			"output": "TextExpression",
 			"colour": 230,
 			"tooltip": "Concatenate two text expressions.",
@@ -1038,252 +1349,45 @@
 		function parseBlocklyListField(value) {
 		  if (Array.isArray(value)) return value;
 		  if (value === null || value === undefined) return [];
-		  return String(value).split(/[,\n]/).map(function(part) { return part.trim(); }).filter(function(part) { return part.length > 0; });
+		  var text = String(value).trim();
+		  if (!text) return [];
+		  if (text.charAt(0) === '[') {
+		    try {
+		      var parsed = JSON.parse(text);
+		      if (Array.isArray(parsed)) return parsed;
+		    } catch (ignored) {}
+		  }
+		  return text.split(/[,\n]/).map(function(part) { return part.trim(); }).filter(function(part) { return part.length > 0; });
 		}
 		window.parseBlocklyListField = parseBlocklyListField;
 		
-		javascript.javascriptGenerator.forBlock['App'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var theme = block.getFieldValue('theme');
-		  var dataSources_code = javascript.javascriptGenerator.statementToCode(block, 'dataSources');
-		  var dataSources_stmt = (dataSources_code || '').trim().replace(/,\\s*$/, '');
-		  var pages_code = javascript.javascriptGenerator.statementToCode(block, 'pages');
-		  var pages_stmt = (pages_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "App", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "theme": ' + JSON.stringify(theme) +   ', "dataSources": ' + (dataSources_stmt ? '[' + dataSources_stmt + ']' : '[]') +   ', "pages": ' + (pages_stmt ? '[' + pages_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['DataSource'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var url = block.getFieldValue('url');
-		  var method = block.getFieldValue('method');
-		  var cacheEnabled = block.getFieldValue('cacheEnabled');
-		  return '{' +   '"_type": "DataSource", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "url": ' + JSON.stringify(url) +  ', "method": ' + JSON.stringify(method) +  ', "cacheEnabled": ' + JSON.stringify(cacheEnabled) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Page'] = function(block) {
-		  var title = block.getFieldValue('title');
-		  var route = block.getFieldValue('route');
-		  var layout = block.getFieldValue('layout');
-		  var navigationStyle = block.getFieldValue('navigationStyle');
-		  var backgroundColor = block.getFieldValue('backgroundColor');
-		  var scrollable = block.getFieldValue('scrollable');
-		  var components_code = javascript.javascriptGenerator.statementToCode(block, 'components');
-		  var components_stmt = (components_code || '').trim().replace(/,\\s*$/, '');
-		  var onEnter_code = javascript.javascriptGenerator.statementToCode(block, 'onEnter');
-		  var onEnter_stmt = (onEnter_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "Page", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +  ', "route": ' + JSON.stringify(route) +  ', "layout": ' + JSON.stringify(layout) +  ', "navigationStyle": ' + JSON.stringify(navigationStyle) +  ', "backgroundColor": ' + JSON.stringify(backgroundColor) +  ', "scrollable": ' + JSON.stringify(scrollable) +   ', "components": ' + (components_stmt ? '[' + components_stmt + ']' : '[]') +   ', "onEnter": ' + (onEnter_stmt ? '[' + onEnter_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TextLabel'] = function(block) {
-		  var textStyle = block.getFieldValue('textStyle');
-		  var alignment = block.getFieldValue('alignment');
-		  var content_code = javascript.javascriptGenerator.valueToCode(block, 'content', 0) || 'null';
-		  return '{' +   '"_type": "TextLabel", "_blockId": ' + JSON.stringify(block.id) +  ', "textStyle": ' + JSON.stringify(textStyle) +  ', "alignment": ' + JSON.stringify(alignment) +  ', "content": ' + content_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Button'] = function(block) {
-		  var labelText = block.getFieldValue('labelText');
-		  var style = block.getFieldValue('style');
-		  var onClick_code = javascript.javascriptGenerator.statementToCode(block, 'onClick');
-		  var onClick_stmt = (onClick_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "Button", "_blockId": ' + JSON.stringify(block.id) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "style": ' + JSON.stringify(style) +   ', "onClick": ' + (onClick_stmt ? '[' + onClick_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TextInput'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var hint = block.getFieldValue('hint');
-		  var inputType = block.getFieldValue('inputType');
-		  var mandatory = block.getFieldValue('mandatory');
-		  return '{' +   '"_type": "TextInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "hint": ' + JSON.stringify(hint) +  ', "inputType": ' + JSON.stringify(inputType) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TextArea'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var hint = block.getFieldValue('hint');
-		  var rows = block.getFieldValue('rows');
-		  var mandatory = block.getFieldValue('mandatory');
-		  return '{' +   '"_type": "TextArea", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "hint": ' + JSON.stringify(hint) +  ', "rows": ' + JSON.stringify(rows) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['ImageView'] = function(block) {
-		  var altText = block.getFieldValue('altText');
-		  var fit = block.getFieldValue('fit');
-		  var url_code = javascript.javascriptGenerator.valueToCode(block, 'url', 0) || 'null';
-		  return '{' +   '"_type": "ImageView", "_blockId": ' + JSON.stringify(block.id) +  ', "altText": ' + JSON.stringify(altText) +  ', "fit": ' + JSON.stringify(fit) +  ', "url": ' + url_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['ListView'] = function(block) {
-		  var emptyText = block.getFieldValue('emptyText');
-		  var source = block.getFieldValue('source');
-		  var itemTitle_code = javascript.javascriptGenerator.valueToCode(block, 'itemTitle', 0) || 'null';
-		  return '{' +   '"_type": "ListView", "_blockId": ' + JSON.stringify(block.id) +  ', "emptyText": ' + JSON.stringify(emptyText) +  ', "source": ' + JSON.stringify(source) +  ', "itemTitle": ' + itemTitle_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['ToggleSwitch'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var defaultOn = block.getFieldValue('defaultOn');
-		  return '{' +   '"_type": "ToggleSwitch", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "defaultOn": ' + JSON.stringify(defaultOn) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['SelectInput'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var optionsText = block.getFieldValue('optionsText');
-		  var initialValue = block.getFieldValue('initialValue');
-		  var mandatory = block.getFieldValue('mandatory');
-		  return '{' +   '"_type": "SelectInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "optionsText": ' + JSON.stringify(optionsText) +  ', "initialValue": ' + JSON.stringify(initialValue) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['CheckboxInput'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var defaultChecked = block.getFieldValue('defaultChecked');
-		  return '{' +   '"_type": "CheckboxInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "defaultChecked": ' + JSON.stringify(defaultChecked) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['RadioGroup'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var optionsText = block.getFieldValue('optionsText');
-		  var initialValue = block.getFieldValue('initialValue');
-		  return '{' +   '"_type": "RadioGroup", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "optionsText": ' + JSON.stringify(optionsText) +  ', "initialValue": ' + JSON.stringify(initialValue) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['NumberInput'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var initialValue = block.getFieldValue('initialValue');
-		  var minValue = block.getFieldValue('minValue');
-		  var maxValue = block.getFieldValue('maxValue');
-		  var stepValue = block.getFieldValue('stepValue');
-		  return '{' +   '"_type": "NumberInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "initialValue": ' + JSON.stringify(initialValue) +  ', "minValue": ' + JSON.stringify(minValue) +  ', "maxValue": ' + JSON.stringify(maxValue) +  ', "stepValue": ' + JSON.stringify(stepValue) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['SliderInput'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var initialValue = block.getFieldValue('initialValue');
-		  var minValue = block.getFieldValue('minValue');
-		  var maxValue = block.getFieldValue('maxValue');
-		  var stepValue = block.getFieldValue('stepValue');
-		  return '{' +   '"_type": "SliderInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "initialValue": ' + JSON.stringify(initialValue) +  ', "minValue": ' + JSON.stringify(minValue) +  ', "maxValue": ' + JSON.stringify(maxValue) +  ', "stepValue": ' + JSON.stringify(stepValue) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['DateInput'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var initialValue = block.getFieldValue('initialValue');
-		  var mandatory = block.getFieldValue('mandatory');
-		  return '{' +   '"_type": "DateInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "initialValue": ' + JSON.stringify(initialValue) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TimeInput'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var initialValue = block.getFieldValue('initialValue');
-		  var mandatory = block.getFieldValue('mandatory');
-		  return '{' +   '"_type": "TimeInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "initialValue": ' + JSON.stringify(initialValue) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['FileUpload'] = function(block) {
-		  var name = block.getFieldValue('name');
-		  var labelText = block.getFieldValue('labelText');
-		  var acceptTypes = block.getFieldValue('acceptTypes');
-		  var multipleFiles = block.getFieldValue('multipleFiles');
-		  return '{' +   '"_type": "FileUpload", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "acceptTypes": ' + JSON.stringify(acceptTypes) +  ', "multipleFiles": ' + JSON.stringify(multipleFiles) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TableView'] = function(block) {
-		  var columnsText = block.getFieldValue('columnsText');
-		  var emptyText = block.getFieldValue('emptyText');
-		  var source = block.getFieldValue('source');
-		  return '{' +   '"_type": "TableView", "_blockId": ' + JSON.stringify(block.id) +  ', "columnsText": ' + JSON.stringify(columnsText) +  ', "emptyText": ' + JSON.stringify(emptyText) +  ', "source": ' + JSON.stringify(source) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Container'] = function(block) {
-		  var layout = block.getFieldValue('layout');
-		  var gap = block.getFieldValue('gap');
-		  var padding = block.getFieldValue('padding');
-		  var children_code = javascript.javascriptGenerator.statementToCode(block, 'children');
-		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "Container", "_blockId": ' + JSON.stringify(block.id) +  ', "layout": ' + JSON.stringify(layout) +  ', "gap": ' + JSON.stringify(gap) +  ', "padding": ' + JSON.stringify(padding) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Card'] = function(block) {
-		  var title = block.getFieldValue('title');
-		  var children_code = javascript.javascriptGenerator.statementToCode(block, 'children');
-		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "Card", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Form'] = function(block) {
-		  var title = block.getFieldValue('title');
-		  var endpoint = block.getFieldValue('endpoint');
-		  var children_code = javascript.javascriptGenerator.statementToCode(block, 'children');
-		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
-		  var onSubmit_code = javascript.javascriptGenerator.statementToCode(block, 'onSubmit');
-		  var onSubmit_stmt = (onSubmit_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "Form", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +  ', "endpoint": ' + JSON.stringify(endpoint) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') +   ', "onSubmit": ' + (onSubmit_stmt ? '[' + onSubmit_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TabsView'] = function(block) {
-		  var panels_code = javascript.javascriptGenerator.statementToCode(block, 'panels');
-		  var panels_stmt = (panels_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "TabsView", "_blockId": ' + JSON.stringify(block.id) +   ', "panels": ' + (panels_stmt ? '[' + panels_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TabPanel'] = function(block) {
-		  var title = block.getFieldValue('title');
-		  var children_code = javascript.javascriptGenerator.statementToCode(block, 'children');
-		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "TabPanel", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Modal'] = function(block) {
-		  var title = block.getFieldValue('title');
-		  var triggerText = block.getFieldValue('triggerText');
-		  var openByDefault = block.getFieldValue('openByDefault');
-		  var children_code = javascript.javascriptGenerator.statementToCode(block, 'children');
-		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
-		  return '{' +   '"_type": "Modal", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +  ', "triggerText": ' + JSON.stringify(triggerText) +  ', "openByDefault": ' + JSON.stringify(openByDefault) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Toast'] = function(block) {
-		  var tone = block.getFieldValue('tone');
-		  var message_code = javascript.javascriptGenerator.valueToCode(block, 'message', 0) || 'null';
-		  return '{' +   '"_type": "Toast", "_blockId": ' + JSON.stringify(block.id) +  ', "tone": ' + JSON.stringify(tone) +  ', "message": ' + message_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Divider'] = function(block) {
-		  var thickness = block.getFieldValue('thickness');
-		  var dividerColor = block.getFieldValue('dividerColor');
-		  return '{' +   '"_type": "Divider", "_blockId": ' + JSON.stringify(block.id) +  ', "thickness": ' + JSON.stringify(thickness) +  ', "dividerColor": ' + JSON.stringify(dividerColor) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Spacer'] = function(block) {
-		  var size = block.getFieldValue('size');
-		  return '{' +   '"_type": "Spacer", "_blockId": ' + JSON.stringify(block.id) +  ', "size": ' + JSON.stringify(size) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Navigate'] = function(block) {
-		  var target = block.getFieldValue('target');
-		  return '{' +   '"_type": "Navigate", "_blockId": ' + JSON.stringify(block.id) +  ', "target": ' + JSON.stringify(target) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['Alert'] = function(block) {
-		  var message_code = javascript.javascriptGenerator.valueToCode(block, 'message', 0) || 'null';
-		  return '{' +   '"_type": "Alert", "_blockId": ' + JSON.stringify(block.id) +  ', "message": ' + message_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['SubmitForm'] = function(block) {
-		  var endpoint = block.getFieldValue('endpoint');
-		  var successTarget = block.getFieldValue('successTarget');
-		  return '{' +   '"_type": "SubmitForm", "_blockId": ' + JSON.stringify(block.id) +  ', "endpoint": ' + JSON.stringify(endpoint) +  ', "successTarget": ' + JSON.stringify(successTarget) + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['SetInputValue'] = function(block) {
-		  var input = block.getFieldValue('input');
-		  var newValue_code = javascript.javascriptGenerator.valueToCode(block, 'newValue', 0) || 'null';
-		  return '{' +   '"_type": "SetInputValue", "_blockId": ' + JSON.stringify(block.id) +  ', "input": ' + JSON.stringify(input) +  ', "newValue": ' + newValue_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['OpenUrl'] = function(block) {
-		  var url_code = javascript.javascriptGenerator.valueToCode(block, 'url', 0) || 'null';
-		  return '{' +   '"_type": "OpenUrl", "_blockId": ' + JSON.stringify(block.id) +  ', "url": ' + url_code + ' },\n';
-		};
-		javascript.javascriptGenerator.forBlock['TextLiteral'] = function(block) {
-		  var content = block.getFieldValue('content');
-		  var code = '{' +   '"_type": "TextLiteral", "_blockId": ' + JSON.stringify(block.id) +  ', "content": ' + JSON.stringify(content) + ' }';
-		  return [code, 0];
-		};
-		javascript.javascriptGenerator.forBlock['InputValue'] = function(block) {
-		  var input = block.getFieldValue('input');
-		  var code = '{' +   '"_type": "InputValue", "_blockId": ' + JSON.stringify(block.id) +  ', "input": ' + JSON.stringify(input) + ' }';
-		  return [code, 0];
-		};
-		javascript.javascriptGenerator.forBlock['DataField'] = function(block) {
-		  var fieldName = block.getFieldValue('fieldName');
-		  var code = '{' +   '"_type": "DataField", "_blockId": ' + JSON.stringify(block.id) +  ', "fieldName": ' + JSON.stringify(fieldName) + ' }';
-		  return [code, 0];
-		};
-		javascript.javascriptGenerator.forBlock['JoinText'] = function(block) {
-		  var left_code = javascript.javascriptGenerator.valueToCode(block, 'left', 0) || 'null';
-		  var right_code = javascript.javascriptGenerator.valueToCode(block, 'right', 0) || 'null';
-		  var code = '{' +   '"_type": "JoinText", "_blockId": ' + JSON.stringify(block.id) +  ', "left": ' + left_code +  ', "right": ' + right_code + ' }';
-		  return [code, 0];
-		};
-		/* ── Built-in block generators (JSON AST output) ── */
+		function parseBlocklyTypedListField(value, type) {
+		  var itemType = String(type || 'TEXT').toUpperCase();
+		  return parseBlocklyListField(value).map(function(item) {
+		    if (itemType === 'INTEGER' || itemType === 'ANGLE') {
+		      if (typeof item === 'number' && Number.isInteger(item)) return item;
+		      var integerText = String(item).trim();
+		      return /^[+-]?\d+$/.test(integerText) ? Number(integerText) : item;
+		    }
+		    if (itemType === 'FLOAT') {
+		      if (typeof item === 'number' && Number.isFinite(item)) return item;
+		      var floatText = String(item).trim();
+		      return floatText !== '' && Number.isFinite(Number(floatText)) ? Number(floatText) : item;
+		    }
+		    if (itemType === 'BOOLEAN') {
+		      if (item === true || item === false) return item;
+		      var booleanText = String(item).trim().toLowerCase();
+		      if (booleanText === 'true' || booleanText === '1' || booleanText === 'yes') return true;
+		      if (booleanText === 'false' || booleanText === '0' || booleanText === 'no') return false;
+		    }
+		    return item === null || item === undefined ? '' : String(item);
+		  });
+		}
+		window.parseBlocklyTypedListField = parseBlocklyTypedListField;
+		var modelJsonGenerator = new Blockly.Generator('MODEL_JSON');
+		
+			/* ── Built-in block generators (JSON AST output) ── */
+			(function(javascript) {
 		
 		/* --- Logic --- */
 		javascript.javascriptGenerator.forBlock['controls_if'] = function(block) {
@@ -1531,421 +1635,697 @@
 		      };
 		    }
 		  });
-		})();
-		/* ── Domain code generation (template based) ── */
+			})();
+			})({ javascriptGenerator: modelJsonGenerator });
+			modelJsonGenerator.forBlock['App'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var theme = block.getFieldValue('theme');
+		  var dataSources_code = modelJsonGenerator.statementToCode(block, 'dataSources');
+		  var dataSources_stmt = (dataSources_code || '').trim().replace(/,\\s*$/, '');
+		  var pages_code = modelJsonGenerator.statementToCode(block, 'pages');
+		  var pages_stmt = (pages_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "App", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "theme": ' + JSON.stringify(theme) +   ', "dataSources": ' + (dataSources_stmt ? '[' + dataSources_stmt + ']' : '[]') +   ', "pages": ' + (pages_stmt ? '[' + pages_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Page'] = function(block) {
+		  var title = block.getFieldValue('title');
+		  var route = block.getFieldValue('route');
+		  var layout = block.getFieldValue('layout');
+		  var navigationStyle = block.getFieldValue('navigationStyle');
+		  var backgroundColor = block.getFieldValue('backgroundColor');
+		  var scrollable = block.getFieldValue('scrollable');
+		  var components_code = modelJsonGenerator.statementToCode(block, 'components');
+		  var components_stmt = (components_code || '').trim().replace(/,\\s*$/, '');
+		  var onEnter_code = modelJsonGenerator.statementToCode(block, 'onEnter');
+		  var onEnter_stmt = (onEnter_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "Page", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +  ', "route": ' + JSON.stringify(route) +  ', "layout": ' + JSON.stringify(layout) +  ', "navigationStyle": ' + JSON.stringify(navigationStyle) +  ', "backgroundColor": ' + JSON.stringify(backgroundColor) +  ', "scrollable": ' + JSON.stringify(scrollable) +   ', "components": ' + (components_stmt ? '[' + components_stmt + ']' : '[]') +   ', "onEnter": ' + (onEnter_stmt ? '[' + onEnter_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['DataSource'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var url = block.getFieldValue('url');
+		  var method = block.getFieldValue('method');
+		  var cacheEnabled = block.getFieldValue('cacheEnabled');
+		  return '{' +   '"_type": "DataSource", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "url": ' + JSON.stringify(url) +  ', "method": ' + JSON.stringify(method) +  ', "cacheEnabled": ' + JSON.stringify(cacheEnabled) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TextLabel'] = function(block) {
+		  var textStyle = block.getFieldValue('textStyle');
+		  var alignment = block.getFieldValue('alignment');
+		  var content_code = modelJsonGenerator.valueToCode(block, 'content', 0) || 'null';
+		  return '{' +   '"_type": "TextLabel", "_blockId": ' + JSON.stringify(block.id) +  ', "textStyle": ' + JSON.stringify(textStyle) +  ', "alignment": ' + JSON.stringify(alignment) +  ', "content": ' + content_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Button'] = function(block) {
+		  var labelText = block.getFieldValue('labelText');
+		  var style = block.getFieldValue('style');
+		  var onClick_code = modelJsonGenerator.statementToCode(block, 'onClick');
+		  var onClick_stmt = (onClick_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "Button", "_blockId": ' + JSON.stringify(block.id) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "style": ' + JSON.stringify(style) +   ', "onClick": ' + (onClick_stmt ? '[' + onClick_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TextInput'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var hint = block.getFieldValue('hint');
+		  var inputType = block.getFieldValue('inputType');
+		  var mandatory = block.getFieldValue('mandatory');
+		  return '{' +   '"_type": "TextInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "hint": ' + JSON.stringify(hint) +  ', "inputType": ' + JSON.stringify(inputType) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TextArea'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var hint = block.getFieldValue('hint');
+		  var rows = block.getFieldValue('rows');
+		  var mandatory = block.getFieldValue('mandatory');
+		  return '{' +   '"_type": "TextArea", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "hint": ' + JSON.stringify(hint) +  ', "rows": ' + JSON.stringify(rows) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['ImageView'] = function(block) {
+		  var altText = block.getFieldValue('altText');
+		  var fit = block.getFieldValue('fit');
+		  var url_code = modelJsonGenerator.valueToCode(block, 'url', 0) || 'null';
+		  return '{' +   '"_type": "ImageView", "_blockId": ' + JSON.stringify(block.id) +  ', "altText": ' + JSON.stringify(altText) +  ', "fit": ' + JSON.stringify(fit) +  ', "url": ' + url_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['ListView'] = function(block) {
+		  var emptyText = block.getFieldValue('emptyText');
+		  var source = block.getFieldValue('source');
+		  var itemTitle_code = modelJsonGenerator.valueToCode(block, 'itemTitle', 0) || 'null';
+		  return '{' +   '"_type": "ListView", "_blockId": ' + JSON.stringify(block.id) +  ', "emptyText": ' + JSON.stringify(emptyText) +  ', "source": ' + JSON.stringify(source) +  ', "itemTitle": ' + itemTitle_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['ToggleSwitch'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var defaultOn = block.getFieldValue('defaultOn');
+		  return '{' +   '"_type": "ToggleSwitch", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "defaultOn": ' + JSON.stringify(defaultOn) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['SelectInput'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var optionsText = block.getFieldValue('optionsText');
+		  var initialValue = block.getFieldValue('initialValue');
+		  var mandatory = block.getFieldValue('mandatory');
+		  return '{' +   '"_type": "SelectInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "optionsText": ' + JSON.stringify(optionsText) +  ', "initialValue": ' + JSON.stringify(initialValue) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['CheckboxInput'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var defaultChecked = block.getFieldValue('defaultChecked');
+		  return '{' +   '"_type": "CheckboxInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "defaultChecked": ' + JSON.stringify(defaultChecked) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['RadioGroup'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var optionsText = block.getFieldValue('optionsText');
+		  var initialValue = block.getFieldValue('initialValue');
+		  return '{' +   '"_type": "RadioGroup", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "optionsText": ' + JSON.stringify(optionsText) +  ', "initialValue": ' + JSON.stringify(initialValue) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['NumberInput'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var initialValue = block.getFieldValue('initialValue');
+		  var minValue = block.getFieldValue('minValue');
+		  var maxValue = block.getFieldValue('maxValue');
+		  var stepValue = block.getFieldValue('stepValue');
+		  return '{' +   '"_type": "NumberInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "initialValue": ' + JSON.stringify(initialValue) +  ', "minValue": ' + JSON.stringify(minValue) +  ', "maxValue": ' + JSON.stringify(maxValue) +  ', "stepValue": ' + JSON.stringify(stepValue) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['SliderInput'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var initialValue = block.getFieldValue('initialValue');
+		  var minValue = block.getFieldValue('minValue');
+		  var maxValue = block.getFieldValue('maxValue');
+		  var stepValue = block.getFieldValue('stepValue');
+		  return '{' +   '"_type": "SliderInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "initialValue": ' + JSON.stringify(initialValue) +  ', "minValue": ' + JSON.stringify(minValue) +  ', "maxValue": ' + JSON.stringify(maxValue) +  ', "stepValue": ' + JSON.stringify(stepValue) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['DateInput'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var initialValue = block.getFieldValue('initialValue');
+		  var mandatory = block.getFieldValue('mandatory');
+		  return '{' +   '"_type": "DateInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "initialValue": ' + JSON.stringify(initialValue) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TimeInput'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var initialValue = block.getFieldValue('initialValue');
+		  var mandatory = block.getFieldValue('mandatory');
+		  return '{' +   '"_type": "TimeInput", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "initialValue": ' + JSON.stringify(initialValue) +  ', "mandatory": ' + JSON.stringify(mandatory) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['FileUpload'] = function(block) {
+		  var name = block.getFieldValue('name');
+		  var labelText = block.getFieldValue('labelText');
+		  var acceptTypes = block.getFieldValue('acceptTypes');
+		  var multipleFiles = block.getFieldValue('multipleFiles');
+		  return '{' +   '"_type": "FileUpload", "_blockId": ' + JSON.stringify(block.id) +  ', "_modelId": ' + JSON.stringify(name || block.id) +  ', "name": ' + JSON.stringify(name) +  ', "labelText": ' + JSON.stringify(labelText) +  ', "acceptTypes": ' + JSON.stringify(acceptTypes) +  ', "multipleFiles": ' + JSON.stringify(multipleFiles) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TableView'] = function(block) {
+		  var columnsText = block.getFieldValue('columnsText');
+		  var emptyText = block.getFieldValue('emptyText');
+		  var source = block.getFieldValue('source');
+		  return '{' +   '"_type": "TableView", "_blockId": ' + JSON.stringify(block.id) +  ', "columnsText": ' + JSON.stringify(columnsText) +  ', "emptyText": ' + JSON.stringify(emptyText) +  ', "source": ' + JSON.stringify(source) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Toast'] = function(block) {
+		  var tone = block.getFieldValue('tone');
+		  var message_code = modelJsonGenerator.valueToCode(block, 'message', 0) || 'null';
+		  return '{' +   '"_type": "Toast", "_blockId": ' + JSON.stringify(block.id) +  ', "tone": ' + JSON.stringify(tone) +  ', "message": ' + message_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Container'] = function(block) {
+		  var layout = block.getFieldValue('layout');
+		  var gap = block.getFieldValue('gap');
+		  var padding = block.getFieldValue('padding');
+		  var children_code = modelJsonGenerator.statementToCode(block, 'children');
+		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "Container", "_blockId": ' + JSON.stringify(block.id) +  ', "layout": ' + JSON.stringify(layout) +  ', "gap": ' + JSON.stringify(gap) +  ', "padding": ' + JSON.stringify(padding) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Card'] = function(block) {
+		  var title = block.getFieldValue('title');
+		  var children_code = modelJsonGenerator.statementToCode(block, 'children');
+		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "Card", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Form'] = function(block) {
+		  var title = block.getFieldValue('title');
+		  var endpoint = block.getFieldValue('endpoint');
+		  var children_code = modelJsonGenerator.statementToCode(block, 'children');
+		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
+		  var onSubmit_code = modelJsonGenerator.statementToCode(block, 'onSubmit');
+		  var onSubmit_stmt = (onSubmit_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "Form", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +  ', "endpoint": ' + JSON.stringify(endpoint) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') +   ', "onSubmit": ' + (onSubmit_stmt ? '[' + onSubmit_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TabsView'] = function(block) {
+		  var panels_code = modelJsonGenerator.statementToCode(block, 'panels');
+		  var panels_stmt = (panels_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "TabsView", "_blockId": ' + JSON.stringify(block.id) +   ', "panels": ' + (panels_stmt ? '[' + panels_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TabPanel'] = function(block) {
+		  var title = block.getFieldValue('title');
+		  var children_code = modelJsonGenerator.statementToCode(block, 'children');
+		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "TabPanel", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Modal'] = function(block) {
+		  var title = block.getFieldValue('title');
+		  var triggerText = block.getFieldValue('triggerText');
+		  var openByDefault = block.getFieldValue('openByDefault');
+		  var children_code = modelJsonGenerator.statementToCode(block, 'children');
+		  var children_stmt = (children_code || '').trim().replace(/,\\s*$/, '');
+		  return '{' +   '"_type": "Modal", "_blockId": ' + JSON.stringify(block.id) +  ', "title": ' + JSON.stringify(title) +  ', "triggerText": ' + JSON.stringify(triggerText) +  ', "openByDefault": ' + JSON.stringify(openByDefault) +   ', "children": ' + (children_stmt ? '[' + children_stmt + ']' : '[]') + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Divider'] = function(block) {
+		  var thickness = block.getFieldValue('thickness');
+		  var dividerColor = block.getFieldValue('dividerColor');
+		  return '{' +   '"_type": "Divider", "_blockId": ' + JSON.stringify(block.id) +  ', "thickness": ' + JSON.stringify(thickness) +  ', "dividerColor": ' + JSON.stringify(dividerColor) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Spacer'] = function(block) {
+		  var size = block.getFieldValue('size');
+		  return '{' +   '"_type": "Spacer", "_blockId": ' + JSON.stringify(block.id) +  ', "size": ' + JSON.stringify(size) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Navigate'] = function(block) {
+		  var target = block.getFieldValue('target');
+		  return '{' +   '"_type": "Navigate", "_blockId": ' + JSON.stringify(block.id) +  ', "target": ' + JSON.stringify(target) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['Alert'] = function(block) {
+		  var message_code = modelJsonGenerator.valueToCode(block, 'message', 0) || 'null';
+		  return '{' +   '"_type": "Alert", "_blockId": ' + JSON.stringify(block.id) +  ', "message": ' + message_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['SubmitForm'] = function(block) {
+		  var endpoint = block.getFieldValue('endpoint');
+		  var successTarget = block.getFieldValue('successTarget');
+		  return '{' +   '"_type": "SubmitForm", "_blockId": ' + JSON.stringify(block.id) +  ', "endpoint": ' + JSON.stringify(endpoint) +  ', "successTarget": ' + JSON.stringify(successTarget) + ' },\n';
+		};
+			modelJsonGenerator.forBlock['SetInputValue'] = function(block) {
+		  var input = block.getFieldValue('input');
+		  var newValue_code = modelJsonGenerator.valueToCode(block, 'newValue', 0) || 'null';
+		  return '{' +   '"_type": "SetInputValue", "_blockId": ' + JSON.stringify(block.id) +  ', "input": ' + JSON.stringify(input) +  ', "newValue": ' + newValue_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['OpenUrl'] = function(block) {
+		  var url_code = modelJsonGenerator.valueToCode(block, 'url', 0) || 'null';
+		  return '{' +   '"_type": "OpenUrl", "_blockId": ' + JSON.stringify(block.id) +  ', "url": ' + url_code + ' },\n';
+		};
+			modelJsonGenerator.forBlock['TextLiteral'] = function(block) {
+		  var content = block.getFieldValue('content');
+		  var code = '{' +   '"_type": "TextLiteral", "_blockId": ' + JSON.stringify(block.id) +  ', "content": ' + JSON.stringify(content) + ' }';
+		  return [code, 0];
+		};
+			modelJsonGenerator.forBlock['InputValue'] = function(block) {
+		  var input = block.getFieldValue('input');
+		  var code = '{' +   '"_type": "InputValue", "_blockId": ' + JSON.stringify(block.id) +  ', "input": ' + JSON.stringify(input) + ' }';
+		  return [code, 0];
+		};
+			modelJsonGenerator.forBlock['DataField'] = function(block) {
+		  var fieldName = block.getFieldValue('fieldName');
+		  var code = '{' +   '"_type": "DataField", "_blockId": ' + JSON.stringify(block.id) +  ', "fieldName": ' + JSON.stringify(fieldName) + ' }';
+		  return [code, 0];
+		};
+			modelJsonGenerator.forBlock['JoinText'] = function(block) {
+		  var left_code = modelJsonGenerator.valueToCode(block, 'left', 0) || 'null';
+		  var right_code = modelJsonGenerator.valueToCode(block, 'right', 0) || 'null';
+		  var code = '{' +   '"_type": "JoinText", "_blockId": ' + JSON.stringify(block.id) +  ', "left": ' + left_code +  ', "right": ' + right_code + ' }';
+		  return [code, 0];
+		};
+		/* ── Target-language code generation ── */
 		window.BLOCKLY_DOMAIN_CODEGEN = {
 		  language: 'javascript',
 		  fileExtension: 'js',
 		  blocks: {
 		'App': {
 		  label: 'App',
-		  template: 'app(\"{{name}}\", {\ntheme: \"{{theme}}\",\ndataSources: [\n{{statements:dataSources}}\n],\npages: [\n{{statements:pages}}\n]\n});',
+		  templates: {'javascript': 'app(\"{{name}}\", {\ntheme: \"{{theme}}\",\ndataSources: [\n{{statements:dataSources}}\n],\npages: [\n{{statements:pages}}\n]\n});'},
+		  output: false,
 		  fields: ['name', 'theme'],
 		  fieldTypes: {'name': 'TEXT', 'theme': 'DROPDOWN'},
-		  references: [],
-		  values: [],
-		  statements: ['dataSources', 'pages']
-		},
-		'DataSource': {
-		  label: 'Data source',
-		  template: 'dataSource(\"{{name}}\", {\nurl: \"{{url}}\",\nmethod: \"{{method}}\",\ncacheEnabled: \"{{cacheEnabled}}\" === \"TRUE\"\n});',
-		  fields: ['name', 'url', 'method', 'cacheEnabled'],
-		  fieldTypes: {'name': 'TEXT', 'url': 'TEXT', 'method': 'DROPDOWN', 'cacheEnabled': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: ['dataSources', 'pages']
+				    },
 		'Page': {
 		  label: 'Page',
-		  template: 'page(\"{{title}}\", {\nroute: \"{{route}}\",\nlayout: \"{{layout}}\",\nnavigation: \"{{navigationStyle}}\",\nbackgroundColor: \"{{backgroundColor}}\",\nscrollable: \"{{scrollable}}\" === \"TRUE\",\nonEnter: [\n{{statements:onEnter}}\n],\ncomponents: [\n{{statements:components}}\n]\n});',
+		  templates: {'javascript': 'page(\"{{title}}\", {\nroute: \"{{route}}\",\nlayout: \"{{layout}}\",\nnavigation: \"{{navigationStyle}}\",\nbackgroundColor: \"{{backgroundColor}}\",\nscrollable: \"{{scrollable}}\" === \"TRUE\",\nonEnter: [\n{{statements:onEnter}}\n],\ncomponents: [\n{{statements:components}}\n]\n});'},
+		  output: false,
 		  fields: ['title', 'route', 'layout', 'navigationStyle', 'backgroundColor', 'scrollable'],
 		  fieldTypes: {'title': 'TEXT', 'route': 'TEXT', 'layout': 'DROPDOWN', 'navigationStyle': 'DROPDOWN', 'backgroundColor': 'COLOUR', 'scrollable': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: ['components', 'onEnter']
-		},
+				      references: [],
+				      values: [],
+				      statements: ['components', 'onEnter']
+				    },
+		'DataSource': {
+		  label: 'Data source',
+		  templates: {'javascript': 'dataSource(\"{{name}}\", {\nurl: \"{{url}}\",\nmethod: \"{{method}}\",\ncacheEnabled: \"{{cacheEnabled}}\" === \"TRUE\"\n});'},
+		  output: false,
+		  fields: ['name', 'url', 'method', 'cacheEnabled'],
+		  fieldTypes: {'name': 'TEXT', 'url': 'TEXT', 'method': 'DROPDOWN', 'cacheEnabled': 'BOOLEAN'},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'TextLabel': {
 		  label: 'Text',
-		  template: 'text({{value:content}}, { variant: \"{{textStyle}}\", align: \"{{alignment}}\" });',
+		  templates: {'javascript': 'text({{value:content}}, { variant: \"{{textStyle}}\", align: \"{{alignment}}\" });'},
+		  output: false,
 		  fields: ['textStyle', 'alignment'],
 		  fieldTypes: {'textStyle': 'DROPDOWN', 'alignment': 'DROPDOWN'},
-		  references: [],
-		  values: ['content'],
-		  statements: []
-		},
+				      references: [],
+				      values: ['content'],
+				      statements: []
+				    },
 		'Button': {
 		  label: 'Button',
-		  template: 'button(\"{{labelText}}\", \"{{style}}\", () => {\n{{statements:onClick}}\n});',
+		  templates: {'javascript': 'button(\"{{labelText}}\", \"{{style}}\", () => {\n{{statements:onClick}}\n});'},
+		  output: false,
 		  fields: ['labelText', 'style'],
 		  fieldTypes: {'labelText': 'TEXT', 'style': 'DROPDOWN'},
-		  references: [],
-		  values: [],
-		  statements: ['onClick']
-		},
+				      references: [],
+				      values: [],
+				      statements: ['onClick']
+				    },
 		'TextInput': {
 		  label: 'Text input',
-		  template: 'textInput(\"{{name}}\", \"{{labelText}}\", \"{{hint}}\", {\ntype: \"{{inputType}}\",\nmandatory: \"{{mandatory}}\" === \"TRUE\"\n});',
+		  templates: {'javascript': 'textInput(\"{{name}}\", \"{{labelText}}\", \"{{hint}}\", {\ntype: \"{{inputType}}\",\nmandatory: \"{{mandatory}}\" === \"TRUE\"\n});'},
+		  output: false,
 		  fields: ['name', 'labelText', 'hint', 'inputType', 'mandatory'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'hint': 'TEXT', 'inputType': 'DROPDOWN', 'mandatory': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'TextArea': {
 		  label: 'Text area',
-		  template: 'textArea(\"{{name}}\", \"{{labelText}}\", \"{{hint}}\", { rows: {{rows}}, mandatory: \"{{mandatory}}\" === \"TRUE\" });',
+		  templates: {'javascript': 'textArea(\"{{name}}\", \"{{labelText}}\", \"{{hint}}\", { rows: {{rows}}, mandatory: \"{{mandatory}}\" === \"TRUE\" });'},
+		  output: false,
 		  fields: ['name', 'labelText', 'hint', 'rows', 'mandatory'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'hint': 'TEXT', 'rows': 'INTEGER', 'mandatory': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'ImageView': {
 		  label: 'Image',
-		  template: 'image({{value:url}}, \"{{altText}}\", \"{{fit}}\");',
+		  templates: {'javascript': 'image({{value:url}}, \"{{altText}}\", \"{{fit}}\");'},
+		  output: false,
 		  fields: ['altText', 'fit'],
 		  fieldTypes: {'altText': 'TEXT', 'fit': 'DROPDOWN'},
-		  references: [],
-		  values: ['url'],
-		  statements: []
-		},
+				      references: [],
+				      values: ['url'],
+				      statements: []
+				    },
 		'ListView': {
 		  label: 'List view',
-		  template: 'listView(\"{{source}}\", { title: {{value:itemTitle}}, emptyText: \"{{emptyText}}\" });',
+		  templates: {'javascript': 'listView(\"{{source}}\", { title: {{value:itemTitle}}, emptyText: \"{{emptyText}}\" });'},
+		  output: false,
 		  fields: ['emptyText'],
 		  fieldTypes: {'emptyText': 'TEXT'},
-		  references: ['source'],
-		  values: ['itemTitle'],
-		  statements: []
-		},
+				      references: ['source'],
+				      values: ['itemTitle'],
+				      statements: []
+				    },
 		'ToggleSwitch': {
 		  label: 'Switch',
-		  template: 'toggle(\"{{name}}\", \"{{labelText}}\", \"{{defaultOn}}\" === \"TRUE\");',
+		  templates: {'javascript': 'toggle(\"{{name}}\", \"{{labelText}}\", \"{{defaultOn}}\" === \"TRUE\");'},
+		  output: false,
 		  fields: ['name', 'labelText', 'defaultOn'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'defaultOn': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'SelectInput': {
 		  label: 'Select',
-		  template: 'selectInput(\"{{name}}\", \"{{labelText}}\", \"{{optionsText}}\", \"{{initialValue}}\");',
+		  templates: {'javascript': 'selectInput(\"{{name}}\", \"{{labelText}}\", \"{{optionsText}}\", \"{{initialValue}}\");'},
+		  output: false,
 		  fields: ['name', 'labelText', 'optionsText', 'initialValue', 'mandatory'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'optionsText': 'TEXT', 'initialValue': 'TEXT', 'mandatory': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'CheckboxInput': {
 		  label: 'Checkbox',
-		  template: 'checkboxInput(\"{{name}}\", \"{{labelText}}\", \"{{defaultChecked}}\" === \"TRUE\");',
+		  templates: {'javascript': 'checkboxInput(\"{{name}}\", \"{{labelText}}\", \"{{defaultChecked}}\" === \"TRUE\");'},
+		  output: false,
 		  fields: ['name', 'labelText', 'defaultChecked'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'defaultChecked': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'RadioGroup': {
 		  label: 'Radio group',
-		  template: 'radioGroup(\"{{name}}\", \"{{labelText}}\", \"{{optionsText}}\", \"{{initialValue}}\");',
+		  templates: {'javascript': 'radioGroup(\"{{name}}\", \"{{labelText}}\", \"{{optionsText}}\", \"{{initialValue}}\");'},
+		  output: false,
 		  fields: ['name', 'labelText', 'optionsText', 'initialValue'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'optionsText': 'TEXT', 'initialValue': 'TEXT'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'NumberInput': {
 		  label: 'Number input',
-		  template: 'numberInput(\"{{name}}\", \"{{labelText}}\", {{initialValue}}, {{minValue}}, {{maxValue}}, {{stepValue}});',
+		  templates: {'javascript': 'numberInput(\"{{name}}\", \"{{labelText}}\", {{initialValue}}, {{minValue}}, {{maxValue}}, {{stepValue}});'},
+		  output: false,
 		  fields: ['name', 'labelText', 'initialValue', 'minValue', 'maxValue', 'stepValue'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'initialValue': 'INTEGER', 'minValue': 'INTEGER', 'maxValue': 'INTEGER', 'stepValue': 'INTEGER'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'SliderInput': {
 		  label: 'Slider',
-		  template: 'sliderInput(\"{{name}}\", \"{{labelText}}\", {{initialValue}}, {{minValue}}, {{maxValue}}, {{stepValue}});',
+		  templates: {'javascript': 'sliderInput(\"{{name}}\", \"{{labelText}}\", {{initialValue}}, {{minValue}}, {{maxValue}}, {{stepValue}});'},
+		  output: false,
 		  fields: ['name', 'labelText', 'initialValue', 'minValue', 'maxValue', 'stepValue'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'initialValue': 'INTEGER', 'minValue': 'INTEGER', 'maxValue': 'INTEGER', 'stepValue': 'INTEGER'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'DateInput': {
 		  label: 'Date input',
-		  template: 'dateInput(\"{{name}}\", \"{{labelText}}\", \"{{initialValue}}\");',
+		  templates: {'javascript': 'dateInput(\"{{name}}\", \"{{labelText}}\", \"{{initialValue}}\");'},
+		  output: false,
 		  fields: ['name', 'labelText', 'initialValue', 'mandatory'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'initialValue': 'TEXT', 'mandatory': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'TimeInput': {
 		  label: 'Time input',
-		  template: 'timeInput(\"{{name}}\", \"{{labelText}}\", \"{{initialValue}}\");',
+		  templates: {'javascript': 'timeInput(\"{{name}}\", \"{{labelText}}\", \"{{initialValue}}\");'},
+		  output: false,
 		  fields: ['name', 'labelText', 'initialValue', 'mandatory'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'initialValue': 'TEXT', 'mandatory': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'FileUpload': {
 		  label: 'File upload',
-		  template: 'fileUpload(\"{{name}}\", \"{{labelText}}\", \"{{acceptTypes}}\");',
+		  templates: {'javascript': 'fileUpload(\"{{name}}\", \"{{labelText}}\", \"{{acceptTypes}}\");'},
+		  output: false,
 		  fields: ['name', 'labelText', 'acceptTypes', 'multipleFiles'],
 		  fieldTypes: {'name': 'TEXT', 'labelText': 'TEXT', 'acceptTypes': 'TEXT', 'multipleFiles': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'TableView': {
 		  label: 'Table',
-		  template: 'tableView(\"{{source}}\", \"{{columnsText}}\");',
+		  templates: {'javascript': 'tableView(\"{{source}}\", \"{{columnsText}}\");'},
+		  output: false,
 		  fields: ['columnsText', 'emptyText'],
 		  fieldTypes: {'columnsText': 'TEXT', 'emptyText': 'TEXT'},
-		  references: ['source'],
-		  values: [],
-		  statements: []
-		},
-		'Container': {
-		  label: 'Container',
-		  template: 'container({ layout: \"{{layout}}\", gap: {{gap}}, padding: {{padding}} }, [\n{{statements:children}}\n]);',
-		  fields: ['layout', 'gap', 'padding'],
-		  fieldTypes: {'layout': 'DROPDOWN', 'gap': 'INTEGER', 'padding': 'INTEGER'},
-		  references: [],
-		  values: [],
-		  statements: ['children']
-		},
-		'Card': {
-		  label: 'Card',
-		  template: 'card(\"{{title}}\", [\n{{statements:children}}\n]);',
-		  fields: ['title'],
-		  fieldTypes: {'title': 'TEXT'},
-		  references: [],
-		  values: [],
-		  statements: ['children']
-		},
-		'Form': {
-		  label: 'Form',
-		  template: 'form(\"{{title}}\", \"{{endpoint}}\", [\n{{statements:children}}\n], () => {\n{{statements:onSubmit}}\n});',
-		  fields: ['title'],
-		  fieldTypes: {'title': 'TEXT'},
-		  references: ['endpoint'],
-		  values: [],
-		  statements: ['children', 'onSubmit']
-		},
-		'TabsView': {
-		  label: 'Tabs',
-		  template: 'tabs([\n{{statements:panels}}\n]);',
-		  fields: [],
-		  fieldTypes: {},
-		  references: [],
-		  values: [],
-		  statements: ['panels']
-		},
-		'TabPanel': {
-		  label: 'Tab panel',
-		  template: 'tab(\"{{title}}\", [\n{{statements:children}}\n]);',
-		  fields: ['title'],
-		  fieldTypes: {'title': 'TEXT'},
-		  references: [],
-		  values: [],
-		  statements: ['children']
-		},
-		'Modal': {
-		  label: 'Modal',
-		  template: 'modal(\"{{title}}\", \"{{triggerText}}\", [\n{{statements:children}}\n]);',
-		  fields: ['title', 'triggerText', 'openByDefault'],
-		  fieldTypes: {'title': 'TEXT', 'triggerText': 'TEXT', 'openByDefault': 'BOOLEAN'},
-		  references: [],
-		  values: [],
-		  statements: ['children']
-		},
+				      references: ['source'],
+				      values: [],
+				      statements: []
+				    },
 		'Toast': {
 		  label: 'Toast',
-		  template: 'toast({{value:message}}, \"{{tone}}\");',
+		  templates: {'javascript': 'toast({{value:message}}, \"{{tone}}\");'},
+		  output: false,
 		  fields: ['tone'],
 		  fieldTypes: {'tone': 'DROPDOWN'},
-		  references: [],
-		  values: ['message'],
-		  statements: []
-		},
+				      references: [],
+				      values: ['message'],
+				      statements: []
+				    },
+		'Container': {
+		  label: 'Container',
+		  templates: {'javascript': 'container({ layout: \"{{layout}}\", gap: {{gap}}, padding: {{padding}} }, [\n{{statements:children}}\n]);'},
+		  output: false,
+		  fields: ['layout', 'gap', 'padding'],
+		  fieldTypes: {'layout': 'DROPDOWN', 'gap': 'INTEGER', 'padding': 'INTEGER'},
+				      references: [],
+				      values: [],
+				      statements: ['children']
+				    },
+		'Card': {
+		  label: 'Card',
+		  templates: {'javascript': 'card(\"{{title}}\", [\n{{statements:children}}\n]);'},
+		  output: false,
+		  fields: ['title'],
+		  fieldTypes: {'title': 'TEXT'},
+				      references: [],
+				      values: [],
+				      statements: ['children']
+				    },
+		'Form': {
+		  label: 'Form',
+		  templates: {'javascript': 'form(\"{{title}}\", \"{{endpoint}}\", [\n{{statements:children}}\n], () => {\n{{statements:onSubmit}}\n});'},
+		  output: false,
+		  fields: ['title'],
+		  fieldTypes: {'title': 'TEXT'},
+				      references: ['endpoint'],
+				      values: [],
+				      statements: ['children', 'onSubmit']
+				    },
+		'TabsView': {
+		  label: 'Tabs',
+		  templates: {'javascript': 'tabs([\n{{statements:panels}}\n]);'},
+		  output: false,
+		  fields: [],
+		  fieldTypes: {},
+				      references: [],
+				      values: [],
+				      statements: ['panels']
+				    },
+		'TabPanel': {
+		  label: 'Tab panel',
+		  templates: {'javascript': 'tab(\"{{title}}\", [\n{{statements:children}}\n]);'},
+		  output: false,
+		  fields: ['title'],
+		  fieldTypes: {'title': 'TEXT'},
+				      references: [],
+				      values: [],
+				      statements: ['children']
+				    },
+		'Modal': {
+		  label: 'Modal',
+		  templates: {'javascript': 'modal(\"{{title}}\", \"{{triggerText}}\", [\n{{statements:children}}\n]);'},
+		  output: false,
+		  fields: ['title', 'triggerText', 'openByDefault'],
+		  fieldTypes: {'title': 'TEXT', 'triggerText': 'TEXT', 'openByDefault': 'BOOLEAN'},
+				      references: [],
+				      values: [],
+				      statements: ['children']
+				    },
 		'Divider': {
 		  label: 'Divider',
-		  template: 'divider({ thickness: {{thickness}}, colour: \"{{dividerColor}}\" });',
+		  templates: {'javascript': 'divider({ thickness: {{thickness}}, colour: \"{{dividerColor}}\" });'},
+		  output: false,
 		  fields: ['thickness', 'dividerColor'],
 		  fieldTypes: {'thickness': 'INTEGER', 'dividerColor': 'COLOUR'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'Spacer': {
 		  label: 'Spacer',
-		  template: 'spacer({{size}});',
+		  templates: {'javascript': 'spacer({{size}});'},
+		  output: false,
 		  fields: ['size'],
 		  fieldTypes: {'size': 'INTEGER'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'Navigate': {
 		  label: 'Navigate',
-		  template: 'navigate(\"{{target}}\");',
+		  templates: {'javascript': 'navigate(\"{{target}}\");'},
+		  output: false,
 		  fields: [],
 		  fieldTypes: {},
-		  references: ['target'],
-		  values: [],
-		  statements: []
-		},
+				      references: ['target'],
+				      values: [],
+				      statements: []
+				    },
 		'Alert': {
 		  label: 'Alert',
-		  template: 'alert({{value:message}});',
+		  templates: {'javascript': 'alert({{value:message}});'},
+		  output: false,
 		  fields: [],
 		  fieldTypes: {},
-		  references: [],
-		  values: ['message'],
-		  statements: []
-		},
+				      references: [],
+				      values: ['message'],
+				      statements: []
+				    },
 		'SubmitForm': {
 		  label: 'Submit form',
-		  template: 'submitForm(\"{{endpoint}}\", \"{{successTarget}}\");',
+		  templates: {'javascript': 'submitForm(\"{{endpoint}}\", \"{{successTarget}}\");'},
+		  output: false,
 		  fields: [],
 		  fieldTypes: {},
-		  references: ['endpoint', 'successTarget'],
-		  values: [],
-		  statements: []
-		},
+				      references: ['endpoint', 'successTarget'],
+				      values: [],
+				      statements: []
+				    },
 		'SetInputValue': {
 		  label: 'Set input value',
-		  template: 'setInputValue(\"{{input}}\", {{value:newValue}});',
+		  templates: {'javascript': 'setInputValue(\"{{input}}\", {{value:newValue}});'},
+		  output: false,
 		  fields: [],
 		  fieldTypes: {},
-		  references: ['input'],
-		  values: ['newValue'],
-		  statements: []
-		},
+				      references: ['input'],
+				      values: ['newValue'],
+				      statements: []
+				    },
 		'OpenUrl': {
 		  label: 'Open URL',
-		  template: 'openUrl({{value:url}});',
+		  templates: {'javascript': 'openUrl({{value:url}});'},
+		  output: false,
 		  fields: [],
 		  fieldTypes: {},
-		  references: [],
-		  values: ['url'],
-		  statements: []
-		},
+				      references: [],
+				      values: ['url'],
+				      statements: []
+				    },
 		'TextLiteral': {
 		  label: 'Text',
-		  template: '\"{{content}}\"',
+		  templates: {'javascript': '\"{{content}}\"'},
+		  output: true,
 		  fields: ['content'],
 		  fieldTypes: {'content': 'TEXT'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'InputValue': {
 		  label: 'Input value',
-		  template: 'inputValue(\"{{input}}\")',
+		  templates: {'javascript': 'inputValue(\"{{input}}\")'},
+		  output: true,
 		  fields: [],
 		  fieldTypes: {},
-		  references: ['input'],
-		  values: [],
-		  statements: []
-		},
+				      references: ['input'],
+				      values: [],
+				      statements: []
+				    },
 		'DataField': {
 		  label: 'Data field',
-		  template: 'item[\"{{fieldName}}\"]',
+		  templates: {'javascript': 'item[\"{{fieldName}}\"]'},
+		  output: true,
 		  fields: ['fieldName'],
 		  fieldTypes: {'fieldName': 'TEXT'},
-		  references: [],
-		  values: [],
-		  statements: []
-		},
+				      references: [],
+				      values: [],
+				      statements: []
+				    },
 		'JoinText': {
 		  label: 'Join text',
-		  template: 'String({{value:left}}) + String({{value:right}})',
+		  templates: {'javascript': 'String({{value:left}}) + String({{value:right}})'},
+		  output: true,
 		  fields: [],
 		  fieldTypes: {},
-		  references: [],
-		  values: ['left', 'right'],
-		  statements: []
-		}
+				      references: [],
+				      values: ['left', 'right'],
+				      statements: []
+				    }
 		  }
 		};
 		
-		function generateDomainCode(workspace) {
-		  if (!workspace) return '';
-		  var topBlocks = workspace.getTopBlocks(true).filter(function(block) {
-		    return !block.outputConnection;
-		  });
-		  if (topBlocks.length === 0) topBlocks = workspace.getTopBlocks(true);
-		  return topBlocks.map(renderDomainBlock).filter(Boolean).join('\n');
+		window.BLOCKLY_CODE_TARGETS = {
+		  javascript: { label: 'JavaScript', extension: 'js', generator: javascript.javascriptGenerator },
+		  python: { label: 'Python', extension: 'py', generator: python.pythonGenerator },
+		  lua: { label: 'Lua', extension: 'lua', generator: lua.luaGenerator },
+		  php: { label: 'PHP', extension: 'php', generator: php.phpGenerator },
+		  dart: { label: 'Dart', extension: 'dart', generator: dart.dartGenerator }
+		};
+		
+		function configuredCodeLanguage() {
+		  var configured = window.BLOCKLY_DOMAIN_CODEGEN.language;
+		  return window.BLOCKLY_CODE_TARGETS[configured] ? configured : 'javascript';
 		}
 		
-		function renderDomainBlock(block) {
-		  if (!block) return '';
-		  var config = window.BLOCKLY_DOMAIN_CODEGEN.blocks[block.type] || null;
-		  if (!config) return renderFallbackDomainBlock(block);
-		  var template = config.template;
-		  if (!template) return renderFallbackDomainBlock(block, config);
-		  return applyDomainTemplate(block, config, template);
+		function domainTemplateFor(config, language) {
+		  return config && config.templates ? config.templates[language] || null : null;
 		}
 		
-		function applyDomainTemplate(block, config, template) {
+		function applyDomainTemplate(block, config, template, generator, language) {
 		  return template
 		    .replace(/\{\{\s*(value|statement|statements|children):\s*([A-Za-z_][\w-]*)\s*\}\}/g, function(_, kind, name) {
-		      if (kind === 'value') return renderDomainValue(block, name);
-		      return renderDomainStatement(block, name);
+		      if (kind === 'value') return generator.valueToCode(block, name, 0) || '';
+		      return generator.statementToCode(block, name) || '';
 		    })
 		    .replace(/\{\{\s*type\s*\}\}/g, block.type)
 		    .replace(/\{\{\s*([A-Za-z_][\w-]*)\s*\}\}/g, function(_, name) {
-		      return block.getFieldValue(name) || '';
+		      return domainFieldText(block, config, name, language);
 		    });
 		}
 		
-		function renderDomainValue(block, inputName) {
-		  var child = block.getInputTargetBlock(inputName);
-		  return child ? renderDomainBlock(child) : '';
-		}
-		
-		function renderDomainStatement(block, inputName) {
-		  var child = block.getInputTargetBlock(inputName);
-		  var lines = [];
-		  while (child) {
-		    var rendered = renderDomainBlock(child);
-		    if (rendered) lines.push(rendered);
-		    child = child.getNextBlock();
+		function domainFieldText(block, config, name, language) {
+		  var value = block.getFieldValue(name);
+		  if (value === null || value === undefined) return '';
+		  var type = config && config.fieldTypes ? config.fieldTypes[name] : null;
+		  if (type === 'BOOLEAN') {
+		    var truthy = value === true || value === 'TRUE' || value === 'true';
+		    if (language === 'python') return truthy ? 'True' : 'False';
+		    return truthy ? 'true' : 'false';
 		  }
-		  return lines.join('\n');
+		  return String(value);
 		}
 		
-		function renderFallbackDomainBlock(block, config) {
-		  config = config || { fields: [], references: [], values: [], statements: [] };
-		  var parts = [];
-		  (config.fields || []).forEach(function(name) {
-		    var value = block.getFieldValue(name);
-		    if (value !== null && value !== undefined && value !== '') parts.push(name + '=' + JSON.stringify(value));
+		function registerDomainCodeGenerators() {
+		  Object.keys(window.BLOCKLY_CODE_TARGETS).forEach(function(language) {
+		    var target = window.BLOCKLY_CODE_TARGETS[language];
+		    Object.keys(window.BLOCKLY_DOMAIN_CODEGEN.blocks).forEach(function(type) {
+		      var config = window.BLOCKLY_DOMAIN_CODEGEN.blocks[type];
+		      target.generator.forBlock[type] = function(block, generator) {
+		        var template = domainTemplateFor(config, language);
+		        if (!template) {
+		          throw new Error('No ' + target.label + ' code template is configured for custom block "' + type + '".');
+		        }
+		        var code = applyDomainTemplate(block, config, template, generator, language);
+		        if (config.output) return [code, 0];
+		        return code && !code.endsWith('\n') ? code + '\n' : code;
+		      };
+		    });
 		  });
-		  (config.references || []).forEach(function(name) {
-		    var value = block.getFieldValue(name);
-		    if (value !== null && value !== undefined && value !== '') parts.push(name + '=' + JSON.stringify(value));
-		  });
-		  (config.values || []).forEach(function(name) {
-		    var valueCode = renderDomainValue(block, name);
-		    if (valueCode) parts.push(name + '=' + valueCode);
-		  });
-		  (config.statements || []).forEach(function(name) {
-		    var stmtCode = renderDomainStatement(block, name);
-		    if (stmtCode) parts.push(name + '={\n' + indentDomainCode(stmtCode) + '\n}');
-		  });
-		  return block.type + (parts.length ? '(' + parts.join(', ') + ')' : '');
 		}
 		
-		function indentDomainCode(text) {
-		  return String(text || '').split('\n').map(function(line) {
-		    return line ? '  ' + line : line;
-		  }).join('\n');
+		function generateCodeForTarget(workspace, language) {
+		  var target = window.BLOCKLY_CODE_TARGETS[language];
+		  if (!target) throw new Error('Unsupported code language: ' + language);
+		  return target.generator.workspaceToCode(workspace);
 		}
+		
+		function generateDomainCode(workspace) {
+		  return generateCodeForTarget(workspace, configuredCodeLanguage());
+		}
+		
+		registerDomainCodeGenerators();
 
 		/* ═══ 5. VALIDATION BLOCK RUNTIME ═══ */
 		// Validation block runtime for domain "Appmaker".
@@ -2032,6 +2412,10 @@
 		      if (raw === null || raw === undefined) return '';
 		      return String(raw).trim();
 		    }
+		    function bool(name) {
+		      const text = value(name).toLowerCase();
+		      return text === 'true' || text === '1' || text === 'yes';
+		    }
 		    function number(name) {
 		      const parsed = Number(value(name));
 		      return Number.isFinite(parsed) ? parsed : 0;
@@ -2048,7 +2432,18 @@
 		      }
 		      return count;
 		    }
+		    function size(name) {
+		      const fields = fieldCount(name);
+		      if (fields > 0) return fields;
+		      if (block && block.getField && block.getField(name)) {
+		        return value(name) !== '' ? 1 : 0;
+		      }
+		      return inputCount(name);
+		    }
 		    function has(name) {
+		      if (block && block.getInput && block.getInput(name) && !(block.getField && block.getField(name))) {
+		        return inputCount(name) > 0;
+		      }
 		      return fieldCount(name) > 0 && value(name) !== '';
 		    }
 		    function includes(name, item) {
@@ -2076,6 +2471,7 @@
 		    }
 		    return {
 		      value,
+		      bool,
 		      number,
 		      has,
 		      includes,
@@ -2084,7 +2480,7 @@
 		      fieldUnique,
 		      typeFieldUnique,
 		      previousBlockIs,
-		      size: fieldCount
+		      size
 		    };
 		  }
 		
@@ -2095,6 +2491,7 @@
 		    try {
 		      const fn = new Function(
 		        'value',
+		        'bool',
 		        'number',
 		        'has',
 		        'includes',
@@ -2111,6 +2508,7 @@
 		      return {
 		        ok: Boolean(fn(
 		          accessors.value,
+		          accessors.bool,
 		          accessors.number,
 		          accessors.has,
 		          accessors.includes,
@@ -2205,8 +2603,17 @@
 		  }
 		
 		  function fieldValuesFromRaw(raw) {
+		    if (Array.isArray(raw)) return raw.map(String);
 		    if (raw === null || raw === undefined || raw === '') return [];
-		    return String(raw)
+		    const text = String(raw).trim();
+		    if (!text) return [];
+		    if (text.charAt(0) === '[') {
+		      try {
+		        const parsed = JSON.parse(text);
+		        if (Array.isArray(parsed)) return parsed.map(String);
+		      } catch (ignored) {}
+		    }
+		    return text
 		      .split(/[,\n]/)
 		      .map((part) => part.trim())
 		      .filter((part) => part.length > 0);
@@ -2270,14 +2677,35 @@
 				if (value === null || value === undefined) return '';
 				return String(value).trim();
 			}
+			function validationBool(block, name) {
+				var text = validationValue(block, name).toLowerCase();
+				return text === 'true' || text === '1' || text === 'yes';
+			}
 			function validationNumber(block, name) {
 				var number = Number(validationValue(block, name));
 				return isFinite(number) ? number : 0;
 			}
+			function validationStatementCount(block, name) {
+				var count = 0;
+				var child = block && block.getInputTargetBlock ? block.getInputTargetBlock(name) : null;
+				while (child) {
+					count += 1;
+					child = child.getNextBlock ? child.getNextBlock() : null;
+				}
+				return count;
+			}
 			function validationSize(block, name) {
-				return fieldMultiplicityCount(block && block.getFieldValue ? block.getFieldValue(name) : '');
+				var fieldCount = fieldMultiplicityCount(block && block.getFieldValue ? block.getFieldValue(name) : '');
+				if (fieldCount > 0) return fieldCount;
+				if (block && block.getField && block.getField(name)) {
+					return validationValue(block, name) !== '' ? 1 : 0;
+				}
+				return validationStatementCount(block, name);
 			}
 			function validationHas(block, name) {
+				if (block && block.getInput && block.getInput(name) && !(block.getField && block.getField(name))) {
+					return validationStatementCount(block, name) > 0;
+				}
 				return validationSize(block, name) > 0 && validationValue(block, name) !== '';
 			}
 			function validationIncludes(block, name, item) {
@@ -2285,12 +2713,13 @@
 			}
 			function evaluateValidationExpression(block, expression) {
 				var value = function(name) { return validationValue(block, name); };
+				var bool = function(name) { return validationBool(block, name); };
 				var number = function(name) { return validationNumber(block, name); };
 				var size = function(name) { return validationSize(block, name); };
 				var has = function(name) { return validationHas(block, name); };
 				var includes = function(name, item) { return validationIncludes(block, name, item); };
 				try {
-					return { ok: !!(new Function('value', 'number', 'size', 'has', 'includes', 'block', 'return (' + expression + ');'))(value, number, size, has, includes, block) };
+					return { ok: !!(new Function('value', 'bool', 'number', 'size', 'has', 'includes', 'block', 'return (' + expression + ');'))(value, bool, number, size, has, includes, block) };
 				} catch(e) {
 					return { ok: false, error: e && e.message ? e.message : String(e) };
 				}
@@ -2356,6 +2785,19 @@
 				});
 				return true;
 			}
+			function computeTypedMultiValueWarnings(workspace, queueWarn) {
+				workspace.getAllBlocks(false).forEach(function(block) {
+					(block.inputList || []).forEach(function(input) {
+						(input.fieldRow || []).forEach(function(field) {
+							if (!field || typeof field.getValidationErrors !== 'function') return;
+							field.getValidationErrors().forEach(function(message) {
+								queueWarn(block, '"' + block.type + '.' + (field.name || 'values') + '": ' + message);
+							});
+						});
+					});
+				});
+			}
+			computeTypedMultiValueWarnings(workspace, queueWarn);
 			if (computeRuntimeValidationWarnings(workspace, queueWarn)) return warnings;
 			workspace.getAllBlocks(false).forEach(function(block) {
 				if (block.type === 'Navigate') {
@@ -3748,8 +4190,17 @@
 		  };
 		})();
 	/* ── Tab switching ── */
-	var DEVELOPER_TABS = { json: true, validationBlocks: true, runtime: true };
-	var currentEditorTab = 'model';
+		var DEVELOPER_TABS = { json: true, validationBlocks: true, runtime: true };
+		var currentEditorTab = 'model';
+		var selectedCodeLanguage = configuredCodeLanguage();
+	
+		function setCodeLanguage(language) {
+			if (!window.BLOCKLY_CODE_TARGETS[language]) return;
+			selectedCodeLanguage = language;
+			var selector = document.getElementById('codeLanguageSelect');
+			if (selector && selector.value !== language) selector.value = language;
+			updateOutput();
+		}
 	
 	function showEditorMessage(message, type) {
 		var toast = document.getElementById('editorToast');
@@ -3781,8 +4232,8 @@
 		var subtitle = document.getElementById('panelSubtitle');
 		if (subtitle) {
 			subtitle.textContent = developer
-				? 'Model, preview, JSON, runtime and validation internals'
-				: 'Model, preview and validation issues';
+				? 'Model, generated code, JSON, runtime and validation internals'
+				: 'Model, generated code and validation issues';
 		}
 		if (!developer && !keepTab && DEVELOPER_TABS[currentEditorTab]) {
 			switchTab(document.querySelector('[data-tab="preview"]') ? 'preview' : 'model');
@@ -3986,6 +4437,16 @@
 	            "source": "sample_DataSource_1"
 	          },
 	          {
+	            "_type": "Toast",
+	            "_blockId": "sample_Toast_1",
+	            "tone": "info",
+	            "message": {
+	              "_type": "TextLiteral",
+	              "_blockId": "sample_TextLiteral_5",
+	              "content": "Saved!"
+	            }
+	          },
+	          {
 	            "_type": "Container",
 	            "_blockId": "sample_Container_1",
 	            "layout": "column",
@@ -3999,7 +4460,7 @@
 	                "alignment": "start",
 	                "content": {
 	                  "_type": "TextLiteral",
-	                  "_blockId": "sample_TextLiteral_5",
+	                  "_blockId": "sample_TextLiteral_6",
 	                  "content": "Saved!"
 	                }
 	              }
@@ -4017,7 +4478,7 @@
 	                "alignment": "start",
 	                "content": {
 	                  "_type": "TextLiteral",
-	                  "_blockId": "sample_TextLiteral_6",
+	                  "_blockId": "sample_TextLiteral_7",
 	                  "content": "Saved!"
 	                }
 	              }
@@ -4036,7 +4497,7 @@
 	                "alignment": "start",
 	                "content": {
 	                  "_type": "TextLiteral",
-	                  "_blockId": "sample_TextLiteral_7",
+	                  "_blockId": "sample_TextLiteral_8",
 	                  "content": "Saved!"
 	                }
 	              }
@@ -4047,7 +4508,7 @@
 	                "_blockId": "sample_Alert_2",
 	                "message": {
 	                  "_type": "TextLiteral",
-	                  "_blockId": "sample_TextLiteral_8",
+	                  "_blockId": "sample_TextLiteral_9",
 	                  "content": "Saved!"
 	                }
 	              },
@@ -4074,7 +4535,7 @@
 	                    "alignment": "start",
 	                    "content": {
 	                      "_type": "TextLiteral",
-	                      "_blockId": "sample_TextLiteral_9",
+	                      "_blockId": "sample_TextLiteral_10",
 	                      "content": "Saved!"
 	                    }
 	                  }
@@ -4096,21 +4557,11 @@
 	                "alignment": "start",
 	                "content": {
 	                  "_type": "TextLiteral",
-	                  "_blockId": "sample_TextLiteral_10",
+	                  "_blockId": "sample_TextLiteral_11",
 	                  "content": "Saved!"
 	                }
 	              }
 	            ]
-	          },
-	          {
-	            "_type": "Toast",
-	            "_blockId": "sample_Toast_1",
-	            "tone": "info",
-	            "message": {
-	              "_type": "TextLiteral",
-	              "_blockId": "sample_TextLiteral_11",
-	              "content": "Saved!"
-	            }
 	          },
 	          {
 	            "_type": "Divider",
@@ -4181,9 +4632,20 @@
 	
 	/* ── Extract model JSON from workspace ── */
 	function getModelJSON() {
-		var code = javascript.javascriptGenerator.workspaceToCode(workspace);
-		if (!code || !code.trim()) return null;
 		try {
+			var gen = modelJsonGenerator;
+			gen.init(workspace);
+			var pieces = [];
+			workspace.getTopBlocks(true).forEach(function(top) {
+				// Official Blockly blocks have no domain-model JSON mapping.
+				// They still participate in target-language code generation.
+				if (top.outputConnection || typeof gen.forBlock[top.type] !== 'function') return;
+				var line = gen.blockToCode(top);
+				if (Array.isArray(line)) line = line[0];
+				if (line) pieces.push(line);
+			});
+			var code = gen.finish(pieces.join('\n'));
+			if (!code || !code.trim()) return null;
 			var wrapped = '[' + code.replace(/,\s*$/, '') + ']';
 			wrapped = wrapped.replace(/,\s*\]/g, ']');
 			return JSON.parse(wrapped);
@@ -4230,18 +4692,35 @@
 	function updateOutput() {
 		var model = getModelJSON();
 		var modelView = document.getElementById('modelView');
+		var codeOutput = document.getElementById('codeOutput');
 		var jsonView = document.getElementById('jsonView');
-		if (!model || model.length === 0) {
+		var workspaceEmpty = workspace.getAllBlocks(false).length === 0;
+		if (workspaceEmpty) {
 			modelView.innerHTML = '<p style="color:#999;text-align:center;margin-top:40px">Drag blocks to build your model</p>';
+			codeOutput.textContent = '// Empty workspace';
 			jsonView.textContent = '// Empty workspace';
 			if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview([]);
 			return;
 		}
-		var html = '';
-		model.forEach(function(node) { html += renderModelNode(node); });
-		modelView.innerHTML = html;
-		jsonView.textContent = JSON.stringify(model, null, 2);
-		if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview(model);
+		try {
+			var generatedCode = generateCodeForTarget(workspace, selectedCodeLanguage);
+			codeOutput.textContent = generatedCode && generatedCode.trim()
+				? generatedCode
+				: '// No code generated for the current workspace';
+		} catch (error) {
+			codeOutput.textContent = '// ' + error.message;
+		}
+		if (model && model.length) {
+			var html = '';
+			model.forEach(function(node) { html += renderModelNode(node); });
+			modelView.innerHTML = html;
+			jsonView.textContent = JSON.stringify(model, null, 2);
+			if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview(model);
+		} else {
+			modelView.innerHTML = '<p style="color:#999;text-align:center;margin-top:40px">No domain-model blocks in the workspace</p>';
+			jsonView.textContent = '// No domain-model JSON for official Blockly-only blocks';
+			if (typeof renderAppMakerPreview === 'function') renderAppMakerPreview([]);
+		}
 	}
 	
 	/* ── Save workspace state ── */
@@ -4325,16 +4804,20 @@
 			var pendingReferences = [];
 			var eventsEnabled = Blockly.Events.isEnabled ? Blockly.Events.isEnabled() : true;
 			if (Blockly.Events.disable) Blockly.Events.disable();
-			try {
-				workspace.clear();
-				var x = 40;
-				var y = 40;
-				roots.forEach(function(node) {
-					if (!node || !node._type || !config[node._type]) return;
-					createImportedModelNode(node, x, y, idMap, pendingReferences);
-					x += 300;
-					if (x > 640) { x = 40; y += 170; }
-				});
+		try {
+			workspace.clear();
+			var x = 40;
+			var y = 40;
+			roots.forEach(function(node) {
+				if (!node || !node._type || !config[node._type]) return;
+				var rootBlock = createImportedModelNode(node, x, y, idMap, pendingReferences);
+				var rootHeight = 120;
+				if (rootBlock && rootBlock.getHeightWidth) {
+					var rootSize = rootBlock.getHeightWidth();
+					if (rootSize && typeof rootSize.height === 'number') rootHeight = rootSize.height;
+				}
+				y += Math.max(170, Math.ceil(rootHeight) + 48);
+			});
 			} finally {
 				if (eventsEnabled && Blockly.Events.enable) Blockly.Events.enable();
 			}
@@ -4434,11 +4917,15 @@
 			var field = block.getField(name);
 			var current = field.getValue ? field.getValue() : null;
 			if (Array.isArray(value)) {
-				value = value.map(function(item) {
-					return item === null || item === undefined ? '' : String(item).trim();
-				}).filter(function(item) {
-					return item.length > 0;
-				}).join(', ');
+				if (field.itemTypeName_) {
+					value = JSON.stringify(value);
+				} else {
+					value = value.map(function(item) {
+						return item === null || item === undefined ? '' : String(item).trim();
+					}).filter(function(item) {
+						return item.length > 0;
+					}).join(', ');
+				}
 			}
 			if (typeof value === 'boolean' && (current === 'TRUE' || current === 'FALSE')) {
 				value = value ? 'TRUE' : 'FALSE';
@@ -4484,10 +4971,16 @@
 		/* ── Export generated domain code ── */
 		function exportCode() {
 			if (!confirmExportIfInvalid(workspace)) return;
-			var code = generateDomainCode(workspace);
+			var code;
+			try {
+				code = generateCodeForTarget(workspace, selectedCodeLanguage);
+			} catch (error) {
+				showEditorMessage(error.message, 'error');
+				return;
+			}
 			if (!code || !code.trim()) { showEditorMessage('Workspace is empty.', 'warning'); return; }
-			var config = window.BLOCKLY_DOMAIN_CODEGEN || {};
-			var ext = config.fileExtension || 'txt';
+			var target = window.BLOCKLY_CODE_TARGETS[selectedCodeLanguage] || {};
+			var ext = target.extension || 'txt';
 			var blob = new Blob([code], {type: 'text/plain'});
 			var a = document.createElement('a');
 			a.href = URL.createObjectURL(blob);
@@ -4607,6 +5100,8 @@
 	workspace.addChangeListener(function(e) {
 		if (e.type !== Blockly.Events.UI) updateOutput();
 	});
+	var codeLanguageSelect = document.getElementById('codeLanguageSelect');
+	if (codeLanguageSelect) codeLanguageSelect.value = selectedCodeLanguage;
 	setEditorMode('build', true);
 	updateOutput();
 
@@ -4619,7 +5114,7 @@
 		run: function() {
 			var code;
 			try {
-				code = javascript.javascriptGenerator.workspaceToCode(workspace);
+				code = modelJsonGenerator.workspaceToCode(workspace);
 			} catch(ex) { this.log('Generator error: ' + ex.message, 'err'); return; }
 			if (!code || code.trim().length === 0) { showEditorMessage('Workspace is empty.', 'warning'); return; }
 			var model;

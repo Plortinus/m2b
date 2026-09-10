@@ -244,8 +244,8 @@ code {
 <h2>Visual Validation Blocks</h2>
 <p class="lead">These rules are also serialized in <code>validation_blocks.json</code> with Blockly JSON block definitions and Blockly-like block trees. The model prefers high-level custom validation blocks and preserves lower-level Blockly expressions when useful.</p>
 <div class="table-wrap"><table><thead><tr><th>Rule</th><th>Target</th><th>Validation</th><th>Visual block root</th></tr></thead><tbody>
-<tr><td>buttonAfterText</td><td>Button</td><td>MUST_FOLLOW</td><td><code>validation_previous_block_is</code></td></tr>
 <tr><td>Page_pageHasRoute</td><td>Page</td><td>EXPRESSION</td><td><code>validation_expression_rule</code></td></tr>
+<tr><td>buttonAfterText</td><td>Button</td><td>MUST_FOLLOW</td><td><code>validation_previous_block_is</code></td></tr>
 <tr><td>App_dataSources</td><td>App</td><td>CARDINALITY</td><td><code>validation_statement_cardinality</code></td></tr>
 <tr><td>App_pages</td><td>App</td><td>CARDINALITY</td><td><code>validation_statement_cardinality</code></td></tr>
 <tr><td>Page_components</td><td>Page</td><td>CARDINALITY</td><td><code>validation_statement_cardinality</code></td></tr>
@@ -277,22 +277,22 @@ code {
 </tbody></table></div>
 <div class="validation-preview-list">
 <details class="validation-preview" open>
-<summary>buttonAfterText -> MUST_FOLLOW</summary>
-<div class="validation-tree">
-<div class="validation-node"><code>validation_rule</code><div class="validation-node-meta">name=buttonAfterText, target=Button, type=MUST_FOLLOW</div></div>
-<div class="validation-children">
-<div class="validation-edge">CONDITION</div>
-<div class="validation-node"><code>validation_previous_block_is</code><div class="validation-node-meta">TARGET=Button, TYPE=TextLabel</div></div>
-</div>
-</div>
-</details>
-<details class="validation-preview">
 <summary>Page_pageHasRoute -> EXPRESSION</summary>
 <div class="validation-tree">
 <div class="validation-node"><code>validation_rule</code><div class="validation-node-meta">name=Page_pageHasRoute, target=Page, type=EXPRESSION</div></div>
 <div class="validation-children">
 <div class="validation-edge">CONDITION</div>
 <div class="validation-node"><code>validation_expression_rule</code><div class="validation-node-meta">TYPE=Page, EXPRESSION=value('route').startsWith('/')</div></div>
+</div>
+</div>
+</details>
+<details class="validation-preview">
+<summary>buttonAfterText -> MUST_FOLLOW</summary>
+<div class="validation-tree">
+<div class="validation-node"><code>validation_rule</code><div class="validation-node-meta">name=buttonAfterText, target=Button, type=MUST_FOLLOW</div></div>
+<div class="validation-children">
+<div class="validation-edge">CONDITION</div>
+<div class="validation-node"><code>validation_previous_block_is</code><div class="validation-node-meta">TARGET=Button, TYPE=TextLabel</div></div>
 </div>
 </div>
 </details>

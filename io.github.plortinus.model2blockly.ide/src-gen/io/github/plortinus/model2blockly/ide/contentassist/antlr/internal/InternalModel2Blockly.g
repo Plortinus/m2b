@@ -606,6 +606,31 @@ finally {
 	restoreStackSize(stackSize);
 }
 
+// Entry rule entryRuleColourValue
+entryRuleColourValue
+:
+{ before(grammarAccess.getColourValueRule()); }
+	 ruleColourValue
+{ after(grammarAccess.getColourValueRule()); } 
+	 EOF 
+;
+
+// Rule ColourValue
+ruleColourValue 
+	@init {
+		int stackSize = keepStackSize();
+	}
+	:
+	(
+		{ before(grammarAccess.getColourValueAccess().getAlternatives()); }
+		(rule__ColourValue__Alternatives)
+		{ after(grammarAccess.getColourValueAccess().getAlternatives()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
 // Rule UiWidget
 ruleUiWidget
 	@init {
@@ -836,6 +861,27 @@ rule__WorkspaceOption__Alternatives
 		{ before(grammarAccess.getWorkspaceOptionAccess().getObjectOptionParserRuleCall_3()); }
 		ruleObjectOption
 		{ after(grammarAccess.getWorkspaceOptionAccess().getObjectOptionParserRuleCall_3()); }
+	)
+;
+finally {
+	restoreStackSize(stackSize);
+}
+
+rule__ColourValue__Alternatives
+	@init {
+		int stackSize = keepStackSize();
+	}
+:
+	(
+		{ before(grammarAccess.getColourValueAccess().getINTTerminalRuleCall_0()); }
+		RULE_INT
+		{ after(grammarAccess.getColourValueAccess().getINTTerminalRuleCall_0()); }
+	)
+	|
+	(
+		{ before(grammarAccess.getColourValueAccess().getIDTerminalRuleCall_1()); }
+		RULE_ID
+		{ after(grammarAccess.getColourValueAccess().getIDTerminalRuleCall_1()); }
 	)
 ;
 finally {
@@ -6590,9 +6636,9 @@ rule__CategoryDef__ColourAssignment_3_1
 	}
 :
 	(
-		{ before(grammarAccess.getCategoryDefAccess().getColourINTTerminalRuleCall_3_1_0()); }
-		RULE_INT
-		{ after(grammarAccess.getCategoryDefAccess().getColourINTTerminalRuleCall_3_1_0()); }
+		{ before(grammarAccess.getCategoryDefAccess().getColourColourValueParserRuleCall_3_1_0()); }
+		ruleColourValue
+		{ after(grammarAccess.getCategoryDefAccess().getColourColourValueParserRuleCall_3_1_0()); }
 	)
 ;
 finally {
@@ -6730,9 +6776,9 @@ rule__ClassDef__ColourAssignment_6_1
 	}
 :
 	(
-		{ before(grammarAccess.getClassDefAccess().getColourINTTerminalRuleCall_6_1_0()); }
-		RULE_INT
-		{ after(grammarAccess.getClassDefAccess().getColourINTTerminalRuleCall_6_1_0()); }
+		{ before(grammarAccess.getClassDefAccess().getColourColourValueParserRuleCall_6_1_0()); }
+		ruleColourValue
+		{ after(grammarAccess.getClassDefAccess().getColourColourValueParserRuleCall_6_1_0()); }
 	)
 ;
 finally {

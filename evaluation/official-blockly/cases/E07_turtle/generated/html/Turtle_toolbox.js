@@ -29,6 +29,27 @@ window.BLOCKLY_TOOLBOX = {
 								{"kind": "block", "type": "turtle_colour_internal"}
 			]
 		},
+					{
+			"kind": "category",
+			"name": "TurtleCommand",
+			"colour": "200",
+			"contents": [
+			]
+		},
+					{
+			"kind": "category",
+			"name": "Number",
+			"colour": "200",
+			"contents": [
+			]
+		},
+					{
+			"kind": "category",
+			"name": "Text",
+			"colour": "200",
+			"contents": [
+			]
+		},
 						{"kind": "sep", "gap": "32"},
 		{
 			"kind": "category",

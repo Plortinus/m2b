@@ -1,64 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="SecurityPolicy" nsURI="http://securityPolicy/1.0" nsPrefix="SecurityPolicy" codeLanguage="text" codeFileExtension="txt">
-  <categories name="SecurityPolicy" label="SecurityPolicy" colour="0"/>
-  <categories name="PolicyType" label="PolicyType" colour="51"/>
-  <categories name="RuleType" label="RuleType" colour="102"/>
-  <categories name="ElementType" label="ElementType" colour="153"/>
-  <categories name="Policy" label="Policy" colour="204"/>
-  <categories name="Rule" label="Rule" colour="255"/>
-  <categories name="Parameter" label="Parameter" colour="306"/>
-  <blockTypes typeName="SecurityPolicy" label="SecurityPolicy" categoryName="SecurityPolicy" connectionType="NONE">
-    <orderedInputNames>policyTypes</orderedInputNames>
-    <orderedInputNames>policies</orderedInputNames>
-    <statementInputs name="policyTypes" checkType="PolicyType"/>
-    <statementInputs name="policies" checkType="Policy"/>
-  </blockTypes>
-  <blockTypes typeName="PolicyType" label="PolicyType" categoryName="PolicyType" connectionType="TYPED" connectionTypeName="PolicyType">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>ruleTypes</orderedInputNames>
-    <orderedInputNames>elementTypes</orderedInputNames>
-    <fields name="name" required="true" lowerBound="1"/>
-    <statementInputs name="ruleTypes" checkType="RuleType" lowerBound="1"/>
-    <statementInputs name="elementTypes" checkType="ElementType" lowerBound="1"/>
-  </blockTypes>
-  <blockTypes typeName="RuleType" label="RuleType" categoryName="RuleType" connectionType="TYPED" connectionTypeName="RuleType">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>parameters</orderedInputNames>
-    <fields name="name" required="true" lowerBound="1"/>
-    <referenceFields name="parameters" targetTypeName="ElementType" required="true" lowerBound="1" upperBound="0" referenceLabelField="name"/>
-  </blockTypes>
-  <blockTypes typeName="ElementType" label="ElementType" categoryName="ElementType" connectionType="TYPED" connectionTypeName="ElementType">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>hierarchy</orderedInputNames>
-    <fields name="name" required="true" lowerBound="1"/>
-    <fields name="hierarchy" fieldType="BOOLEAN" required="true" lowerBound="1"/>
-  </blockTypes>
-  <blockTypes typeName="Policy" label="Policy" categoryName="Policy" connectionType="TYPED" connectionTypeName="Policy">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>rules</orderedInputNames>
-    <orderedInputNames>elements</orderedInputNames>
-    <orderedInputNames>type</orderedInputNames>
-    <fields name="name" required="true" lowerBound="1"/>
-    <statementInputs name="rules" checkType="Rule"/>
-    <statementInputs name="elements" checkType="Parameter"/>
-    <referenceFields name="type" targetTypeName="PolicyType" required="true" lowerBound="1" referenceLabelField="name"/>
-  </blockTypes>
-  <blockTypes typeName="Rule" label="Rule" categoryName="Rule" connectionType="TYPED" connectionTypeName="Rule">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>parameters</orderedInputNames>
-    <orderedInputNames>type</orderedInputNames>
-    <fields name="name" required="true" lowerBound="1"/>
-    <referenceFields name="parameters" targetTypeName="Parameter" required="true" lowerBound="1" upperBound="0" referenceLabelField="name"/>
-    <referenceFields name="type" targetTypeName="RuleType" required="true" lowerBound="1" referenceLabelField="name"/>
-  </blockTypes>
-  <blockTypes typeName="Parameter" label="Parameter" categoryName="Parameter" connectionType="TYPED" connectionTypeName="Parameter">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>children</orderedInputNames>
-    <orderedInputNames>type</orderedInputNames>
-    <fields name="name" required="true" lowerBound="1"/>
-    <statementInputs name="children" checkType="Parameter"/>
-    <referenceFields name="type" targetTypeName="ElementType" required="true" lowerBound="1" referenceLabelField="name"/>
-  </blockTypes>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="https://plortinus.github.io/model2blockly/ns/blockly-editor-spec" domainName="SecurityPolicy" nsURI="http://securityPolicy/1.0" nsPrefix="SecurityPolicy" codeLanguage="text" codeFileExtension="txt">
+  <categories name="SecurityPolicy" label="SecurityPolicy" colour="0">
+    <blockTypes typeName="SecurityPolicy" label="SecurityPolicy" connectionType="NONE">
+      <orderedInputNames>policyTypes</orderedInputNames>
+      <orderedInputNames>policies</orderedInputNames>
+      <statementInputs name="policyTypes" checkType="PolicyType"/>
+      <statementInputs name="policies" checkType="Policy"/>
+    </blockTypes>
+  </categories>
+  <categories name="PolicyType" label="PolicyType" colour="51">
+    <blockTypes typeName="PolicyType" label="PolicyType" connectionType="TYPED" connectionTypeName="PolicyType">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>ruleTypes</orderedInputNames>
+      <orderedInputNames>elementTypes</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <statementInputs name="ruleTypes" checkType="RuleType" lowerBound="1"/>
+      <statementInputs name="elementTypes" checkType="ElementType" lowerBound="1"/>
+    </blockTypes>
+  </categories>
+  <categories name="RuleType" label="RuleType" colour="102">
+    <blockTypes typeName="RuleType" label="RuleType" connectionType="TYPED" connectionTypeName="RuleType">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>parameters</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <referenceFields name="parameters" targetType="//@categories.3/@blockTypes.0" required="true" lowerBound="1" upperBound="0" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <categories name="ElementType" label="ElementType" colour="153">
+    <blockTypes typeName="ElementType" label="ElementType" connectionType="TYPED" connectionTypeName="ElementType">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>hierarchy</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <fields name="hierarchy" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+    </blockTypes>
+  </categories>
+  <categories name="Policy" label="Policy" colour="204">
+    <blockTypes typeName="Policy" label="Policy" connectionType="TYPED" connectionTypeName="Policy">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>rules</orderedInputNames>
+      <orderedInputNames>elements</orderedInputNames>
+      <orderedInputNames>type</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <statementInputs name="rules" checkType="Rule"/>
+      <statementInputs name="elements" checkType="Parameter"/>
+      <referenceFields name="type" targetType="//@categories.1/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <categories name="Rule" label="Rule" colour="255">
+    <blockTypes typeName="Rule" label="Rule" connectionType="TYPED" connectionTypeName="Rule">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>parameters</orderedInputNames>
+      <orderedInputNames>type</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <referenceFields name="parameters" targetType="//@categories.6/@blockTypes.0" required="true" lowerBound="1" upperBound="0" referenceLabelField="name"/>
+      <referenceFields name="type" targetType="//@categories.2/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <categories name="Parameter" label="Parameter" colour="306">
+    <blockTypes typeName="Parameter" label="Parameter" connectionType="TYPED" connectionTypeName="Parameter">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>children</orderedInputNames>
+      <orderedInputNames>type</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <statementInputs name="children" checkType="Parameter"/>
+      <referenceFields name="type" targetType="//@categories.3/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
   <validations type="CARDINALITY" name="PolicyType_ruleTypes" ownerType="PolicyType" containmentName="ruleTypes" lowerBound="1">
     <visualBlock blocklyBlockType="validation_statement_cardinality">
       <fields name="TYPE" value="PolicyType"/>

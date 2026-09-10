@@ -29,6 +29,13 @@ window.BLOCKLY_TOOLBOX = {
 								{"kind": "block", "type": "Image"}
 			]
 		},
+					{
+			"kind": "category",
+			"name": "Component",
+			"colour": "200",
+			"contents": [
+			]
+		},
 						{"kind": "sep", "gap": "32"},
 		{
 			"kind": "category",

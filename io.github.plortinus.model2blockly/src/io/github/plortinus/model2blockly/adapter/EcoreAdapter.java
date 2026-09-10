@@ -246,7 +246,23 @@ public class EcoreAdapter {
 		if (codeAnn != null) {
 			String template = codeAnn.getDetails().get("template");
 			if (template == null) template = codeAnn.getDetails().get("codeTemplate");
-			bt.setCodeTemplate(template);
+			Map<String, String> templates = new LinkedHashMap<>();
+			if (template != null) templates.put("default", template);
+			for (Map.Entry<String, String> detail : codeAnn.getDetails()) {
+				String key = detail.getKey();
+				String language = null;
+				if (key != null && key.startsWith("template.")) {
+					language = key.substring("template.".length());
+				} else if (key != null && key.startsWith("codeTemplate.")) {
+					language = key.substring("codeTemplate.".length());
+				}
+				if (language != null && !language.isBlank()) {
+					templates.put(language, detail.getValue());
+				}
+			}
+			bt.setCodeTemplate(templates.size() == 1 && templates.containsKey("default")
+				? templates.get("default")
+				: CodeTemplateBundle.encode(templates));
 		}
 
 		if (!eClass.getESuperTypes().isEmpty()) {
@@ -605,6 +621,9 @@ public class EcoreAdapter {
 		cat.setName(bt.getTypeName());
 		cat.setLabel(bt.getLabel() != null ? bt.getLabel() : bt.getTypeName());
 		cat.setColour(colour);
+		if (!bt.isAbstract()) {
+			bt.setCategoryName(cat.getName());
+		}
 
 		boolean hasAbstractChildren = false;
 

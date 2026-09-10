@@ -4,6 +4,11 @@
     "_blockId": "sample_BusinessProcess_1",
     "elements": [
       {
+        "_type": "DataObject",
+        "_blockId": "sample_DataObject_1",
+        "name": "Sample name 1"
+      },
+      {
         "_type": "Message",
         "_blockId": "sample_Message_1",
         "name": "Sample name 1",
@@ -23,21 +28,6 @@
         "name": "Sample name 1",
         "from": "sample_StartEv_1",
         "to": "sample_StartEv_1"
-      },
-      {
-        "_type": "XOR",
-        "_blockId": "sample_XOR_1",
-        "name": "Sample name 1"
-      },
-      {
-        "_type": "OR",
-        "_blockId": "sample_OR_1",
-        "name": "Sample name 1"
-      },
-      {
-        "_type": "AND",
-        "_blockId": "sample_AND_1",
-        "name": "Sample name 1"
       },
       {
         "_type": "StartEv",
@@ -60,8 +50,18 @@
         "name": "Sample name 1"
       },
       {
-        "_type": "DataObject",
-        "_blockId": "sample_DataObject_1",
+        "_type": "XOR",
+        "_blockId": "sample_XOR_1",
+        "name": "Sample name 1"
+      },
+      {
+        "_type": "OR",
+        "_blockId": "sample_OR_1",
+        "name": "Sample name 1"
+      },
+      {
+        "_type": "AND",
+        "_blockId": "sample_AND_1",
         "name": "Sample name 1"
       }
     ]

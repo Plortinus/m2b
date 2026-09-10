@@ -168,7 +168,7 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 		private final Group cGroup_3 = (Group)cGroup.eContents().get(3);
 		private final Keyword cColourKeyword_3_0 = (Keyword)cGroup_3.eContents().get(0);
 		private final Assignment cColourAssignment_3_1 = (Assignment)cGroup_3.eContents().get(1);
-		private final RuleCall cColourINTTerminalRuleCall_3_1_0 = (RuleCall)cColourAssignment_3_1.eContents().get(0);
+		private final RuleCall cColourColourValueParserRuleCall_3_1_0 = (RuleCall)cColourAssignment_3_1.eContents().get(0);
 		private final Group cGroup_4 = (Group)cGroup.eContents().get(4);
 		private final Keyword cLeftCurlyBracketKeyword_4_0 = (Keyword)cGroup_4.eContents().get(0);
 		private final Assignment cSubcategoriesAssignment_4_1 = (Assignment)cGroup_4.eContents().get(1);
@@ -179,13 +179,13 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 		//CategoryDef returns m2b::CategoryDef:
 		//  'category' name=ID
 		//  ('label' label=STRING)?
-		//  ('colour' colour=INT)?
+		//  ('colour' colour=ColourValue)?
 		//  ('{' (subcategories += CategoryDef)* '}')?;
 		@Override public ParserRule getRule() { return rule; }
 		
 		//'category' name=ID
 		//('label' label=STRING)?
-		//('colour' colour=INT)?
+		//('colour' colour=ColourValue)?
 		//('{' (subcategories += CategoryDef)* '}')?
 		public Group getGroup() { return cGroup; }
 		
@@ -210,17 +210,17 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 		//STRING
 		public RuleCall getLabelSTRINGTerminalRuleCall_2_1_0() { return cLabelSTRINGTerminalRuleCall_2_1_0; }
 		
-		//('colour' colour=INT)?
+		//('colour' colour=ColourValue)?
 		public Group getGroup_3() { return cGroup_3; }
 		
 		//'colour'
 		public Keyword getColourKeyword_3_0() { return cColourKeyword_3_0; }
 		
-		//colour=INT
+		//colour=ColourValue
 		public Assignment getColourAssignment_3_1() { return cColourAssignment_3_1; }
 		
-		//INT
-		public RuleCall getColourINTTerminalRuleCall_3_1_0() { return cColourINTTerminalRuleCall_3_1_0; }
+		//ColourValue
+		public RuleCall getColourColourValueParserRuleCall_3_1_0() { return cColourColourValueParserRuleCall_3_1_0; }
 		
 		//('{' (subcategories += CategoryDef)* '}')?
 		public Group getGroup_4() { return cGroup_4; }
@@ -266,7 +266,7 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 		private final Group cGroup_6 = (Group)cGroup.eContents().get(6);
 		private final Keyword cColourKeyword_6_0 = (Keyword)cGroup_6.eContents().get(0);
 		private final Assignment cColourAssignment_6_1 = (Assignment)cGroup_6.eContents().get(1);
-		private final RuleCall cColourINTTerminalRuleCall_6_1_0 = (RuleCall)cColourAssignment_6_1.eContents().get(0);
+		private final RuleCall cColourColourValueParserRuleCall_6_1_0 = (RuleCall)cColourAssignment_6_1.eContents().get(0);
 		private final Group cGroup_7 = (Group)cGroup.eContents().get(7);
 		private final Keyword cLabelKeyword_7_0 = (Keyword)cGroup_7.eContents().get(0);
 		private final Assignment cLabelAssignment_7_1 = (Assignment)cGroup_7.eContents().get(1);
@@ -311,7 +311,7 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 		//  (abstract?='abstract')? (output?='output' ('as' outputType=[m2b::ClassDef])?)? 'class' name=ID
 		//  ('extends' superClass=[m2b::ClassDef])?
 		//  ('category' category=[m2b::CategoryDef])?
-		//  ('colour' colour=INT)?
+		//  ('colour' colour=ColourValue)?
 		//  ('label' label=STRING)?
 		//  ('message0' message0=STRING)?
 		//  ('tooltip' tooltip=STRING)?
@@ -327,7 +327,7 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 		//(abstract?='abstract')? (output?='output' ('as' outputType=[m2b::ClassDef])?)? 'class' name=ID
 		//('extends' superClass=[m2b::ClassDef])?
 		//('category' category=[m2b::CategoryDef])?
-		//('colour' colour=INT)?
+		//('colour' colour=ColourValue)?
 		//('label' label=STRING)?
 		//('message0' message0=STRING)?
 		//('tooltip' tooltip=STRING)?
@@ -409,17 +409,17 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 		//ID
 		public RuleCall getCategoryCategoryDefIDTerminalRuleCall_5_1_0_1() { return cCategoryCategoryDefIDTerminalRuleCall_5_1_0_1; }
 		
-		//('colour' colour=INT)?
+		//('colour' colour=ColourValue)?
 		public Group getGroup_6() { return cGroup_6; }
 		
 		//'colour'
 		public Keyword getColourKeyword_6_0() { return cColourKeyword_6_0; }
 		
-		//colour=INT
+		//colour=ColourValue
 		public Assignment getColourAssignment_6_1() { return cColourAssignment_6_1; }
 		
-		//INT
-		public RuleCall getColourINTTerminalRuleCall_6_1_0() { return cColourINTTerminalRuleCall_6_1_0; }
+		//ColourValue
+		public RuleCall getColourColourValueParserRuleCall_6_1_0() { return cColourColourValueParserRuleCall_6_1_0; }
 		
 		//('label' label=STRING)?
 		public Group getGroup_7() { return cGroup_7; }
@@ -1726,6 +1726,26 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 		//'}'
 		public Keyword getRightCurlyBracketKeyword_4() { return cRightCurlyBracketKeyword_4; }
 	}
+	public class ColourValueElements extends AbstractParserRuleElementFinder {
+		private final ParserRule rule = (ParserRule) GrammarUtil.findRuleForName(getGrammar(), "io.github.plortinus.model2blockly.Model2Blockly.ColourValue");
+		private final Alternatives cAlternatives = (Alternatives)rule.eContents().get(1);
+		private final RuleCall cINTTerminalRuleCall_0 = (RuleCall)cAlternatives.eContents().get(0);
+		private final RuleCall cIDTerminalRuleCall_1 = (RuleCall)cAlternatives.eContents().get(1);
+		
+		///* HSV hue 0–360, or a W3C-style name (red, green, blue, …) mapped to a hue. */
+		//ColourValue returns ecore::EInt:
+		//  INT | ID;
+		@Override public ParserRule getRule() { return rule; }
+		
+		//INT | ID
+		public Alternatives getAlternatives() { return cAlternatives; }
+		
+		//INT
+		public RuleCall getINTTerminalRuleCall_0() { return cINTTerminalRuleCall_0; }
+		
+		//ID
+		public RuleCall getIDTerminalRuleCall_1() { return cIDTerminalRuleCall_1; }
+	}
 	
 	public class UiWidgetElements extends AbstractElementFinder.AbstractEnumRuleElementFinder {
 		private final EnumRule rule = (EnumRule) GrammarUtil.findRuleForName(getGrammar(), "io.github.plortinus.model2blockly.Model2Blockly.UiWidget");
@@ -2068,6 +2088,7 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 	private final BoolOptionElements pBoolOption;
 	private final ObjectOptionElements pObjectOption;
 	private final BoolValElements eBoolVal;
+	private final ColourValueElements pColourValue;
 	
 	private final Grammar grammar;
 	
@@ -2105,6 +2126,7 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 		this.pBoolOption = new BoolOptionElements();
 		this.pObjectOption = new ObjectOptionElements();
 		this.eBoolVal = new BoolValElements();
+		this.pColourValue = new ColourValueElements();
 	}
 	
 	protected Grammar internalFindGrammar(GrammarProvider grammarProvider) {
@@ -2159,7 +2181,7 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 	//CategoryDef returns m2b::CategoryDef:
 	//  'category' name=ID
 	//  ('label' label=STRING)?
-	//  ('colour' colour=INT)?
+	//  ('colour' colour=ColourValue)?
 	//  ('{' (subcategories += CategoryDef)* '}')?;
 	public CategoryDefElements getCategoryDefAccess() {
 		return pCategoryDef;
@@ -2182,7 +2204,7 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 	//  (abstract?='abstract')? (output?='output' ('as' outputType=[m2b::ClassDef])?)? 'class' name=ID
 	//  ('extends' superClass=[m2b::ClassDef])?
 	//  ('category' category=[m2b::CategoryDef])?
-	//  ('colour' colour=INT)?
+	//  ('colour' colour=ColourValue)?
 	//  ('label' label=STRING)?
 	//  ('message0' message0=STRING)?
 	//  ('tooltip' tooltip=STRING)?
@@ -2493,6 +2515,17 @@ public class Model2BlocklyGrammarAccess extends AbstractElementFinder.AbstractGr
 	
 	public EnumRule getBoolValRule() {
 		return getBoolValAccess().getRule();
+	}
+	
+	///* HSV hue 0–360, or a W3C-style name (red, green, blue, …) mapped to a hue. */
+	//ColourValue returns ecore::EInt:
+	//  INT | ID;
+	public ColourValueElements getColourValueAccess() {
+		return pColourValue;
+	}
+	
+	public ParserRule getColourValueRule() {
+		return getColourValueAccess().getRule();
 	}
 	
 	//terminal ID: '^'?('a'..'z'|'A'..'Z'|'_') ('a'..'z'|'A'..'Z'|'_'|'0'..'9')*;

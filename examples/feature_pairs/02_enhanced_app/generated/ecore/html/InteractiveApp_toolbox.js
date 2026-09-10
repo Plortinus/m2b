@@ -39,6 +39,20 @@ window.BLOCKLY_TOOLBOX = {
 								{"kind": "block", "type": "ShowMessageAction"}
 			]
 		},
+					{
+			"kind": "category",
+			"name": "Component",
+			"colour": "200",
+			"contents": [
+			]
+		},
+					{
+			"kind": "category",
+			"name": "Action",
+			"colour": "200",
+			"contents": [
+			]
+		},
 						{"kind": "sep", "gap": "32"},
 		{
 			"kind": "category",

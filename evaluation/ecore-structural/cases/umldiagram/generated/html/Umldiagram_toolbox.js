@@ -71,18 +71,53 @@ window.BLOCKLY_TOOLBOX = {
 			]
 		},
 					{
-						"kind": "category",
-						"name": "Other",
-						"colour": "0",
-						"contents": [
-							{"kind": "block", "type": "ClassAssociation"},
-												{"kind": "block", "type": "ClassComposition"},
-												{"kind": "block", "type": "ClassAggregation"},
-												{"kind": "block", "type": "ObjectAssociation"},
-												{"kind": "block", "type": "ObjectComposition"},
-												{"kind": "block", "type": "ObjectAggregation"}
-						]
-					},
+			"kind": "category",
+			"name": "ClassAssociation",
+			"colour": "200",
+			"contents": [
+				{"kind": "block", "type": "ClassAssociation"}
+			]
+		},
+					{
+			"kind": "category",
+			"name": "ClassComposition",
+			"colour": "200",
+			"contents": [
+				{"kind": "block", "type": "ClassComposition"}
+			]
+		},
+					{
+			"kind": "category",
+			"name": "ClassAggregation",
+			"colour": "200",
+			"contents": [
+				{"kind": "block", "type": "ClassAggregation"}
+			]
+		},
+					{
+			"kind": "category",
+			"name": "ObjectAssociation",
+			"colour": "200",
+			"contents": [
+				{"kind": "block", "type": "ObjectAssociation"}
+			]
+		},
+					{
+			"kind": "category",
+			"name": "ObjectComposition",
+			"colour": "200",
+			"contents": [
+				{"kind": "block", "type": "ObjectComposition"}
+			]
+		},
+					{
+			"kind": "category",
+			"name": "ObjectAggregation",
+			"colour": "200",
+			"contents": [
+				{"kind": "block", "type": "ObjectAggregation"}
+			]
+		},
 						{"kind": "sep", "gap": "32"},
 		{
 			"kind": "category",

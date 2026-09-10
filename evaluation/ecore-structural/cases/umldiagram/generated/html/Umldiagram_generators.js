@@ -38,8 +38,10 @@ function parseBlocklyTypedListField(value, type) {
   });
 }
 window.parseBlocklyTypedListField = parseBlocklyTypedListField;
+var modelJsonGenerator = new Blockly.Generator('MODEL_JSON');
 
-/* ── Built-in block generators (JSON AST output) ── */
+	/* ── Built-in block generators (JSON AST output) ── */
+	(function(javascript) {
 
 /* --- Logic --- */
 javascript.javascriptGenerator.forBlock['controls_if'] = function(block) {
@@ -287,112 +289,41 @@ javascript.javascriptGenerator.forBlock['procedures_ifreturn'] = function(block)
       };
     }
   });
-})();
-javascript.javascriptGenerator.forBlock['UMLDiagram'] = function(block) {
-  var classdiagram_code = javascript.javascriptGenerator.statementToCode(block, 'classdiagram');
+	})();
+	})({ javascriptGenerator: modelJsonGenerator });
+	modelJsonGenerator.forBlock['UMLDiagram'] = function(block) {
+  var classdiagram_code = modelJsonGenerator.statementToCode(block, 'classdiagram');
   var classdiagram_stmt = (classdiagram_code || '').trim().replace(/,\\s*$/, '');
-  var objectdiagram_code = javascript.javascriptGenerator.statementToCode(block, 'objectdiagram');
+  var objectdiagram_code = modelJsonGenerator.statementToCode(block, 'objectdiagram');
   var objectdiagram_stmt = (objectdiagram_code || '').trim().replace(/,\\s*$/, '');
   return '{' +   '"_type": "UMLDiagram", "_blockId": ' + JSON.stringify(block.id) +   ', "classdiagram": ' + (classdiagram_stmt ? '[' + classdiagram_stmt + ']' : '[]') +   ', "objectdiagram": ' + (objectdiagram_stmt ? '[' + objectdiagram_stmt + ']' : '[]') + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['Attribute'] = function(block) {
-  var name = block.getFieldValue('name');
-  var f_public = block.getFieldValue('public');
-  var type = block.getFieldValue('type');
-  return '{' +   '"_type": "Attribute", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "public": ' + JSON.stringify(f_public) +  ', "type": ' + JSON.stringify(type) + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['Connection'] = function(block) {
+	modelJsonGenerator.forBlock['Connection'] = function(block) {
   var name = block.getFieldValue('name');
   var multiplicitySource = block.getFieldValue('multiplicitySource');
   var multiplicityTarget = block.getFieldValue('multiplicityTarget');
   return '{' +   '"_type": "Connection", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "multiplicitySource": ' + JSON.stringify(multiplicitySource) +  ', "multiplicityTarget": ' + JSON.stringify(multiplicityTarget) + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['Operation'] = function(block) {
+	modelJsonGenerator.forBlock['Attribute'] = function(block) {
+  var name = block.getFieldValue('name');
+  var f_public = block.getFieldValue('public');
+  var type = block.getFieldValue('type');
+  return '{' +   '"_type": "Attribute", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "public": ' + JSON.stringify(f_public) +  ', "type": ' + JSON.stringify(type) + ' },\n';
+};
+	modelJsonGenerator.forBlock['Operation'] = function(block) {
   var name = block.getFieldValue('name');
   var f_public = block.getFieldValue('public');
   var type = block.getFieldValue('type');
   var parameterTypes = parseBlocklyListField(block.getFieldValue('parameterTypes'));
   return '{' +   '"_type": "Operation", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "public": ' + JSON.stringify(f_public) +  ', "type": ' + JSON.stringify(type) +  ', "parameterTypes": ' + JSON.stringify(parameterTypes) + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['DataType'] = function(block) {
+	modelJsonGenerator.forBlock['DataType'] = function(block) {
   var name = block.getFieldValue('name');
   var f_public = block.getFieldValue('public');
   var type = block.getFieldValue('type');
   return '{' +   '"_type": "DataType", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "public": ' + JSON.stringify(f_public) +  ', "type": ' + JSON.stringify(type) + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['ClassDiagram'] = function(block) {
-  var classes_code = javascript.javascriptGenerator.statementToCode(block, 'classes');
-  var classes_stmt = (classes_code || '').trim().replace(/,\\s*$/, '');
-  var dependencies_code = javascript.javascriptGenerator.statementToCode(block, 'dependencies');
-  var dependencies_stmt = (dependencies_code || '').trim().replace(/,\\s*$/, '');
-  var associations_code = javascript.javascriptGenerator.statementToCode(block, 'associations');
-  var associations_stmt = (associations_code || '').trim().replace(/,\\s*$/, '');
-  var datatypes_code = javascript.javascriptGenerator.statementToCode(block, 'datatypes');
-  var datatypes_stmt = (datatypes_code || '').trim().replace(/,\\s*$/, '');
-  var compositions_code = javascript.javascriptGenerator.statementToCode(block, 'compositions');
-  var compositions_stmt = (compositions_code || '').trim().replace(/,\\s*$/, '');
-  var aggregations_code = javascript.javascriptGenerator.statementToCode(block, 'aggregations');
-  var aggregations_stmt = (aggregations_code || '').trim().replace(/,\\s*$/, '');
-  return '{' +   '"_type": "ClassDiagram", "_blockId": ' + JSON.stringify(block.id) +   ', "classes": ' + (classes_stmt ? '[' + classes_stmt + ']' : '[]') +   ', "dependencies": ' + (dependencies_stmt ? '[' + dependencies_stmt + ']' : '[]') +   ', "associations": ' + (associations_stmt ? '[' + associations_stmt + ']' : '[]') +   ', "datatypes": ' + (datatypes_stmt ? '[' + datatypes_stmt + ']' : '[]') +   ', "compositions": ' + (compositions_stmt ? '[' + compositions_stmt + ']' : '[]') +   ', "aggregations": ' + (aggregations_stmt ? '[' + aggregations_stmt + ']' : '[]') + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['Class'] = function(block) {
-  var name = block.getFieldValue('name');
-  var f_public = block.getFieldValue('public');
-  var f_abstract = block.getFieldValue('abstract');
-  var type = block.getFieldValue('type');
-  var nestedIn = block.getFieldValue('nestedIn');
-  var nested = parseBlocklyListField(block.getFieldValue('nested'));
-  var superclass = block.getFieldValue('superclass');
-  var subclasses = parseBlocklyListField(block.getFieldValue('subclasses'));
-  var ownedAttributes_code = javascript.javascriptGenerator.statementToCode(block, 'ownedAttributes');
-  var ownedAttributes_stmt = (ownedAttributes_code || '').trim().replace(/,\\s*$/, '');
-  var ownedOperations_code = javascript.javascriptGenerator.statementToCode(block, 'ownedOperations');
-  var ownedOperations_stmt = (ownedOperations_code || '').trim().replace(/,\\s*$/, '');
-  return '{' +   '"_type": "Class", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "public": ' + JSON.stringify(f_public) +  ', "abstract": ' + JSON.stringify(f_abstract) +  ', "type": ' + JSON.stringify(type) +  ', "nestedIn": ' + JSON.stringify(nestedIn) +  ', "nested": ' + JSON.stringify(nested) +  ', "superclass": ' + JSON.stringify(superclass) +  ', "subclasses": ' + JSON.stringify(subclasses) +   ', "ownedAttributes": ' + (ownedAttributes_stmt ? '[' + ownedAttributes_stmt + ']' : '[]') +   ', "ownedOperations": ' + (ownedOperations_stmt ? '[' + ownedOperations_stmt + ']' : '[]') + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['ClassDependency'] = function(block) {
-  var dependee = block.getFieldValue('dependee');
-  var depender = block.getFieldValue('depender');
-  return '{' +   '"_type": "ClassDependency", "_blockId": ' + JSON.stringify(block.id) +  ', "dependee": ' + JSON.stringify(dependee) +  ', "depender": ' + JSON.stringify(depender) + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['ClassAssociation'] = function(block) {
-  var name = block.getFieldValue('name');
-  var multiplicitySource = block.getFieldValue('multiplicitySource');
-  var multiplicityTarget = block.getFieldValue('multiplicityTarget');
-  var source = block.getFieldValue('source');
-  var target = block.getFieldValue('target');
-  return '{' +   '"_type": "ClassAssociation", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "multiplicitySource": ' + JSON.stringify(multiplicitySource) +  ', "multiplicityTarget": ' + JSON.stringify(multiplicityTarget) +  ', "source": ' + JSON.stringify(source) +  ', "target": ' + JSON.stringify(target) + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['ClassComposition'] = function(block) {
-  var name = block.getFieldValue('name');
-  var multiplicitySource = block.getFieldValue('multiplicitySource');
-  var multiplicityTarget = block.getFieldValue('multiplicityTarget');
-  var constituent = block.getFieldValue('constituent');
-  var composite = block.getFieldValue('composite');
-  return '{' +   '"_type": "ClassComposition", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "multiplicitySource": ' + JSON.stringify(multiplicitySource) +  ', "multiplicityTarget": ' + JSON.stringify(multiplicityTarget) +  ', "constituent": ' + JSON.stringify(constituent) +  ', "composite": ' + JSON.stringify(composite) + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['ClassAggregation'] = function(block) {
-  var name = block.getFieldValue('name');
-  var multiplicitySource = block.getFieldValue('multiplicitySource');
-  var multiplicityTarget = block.getFieldValue('multiplicityTarget');
-  var source = block.getFieldValue('source');
-  var target = block.getFieldValue('target');
-  return '{' +   '"_type": "ClassAggregation", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "multiplicitySource": ' + JSON.stringify(multiplicitySource) +  ', "multiplicityTarget": ' + JSON.stringify(multiplicityTarget) +  ', "source": ' + JSON.stringify(source) +  ', "target": ' + JSON.stringify(target) + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['ObjectDiagram'] = function(block) {
-  var objects_code = javascript.javascriptGenerator.statementToCode(block, 'objects');
-  var objects_stmt = (objects_code || '').trim().replace(/,\\s*$/, '');
-  var dependencies_code = javascript.javascriptGenerator.statementToCode(block, 'dependencies');
-  var dependencies_stmt = (dependencies_code || '').trim().replace(/,\\s*$/, '');
-  var associations_code = javascript.javascriptGenerator.statementToCode(block, 'associations');
-  var associations_stmt = (associations_code || '').trim().replace(/,\\s*$/, '');
-  var datatypes_code = javascript.javascriptGenerator.statementToCode(block, 'datatypes');
-  var datatypes_stmt = (datatypes_code || '').trim().replace(/,\\s*$/, '');
-  var compositions_code = javascript.javascriptGenerator.statementToCode(block, 'compositions');
-  var compositions_stmt = (compositions_code || '').trim().replace(/,\\s*$/, '');
-  return '{' +   '"_type": "ObjectDiagram", "_blockId": ' + JSON.stringify(block.id) +   ', "objects": ' + (objects_stmt ? '[' + objects_stmt + ']' : '[]') +   ', "dependencies": ' + (dependencies_stmt ? '[' + dependencies_stmt + ']' : '[]') +   ', "associations": ' + (associations_stmt ? '[' + associations_stmt + ']' : '[]') +   ', "datatypes": ' + (datatypes_stmt ? '[' + datatypes_stmt + ']' : '[]') +   ', "compositions": ' + (compositions_stmt ? '[' + compositions_stmt + ']' : '[]') + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['Object'] = function(block) {
+	modelJsonGenerator.forBlock['Object'] = function(block) {
   var name = block.getFieldValue('name');
   var f_public = block.getFieldValue('public');
   var ownedAttributeValues = parseBlocklyTypedListField(block.getFieldValue('ownedAttributeValues'), "TEXT");
@@ -403,12 +334,84 @@ javascript.javascriptGenerator.forBlock['Object'] = function(block) {
   var f_class = block.getFieldValue('class');
   return '{' +   '"_type": "Object", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "public": ' + JSON.stringify(f_public) +  ', "ownedAttributeValues": ' + JSON.stringify(ownedAttributeValues) +  ', "ownedOperationValues": ' + JSON.stringify(ownedOperationValues) +  ', "type": ' + JSON.stringify(type) +  ', "nestedIn": ' + JSON.stringify(nestedIn) +  ', "nested": ' + JSON.stringify(nested) +  ', "class": ' + JSON.stringify(f_class) + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['ObjectDependency'] = function(block) {
+	modelJsonGenerator.forBlock['Class'] = function(block) {
+  var name = block.getFieldValue('name');
+  var f_public = block.getFieldValue('public');
+  var f_abstract = block.getFieldValue('abstract');
+  var type = block.getFieldValue('type');
+  var nestedIn = block.getFieldValue('nestedIn');
+  var nested = parseBlocklyListField(block.getFieldValue('nested'));
+  var superclass = block.getFieldValue('superclass');
+  var subclasses = parseBlocklyListField(block.getFieldValue('subclasses'));
+  var ownedAttributes_code = modelJsonGenerator.statementToCode(block, 'ownedAttributes');
+  var ownedAttributes_stmt = (ownedAttributes_code || '').trim().replace(/,\\s*$/, '');
+  var ownedOperations_code = modelJsonGenerator.statementToCode(block, 'ownedOperations');
+  var ownedOperations_stmt = (ownedOperations_code || '').trim().replace(/,\\s*$/, '');
+  return '{' +   '"_type": "Class", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "public": ' + JSON.stringify(f_public) +  ', "abstract": ' + JSON.stringify(f_abstract) +  ', "type": ' + JSON.stringify(type) +  ', "nestedIn": ' + JSON.stringify(nestedIn) +  ', "nested": ' + JSON.stringify(nested) +  ', "superclass": ' + JSON.stringify(superclass) +  ', "subclasses": ' + JSON.stringify(subclasses) +   ', "ownedAttributes": ' + (ownedAttributes_stmt ? '[' + ownedAttributes_stmt + ']' : '[]') +   ', "ownedOperations": ' + (ownedOperations_stmt ? '[' + ownedOperations_stmt + ']' : '[]') + ' },\n';
+};
+	modelJsonGenerator.forBlock['ClassDiagram'] = function(block) {
+  var classes_code = modelJsonGenerator.statementToCode(block, 'classes');
+  var classes_stmt = (classes_code || '').trim().replace(/,\\s*$/, '');
+  var dependencies_code = modelJsonGenerator.statementToCode(block, 'dependencies');
+  var dependencies_stmt = (dependencies_code || '').trim().replace(/,\\s*$/, '');
+  var associations_code = modelJsonGenerator.statementToCode(block, 'associations');
+  var associations_stmt = (associations_code || '').trim().replace(/,\\s*$/, '');
+  var datatypes_code = modelJsonGenerator.statementToCode(block, 'datatypes');
+  var datatypes_stmt = (datatypes_code || '').trim().replace(/,\\s*$/, '');
+  var compositions_code = modelJsonGenerator.statementToCode(block, 'compositions');
+  var compositions_stmt = (compositions_code || '').trim().replace(/,\\s*$/, '');
+  var aggregations_code = modelJsonGenerator.statementToCode(block, 'aggregations');
+  var aggregations_stmt = (aggregations_code || '').trim().replace(/,\\s*$/, '');
+  return '{' +   '"_type": "ClassDiagram", "_blockId": ' + JSON.stringify(block.id) +   ', "classes": ' + (classes_stmt ? '[' + classes_stmt + ']' : '[]') +   ', "dependencies": ' + (dependencies_stmt ? '[' + dependencies_stmt + ']' : '[]') +   ', "associations": ' + (associations_stmt ? '[' + associations_stmt + ']' : '[]') +   ', "datatypes": ' + (datatypes_stmt ? '[' + datatypes_stmt + ']' : '[]') +   ', "compositions": ' + (compositions_stmt ? '[' + compositions_stmt + ']' : '[]') +   ', "aggregations": ' + (aggregations_stmt ? '[' + aggregations_stmt + ']' : '[]') + ' },\n';
+};
+	modelJsonGenerator.forBlock['ClassDependency'] = function(block) {
+  var dependee = block.getFieldValue('dependee');
+  var depender = block.getFieldValue('depender');
+  return '{' +   '"_type": "ClassDependency", "_blockId": ' + JSON.stringify(block.id) +  ', "dependee": ' + JSON.stringify(dependee) +  ', "depender": ' + JSON.stringify(depender) + ' },\n';
+};
+	modelJsonGenerator.forBlock['ObjectDiagram'] = function(block) {
+  var objects_code = modelJsonGenerator.statementToCode(block, 'objects');
+  var objects_stmt = (objects_code || '').trim().replace(/,\\s*$/, '');
+  var dependencies_code = modelJsonGenerator.statementToCode(block, 'dependencies');
+  var dependencies_stmt = (dependencies_code || '').trim().replace(/,\\s*$/, '');
+  var associations_code = modelJsonGenerator.statementToCode(block, 'associations');
+  var associations_stmt = (associations_code || '').trim().replace(/,\\s*$/, '');
+  var datatypes_code = modelJsonGenerator.statementToCode(block, 'datatypes');
+  var datatypes_stmt = (datatypes_code || '').trim().replace(/,\\s*$/, '');
+  var compositions_code = modelJsonGenerator.statementToCode(block, 'compositions');
+  var compositions_stmt = (compositions_code || '').trim().replace(/,\\s*$/, '');
+  return '{' +   '"_type": "ObjectDiagram", "_blockId": ' + JSON.stringify(block.id) +   ', "objects": ' + (objects_stmt ? '[' + objects_stmt + ']' : '[]') +   ', "dependencies": ' + (dependencies_stmt ? '[' + dependencies_stmt + ']' : '[]') +   ', "associations": ' + (associations_stmt ? '[' + associations_stmt + ']' : '[]') +   ', "datatypes": ' + (datatypes_stmt ? '[' + datatypes_stmt + ']' : '[]') +   ', "compositions": ' + (compositions_stmt ? '[' + compositions_stmt + ']' : '[]') + ' },\n';
+};
+	modelJsonGenerator.forBlock['ObjectDependency'] = function(block) {
   var dependee = block.getFieldValue('dependee');
   var depender = block.getFieldValue('depender');
   return '{' +   '"_type": "ObjectDependency", "_blockId": ' + JSON.stringify(block.id) +  ', "dependee": ' + JSON.stringify(dependee) +  ', "depender": ' + JSON.stringify(depender) + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['ObjectAssociation'] = function(block) {
+	modelJsonGenerator.forBlock['ClassAssociation'] = function(block) {
+  var name = block.getFieldValue('name');
+  var multiplicitySource = block.getFieldValue('multiplicitySource');
+  var multiplicityTarget = block.getFieldValue('multiplicityTarget');
+  var source = block.getFieldValue('source');
+  var target = block.getFieldValue('target');
+  return '{' +   '"_type": "ClassAssociation", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "multiplicitySource": ' + JSON.stringify(multiplicitySource) +  ', "multiplicityTarget": ' + JSON.stringify(multiplicityTarget) +  ', "source": ' + JSON.stringify(source) +  ', "target": ' + JSON.stringify(target) + ' },\n';
+};
+	modelJsonGenerator.forBlock['ClassComposition'] = function(block) {
+  var name = block.getFieldValue('name');
+  var multiplicitySource = block.getFieldValue('multiplicitySource');
+  var multiplicityTarget = block.getFieldValue('multiplicityTarget');
+  var constituent = block.getFieldValue('constituent');
+  var composite = block.getFieldValue('composite');
+  return '{' +   '"_type": "ClassComposition", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "multiplicitySource": ' + JSON.stringify(multiplicitySource) +  ', "multiplicityTarget": ' + JSON.stringify(multiplicityTarget) +  ', "constituent": ' + JSON.stringify(constituent) +  ', "composite": ' + JSON.stringify(composite) + ' },\n';
+};
+	modelJsonGenerator.forBlock['ClassAggregation'] = function(block) {
+  var name = block.getFieldValue('name');
+  var multiplicitySource = block.getFieldValue('multiplicitySource');
+  var multiplicityTarget = block.getFieldValue('multiplicityTarget');
+  var source = block.getFieldValue('source');
+  var target = block.getFieldValue('target');
+  return '{' +   '"_type": "ClassAggregation", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "multiplicitySource": ' + JSON.stringify(multiplicitySource) +  ', "multiplicityTarget": ' + JSON.stringify(multiplicityTarget) +  ', "source": ' + JSON.stringify(source) +  ', "target": ' + JSON.stringify(target) + ' },\n';
+};
+	modelJsonGenerator.forBlock['ObjectAssociation'] = function(block) {
   var name = block.getFieldValue('name');
   var multiplicitySource = block.getFieldValue('multiplicitySource');
   var multiplicityTarget = block.getFieldValue('multiplicityTarget');
@@ -416,7 +419,7 @@ javascript.javascriptGenerator.forBlock['ObjectAssociation'] = function(block) {
   var target = block.getFieldValue('target');
   return '{' +   '"_type": "ObjectAssociation", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "multiplicitySource": ' + JSON.stringify(multiplicitySource) +  ', "multiplicityTarget": ' + JSON.stringify(multiplicityTarget) +  ', "source": ' + JSON.stringify(source) +  ', "target": ' + JSON.stringify(target) + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['ObjectComposition'] = function(block) {
+	modelJsonGenerator.forBlock['ObjectComposition'] = function(block) {
   var name = block.getFieldValue('name');
   var multiplicitySource = block.getFieldValue('multiplicitySource');
   var multiplicityTarget = block.getFieldValue('multiplicityTarget');
@@ -424,7 +427,7 @@ javascript.javascriptGenerator.forBlock['ObjectComposition'] = function(block) {
   var composite = block.getFieldValue('composite');
   return '{' +   '"_type": "ObjectComposition", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "multiplicitySource": ' + JSON.stringify(multiplicitySource) +  ', "multiplicityTarget": ' + JSON.stringify(multiplicityTarget) +  ', "constituent": ' + JSON.stringify(constituent) +  ', "composite": ' + JSON.stringify(composite) + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['ObjectAggregation'] = function(block) {
+	modelJsonGenerator.forBlock['ObjectAggregation'] = function(block) {
   var name = block.getFieldValue('name');
   var multiplicitySource = block.getFieldValue('multiplicitySource');
   var multiplicityTarget = block.getFieldValue('multiplicityTarget');
@@ -432,248 +435,251 @@ javascript.javascriptGenerator.forBlock['ObjectAggregation'] = function(block) {
   var target = block.getFieldValue('target');
   return '{' +   '"_type": "ObjectAggregation", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "multiplicitySource": ' + JSON.stringify(multiplicitySource) +  ', "multiplicityTarget": ' + JSON.stringify(multiplicityTarget) +  ', "source": ' + JSON.stringify(source) +  ', "target": ' + JSON.stringify(target) + ' },\n';
 };
-/* ── Domain code generation (template based) ── */
+/* ── Target-language code generation ── */
 window.BLOCKLY_DOMAIN_CODEGEN = {
   language: 'text',
   fileExtension: 'txt',
   blocks: {
 'UMLDiagram': {
   label: 'UMLDiagram',
-  template: null,
+  templates: {},
+  output: false,
   fields: [],
   fieldTypes: {},
-  references: [],
-  values: [],
-  statements: ['classdiagram', 'objectdiagram']
-},
-'Attribute': {
-  label: 'Attribute',
-  template: null,
-  fields: ['name', 'public'],
-  fieldTypes: {'name': 'TEXT', 'public': 'BOOLEAN'},
-  references: ['type'],
-  values: [],
-  statements: []
-},
+		      references: [],
+		      values: [],
+		      statements: ['classdiagram', 'objectdiagram']
+		    },
 'Connection': {
   label: 'Connection',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['name', 'multiplicitySource', 'multiplicityTarget'],
   fieldTypes: {'name': 'TEXT', 'multiplicitySource': 'TEXT', 'multiplicityTarget': 'TEXT'},
-  references: [],
-  values: [],
-  statements: []
-},
+		      references: [],
+		      values: [],
+		      statements: []
+		    },
+'Attribute': {
+  label: 'Attribute',
+  templates: {},
+  output: false,
+  fields: ['name', 'public'],
+  fieldTypes: {'name': 'TEXT', 'public': 'BOOLEAN'},
+		      references: ['type'],
+		      values: [],
+		      statements: []
+		    },
 'Operation': {
   label: 'Operation',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['name', 'public'],
   fieldTypes: {'name': 'TEXT', 'public': 'BOOLEAN'},
-  references: ['type', 'parameterTypes'],
-  values: [],
-  statements: []
-},
+		      references: ['type', 'parameterTypes'],
+		      values: [],
+		      statements: []
+		    },
 'DataType': {
   label: 'DataType',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['name', 'public'],
   fieldTypes: {'name': 'TEXT', 'public': 'BOOLEAN'},
-  references: ['type'],
-  values: [],
-  statements: []
-},
-'ClassDiagram': {
-  label: 'ClassDiagram',
-  template: null,
-  fields: [],
-  fieldTypes: {},
-  references: [],
-  values: [],
-  statements: ['classes', 'dependencies', 'associations', 'datatypes', 'compositions', 'aggregations']
-},
-'Class': {
-  label: 'Class',
-  template: null,
-  fields: ['name', 'public', 'abstract'],
-  fieldTypes: {'name': 'TEXT', 'public': 'BOOLEAN', 'abstract': 'BOOLEAN'},
-  references: ['type', 'nestedIn', 'nested', 'superclass', 'subclasses'],
-  values: [],
-  statements: ['ownedAttributes', 'ownedOperations']
-},
-'ClassDependency': {
-  label: 'ClassDependency',
-  template: null,
-  fields: [],
-  fieldTypes: {},
-  references: ['dependee', 'depender'],
-  values: [],
-  statements: []
-},
-'ClassAssociation': {
-  label: 'ClassAssociation',
-  template: null,
-  fields: ['name', 'multiplicitySource', 'multiplicityTarget'],
-  fieldTypes: {'name': 'TEXT', 'multiplicitySource': 'TEXT', 'multiplicityTarget': 'TEXT'},
-  references: ['source', 'target'],
-  values: [],
-  statements: []
-},
-'ClassComposition': {
-  label: 'ClassComposition',
-  template: null,
-  fields: ['name', 'multiplicitySource', 'multiplicityTarget'],
-  fieldTypes: {'name': 'TEXT', 'multiplicitySource': 'TEXT', 'multiplicityTarget': 'TEXT'},
-  references: ['constituent', 'composite'],
-  values: [],
-  statements: []
-},
-'ClassAggregation': {
-  label: 'ClassAggregation',
-  template: null,
-  fields: ['name', 'multiplicitySource', 'multiplicityTarget'],
-  fieldTypes: {'name': 'TEXT', 'multiplicitySource': 'TEXT', 'multiplicityTarget': 'TEXT'},
-  references: ['source', 'target'],
-  values: [],
-  statements: []
-},
-'ObjectDiagram': {
-  label: 'ObjectDiagram',
-  template: null,
-  fields: [],
-  fieldTypes: {},
-  references: [],
-  values: [],
-  statements: ['objects', 'dependencies', 'associations', 'datatypes', 'compositions']
-},
+		      references: ['type'],
+		      values: [],
+		      statements: []
+		    },
 'Object': {
   label: 'Object',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['name', 'public', 'ownedAttributeValues', 'ownedOperationValues'],
   fieldTypes: {'name': 'TEXT', 'public': 'BOOLEAN', 'ownedAttributeValues': 'TEXT', 'ownedOperationValues': 'TEXT'},
-  references: ['type', 'nestedIn', 'nested', 'class'],
-  values: [],
-  statements: []
-},
-'ObjectDependency': {
-  label: 'ObjectDependency',
-  template: null,
+		      references: ['type', 'nestedIn', 'nested', 'class'],
+		      values: [],
+		      statements: []
+		    },
+'Class': {
+  label: 'Class',
+  templates: {},
+  output: false,
+  fields: ['name', 'public', 'abstract'],
+  fieldTypes: {'name': 'TEXT', 'public': 'BOOLEAN', 'abstract': 'BOOLEAN'},
+		      references: ['type', 'nestedIn', 'nested', 'superclass', 'subclasses'],
+		      values: [],
+		      statements: ['ownedAttributes', 'ownedOperations']
+		    },
+'ClassDiagram': {
+  label: 'ClassDiagram',
+  templates: {},
+  output: false,
   fields: [],
   fieldTypes: {},
-  references: ['dependee', 'depender'],
-  values: [],
-  statements: []
-},
+		      references: [],
+		      values: [],
+		      statements: ['classes', 'dependencies', 'associations', 'datatypes', 'compositions', 'aggregations']
+		    },
+'ClassDependency': {
+  label: 'ClassDependency',
+  templates: {},
+  output: false,
+  fields: [],
+  fieldTypes: {},
+		      references: ['dependee', 'depender'],
+		      values: [],
+		      statements: []
+		    },
+'ObjectDiagram': {
+  label: 'ObjectDiagram',
+  templates: {},
+  output: false,
+  fields: [],
+  fieldTypes: {},
+		      references: [],
+		      values: [],
+		      statements: ['objects', 'dependencies', 'associations', 'datatypes', 'compositions']
+		    },
+'ObjectDependency': {
+  label: 'ObjectDependency',
+  templates: {},
+  output: false,
+  fields: [],
+  fieldTypes: {},
+		      references: ['dependee', 'depender'],
+		      values: [],
+		      statements: []
+		    },
+'ClassAssociation': {
+  label: 'ClassAssociation',
+  templates: {},
+  output: false,
+  fields: ['name', 'multiplicitySource', 'multiplicityTarget'],
+  fieldTypes: {'name': 'TEXT', 'multiplicitySource': 'TEXT', 'multiplicityTarget': 'TEXT'},
+		      references: ['source', 'target'],
+		      values: [],
+		      statements: []
+		    },
+'ClassComposition': {
+  label: 'ClassComposition',
+  templates: {},
+  output: false,
+  fields: ['name', 'multiplicitySource', 'multiplicityTarget'],
+  fieldTypes: {'name': 'TEXT', 'multiplicitySource': 'TEXT', 'multiplicityTarget': 'TEXT'},
+		      references: ['constituent', 'composite'],
+		      values: [],
+		      statements: []
+		    },
+'ClassAggregation': {
+  label: 'ClassAggregation',
+  templates: {},
+  output: false,
+  fields: ['name', 'multiplicitySource', 'multiplicityTarget'],
+  fieldTypes: {'name': 'TEXT', 'multiplicitySource': 'TEXT', 'multiplicityTarget': 'TEXT'},
+		      references: ['source', 'target'],
+		      values: [],
+		      statements: []
+		    },
 'ObjectAssociation': {
   label: 'ObjectAssociation',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['name', 'multiplicitySource', 'multiplicityTarget'],
   fieldTypes: {'name': 'TEXT', 'multiplicitySource': 'TEXT', 'multiplicityTarget': 'TEXT'},
-  references: ['source', 'target'],
-  values: [],
-  statements: []
-},
+		      references: ['source', 'target'],
+		      values: [],
+		      statements: []
+		    },
 'ObjectComposition': {
   label: 'ObjectComposition',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['name', 'multiplicitySource', 'multiplicityTarget'],
   fieldTypes: {'name': 'TEXT', 'multiplicitySource': 'TEXT', 'multiplicityTarget': 'TEXT'},
-  references: ['constituent', 'composite'],
-  values: [],
-  statements: []
-},
+		      references: ['constituent', 'composite'],
+		      values: [],
+		      statements: []
+		    },
 'ObjectAggregation': {
   label: 'ObjectAggregation',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['name', 'multiplicitySource', 'multiplicityTarget'],
   fieldTypes: {'name': 'TEXT', 'multiplicitySource': 'TEXT', 'multiplicityTarget': 'TEXT'},
-  references: ['source', 'target'],
-  values: [],
-  statements: []
-}
+		      references: ['source', 'target'],
+		      values: [],
+		      statements: []
+		    }
   }
 };
 
-function generateDomainCode(workspace) {
-  if (!workspace) return '';
-  var topBlocks = workspace.getTopBlocks(true).filter(function(block) {
-    return !block.outputConnection;
-  });
-  if (topBlocks.length === 0) topBlocks = workspace.getTopBlocks(true);
-  return topBlocks.map(renderDomainBlock).filter(Boolean).join('\n');
+window.BLOCKLY_CODE_TARGETS = {
+  javascript: { label: 'JavaScript', extension: 'js', generator: javascript.javascriptGenerator },
+  python: { label: 'Python', extension: 'py', generator: python.pythonGenerator },
+  lua: { label: 'Lua', extension: 'lua', generator: lua.luaGenerator },
+  php: { label: 'PHP', extension: 'php', generator: php.phpGenerator },
+  dart: { label: 'Dart', extension: 'dart', generator: dart.dartGenerator }
+};
+
+function configuredCodeLanguage() {
+  var configured = window.BLOCKLY_DOMAIN_CODEGEN.language;
+  return window.BLOCKLY_CODE_TARGETS[configured] ? configured : 'javascript';
 }
 
-function renderDomainBlock(block) {
-  if (!block) return '';
-  var config = window.BLOCKLY_DOMAIN_CODEGEN.blocks[block.type] || null;
-  if (!config) return renderFallbackDomainBlock(block);
-  var template = config.template;
-  if (!template) return renderFallbackDomainBlock(block, config);
-  return applyDomainTemplate(block, config, template);
+function domainTemplateFor(config, language) {
+  return config && config.templates ? config.templates[language] || null : null;
 }
 
-function applyDomainTemplate(block, config, template) {
+function applyDomainTemplate(block, config, template, generator, language) {
   return template
     .replace(/\{\{\s*(value|statement|statements|children):\s*([A-Za-z_][\w-]*)\s*\}\}/g, function(_, kind, name) {
-      if (kind === 'value') return renderDomainValue(block, name);
-      return renderDomainStatement(block, name);
+      if (kind === 'value') return generator.valueToCode(block, name, 0) || '';
+      return generator.statementToCode(block, name) || '';
     })
     .replace(/\{\{\s*type\s*\}\}/g, block.type)
     .replace(/\{\{\s*([A-Za-z_][\w-]*)\s*\}\}/g, function(_, name) {
-      return domainFieldText(block, config, name);
+      return domainFieldText(block, config, name, language);
     });
 }
 
-function domainFieldText(block, config, name) {
+function domainFieldText(block, config, name, language) {
   var value = block.getFieldValue(name);
   if (value === null || value === undefined) return '';
   var type = config && config.fieldTypes ? config.fieldTypes[name] : null;
   if (type === 'BOOLEAN') {
-    if (value === true || value === 'TRUE' || value === 'true') return 'true';
-    if (value === false || value === 'FALSE' || value === 'false') return 'false';
+    var truthy = value === true || value === 'TRUE' || value === 'true';
+    if (language === 'python') return truthy ? 'True' : 'False';
+    return truthy ? 'true' : 'false';
   }
   return String(value);
 }
 
-function renderDomainValue(block, inputName) {
-  var child = block.getInputTargetBlock(inputName);
-  return child ? renderDomainBlock(child) : '';
+function registerDomainCodeGenerators() {
+  Object.keys(window.BLOCKLY_CODE_TARGETS).forEach(function(language) {
+    var target = window.BLOCKLY_CODE_TARGETS[language];
+    Object.keys(window.BLOCKLY_DOMAIN_CODEGEN.blocks).forEach(function(type) {
+      var config = window.BLOCKLY_DOMAIN_CODEGEN.blocks[type];
+      target.generator.forBlock[type] = function(block, generator) {
+        var template = domainTemplateFor(config, language);
+        if (!template) {
+          throw new Error('No ' + target.label + ' code template is configured for custom block "' + type + '".');
+        }
+        var code = applyDomainTemplate(block, config, template, generator, language);
+        if (config.output) return [code, 0];
+        return code && !code.endsWith('\n') ? code + '\n' : code;
+      };
+    });
+  });
 }
 
-function renderDomainStatement(block, inputName) {
-  var child = block.getInputTargetBlock(inputName);
-  var lines = [];
-  while (child) {
-    var rendered = renderDomainBlock(child);
-    if (rendered) lines.push(rendered);
-    child = child.getNextBlock();
-  }
-  return lines.join('\n');
+function generateCodeForTarget(workspace, language) {
+  var target = window.BLOCKLY_CODE_TARGETS[language];
+  if (!target) throw new Error('Unsupported code language: ' + language);
+  return target.generator.workspaceToCode(workspace);
 }
 
-function renderFallbackDomainBlock(block, config) {
-  config = config || { fields: [], references: [], values: [], statements: [] };
-  var parts = [];
-  (config.fields || []).forEach(function(name) {
-    var value = block.getFieldValue(name);
-    if (value !== null && value !== undefined && value !== '') parts.push(name + '=' + JSON.stringify(value));
-  });
-  (config.references || []).forEach(function(name) {
-    var value = block.getFieldValue(name);
-    if (value !== null && value !== undefined && value !== '') parts.push(name + '=' + JSON.stringify(value));
-  });
-  (config.values || []).forEach(function(name) {
-    var valueCode = renderDomainValue(block, name);
-    if (valueCode) parts.push(name + '=' + valueCode);
-  });
-  (config.statements || []).forEach(function(name) {
-    var stmtCode = renderDomainStatement(block, name);
-    if (stmtCode) parts.push(name + '={\n' + indentDomainCode(stmtCode) + '\n}');
-  });
-  return block.type + (parts.length ? '(' + parts.join(', ') + ')' : '');
+function generateDomainCode(workspace) {
+  return generateCodeForTarget(workspace, configuredCodeLanguage());
 }
 
-function indentDomainCode(text) {
-  return String(text || '').split('\n').map(function(line) {
-    return line ? '  ' + line : line;
-  }).join('\n');
-}
+registerDomainCodeGenerators();

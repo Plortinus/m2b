@@ -547,6 +547,24 @@ window.BLOCKLY_BLOCKS = [
 	"helpUrl": ""
 },
 {
+	"type": "InputValue",
+	"message0": "InputValue %1",
+					"args0": [{"type": "field_input", "name": "name", "text": ""}],
+	"previousStatement": "InputValue", "nextStatement": "InputValue",
+	"colour": 200,
+	"tooltip": "InputValue",
+	"helpUrl": ""
+},
+{
+	"type": "OutputValue",
+	"message0": "OutputValue %1",
+					"args0": [{"type": "field_input", "name": "name", "text": ""}],
+	"previousStatement": "OutputValue", "nextStatement": "OutputValue",
+	"colour": 200,
+	"tooltip": "OutputValue",
+	"helpUrl": ""
+},
+{
 	"type": "OR",
 	"message0": "OR %1 %2 %3 %4 %5",
 					"args0": [{"type": "field_input", "name": "name", "text": ""}, {"type": "input_statement", "name": "output", "check": "OutputPin"}, {"type": "input_statement", "name": "input", "check": "InputPin"}, {"type": "field_reference_multiselect", "name": "inputValue", "text": "", "targetType": "InputValue", "labelField": "name"}, {"type": "field_dropdown", "name": "outputValue", "options": [["(none)", ""]]}],
@@ -571,24 +589,6 @@ window.BLOCKLY_BLOCKS = [
 	"previousStatement": "Gate", "nextStatement": "Gate",
 	"colour": 200,
 	"tooltip": "NOT",
-	"helpUrl": ""
-},
-{
-	"type": "InputValue",
-	"message0": "InputValue %1",
-					"args0": [{"type": "field_input", "name": "name", "text": ""}],
-	"previousStatement": "InputValue", "nextStatement": "InputValue",
-	"colour": 200,
-	"tooltip": "InputValue",
-	"helpUrl": ""
-},
-{
-	"type": "OutputValue",
-	"message0": "OutputValue %1",
-					"args0": [{"type": "field_input", "name": "name", "text": ""}],
-	"previousStatement": "OutputValue", "nextStatement": "OutputValue",
-	"colour": 200,
-	"tooltip": "OutputValue",
 	"helpUrl": ""
 }
 ];

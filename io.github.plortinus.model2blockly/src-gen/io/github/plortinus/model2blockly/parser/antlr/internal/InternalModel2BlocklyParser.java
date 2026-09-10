@@ -699,7 +699,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleCategoryDef"
-    // InternalModel2Blockly.g:280:1: ruleCategoryDef returns [EObject current=null] : (otherlv_0= 'category' ( (lv_name_1_0= RULE_ID ) ) (otherlv_2= 'label' ( (lv_label_3_0= RULE_STRING ) ) )? (otherlv_4= 'colour' ( (lv_colour_5_0= RULE_INT ) ) )? (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )? ) ;
+    // InternalModel2Blockly.g:280:1: ruleCategoryDef returns [EObject current=null] : (otherlv_0= 'category' ( (lv_name_1_0= RULE_ID ) ) (otherlv_2= 'label' ( (lv_label_3_0= RULE_STRING ) ) )? (otherlv_4= 'colour' ( (lv_colour_5_0= ruleColourValue ) ) )? (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )? ) ;
     public final EObject ruleCategoryDef() throws RecognitionException {
         EObject current = null;
 
@@ -708,9 +708,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         Token otherlv_2=null;
         Token lv_label_3_0=null;
         Token otherlv_4=null;
-        Token lv_colour_5_0=null;
         Token otherlv_6=null;
         Token otherlv_8=null;
+        AntlrDatatypeRuleToken lv_colour_5_0 = null;
+
         EObject lv_subcategories_7_0 = null;
 
 
@@ -718,11 +719,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:286:2: ( (otherlv_0= 'category' ( (lv_name_1_0= RULE_ID ) ) (otherlv_2= 'label' ( (lv_label_3_0= RULE_STRING ) ) )? (otherlv_4= 'colour' ( (lv_colour_5_0= RULE_INT ) ) )? (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )? ) )
-            // InternalModel2Blockly.g:287:2: (otherlv_0= 'category' ( (lv_name_1_0= RULE_ID ) ) (otherlv_2= 'label' ( (lv_label_3_0= RULE_STRING ) ) )? (otherlv_4= 'colour' ( (lv_colour_5_0= RULE_INT ) ) )? (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )? )
+            // InternalModel2Blockly.g:286:2: ( (otherlv_0= 'category' ( (lv_name_1_0= RULE_ID ) ) (otherlv_2= 'label' ( (lv_label_3_0= RULE_STRING ) ) )? (otherlv_4= 'colour' ( (lv_colour_5_0= ruleColourValue ) ) )? (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )? ) )
+            // InternalModel2Blockly.g:287:2: (otherlv_0= 'category' ( (lv_name_1_0= RULE_ID ) ) (otherlv_2= 'label' ( (lv_label_3_0= RULE_STRING ) ) )? (otherlv_4= 'colour' ( (lv_colour_5_0= ruleColourValue ) ) )? (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )? )
             {
-            // InternalModel2Blockly.g:287:2: (otherlv_0= 'category' ( (lv_name_1_0= RULE_ID ) ) (otherlv_2= 'label' ( (lv_label_3_0= RULE_STRING ) ) )? (otherlv_4= 'colour' ( (lv_colour_5_0= RULE_INT ) ) )? (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )? )
-            // InternalModel2Blockly.g:288:3: otherlv_0= 'category' ( (lv_name_1_0= RULE_ID ) ) (otherlv_2= 'label' ( (lv_label_3_0= RULE_STRING ) ) )? (otherlv_4= 'colour' ( (lv_colour_5_0= RULE_INT ) ) )? (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )?
+            // InternalModel2Blockly.g:287:2: (otherlv_0= 'category' ( (lv_name_1_0= RULE_ID ) ) (otherlv_2= 'label' ( (lv_label_3_0= RULE_STRING ) ) )? (otherlv_4= 'colour' ( (lv_colour_5_0= ruleColourValue ) ) )? (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )? )
+            // InternalModel2Blockly.g:288:3: otherlv_0= 'category' ( (lv_name_1_0= RULE_ID ) ) (otherlv_2= 'label' ( (lv_label_3_0= RULE_STRING ) ) )? (otherlv_4= 'colour' ( (lv_colour_5_0= ruleColourValue ) ) )? (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )?
             {
             otherlv_0=(Token)match(input,15,FOLLOW_3); 
 
@@ -801,7 +802,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:334:3: (otherlv_4= 'colour' ( (lv_colour_5_0= RULE_INT ) ) )?
+            // InternalModel2Blockly.g:334:3: (otherlv_4= 'colour' ( (lv_colour_5_0= ruleColourValue ) ) )?
             int alt10=2;
             int LA10_0 = input.LA(1);
 
@@ -810,36 +811,36 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt10) {
                 case 1 :
-                    // InternalModel2Blockly.g:335:4: otherlv_4= 'colour' ( (lv_colour_5_0= RULE_INT ) )
+                    // InternalModel2Blockly.g:335:4: otherlv_4= 'colour' ( (lv_colour_5_0= ruleColourValue ) )
                     {
                     otherlv_4=(Token)match(input,17,FOLLOW_15); 
 
                     				newLeafNode(otherlv_4, grammarAccess.getCategoryDefAccess().getColourKeyword_3_0());
                     			
-                    // InternalModel2Blockly.g:339:4: ( (lv_colour_5_0= RULE_INT ) )
-                    // InternalModel2Blockly.g:340:5: (lv_colour_5_0= RULE_INT )
+                    // InternalModel2Blockly.g:339:4: ( (lv_colour_5_0= ruleColourValue ) )
+                    // InternalModel2Blockly.g:340:5: (lv_colour_5_0= ruleColourValue )
                     {
-                    // InternalModel2Blockly.g:340:5: (lv_colour_5_0= RULE_INT )
-                    // InternalModel2Blockly.g:341:6: lv_colour_5_0= RULE_INT
+                    // InternalModel2Blockly.g:340:5: (lv_colour_5_0= ruleColourValue )
+                    // InternalModel2Blockly.g:341:6: lv_colour_5_0= ruleColourValue
                     {
-                    int colourTokenType = input.LA(1);
-                    if ( colourTokenType==RULE_INT||colourTokenType==RULE_ID ) {
-                    	lv_colour_5_0=(Token)match(input,colourTokenType,FOLLOW_16);
-                    } else {
-                    	lv_colour_5_0=(Token)match(input,RULE_INT,FOLLOW_16);
-                    }
 
-                    						newLeafNode(lv_colour_5_0, grammarAccess.getCategoryDefAccess().getColourINTTerminalRuleCall_3_1_0());
+                    						newCompositeNode(grammarAccess.getCategoryDefAccess().getColourColourValueParserRuleCall_3_1_0());
                     					
+                    pushFollow(FOLLOW_16);
+                    lv_colour_5_0=ruleColourValue();
+
+                    state._fsp--;
+
 
                     						if (current==null) {
-                    							current = createModelElement(grammarAccess.getCategoryDefRule());
+                    							current = createModelElementForParent(grammarAccess.getCategoryDefRule());
                     						}
-                    						setWithLastConsumed(
+                    						set(
                     							current,
                     							"colour",
                     							lv_colour_5_0,
-                    							"ColourValue");
+                    							"io.github.plortinus.model2blockly.Model2Blockly.ColourValue");
+                    						afterParserOrEnumRuleCall();
                     					
 
                     }
@@ -853,7 +854,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:358:3: (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )?
+            // InternalModel2Blockly.g:359:3: (otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}' )?
             int alt12=2;
             int LA12_0 = input.LA(1);
 
@@ -862,13 +863,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt12) {
                 case 1 :
-                    // InternalModel2Blockly.g:359:4: otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}'
+                    // InternalModel2Blockly.g:360:4: otherlv_6= '{' ( (lv_subcategories_7_0= ruleCategoryDef ) )* otherlv_8= '}'
                     {
                     otherlv_6=(Token)match(input,18,FOLLOW_17); 
 
                     				newLeafNode(otherlv_6, grammarAccess.getCategoryDefAccess().getLeftCurlyBracketKeyword_4_0());
                     			
-                    // InternalModel2Blockly.g:363:4: ( (lv_subcategories_7_0= ruleCategoryDef ) )*
+                    // InternalModel2Blockly.g:364:4: ( (lv_subcategories_7_0= ruleCategoryDef ) )*
                     loop11:
                     do {
                         int alt11=2;
@@ -881,10 +882,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
                         switch (alt11) {
                     	case 1 :
-                    	    // InternalModel2Blockly.g:364:5: (lv_subcategories_7_0= ruleCategoryDef )
+                    	    // InternalModel2Blockly.g:365:5: (lv_subcategories_7_0= ruleCategoryDef )
                     	    {
-                    	    // InternalModel2Blockly.g:364:5: (lv_subcategories_7_0= ruleCategoryDef )
-                    	    // InternalModel2Blockly.g:365:6: lv_subcategories_7_0= ruleCategoryDef
+                    	    // InternalModel2Blockly.g:365:5: (lv_subcategories_7_0= ruleCategoryDef )
+                    	    // InternalModel2Blockly.g:366:6: lv_subcategories_7_0= ruleCategoryDef
                     	    {
 
                     	    						newCompositeNode(grammarAccess.getCategoryDefAccess().getSubcategoriesCategoryDefParserRuleCall_4_1_0());
@@ -950,7 +951,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleClassDef"
-    // InternalModel2Blockly.g:391:1: entryRuleClassDef returns [EObject current=null] : iv_ruleClassDef= ruleClassDef EOF ;
+    // InternalModel2Blockly.g:392:1: entryRuleClassDef returns [EObject current=null] : iv_ruleClassDef= ruleClassDef EOF ;
     public final EObject entryRuleClassDef() throws RecognitionException {
         EObject current = null;
 
@@ -958,8 +959,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:391:49: (iv_ruleClassDef= ruleClassDef EOF )
-            // InternalModel2Blockly.g:392:2: iv_ruleClassDef= ruleClassDef EOF
+            // InternalModel2Blockly.g:392:49: (iv_ruleClassDef= ruleClassDef EOF )
+            // InternalModel2Blockly.g:393:2: iv_ruleClassDef= ruleClassDef EOF
             {
              newCompositeNode(grammarAccess.getClassDefRule()); 
             pushFollow(FOLLOW_1);
@@ -986,7 +987,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleClassDef"
-    // InternalModel2Blockly.g:398:1: ruleClassDef returns [EObject current=null] : ( ( (lv_abstract_0_0= 'abstract' ) )? ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )? otherlv_4= 'class' ( (lv_name_5_0= RULE_ID ) ) (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )? (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )? (otherlv_10= 'colour' ( (lv_colour_11_0= RULE_INT ) ) )? (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )? (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )? (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )? (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )? (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )? ( (lv_inline_22_0= 'inline' ) )? (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )? otherlv_25= '{' ( (lv_features_26_0= ruleFeature ) )* otherlv_27= '}' ) ;
+    // InternalModel2Blockly.g:399:1: ruleClassDef returns [EObject current=null] : ( ( (lv_abstract_0_0= 'abstract' ) )? ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )? otherlv_4= 'class' ( (lv_name_5_0= RULE_ID ) ) (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )? (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )? (otherlv_10= 'colour' ( (lv_colour_11_0= ruleColourValue ) ) )? (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )? (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )? (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )? (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )? (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )? ( (lv_inline_22_0= 'inline' ) )? (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )? otherlv_25= '{' ( (lv_features_26_0= ruleFeature ) )* otherlv_27= '}' ) ;
     public final EObject ruleClassDef() throws RecognitionException {
         EObject current = null;
 
@@ -1001,7 +1002,6 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         Token otherlv_8=null;
         Token otherlv_9=null;
         Token otherlv_10=null;
-        Token lv_colour_11_0=null;
         Token otherlv_12=null;
         Token lv_label_13_0=null;
         Token otherlv_14=null;
@@ -1016,6 +1016,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         Token lv_codeTemplate_24_0=null;
         Token otherlv_25=null;
         Token otherlv_27=null;
+        AntlrDatatypeRuleToken lv_colour_11_0 = null;
+
         Enumerator lv_inputsInline_21_0 = null;
 
         EObject lv_features_26_0 = null;
@@ -1025,13 +1027,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:404:2: ( ( ( (lv_abstract_0_0= 'abstract' ) )? ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )? otherlv_4= 'class' ( (lv_name_5_0= RULE_ID ) ) (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )? (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )? (otherlv_10= 'colour' ( (lv_colour_11_0= RULE_INT ) ) )? (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )? (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )? (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )? (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )? (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )? ( (lv_inline_22_0= 'inline' ) )? (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )? otherlv_25= '{' ( (lv_features_26_0= ruleFeature ) )* otherlv_27= '}' ) )
-            // InternalModel2Blockly.g:405:2: ( ( (lv_abstract_0_0= 'abstract' ) )? ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )? otherlv_4= 'class' ( (lv_name_5_0= RULE_ID ) ) (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )? (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )? (otherlv_10= 'colour' ( (lv_colour_11_0= RULE_INT ) ) )? (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )? (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )? (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )? (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )? (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )? ( (lv_inline_22_0= 'inline' ) )? (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )? otherlv_25= '{' ( (lv_features_26_0= ruleFeature ) )* otherlv_27= '}' )
+            // InternalModel2Blockly.g:405:2: ( ( ( (lv_abstract_0_0= 'abstract' ) )? ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )? otherlv_4= 'class' ( (lv_name_5_0= RULE_ID ) ) (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )? (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )? (otherlv_10= 'colour' ( (lv_colour_11_0= ruleColourValue ) ) )? (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )? (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )? (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )? (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )? (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )? ( (lv_inline_22_0= 'inline' ) )? (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )? otherlv_25= '{' ( (lv_features_26_0= ruleFeature ) )* otherlv_27= '}' ) )
+            // InternalModel2Blockly.g:406:2: ( ( (lv_abstract_0_0= 'abstract' ) )? ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )? otherlv_4= 'class' ( (lv_name_5_0= RULE_ID ) ) (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )? (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )? (otherlv_10= 'colour' ( (lv_colour_11_0= ruleColourValue ) ) )? (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )? (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )? (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )? (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )? (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )? ( (lv_inline_22_0= 'inline' ) )? (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )? otherlv_25= '{' ( (lv_features_26_0= ruleFeature ) )* otherlv_27= '}' )
             {
-            // InternalModel2Blockly.g:405:2: ( ( (lv_abstract_0_0= 'abstract' ) )? ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )? otherlv_4= 'class' ( (lv_name_5_0= RULE_ID ) ) (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )? (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )? (otherlv_10= 'colour' ( (lv_colour_11_0= RULE_INT ) ) )? (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )? (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )? (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )? (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )? (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )? ( (lv_inline_22_0= 'inline' ) )? (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )? otherlv_25= '{' ( (lv_features_26_0= ruleFeature ) )* otherlv_27= '}' )
-            // InternalModel2Blockly.g:406:3: ( (lv_abstract_0_0= 'abstract' ) )? ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )? otherlv_4= 'class' ( (lv_name_5_0= RULE_ID ) ) (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )? (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )? (otherlv_10= 'colour' ( (lv_colour_11_0= RULE_INT ) ) )? (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )? (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )? (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )? (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )? (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )? ( (lv_inline_22_0= 'inline' ) )? (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )? otherlv_25= '{' ( (lv_features_26_0= ruleFeature ) )* otherlv_27= '}'
+            // InternalModel2Blockly.g:406:2: ( ( (lv_abstract_0_0= 'abstract' ) )? ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )? otherlv_4= 'class' ( (lv_name_5_0= RULE_ID ) ) (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )? (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )? (otherlv_10= 'colour' ( (lv_colour_11_0= ruleColourValue ) ) )? (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )? (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )? (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )? (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )? (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )? ( (lv_inline_22_0= 'inline' ) )? (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )? otherlv_25= '{' ( (lv_features_26_0= ruleFeature ) )* otherlv_27= '}' )
+            // InternalModel2Blockly.g:407:3: ( (lv_abstract_0_0= 'abstract' ) )? ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )? otherlv_4= 'class' ( (lv_name_5_0= RULE_ID ) ) (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )? (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )? (otherlv_10= 'colour' ( (lv_colour_11_0= ruleColourValue ) ) )? (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )? (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )? (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )? (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )? (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )? ( (lv_inline_22_0= 'inline' ) )? (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )? otherlv_25= '{' ( (lv_features_26_0= ruleFeature ) )* otherlv_27= '}'
             {
-            // InternalModel2Blockly.g:406:3: ( (lv_abstract_0_0= 'abstract' ) )?
+            // InternalModel2Blockly.g:407:3: ( (lv_abstract_0_0= 'abstract' ) )?
             int alt13=2;
             int LA13_0 = input.LA(1);
 
@@ -1040,10 +1042,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt13) {
                 case 1 :
-                    // InternalModel2Blockly.g:407:4: (lv_abstract_0_0= 'abstract' )
+                    // InternalModel2Blockly.g:408:4: (lv_abstract_0_0= 'abstract' )
                     {
-                    // InternalModel2Blockly.g:407:4: (lv_abstract_0_0= 'abstract' )
-                    // InternalModel2Blockly.g:408:5: lv_abstract_0_0= 'abstract'
+                    // InternalModel2Blockly.g:408:4: (lv_abstract_0_0= 'abstract' )
+                    // InternalModel2Blockly.g:409:5: lv_abstract_0_0= 'abstract'
                     {
                     lv_abstract_0_0=(Token)match(input,20,FOLLOW_18); 
 
@@ -1064,7 +1066,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:420:3: ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )?
+            // InternalModel2Blockly.g:421:3: ( ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )? )?
             int alt15=2;
             int LA15_0 = input.LA(1);
 
@@ -1073,13 +1075,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt15) {
                 case 1 :
-                    // InternalModel2Blockly.g:421:4: ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )?
+                    // InternalModel2Blockly.g:422:4: ( (lv_output_1_0= 'output' ) ) (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )?
                     {
-                    // InternalModel2Blockly.g:421:4: ( (lv_output_1_0= 'output' ) )
-                    // InternalModel2Blockly.g:422:5: (lv_output_1_0= 'output' )
+                    // InternalModel2Blockly.g:422:4: ( (lv_output_1_0= 'output' ) )
+                    // InternalModel2Blockly.g:423:5: (lv_output_1_0= 'output' )
                     {
-                    // InternalModel2Blockly.g:422:5: (lv_output_1_0= 'output' )
-                    // InternalModel2Blockly.g:423:6: lv_output_1_0= 'output'
+                    // InternalModel2Blockly.g:423:5: (lv_output_1_0= 'output' )
+                    // InternalModel2Blockly.g:424:6: lv_output_1_0= 'output'
                     {
                     lv_output_1_0=(Token)match(input,21,FOLLOW_19); 
 
@@ -1097,7 +1099,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    // InternalModel2Blockly.g:435:4: (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )?
+                    // InternalModel2Blockly.g:436:4: (otherlv_2= 'as' ( (otherlv_3= RULE_ID ) ) )?
                     int alt14=2;
                     int LA14_0 = input.LA(1);
 
@@ -1106,17 +1108,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     switch (alt14) {
                         case 1 :
-                            // InternalModel2Blockly.g:436:5: otherlv_2= 'as' ( (otherlv_3= RULE_ID ) )
+                            // InternalModel2Blockly.g:437:5: otherlv_2= 'as' ( (otherlv_3= RULE_ID ) )
                             {
                             otherlv_2=(Token)match(input,22,FOLLOW_3); 
 
                             					newLeafNode(otherlv_2, grammarAccess.getClassDefAccess().getAsKeyword_1_1_0());
                             				
-                            // InternalModel2Blockly.g:440:5: ( (otherlv_3= RULE_ID ) )
-                            // InternalModel2Blockly.g:441:6: (otherlv_3= RULE_ID )
+                            // InternalModel2Blockly.g:441:5: ( (otherlv_3= RULE_ID ) )
+                            // InternalModel2Blockly.g:442:6: (otherlv_3= RULE_ID )
                             {
-                            // InternalModel2Blockly.g:441:6: (otherlv_3= RULE_ID )
-                            // InternalModel2Blockly.g:442:7: otherlv_3= RULE_ID
+                            // InternalModel2Blockly.g:442:6: (otherlv_3= RULE_ID )
+                            // InternalModel2Blockly.g:443:7: otherlv_3= RULE_ID
                             {
 
                             							if (current==null) {
@@ -1149,11 +1151,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_4, grammarAccess.getClassDefAccess().getClassKeyword_2());
             		
-            // InternalModel2Blockly.g:459:3: ( (lv_name_5_0= RULE_ID ) )
-            // InternalModel2Blockly.g:460:4: (lv_name_5_0= RULE_ID )
+            // InternalModel2Blockly.g:460:3: ( (lv_name_5_0= RULE_ID ) )
+            // InternalModel2Blockly.g:461:4: (lv_name_5_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:460:4: (lv_name_5_0= RULE_ID )
-            // InternalModel2Blockly.g:461:5: lv_name_5_0= RULE_ID
+            // InternalModel2Blockly.g:461:4: (lv_name_5_0= RULE_ID )
+            // InternalModel2Blockly.g:462:5: lv_name_5_0= RULE_ID
             {
             lv_name_5_0=(Token)match(input,RULE_ID,FOLLOW_21); 
 
@@ -1175,7 +1177,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:477:3: (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )?
+            // InternalModel2Blockly.g:478:3: (otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) ) )?
             int alt16=2;
             int LA16_0 = input.LA(1);
 
@@ -1184,17 +1186,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt16) {
                 case 1 :
-                    // InternalModel2Blockly.g:478:4: otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) )
+                    // InternalModel2Blockly.g:479:4: otherlv_6= 'extends' ( (otherlv_7= RULE_ID ) )
                     {
                     otherlv_6=(Token)match(input,24,FOLLOW_3); 
 
                     				newLeafNode(otherlv_6, grammarAccess.getClassDefAccess().getExtendsKeyword_4_0());
                     			
-                    // InternalModel2Blockly.g:482:4: ( (otherlv_7= RULE_ID ) )
-                    // InternalModel2Blockly.g:483:5: (otherlv_7= RULE_ID )
+                    // InternalModel2Blockly.g:483:4: ( (otherlv_7= RULE_ID ) )
+                    // InternalModel2Blockly.g:484:5: (otherlv_7= RULE_ID )
                     {
-                    // InternalModel2Blockly.g:483:5: (otherlv_7= RULE_ID )
-                    // InternalModel2Blockly.g:484:6: otherlv_7= RULE_ID
+                    // InternalModel2Blockly.g:484:5: (otherlv_7= RULE_ID )
+                    // InternalModel2Blockly.g:485:6: otherlv_7= RULE_ID
                     {
 
                     						if (current==null) {
@@ -1217,7 +1219,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:496:3: (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )?
+            // InternalModel2Blockly.g:497:3: (otherlv_8= 'category' ( (otherlv_9= RULE_ID ) ) )?
             int alt17=2;
             int LA17_0 = input.LA(1);
 
@@ -1226,17 +1228,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt17) {
                 case 1 :
-                    // InternalModel2Blockly.g:497:4: otherlv_8= 'category' ( (otherlv_9= RULE_ID ) )
+                    // InternalModel2Blockly.g:498:4: otherlv_8= 'category' ( (otherlv_9= RULE_ID ) )
                     {
                     otherlv_8=(Token)match(input,15,FOLLOW_3); 
 
                     				newLeafNode(otherlv_8, grammarAccess.getClassDefAccess().getCategoryKeyword_5_0());
                     			
-                    // InternalModel2Blockly.g:501:4: ( (otherlv_9= RULE_ID ) )
-                    // InternalModel2Blockly.g:502:5: (otherlv_9= RULE_ID )
+                    // InternalModel2Blockly.g:502:4: ( (otherlv_9= RULE_ID ) )
+                    // InternalModel2Blockly.g:503:5: (otherlv_9= RULE_ID )
                     {
-                    // InternalModel2Blockly.g:502:5: (otherlv_9= RULE_ID )
-                    // InternalModel2Blockly.g:503:6: otherlv_9= RULE_ID
+                    // InternalModel2Blockly.g:503:5: (otherlv_9= RULE_ID )
+                    // InternalModel2Blockly.g:504:6: otherlv_9= RULE_ID
                     {
 
                     						if (current==null) {
@@ -1259,7 +1261,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:515:3: (otherlv_10= 'colour' ( (lv_colour_11_0= RULE_INT ) ) )?
+            // InternalModel2Blockly.g:516:3: (otherlv_10= 'colour' ( (lv_colour_11_0= ruleColourValue ) ) )?
             int alt18=2;
             int LA18_0 = input.LA(1);
 
@@ -1268,36 +1270,36 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt18) {
                 case 1 :
-                    // InternalModel2Blockly.g:516:4: otherlv_10= 'colour' ( (lv_colour_11_0= RULE_INT ) )
+                    // InternalModel2Blockly.g:517:4: otherlv_10= 'colour' ( (lv_colour_11_0= ruleColourValue ) )
                     {
                     otherlv_10=(Token)match(input,17,FOLLOW_15); 
 
                     				newLeafNode(otherlv_10, grammarAccess.getClassDefAccess().getColourKeyword_6_0());
                     			
-                    // InternalModel2Blockly.g:520:4: ( (lv_colour_11_0= RULE_INT ) )
-                    // InternalModel2Blockly.g:521:5: (lv_colour_11_0= RULE_INT )
+                    // InternalModel2Blockly.g:521:4: ( (lv_colour_11_0= ruleColourValue ) )
+                    // InternalModel2Blockly.g:522:5: (lv_colour_11_0= ruleColourValue )
                     {
-                    // InternalModel2Blockly.g:521:5: (lv_colour_11_0= RULE_INT )
-                    // InternalModel2Blockly.g:522:6: lv_colour_11_0= RULE_INT
+                    // InternalModel2Blockly.g:522:5: (lv_colour_11_0= ruleColourValue )
+                    // InternalModel2Blockly.g:523:6: lv_colour_11_0= ruleColourValue
                     {
-                    int colourTokenType = input.LA(1);
-                    if ( colourTokenType==RULE_INT||colourTokenType==RULE_ID ) {
-                    	lv_colour_11_0=(Token)match(input,colourTokenType,FOLLOW_24);
-                    } else {
-                    	lv_colour_11_0=(Token)match(input,RULE_INT,FOLLOW_24);
-                    }
 
-                    						newLeafNode(lv_colour_11_0, grammarAccess.getClassDefAccess().getColourINTTerminalRuleCall_6_1_0());
+                    						newCompositeNode(grammarAccess.getClassDefAccess().getColourColourValueParserRuleCall_6_1_0());
                     					
+                    pushFollow(FOLLOW_24);
+                    lv_colour_11_0=ruleColourValue();
+
+                    state._fsp--;
+
 
                     						if (current==null) {
-                    							current = createModelElement(grammarAccess.getClassDefRule());
+                    							current = createModelElementForParent(grammarAccess.getClassDefRule());
                     						}
-                    						setWithLastConsumed(
+                    						set(
                     							current,
                     							"colour",
                     							lv_colour_11_0,
-                    							"ColourValue");
+                    							"io.github.plortinus.model2blockly.Model2Blockly.ColourValue");
+                    						afterParserOrEnumRuleCall();
                     					
 
                     }
@@ -1311,7 +1313,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:539:3: (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:541:3: (otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) ) )?
             int alt19=2;
             int LA19_0 = input.LA(1);
 
@@ -1320,17 +1322,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt19) {
                 case 1 :
-                    // InternalModel2Blockly.g:540:4: otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:542:4: otherlv_12= 'label' ( (lv_label_13_0= RULE_STRING ) )
                     {
                     otherlv_12=(Token)match(input,16,FOLLOW_5); 
 
                     				newLeafNode(otherlv_12, grammarAccess.getClassDefAccess().getLabelKeyword_7_0());
                     			
-                    // InternalModel2Blockly.g:544:4: ( (lv_label_13_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:545:5: (lv_label_13_0= RULE_STRING )
+                    // InternalModel2Blockly.g:546:4: ( (lv_label_13_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:547:5: (lv_label_13_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:545:5: (lv_label_13_0= RULE_STRING )
-                    // InternalModel2Blockly.g:546:6: lv_label_13_0= RULE_STRING
+                    // InternalModel2Blockly.g:547:5: (lv_label_13_0= RULE_STRING )
+                    // InternalModel2Blockly.g:548:6: lv_label_13_0= RULE_STRING
                     {
                     lv_label_13_0=(Token)match(input,RULE_STRING,FOLLOW_25); 
 
@@ -1358,7 +1360,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:563:3: (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:565:3: (otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) ) )?
             int alt20=2;
             int LA20_0 = input.LA(1);
 
@@ -1367,17 +1369,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt20) {
                 case 1 :
-                    // InternalModel2Blockly.g:564:4: otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:566:4: otherlv_14= 'message0' ( (lv_message0_15_0= RULE_STRING ) )
                     {
                     otherlv_14=(Token)match(input,25,FOLLOW_5); 
 
                     				newLeafNode(otherlv_14, grammarAccess.getClassDefAccess().getMessage0Keyword_8_0());
                     			
-                    // InternalModel2Blockly.g:568:4: ( (lv_message0_15_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:569:5: (lv_message0_15_0= RULE_STRING )
+                    // InternalModel2Blockly.g:570:4: ( (lv_message0_15_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:571:5: (lv_message0_15_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:569:5: (lv_message0_15_0= RULE_STRING )
-                    // InternalModel2Blockly.g:570:6: lv_message0_15_0= RULE_STRING
+                    // InternalModel2Blockly.g:571:5: (lv_message0_15_0= RULE_STRING )
+                    // InternalModel2Blockly.g:572:6: lv_message0_15_0= RULE_STRING
                     {
                     lv_message0_15_0=(Token)match(input,RULE_STRING,FOLLOW_26); 
 
@@ -1405,7 +1407,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:587:3: (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:589:3: (otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) ) )?
             int alt21=2;
             int LA21_0 = input.LA(1);
 
@@ -1414,17 +1416,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt21) {
                 case 1 :
-                    // InternalModel2Blockly.g:588:4: otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:590:4: otherlv_16= 'tooltip' ( (lv_tooltip_17_0= RULE_STRING ) )
                     {
                     otherlv_16=(Token)match(input,26,FOLLOW_5); 
 
                     				newLeafNode(otherlv_16, grammarAccess.getClassDefAccess().getTooltipKeyword_9_0());
                     			
-                    // InternalModel2Blockly.g:592:4: ( (lv_tooltip_17_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:593:5: (lv_tooltip_17_0= RULE_STRING )
+                    // InternalModel2Blockly.g:594:4: ( (lv_tooltip_17_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:595:5: (lv_tooltip_17_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:593:5: (lv_tooltip_17_0= RULE_STRING )
-                    // InternalModel2Blockly.g:594:6: lv_tooltip_17_0= RULE_STRING
+                    // InternalModel2Blockly.g:595:5: (lv_tooltip_17_0= RULE_STRING )
+                    // InternalModel2Blockly.g:596:6: lv_tooltip_17_0= RULE_STRING
                     {
                     lv_tooltip_17_0=(Token)match(input,RULE_STRING,FOLLOW_27); 
 
@@ -1452,7 +1454,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:611:3: (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:613:3: (otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) ) )?
             int alt22=2;
             int LA22_0 = input.LA(1);
 
@@ -1461,17 +1463,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt22) {
                 case 1 :
-                    // InternalModel2Blockly.g:612:4: otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:614:4: otherlv_18= 'helpUrl' ( (lv_helpUrl_19_0= RULE_STRING ) )
                     {
                     otherlv_18=(Token)match(input,27,FOLLOW_5); 
 
                     				newLeafNode(otherlv_18, grammarAccess.getClassDefAccess().getHelpUrlKeyword_10_0());
                     			
-                    // InternalModel2Blockly.g:616:4: ( (lv_helpUrl_19_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:617:5: (lv_helpUrl_19_0= RULE_STRING )
+                    // InternalModel2Blockly.g:618:4: ( (lv_helpUrl_19_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:619:5: (lv_helpUrl_19_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:617:5: (lv_helpUrl_19_0= RULE_STRING )
-                    // InternalModel2Blockly.g:618:6: lv_helpUrl_19_0= RULE_STRING
+                    // InternalModel2Blockly.g:619:5: (lv_helpUrl_19_0= RULE_STRING )
+                    // InternalModel2Blockly.g:620:6: lv_helpUrl_19_0= RULE_STRING
                     {
                     lv_helpUrl_19_0=(Token)match(input,RULE_STRING,FOLLOW_28); 
 
@@ -1499,7 +1501,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:635:3: (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )?
+            // InternalModel2Blockly.g:637:3: (otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) ) )?
             int alt23=2;
             int LA23_0 = input.LA(1);
 
@@ -1508,17 +1510,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt23) {
                 case 1 :
-                    // InternalModel2Blockly.g:636:4: otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) )
+                    // InternalModel2Blockly.g:638:4: otherlv_20= 'inputsInline' ( (lv_inputsInline_21_0= ruleBoolVal ) )
                     {
                     otherlv_20=(Token)match(input,28,FOLLOW_29); 
 
                     				newLeafNode(otherlv_20, grammarAccess.getClassDefAccess().getInputsInlineKeyword_11_0());
                     			
-                    // InternalModel2Blockly.g:640:4: ( (lv_inputsInline_21_0= ruleBoolVal ) )
-                    // InternalModel2Blockly.g:641:5: (lv_inputsInline_21_0= ruleBoolVal )
+                    // InternalModel2Blockly.g:642:4: ( (lv_inputsInline_21_0= ruleBoolVal ) )
+                    // InternalModel2Blockly.g:643:5: (lv_inputsInline_21_0= ruleBoolVal )
                     {
-                    // InternalModel2Blockly.g:641:5: (lv_inputsInline_21_0= ruleBoolVal )
-                    // InternalModel2Blockly.g:642:6: lv_inputsInline_21_0= ruleBoolVal
+                    // InternalModel2Blockly.g:643:5: (lv_inputsInline_21_0= ruleBoolVal )
+                    // InternalModel2Blockly.g:644:6: lv_inputsInline_21_0= ruleBoolVal
                     {
 
                     						newCompositeNode(grammarAccess.getClassDefAccess().getInputsInlineBoolValEnumRuleCall_11_1_0());
@@ -1551,7 +1553,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:660:3: ( (lv_inline_22_0= 'inline' ) )?
+            // InternalModel2Blockly.g:662:3: ( (lv_inline_22_0= 'inline' ) )?
             int alt24=2;
             int LA24_0 = input.LA(1);
 
@@ -1560,10 +1562,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt24) {
                 case 1 :
-                    // InternalModel2Blockly.g:661:4: (lv_inline_22_0= 'inline' )
+                    // InternalModel2Blockly.g:663:4: (lv_inline_22_0= 'inline' )
                     {
-                    // InternalModel2Blockly.g:661:4: (lv_inline_22_0= 'inline' )
-                    // InternalModel2Blockly.g:662:5: lv_inline_22_0= 'inline'
+                    // InternalModel2Blockly.g:663:4: (lv_inline_22_0= 'inline' )
+                    // InternalModel2Blockly.g:664:5: lv_inline_22_0= 'inline'
                     {
                     lv_inline_22_0=(Token)match(input,29,FOLLOW_31); 
 
@@ -1584,7 +1586,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:674:3: (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:676:3: (otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) ) )?
             int alt25=2;
             int LA25_0 = input.LA(1);
 
@@ -1593,17 +1595,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt25) {
                 case 1 :
-                    // InternalModel2Blockly.g:675:4: otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:677:4: otherlv_23= 'code' ( (lv_codeTemplate_24_0= RULE_STRING ) )
                     {
                     otherlv_23=(Token)match(input,30,FOLLOW_5); 
 
                     				newLeafNode(otherlv_23, grammarAccess.getClassDefAccess().getCodeKeyword_13_0());
                     			
-                    // InternalModel2Blockly.g:679:4: ( (lv_codeTemplate_24_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:680:5: (lv_codeTemplate_24_0= RULE_STRING )
+                    // InternalModel2Blockly.g:681:4: ( (lv_codeTemplate_24_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:682:5: (lv_codeTemplate_24_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:680:5: (lv_codeTemplate_24_0= RULE_STRING )
-                    // InternalModel2Blockly.g:681:6: lv_codeTemplate_24_0= RULE_STRING
+                    // InternalModel2Blockly.g:682:5: (lv_codeTemplate_24_0= RULE_STRING )
+                    // InternalModel2Blockly.g:683:6: lv_codeTemplate_24_0= RULE_STRING
                     {
                     lv_codeTemplate_24_0=(Token)match(input,RULE_STRING,FOLLOW_32); 
 
@@ -1635,7 +1637,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_25, grammarAccess.getClassDefAccess().getLeftCurlyBracketKeyword_14());
             		
-            // InternalModel2Blockly.g:702:3: ( (lv_features_26_0= ruleFeature ) )*
+            // InternalModel2Blockly.g:704:3: ( (lv_features_26_0= ruleFeature ) )*
             loop26:
             do {
                 int alt26=2;
@@ -1648,10 +1650,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
                 switch (alt26) {
             	case 1 :
-            	    // InternalModel2Blockly.g:703:4: (lv_features_26_0= ruleFeature )
+            	    // InternalModel2Blockly.g:705:4: (lv_features_26_0= ruleFeature )
             	    {
-            	    // InternalModel2Blockly.g:703:4: (lv_features_26_0= ruleFeature )
-            	    // InternalModel2Blockly.g:704:5: lv_features_26_0= ruleFeature
+            	    // InternalModel2Blockly.g:705:4: (lv_features_26_0= ruleFeature )
+            	    // InternalModel2Blockly.g:706:5: lv_features_26_0= ruleFeature
             	    {
 
             	    					newCompositeNode(grammarAccess.getClassDefAccess().getFeaturesFeatureParserRuleCall_15_0());
@@ -1711,7 +1713,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleFeature"
-    // InternalModel2Blockly.g:729:1: entryRuleFeature returns [EObject current=null] : iv_ruleFeature= ruleFeature EOF ;
+    // InternalModel2Blockly.g:731:1: entryRuleFeature returns [EObject current=null] : iv_ruleFeature= ruleFeature EOF ;
     public final EObject entryRuleFeature() throws RecognitionException {
         EObject current = null;
 
@@ -1719,8 +1721,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:729:48: (iv_ruleFeature= ruleFeature EOF )
-            // InternalModel2Blockly.g:730:2: iv_ruleFeature= ruleFeature EOF
+            // InternalModel2Blockly.g:731:48: (iv_ruleFeature= ruleFeature EOF )
+            // InternalModel2Blockly.g:732:2: iv_ruleFeature= ruleFeature EOF
             {
              newCompositeNode(grammarAccess.getFeatureRule()); 
             pushFollow(FOLLOW_1);
@@ -1747,7 +1749,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleFeature"
-    // InternalModel2Blockly.g:736:1: ruleFeature returns [EObject current=null] : (this_Attribute_0= ruleAttribute | this_Containment_1= ruleContainment | this_Reference_2= ruleReference | this_ValueInput_3= ruleValueInput ) ;
+    // InternalModel2Blockly.g:738:1: ruleFeature returns [EObject current=null] : (this_Attribute_0= ruleAttribute | this_Containment_1= ruleContainment | this_Reference_2= ruleReference | this_ValueInput_3= ruleValueInput ) ;
     public final EObject ruleFeature() throws RecognitionException {
         EObject current = null;
 
@@ -1764,10 +1766,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:742:2: ( (this_Attribute_0= ruleAttribute | this_Containment_1= ruleContainment | this_Reference_2= ruleReference | this_ValueInput_3= ruleValueInput ) )
-            // InternalModel2Blockly.g:743:2: (this_Attribute_0= ruleAttribute | this_Containment_1= ruleContainment | this_Reference_2= ruleReference | this_ValueInput_3= ruleValueInput )
+            // InternalModel2Blockly.g:744:2: ( (this_Attribute_0= ruleAttribute | this_Containment_1= ruleContainment | this_Reference_2= ruleReference | this_ValueInput_3= ruleValueInput ) )
+            // InternalModel2Blockly.g:745:2: (this_Attribute_0= ruleAttribute | this_Containment_1= ruleContainment | this_Reference_2= ruleReference | this_ValueInput_3= ruleValueInput )
             {
-            // InternalModel2Blockly.g:743:2: (this_Attribute_0= ruleAttribute | this_Containment_1= ruleContainment | this_Reference_2= ruleReference | this_ValueInput_3= ruleValueInput )
+            // InternalModel2Blockly.g:745:2: (this_Attribute_0= ruleAttribute | this_Containment_1= ruleContainment | this_Reference_2= ruleReference | this_ValueInput_3= ruleValueInput )
             int alt27=4;
             switch ( input.LA(1) ) {
             case 31:
@@ -1799,7 +1801,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             switch (alt27) {
                 case 1 :
-                    // InternalModel2Blockly.g:744:3: this_Attribute_0= ruleAttribute
+                    // InternalModel2Blockly.g:746:3: this_Attribute_0= ruleAttribute
                     {
 
                     			newCompositeNode(grammarAccess.getFeatureAccess().getAttributeParserRuleCall_0());
@@ -1817,7 +1819,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:753:3: this_Containment_1= ruleContainment
+                    // InternalModel2Blockly.g:755:3: this_Containment_1= ruleContainment
                     {
 
                     			newCompositeNode(grammarAccess.getFeatureAccess().getContainmentParserRuleCall_1());
@@ -1835,7 +1837,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:762:3: this_Reference_2= ruleReference
+                    // InternalModel2Blockly.g:764:3: this_Reference_2= ruleReference
                     {
 
                     			newCompositeNode(grammarAccess.getFeatureAccess().getReferenceParserRuleCall_2());
@@ -1853,7 +1855,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:771:3: this_ValueInput_3= ruleValueInput
+                    // InternalModel2Blockly.g:773:3: this_ValueInput_3= ruleValueInput
                     {
 
                     			newCompositeNode(grammarAccess.getFeatureAccess().getValueInputParserRuleCall_3());
@@ -1893,7 +1895,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleAttribute"
-    // InternalModel2Blockly.g:783:1: entryRuleAttribute returns [EObject current=null] : iv_ruleAttribute= ruleAttribute EOF ;
+    // InternalModel2Blockly.g:785:1: entryRuleAttribute returns [EObject current=null] : iv_ruleAttribute= ruleAttribute EOF ;
     public final EObject entryRuleAttribute() throws RecognitionException {
         EObject current = null;
 
@@ -1901,8 +1903,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:783:50: (iv_ruleAttribute= ruleAttribute EOF )
-            // InternalModel2Blockly.g:784:2: iv_ruleAttribute= ruleAttribute EOF
+            // InternalModel2Blockly.g:785:50: (iv_ruleAttribute= ruleAttribute EOF )
+            // InternalModel2Blockly.g:786:2: iv_ruleAttribute= ruleAttribute EOF
             {
              newCompositeNode(grammarAccess.getAttributeRule()); 
             pushFollow(FOLLOW_1);
@@ -1929,7 +1931,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleAttribute"
-    // InternalModel2Blockly.g:790:1: ruleAttribute returns [EObject current=null] : (otherlv_0= 'attribute' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= ':' ( (lv_type_3_0= ruleAttributeType ) ) ( (lv_cardinality_4_0= ruleCardinality ) )? (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )? (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )? (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )? (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )? (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )? (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )? (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )? ( (lv_required_19_0= 'required' ) )? ( (lv_id_20_0= 'modelId' ) )? ( (lv_unique_21_0= 'unique' ) )? ( (lv_nonUnique_22_0= 'nonUnique' ) )? ( (lv_ordered_23_0= 'ordered' ) )? ( (lv_unordered_24_0= 'unordered' ) )? ( (lv_ui_25_0= ruleUiOptions ) )? ) ;
+    // InternalModel2Blockly.g:792:1: ruleAttribute returns [EObject current=null] : (otherlv_0= 'attribute' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= ':' ( (lv_type_3_0= ruleAttributeType ) ) ( (lv_cardinality_4_0= ruleCardinality ) )? (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )? (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )? (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )? (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )? (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )? (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )? (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )? ( (lv_required_19_0= 'required' ) )? ( (lv_id_20_0= 'modelId' ) )? ( (lv_unique_21_0= 'unique' ) )? ( (lv_nonUnique_22_0= 'nonUnique' ) )? ( (lv_ordered_23_0= 'ordered' ) )? ( (lv_unordered_24_0= 'unordered' ) )? ( (lv_ui_25_0= ruleUiOptions ) )? ) ;
     public final EObject ruleAttribute() throws RecognitionException {
         EObject current = null;
 
@@ -1967,21 +1969,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:796:2: ( (otherlv_0= 'attribute' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= ':' ( (lv_type_3_0= ruleAttributeType ) ) ( (lv_cardinality_4_0= ruleCardinality ) )? (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )? (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )? (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )? (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )? (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )? (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )? (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )? ( (lv_required_19_0= 'required' ) )? ( (lv_id_20_0= 'modelId' ) )? ( (lv_unique_21_0= 'unique' ) )? ( (lv_nonUnique_22_0= 'nonUnique' ) )? ( (lv_ordered_23_0= 'ordered' ) )? ( (lv_unordered_24_0= 'unordered' ) )? ( (lv_ui_25_0= ruleUiOptions ) )? ) )
-            // InternalModel2Blockly.g:797:2: (otherlv_0= 'attribute' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= ':' ( (lv_type_3_0= ruleAttributeType ) ) ( (lv_cardinality_4_0= ruleCardinality ) )? (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )? (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )? (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )? (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )? (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )? (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )? (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )? ( (lv_required_19_0= 'required' ) )? ( (lv_id_20_0= 'modelId' ) )? ( (lv_unique_21_0= 'unique' ) )? ( (lv_nonUnique_22_0= 'nonUnique' ) )? ( (lv_ordered_23_0= 'ordered' ) )? ( (lv_unordered_24_0= 'unordered' ) )? ( (lv_ui_25_0= ruleUiOptions ) )? )
+            // InternalModel2Blockly.g:798:2: ( (otherlv_0= 'attribute' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= ':' ( (lv_type_3_0= ruleAttributeType ) ) ( (lv_cardinality_4_0= ruleCardinality ) )? (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )? (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )? (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )? (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )? (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )? (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )? (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )? ( (lv_required_19_0= 'required' ) )? ( (lv_id_20_0= 'modelId' ) )? ( (lv_unique_21_0= 'unique' ) )? ( (lv_nonUnique_22_0= 'nonUnique' ) )? ( (lv_ordered_23_0= 'ordered' ) )? ( (lv_unordered_24_0= 'unordered' ) )? ( (lv_ui_25_0= ruleUiOptions ) )? ) )
+            // InternalModel2Blockly.g:799:2: (otherlv_0= 'attribute' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= ':' ( (lv_type_3_0= ruleAttributeType ) ) ( (lv_cardinality_4_0= ruleCardinality ) )? (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )? (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )? (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )? (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )? (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )? (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )? (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )? ( (lv_required_19_0= 'required' ) )? ( (lv_id_20_0= 'modelId' ) )? ( (lv_unique_21_0= 'unique' ) )? ( (lv_nonUnique_22_0= 'nonUnique' ) )? ( (lv_ordered_23_0= 'ordered' ) )? ( (lv_unordered_24_0= 'unordered' ) )? ( (lv_ui_25_0= ruleUiOptions ) )? )
             {
-            // InternalModel2Blockly.g:797:2: (otherlv_0= 'attribute' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= ':' ( (lv_type_3_0= ruleAttributeType ) ) ( (lv_cardinality_4_0= ruleCardinality ) )? (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )? (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )? (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )? (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )? (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )? (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )? (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )? ( (lv_required_19_0= 'required' ) )? ( (lv_id_20_0= 'modelId' ) )? ( (lv_unique_21_0= 'unique' ) )? ( (lv_nonUnique_22_0= 'nonUnique' ) )? ( (lv_ordered_23_0= 'ordered' ) )? ( (lv_unordered_24_0= 'unordered' ) )? ( (lv_ui_25_0= ruleUiOptions ) )? )
-            // InternalModel2Blockly.g:798:3: otherlv_0= 'attribute' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= ':' ( (lv_type_3_0= ruleAttributeType ) ) ( (lv_cardinality_4_0= ruleCardinality ) )? (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )? (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )? (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )? (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )? (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )? (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )? (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )? ( (lv_required_19_0= 'required' ) )? ( (lv_id_20_0= 'modelId' ) )? ( (lv_unique_21_0= 'unique' ) )? ( (lv_nonUnique_22_0= 'nonUnique' ) )? ( (lv_ordered_23_0= 'ordered' ) )? ( (lv_unordered_24_0= 'unordered' ) )? ( (lv_ui_25_0= ruleUiOptions ) )?
+            // InternalModel2Blockly.g:799:2: (otherlv_0= 'attribute' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= ':' ( (lv_type_3_0= ruleAttributeType ) ) ( (lv_cardinality_4_0= ruleCardinality ) )? (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )? (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )? (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )? (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )? (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )? (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )? (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )? ( (lv_required_19_0= 'required' ) )? ( (lv_id_20_0= 'modelId' ) )? ( (lv_unique_21_0= 'unique' ) )? ( (lv_nonUnique_22_0= 'nonUnique' ) )? ( (lv_ordered_23_0= 'ordered' ) )? ( (lv_unordered_24_0= 'unordered' ) )? ( (lv_ui_25_0= ruleUiOptions ) )? )
+            // InternalModel2Blockly.g:800:3: otherlv_0= 'attribute' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= ':' ( (lv_type_3_0= ruleAttributeType ) ) ( (lv_cardinality_4_0= ruleCardinality ) )? (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )? (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )? (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )? (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )? (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )? (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )? (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )? ( (lv_required_19_0= 'required' ) )? ( (lv_id_20_0= 'modelId' ) )? ( (lv_unique_21_0= 'unique' ) )? ( (lv_nonUnique_22_0= 'nonUnique' ) )? ( (lv_ordered_23_0= 'ordered' ) )? ( (lv_unordered_24_0= 'unordered' ) )? ( (lv_ui_25_0= ruleUiOptions ) )?
             {
             otherlv_0=(Token)match(input,31,FOLLOW_3); 
 
             			newLeafNode(otherlv_0, grammarAccess.getAttributeAccess().getAttributeKeyword_0());
             		
-            // InternalModel2Blockly.g:802:3: ( (lv_name_1_0= RULE_ID ) )
-            // InternalModel2Blockly.g:803:4: (lv_name_1_0= RULE_ID )
+            // InternalModel2Blockly.g:804:3: ( (lv_name_1_0= RULE_ID ) )
+            // InternalModel2Blockly.g:805:4: (lv_name_1_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:803:4: (lv_name_1_0= RULE_ID )
-            // InternalModel2Blockly.g:804:5: lv_name_1_0= RULE_ID
+            // InternalModel2Blockly.g:805:4: (lv_name_1_0= RULE_ID )
+            // InternalModel2Blockly.g:806:5: lv_name_1_0= RULE_ID
             {
             lv_name_1_0=(Token)match(input,RULE_ID,FOLLOW_34); 
 
@@ -2007,11 +2009,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_2, grammarAccess.getAttributeAccess().getColonKeyword_2());
             		
-            // InternalModel2Blockly.g:824:3: ( (lv_type_3_0= ruleAttributeType ) )
-            // InternalModel2Blockly.g:825:4: (lv_type_3_0= ruleAttributeType )
+            // InternalModel2Blockly.g:826:3: ( (lv_type_3_0= ruleAttributeType ) )
+            // InternalModel2Blockly.g:827:4: (lv_type_3_0= ruleAttributeType )
             {
-            // InternalModel2Blockly.g:825:4: (lv_type_3_0= ruleAttributeType )
-            // InternalModel2Blockly.g:826:5: lv_type_3_0= ruleAttributeType
+            // InternalModel2Blockly.g:827:4: (lv_type_3_0= ruleAttributeType )
+            // InternalModel2Blockly.g:828:5: lv_type_3_0= ruleAttributeType
             {
 
             					newCompositeNode(grammarAccess.getAttributeAccess().getTypeAttributeTypeParserRuleCall_3_0());
@@ -2038,7 +2040,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:843:3: ( (lv_cardinality_4_0= ruleCardinality ) )?
+            // InternalModel2Blockly.g:845:3: ( (lv_cardinality_4_0= ruleCardinality ) )?
             int alt28=2;
             int LA28_0 = input.LA(1);
 
@@ -2047,10 +2049,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt28) {
                 case 1 :
-                    // InternalModel2Blockly.g:844:4: (lv_cardinality_4_0= ruleCardinality )
+                    // InternalModel2Blockly.g:846:4: (lv_cardinality_4_0= ruleCardinality )
                     {
-                    // InternalModel2Blockly.g:844:4: (lv_cardinality_4_0= ruleCardinality )
-                    // InternalModel2Blockly.g:845:5: lv_cardinality_4_0= ruleCardinality
+                    // InternalModel2Blockly.g:846:4: (lv_cardinality_4_0= ruleCardinality )
+                    // InternalModel2Blockly.g:847:5: lv_cardinality_4_0= ruleCardinality
                     {
 
                     					newCompositeNode(grammarAccess.getAttributeAccess().getCardinalityCardinalityParserRuleCall_4_0());
@@ -2080,7 +2082,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:862:3: (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:864:3: (otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) ) )?
             int alt29=2;
             int LA29_0 = input.LA(1);
 
@@ -2089,17 +2091,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt29) {
                 case 1 :
-                    // InternalModel2Blockly.g:863:4: otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:865:4: otherlv_5= 'default' ( (lv_defaultValue_6_0= RULE_STRING ) )
                     {
                     otherlv_5=(Token)match(input,33,FOLLOW_5); 
 
                     				newLeafNode(otherlv_5, grammarAccess.getAttributeAccess().getDefaultKeyword_5_0());
                     			
-                    // InternalModel2Blockly.g:867:4: ( (lv_defaultValue_6_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:868:5: (lv_defaultValue_6_0= RULE_STRING )
+                    // InternalModel2Blockly.g:869:4: ( (lv_defaultValue_6_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:870:5: (lv_defaultValue_6_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:868:5: (lv_defaultValue_6_0= RULE_STRING )
-                    // InternalModel2Blockly.g:869:6: lv_defaultValue_6_0= RULE_STRING
+                    // InternalModel2Blockly.g:870:5: (lv_defaultValue_6_0= RULE_STRING )
+                    // InternalModel2Blockly.g:871:6: lv_defaultValue_6_0= RULE_STRING
                     {
                     lv_defaultValue_6_0=(Token)match(input,RULE_STRING,FOLLOW_38); 
 
@@ -2127,7 +2129,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:886:3: (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:888:3: (otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) ) )?
             int alt30=2;
             int LA30_0 = input.LA(1);
 
@@ -2136,17 +2138,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt30) {
                 case 1 :
-                    // InternalModel2Blockly.g:887:4: otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:889:4: otherlv_7= 'min' ( (lv_min_8_0= RULE_STRING ) )
                     {
                     otherlv_7=(Token)match(input,34,FOLLOW_5); 
 
                     				newLeafNode(otherlv_7, grammarAccess.getAttributeAccess().getMinKeyword_6_0());
                     			
-                    // InternalModel2Blockly.g:891:4: ( (lv_min_8_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:892:5: (lv_min_8_0= RULE_STRING )
+                    // InternalModel2Blockly.g:893:4: ( (lv_min_8_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:894:5: (lv_min_8_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:892:5: (lv_min_8_0= RULE_STRING )
-                    // InternalModel2Blockly.g:893:6: lv_min_8_0= RULE_STRING
+                    // InternalModel2Blockly.g:894:5: (lv_min_8_0= RULE_STRING )
+                    // InternalModel2Blockly.g:895:6: lv_min_8_0= RULE_STRING
                     {
                     lv_min_8_0=(Token)match(input,RULE_STRING,FOLLOW_39); 
 
@@ -2174,7 +2176,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:910:3: (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:912:3: (otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) ) )?
             int alt31=2;
             int LA31_0 = input.LA(1);
 
@@ -2183,17 +2185,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt31) {
                 case 1 :
-                    // InternalModel2Blockly.g:911:4: otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:913:4: otherlv_9= 'max' ( (lv_max_10_0= RULE_STRING ) )
                     {
                     otherlv_9=(Token)match(input,35,FOLLOW_5); 
 
                     				newLeafNode(otherlv_9, grammarAccess.getAttributeAccess().getMaxKeyword_7_0());
                     			
-                    // InternalModel2Blockly.g:915:4: ( (lv_max_10_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:916:5: (lv_max_10_0= RULE_STRING )
+                    // InternalModel2Blockly.g:917:4: ( (lv_max_10_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:918:5: (lv_max_10_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:916:5: (lv_max_10_0= RULE_STRING )
-                    // InternalModel2Blockly.g:917:6: lv_max_10_0= RULE_STRING
+                    // InternalModel2Blockly.g:918:5: (lv_max_10_0= RULE_STRING )
+                    // InternalModel2Blockly.g:919:6: lv_max_10_0= RULE_STRING
                     {
                     lv_max_10_0=(Token)match(input,RULE_STRING,FOLLOW_40); 
 
@@ -2221,7 +2223,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:934:3: (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:936:3: (otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) ) )?
             int alt32=2;
             int LA32_0 = input.LA(1);
 
@@ -2230,17 +2232,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt32) {
                 case 1 :
-                    // InternalModel2Blockly.g:935:4: otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:937:4: otherlv_11= 'src' ( (lv_imageUrl_12_0= RULE_STRING ) )
                     {
                     otherlv_11=(Token)match(input,36,FOLLOW_5); 
 
                     				newLeafNode(otherlv_11, grammarAccess.getAttributeAccess().getSrcKeyword_8_0());
                     			
-                    // InternalModel2Blockly.g:939:4: ( (lv_imageUrl_12_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:940:5: (lv_imageUrl_12_0= RULE_STRING )
+                    // InternalModel2Blockly.g:941:4: ( (lv_imageUrl_12_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:942:5: (lv_imageUrl_12_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:940:5: (lv_imageUrl_12_0= RULE_STRING )
-                    // InternalModel2Blockly.g:941:6: lv_imageUrl_12_0= RULE_STRING
+                    // InternalModel2Blockly.g:942:5: (lv_imageUrl_12_0= RULE_STRING )
+                    // InternalModel2Blockly.g:943:6: lv_imageUrl_12_0= RULE_STRING
                     {
                     lv_imageUrl_12_0=(Token)match(input,RULE_STRING,FOLLOW_41); 
 
@@ -2268,7 +2270,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:958:3: (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )?
+            // InternalModel2Blockly.g:960:3: (otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) ) )?
             int alt33=2;
             int LA33_0 = input.LA(1);
 
@@ -2277,19 +2279,19 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt33) {
                 case 1 :
-                    // InternalModel2Blockly.g:959:4: otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) )
+                    // InternalModel2Blockly.g:961:4: otherlv_13= 'width' ( (lv_imageWidth_14_0= RULE_INT ) )
                     {
-                    otherlv_13=(Token)match(input,37,FOLLOW_15); 
+                    otherlv_13=(Token)match(input,37,FOLLOW_42); 
 
                     				newLeafNode(otherlv_13, grammarAccess.getAttributeAccess().getWidthKeyword_9_0());
                     			
-                    // InternalModel2Blockly.g:963:4: ( (lv_imageWidth_14_0= RULE_INT ) )
-                    // InternalModel2Blockly.g:964:5: (lv_imageWidth_14_0= RULE_INT )
+                    // InternalModel2Blockly.g:965:4: ( (lv_imageWidth_14_0= RULE_INT ) )
+                    // InternalModel2Blockly.g:966:5: (lv_imageWidth_14_0= RULE_INT )
                     {
-                    // InternalModel2Blockly.g:964:5: (lv_imageWidth_14_0= RULE_INT )
-                    // InternalModel2Blockly.g:965:6: lv_imageWidth_14_0= RULE_INT
+                    // InternalModel2Blockly.g:966:5: (lv_imageWidth_14_0= RULE_INT )
+                    // InternalModel2Blockly.g:967:6: lv_imageWidth_14_0= RULE_INT
                     {
-                    lv_imageWidth_14_0=(Token)match(input,RULE_INT,FOLLOW_42); 
+                    lv_imageWidth_14_0=(Token)match(input,RULE_INT,FOLLOW_43); 
 
                     						newLeafNode(lv_imageWidth_14_0, grammarAccess.getAttributeAccess().getImageWidthINTTerminalRuleCall_9_1_0());
                     					
@@ -2315,7 +2317,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:982:3: (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )?
+            // InternalModel2Blockly.g:984:3: (otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) ) )?
             int alt34=2;
             int LA34_0 = input.LA(1);
 
@@ -2324,19 +2326,19 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt34) {
                 case 1 :
-                    // InternalModel2Blockly.g:983:4: otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) )
+                    // InternalModel2Blockly.g:985:4: otherlv_15= 'height' ( (lv_imageHeight_16_0= RULE_INT ) )
                     {
-                    otherlv_15=(Token)match(input,38,FOLLOW_15); 
+                    otherlv_15=(Token)match(input,38,FOLLOW_42); 
 
                     				newLeafNode(otherlv_15, grammarAccess.getAttributeAccess().getHeightKeyword_10_0());
                     			
-                    // InternalModel2Blockly.g:987:4: ( (lv_imageHeight_16_0= RULE_INT ) )
-                    // InternalModel2Blockly.g:988:5: (lv_imageHeight_16_0= RULE_INT )
+                    // InternalModel2Blockly.g:989:4: ( (lv_imageHeight_16_0= RULE_INT ) )
+                    // InternalModel2Blockly.g:990:5: (lv_imageHeight_16_0= RULE_INT )
                     {
-                    // InternalModel2Blockly.g:988:5: (lv_imageHeight_16_0= RULE_INT )
-                    // InternalModel2Blockly.g:989:6: lv_imageHeight_16_0= RULE_INT
+                    // InternalModel2Blockly.g:990:5: (lv_imageHeight_16_0= RULE_INT )
+                    // InternalModel2Blockly.g:991:6: lv_imageHeight_16_0= RULE_INT
                     {
-                    lv_imageHeight_16_0=(Token)match(input,RULE_INT,FOLLOW_43); 
+                    lv_imageHeight_16_0=(Token)match(input,RULE_INT,FOLLOW_44); 
 
                     						newLeafNode(lv_imageHeight_16_0, grammarAccess.getAttributeAccess().getImageHeightINTTerminalRuleCall_10_1_0());
                     					
@@ -2362,7 +2364,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1006:3: (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:1008:3: (otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) ) )?
             int alt35=2;
             int LA35_0 = input.LA(1);
 
@@ -2371,19 +2373,19 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt35) {
                 case 1 :
-                    // InternalModel2Blockly.g:1007:4: otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:1009:4: otherlv_17= 'alt' ( (lv_imageAlt_18_0= RULE_STRING ) )
                     {
                     otherlv_17=(Token)match(input,39,FOLLOW_5); 
 
                     				newLeafNode(otherlv_17, grammarAccess.getAttributeAccess().getAltKeyword_11_0());
                     			
-                    // InternalModel2Blockly.g:1011:4: ( (lv_imageAlt_18_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:1012:5: (lv_imageAlt_18_0= RULE_STRING )
+                    // InternalModel2Blockly.g:1013:4: ( (lv_imageAlt_18_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:1014:5: (lv_imageAlt_18_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:1012:5: (lv_imageAlt_18_0= RULE_STRING )
-                    // InternalModel2Blockly.g:1013:6: lv_imageAlt_18_0= RULE_STRING
+                    // InternalModel2Blockly.g:1014:5: (lv_imageAlt_18_0= RULE_STRING )
+                    // InternalModel2Blockly.g:1015:6: lv_imageAlt_18_0= RULE_STRING
                     {
-                    lv_imageAlt_18_0=(Token)match(input,RULE_STRING,FOLLOW_44); 
+                    lv_imageAlt_18_0=(Token)match(input,RULE_STRING,FOLLOW_45); 
 
                     						newLeafNode(lv_imageAlt_18_0, grammarAccess.getAttributeAccess().getImageAltSTRINGTerminalRuleCall_11_1_0());
                     					
@@ -2409,7 +2411,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1030:3: ( (lv_required_19_0= 'required' ) )?
+            // InternalModel2Blockly.g:1032:3: ( (lv_required_19_0= 'required' ) )?
             int alt36=2;
             int LA36_0 = input.LA(1);
 
@@ -2418,12 +2420,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt36) {
                 case 1 :
-                    // InternalModel2Blockly.g:1031:4: (lv_required_19_0= 'required' )
+                    // InternalModel2Blockly.g:1033:4: (lv_required_19_0= 'required' )
                     {
-                    // InternalModel2Blockly.g:1031:4: (lv_required_19_0= 'required' )
-                    // InternalModel2Blockly.g:1032:5: lv_required_19_0= 'required'
+                    // InternalModel2Blockly.g:1033:4: (lv_required_19_0= 'required' )
+                    // InternalModel2Blockly.g:1034:5: lv_required_19_0= 'required'
                     {
-                    lv_required_19_0=(Token)match(input,40,FOLLOW_45); 
+                    lv_required_19_0=(Token)match(input,40,FOLLOW_46); 
 
                     					newLeafNode(lv_required_19_0, grammarAccess.getAttributeAccess().getRequiredRequiredKeyword_12_0());
                     				
@@ -2442,7 +2444,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1044:3: ( (lv_id_20_0= 'modelId' ) )?
+            // InternalModel2Blockly.g:1046:3: ( (lv_id_20_0= 'modelId' ) )?
             int alt37=2;
             int LA37_0 = input.LA(1);
 
@@ -2451,12 +2453,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt37) {
                 case 1 :
-                    // InternalModel2Blockly.g:1045:4: (lv_id_20_0= 'modelId' )
+                    // InternalModel2Blockly.g:1047:4: (lv_id_20_0= 'modelId' )
                     {
-                    // InternalModel2Blockly.g:1045:4: (lv_id_20_0= 'modelId' )
-                    // InternalModel2Blockly.g:1046:5: lv_id_20_0= 'modelId'
+                    // InternalModel2Blockly.g:1047:4: (lv_id_20_0= 'modelId' )
+                    // InternalModel2Blockly.g:1048:5: lv_id_20_0= 'modelId'
                     {
-                    lv_id_20_0=(Token)match(input,41,FOLLOW_46); 
+                    lv_id_20_0=(Token)match(input,41,FOLLOW_47); 
 
                     					newLeafNode(lv_id_20_0, grammarAccess.getAttributeAccess().getIdModelIdKeyword_13_0());
                     				
@@ -2475,7 +2477,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1058:3: ( (lv_unique_21_0= 'unique' ) )?
+            // InternalModel2Blockly.g:1060:3: ( (lv_unique_21_0= 'unique' ) )?
             int alt38=2;
             int LA38_0 = input.LA(1);
 
@@ -2484,12 +2486,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt38) {
                 case 1 :
-                    // InternalModel2Blockly.g:1059:4: (lv_unique_21_0= 'unique' )
+                    // InternalModel2Blockly.g:1061:4: (lv_unique_21_0= 'unique' )
                     {
-                    // InternalModel2Blockly.g:1059:4: (lv_unique_21_0= 'unique' )
-                    // InternalModel2Blockly.g:1060:5: lv_unique_21_0= 'unique'
+                    // InternalModel2Blockly.g:1061:4: (lv_unique_21_0= 'unique' )
+                    // InternalModel2Blockly.g:1062:5: lv_unique_21_0= 'unique'
                     {
-                    lv_unique_21_0=(Token)match(input,42,FOLLOW_47); 
+                    lv_unique_21_0=(Token)match(input,42,FOLLOW_48); 
 
                     					newLeafNode(lv_unique_21_0, grammarAccess.getAttributeAccess().getUniqueUniqueKeyword_14_0());
                     				
@@ -2508,7 +2510,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1072:3: ( (lv_nonUnique_22_0= 'nonUnique' ) )?
+            // InternalModel2Blockly.g:1074:3: ( (lv_nonUnique_22_0= 'nonUnique' ) )?
             int alt39=2;
             int LA39_0 = input.LA(1);
 
@@ -2517,12 +2519,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt39) {
                 case 1 :
-                    // InternalModel2Blockly.g:1073:4: (lv_nonUnique_22_0= 'nonUnique' )
+                    // InternalModel2Blockly.g:1075:4: (lv_nonUnique_22_0= 'nonUnique' )
                     {
-                    // InternalModel2Blockly.g:1073:4: (lv_nonUnique_22_0= 'nonUnique' )
-                    // InternalModel2Blockly.g:1074:5: lv_nonUnique_22_0= 'nonUnique'
+                    // InternalModel2Blockly.g:1075:4: (lv_nonUnique_22_0= 'nonUnique' )
+                    // InternalModel2Blockly.g:1076:5: lv_nonUnique_22_0= 'nonUnique'
                     {
-                    lv_nonUnique_22_0=(Token)match(input,43,FOLLOW_48); 
+                    lv_nonUnique_22_0=(Token)match(input,43,FOLLOW_49); 
 
                     					newLeafNode(lv_nonUnique_22_0, grammarAccess.getAttributeAccess().getNonUniqueNonUniqueKeyword_15_0());
                     				
@@ -2541,7 +2543,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1086:3: ( (lv_ordered_23_0= 'ordered' ) )?
+            // InternalModel2Blockly.g:1088:3: ( (lv_ordered_23_0= 'ordered' ) )?
             int alt40=2;
             int LA40_0 = input.LA(1);
 
@@ -2550,12 +2552,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt40) {
                 case 1 :
-                    // InternalModel2Blockly.g:1087:4: (lv_ordered_23_0= 'ordered' )
+                    // InternalModel2Blockly.g:1089:4: (lv_ordered_23_0= 'ordered' )
                     {
-                    // InternalModel2Blockly.g:1087:4: (lv_ordered_23_0= 'ordered' )
-                    // InternalModel2Blockly.g:1088:5: lv_ordered_23_0= 'ordered'
+                    // InternalModel2Blockly.g:1089:4: (lv_ordered_23_0= 'ordered' )
+                    // InternalModel2Blockly.g:1090:5: lv_ordered_23_0= 'ordered'
                     {
-                    lv_ordered_23_0=(Token)match(input,44,FOLLOW_49); 
+                    lv_ordered_23_0=(Token)match(input,44,FOLLOW_50); 
 
                     					newLeafNode(lv_ordered_23_0, grammarAccess.getAttributeAccess().getOrderedOrderedKeyword_16_0());
                     				
@@ -2574,7 +2576,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1100:3: ( (lv_unordered_24_0= 'unordered' ) )?
+            // InternalModel2Blockly.g:1102:3: ( (lv_unordered_24_0= 'unordered' ) )?
             int alt41=2;
             int LA41_0 = input.LA(1);
 
@@ -2583,12 +2585,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt41) {
                 case 1 :
-                    // InternalModel2Blockly.g:1101:4: (lv_unordered_24_0= 'unordered' )
+                    // InternalModel2Blockly.g:1103:4: (lv_unordered_24_0= 'unordered' )
                     {
-                    // InternalModel2Blockly.g:1101:4: (lv_unordered_24_0= 'unordered' )
-                    // InternalModel2Blockly.g:1102:5: lv_unordered_24_0= 'unordered'
+                    // InternalModel2Blockly.g:1103:4: (lv_unordered_24_0= 'unordered' )
+                    // InternalModel2Blockly.g:1104:5: lv_unordered_24_0= 'unordered'
                     {
-                    lv_unordered_24_0=(Token)match(input,45,FOLLOW_50); 
+                    lv_unordered_24_0=(Token)match(input,45,FOLLOW_51); 
 
                     					newLeafNode(lv_unordered_24_0, grammarAccess.getAttributeAccess().getUnorderedUnorderedKeyword_17_0());
                     				
@@ -2607,7 +2609,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1114:3: ( (lv_ui_25_0= ruleUiOptions ) )?
+            // InternalModel2Blockly.g:1116:3: ( (lv_ui_25_0= ruleUiOptions ) )?
             int alt42=2;
             int LA42_0 = input.LA(1);
 
@@ -2616,10 +2618,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt42) {
                 case 1 :
-                    // InternalModel2Blockly.g:1115:4: (lv_ui_25_0= ruleUiOptions )
+                    // InternalModel2Blockly.g:1117:4: (lv_ui_25_0= ruleUiOptions )
                     {
-                    // InternalModel2Blockly.g:1115:4: (lv_ui_25_0= ruleUiOptions )
-                    // InternalModel2Blockly.g:1116:5: lv_ui_25_0= ruleUiOptions
+                    // InternalModel2Blockly.g:1117:4: (lv_ui_25_0= ruleUiOptions )
+                    // InternalModel2Blockly.g:1118:5: lv_ui_25_0= ruleUiOptions
                     {
 
                     					newCompositeNode(grammarAccess.getAttributeAccess().getUiUiOptionsParserRuleCall_18_0());
@@ -2672,7 +2674,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleContainment"
-    // InternalModel2Blockly.g:1137:1: entryRuleContainment returns [EObject current=null] : iv_ruleContainment= ruleContainment EOF ;
+    // InternalModel2Blockly.g:1139:1: entryRuleContainment returns [EObject current=null] : iv_ruleContainment= ruleContainment EOF ;
     public final EObject entryRuleContainment() throws RecognitionException {
         EObject current = null;
 
@@ -2680,8 +2682,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:1137:52: (iv_ruleContainment= ruleContainment EOF )
-            // InternalModel2Blockly.g:1138:2: iv_ruleContainment= ruleContainment EOF
+            // InternalModel2Blockly.g:1139:52: (iv_ruleContainment= ruleContainment EOF )
+            // InternalModel2Blockly.g:1140:2: iv_ruleContainment= ruleContainment EOF
             {
              newCompositeNode(grammarAccess.getContainmentRule()); 
             pushFollow(FOLLOW_1);
@@ -2708,7 +2710,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleContainment"
-    // InternalModel2Blockly.g:1144:1: ruleContainment returns [EObject current=null] : (otherlv_0= 'contains' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )? ( (lv_ui_8_0= ruleUiOptions ) )? ) ;
+    // InternalModel2Blockly.g:1146:1: ruleContainment returns [EObject current=null] : (otherlv_0= 'contains' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )? ( (lv_ui_8_0= ruleUiOptions ) )? ) ;
     public final EObject ruleContainment() throws RecognitionException {
         EObject current = null;
 
@@ -2727,21 +2729,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:1150:2: ( (otherlv_0= 'contains' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )? ( (lv_ui_8_0= ruleUiOptions ) )? ) )
-            // InternalModel2Blockly.g:1151:2: (otherlv_0= 'contains' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )? ( (lv_ui_8_0= ruleUiOptions ) )? )
+            // InternalModel2Blockly.g:1152:2: ( (otherlv_0= 'contains' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )? ( (lv_ui_8_0= ruleUiOptions ) )? ) )
+            // InternalModel2Blockly.g:1153:2: (otherlv_0= 'contains' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )? ( (lv_ui_8_0= ruleUiOptions ) )? )
             {
-            // InternalModel2Blockly.g:1151:2: (otherlv_0= 'contains' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )? ( (lv_ui_8_0= ruleUiOptions ) )? )
-            // InternalModel2Blockly.g:1152:3: otherlv_0= 'contains' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )? ( (lv_ui_8_0= ruleUiOptions ) )?
+            // InternalModel2Blockly.g:1153:2: (otherlv_0= 'contains' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )? ( (lv_ui_8_0= ruleUiOptions ) )? )
+            // InternalModel2Blockly.g:1154:3: otherlv_0= 'contains' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )? ( (lv_ui_8_0= ruleUiOptions ) )?
             {
             otherlv_0=(Token)match(input,46,FOLLOW_3); 
 
             			newLeafNode(otherlv_0, grammarAccess.getContainmentAccess().getContainsKeyword_0());
             		
-            // InternalModel2Blockly.g:1156:3: ( (otherlv_1= RULE_ID ) )
-            // InternalModel2Blockly.g:1157:4: (otherlv_1= RULE_ID )
+            // InternalModel2Blockly.g:1158:3: ( (otherlv_1= RULE_ID ) )
+            // InternalModel2Blockly.g:1159:4: (otherlv_1= RULE_ID )
             {
-            // InternalModel2Blockly.g:1157:4: (otherlv_1= RULE_ID )
-            // InternalModel2Blockly.g:1158:5: otherlv_1= RULE_ID
+            // InternalModel2Blockly.g:1159:4: (otherlv_1= RULE_ID )
+            // InternalModel2Blockly.g:1160:5: otherlv_1= RULE_ID
             {
 
             					if (current==null) {
@@ -2758,13 +2760,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1169:3: ( (lv_name_2_0= RULE_ID ) )
-            // InternalModel2Blockly.g:1170:4: (lv_name_2_0= RULE_ID )
+            // InternalModel2Blockly.g:1171:3: ( (lv_name_2_0= RULE_ID ) )
+            // InternalModel2Blockly.g:1172:4: (lv_name_2_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:1170:4: (lv_name_2_0= RULE_ID )
-            // InternalModel2Blockly.g:1171:5: lv_name_2_0= RULE_ID
+            // InternalModel2Blockly.g:1172:4: (lv_name_2_0= RULE_ID )
+            // InternalModel2Blockly.g:1173:5: lv_name_2_0= RULE_ID
             {
-            lv_name_2_0=(Token)match(input,RULE_ID,FOLLOW_51); 
+            lv_name_2_0=(Token)match(input,RULE_ID,FOLLOW_52); 
 
             					newLeafNode(lv_name_2_0, grammarAccess.getContainmentAccess().getNameIDTerminalRuleCall_2_0());
             				
@@ -2784,7 +2786,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1187:3: (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )?
+            // InternalModel2Blockly.g:1189:3: (otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']' )?
             int alt43=2;
             int LA43_0 = input.LA(1);
 
@@ -2793,19 +2795,19 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt43) {
                 case 1 :
-                    // InternalModel2Blockly.g:1188:4: otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']'
+                    // InternalModel2Blockly.g:1190:4: otherlv_3= '[' ( (lv_lower_4_0= RULE_INT ) ) otherlv_5= '..' ( (lv_upper_6_0= RULE_INT ) ) otherlv_7= ']'
                     {
-                    otherlv_3=(Token)match(input,47,FOLLOW_15); 
+                    otherlv_3=(Token)match(input,47,FOLLOW_42); 
 
                     				newLeafNode(otherlv_3, grammarAccess.getContainmentAccess().getLeftSquareBracketKeyword_3_0());
                     			
-                    // InternalModel2Blockly.g:1192:4: ( (lv_lower_4_0= RULE_INT ) )
-                    // InternalModel2Blockly.g:1193:5: (lv_lower_4_0= RULE_INT )
+                    // InternalModel2Blockly.g:1194:4: ( (lv_lower_4_0= RULE_INT ) )
+                    // InternalModel2Blockly.g:1195:5: (lv_lower_4_0= RULE_INT )
                     {
-                    // InternalModel2Blockly.g:1193:5: (lv_lower_4_0= RULE_INT )
-                    // InternalModel2Blockly.g:1194:6: lv_lower_4_0= RULE_INT
+                    // InternalModel2Blockly.g:1195:5: (lv_lower_4_0= RULE_INT )
+                    // InternalModel2Blockly.g:1196:6: lv_lower_4_0= RULE_INT
                     {
-                    lv_lower_4_0=(Token)match(input,RULE_INT,FOLLOW_52); 
+                    lv_lower_4_0=(Token)match(input,RULE_INT,FOLLOW_53); 
 
                     						newLeafNode(lv_lower_4_0, grammarAccess.getContainmentAccess().getLowerINTTerminalRuleCall_3_1_0());
                     					
@@ -2825,17 +2827,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    otherlv_5=(Token)match(input,48,FOLLOW_15); 
+                    otherlv_5=(Token)match(input,48,FOLLOW_42); 
 
                     				newLeafNode(otherlv_5, grammarAccess.getContainmentAccess().getFullStopFullStopKeyword_3_2());
                     			
-                    // InternalModel2Blockly.g:1214:4: ( (lv_upper_6_0= RULE_INT ) )
-                    // InternalModel2Blockly.g:1215:5: (lv_upper_6_0= RULE_INT )
+                    // InternalModel2Blockly.g:1216:4: ( (lv_upper_6_0= RULE_INT ) )
+                    // InternalModel2Blockly.g:1217:5: (lv_upper_6_0= RULE_INT )
                     {
-                    // InternalModel2Blockly.g:1215:5: (lv_upper_6_0= RULE_INT )
-                    // InternalModel2Blockly.g:1216:6: lv_upper_6_0= RULE_INT
+                    // InternalModel2Blockly.g:1217:5: (lv_upper_6_0= RULE_INT )
+                    // InternalModel2Blockly.g:1218:6: lv_upper_6_0= RULE_INT
                     {
-                    lv_upper_6_0=(Token)match(input,RULE_INT,FOLLOW_53); 
+                    lv_upper_6_0=(Token)match(input,RULE_INT,FOLLOW_54); 
 
                     						newLeafNode(lv_upper_6_0, grammarAccess.getContainmentAccess().getUpperINTTerminalRuleCall_3_3_0());
                     					
@@ -2855,7 +2857,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
                     }
 
-                    otherlv_7=(Token)match(input,49,FOLLOW_50); 
+                    otherlv_7=(Token)match(input,49,FOLLOW_51); 
 
                     				newLeafNode(otherlv_7, grammarAccess.getContainmentAccess().getRightSquareBracketKeyword_3_4());
                     			
@@ -2865,7 +2867,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1237:3: ( (lv_ui_8_0= ruleUiOptions ) )?
+            // InternalModel2Blockly.g:1239:3: ( (lv_ui_8_0= ruleUiOptions ) )?
             int alt44=2;
             int LA44_0 = input.LA(1);
 
@@ -2874,10 +2876,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt44) {
                 case 1 :
-                    // InternalModel2Blockly.g:1238:4: (lv_ui_8_0= ruleUiOptions )
+                    // InternalModel2Blockly.g:1240:4: (lv_ui_8_0= ruleUiOptions )
                     {
-                    // InternalModel2Blockly.g:1238:4: (lv_ui_8_0= ruleUiOptions )
-                    // InternalModel2Blockly.g:1239:5: lv_ui_8_0= ruleUiOptions
+                    // InternalModel2Blockly.g:1240:4: (lv_ui_8_0= ruleUiOptions )
+                    // InternalModel2Blockly.g:1241:5: lv_ui_8_0= ruleUiOptions
                     {
 
                     					newCompositeNode(grammarAccess.getContainmentAccess().getUiUiOptionsParserRuleCall_4_0());
@@ -2930,7 +2932,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleReference"
-    // InternalModel2Blockly.g:1260:1: entryRuleReference returns [EObject current=null] : iv_ruleReference= ruleReference EOF ;
+    // InternalModel2Blockly.g:1262:1: entryRuleReference returns [EObject current=null] : iv_ruleReference= ruleReference EOF ;
     public final EObject entryRuleReference() throws RecognitionException {
         EObject current = null;
 
@@ -2938,8 +2940,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:1260:50: (iv_ruleReference= ruleReference EOF )
-            // InternalModel2Blockly.g:1261:2: iv_ruleReference= ruleReference EOF
+            // InternalModel2Blockly.g:1262:50: (iv_ruleReference= ruleReference EOF )
+            // InternalModel2Blockly.g:1263:2: iv_ruleReference= ruleReference EOF
             {
              newCompositeNode(grammarAccess.getReferenceRule()); 
             pushFollow(FOLLOW_1);
@@ -2966,7 +2968,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleReference"
-    // InternalModel2Blockly.g:1267:1: ruleReference returns [EObject current=null] : (otherlv_0= 'reference' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) ( (lv_cardinality_3_0= ruleCardinality ) )? (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )? ( (lv_required_6_0= 'required' ) )? ( (lv_unique_7_0= 'unique' ) )? ( (lv_nonUnique_8_0= 'nonUnique' ) )? ( (lv_ordered_9_0= 'ordered' ) )? ( (lv_unordered_10_0= 'unordered' ) )? ( (lv_ui_11_0= ruleUiOptions ) )? ) ;
+    // InternalModel2Blockly.g:1269:1: ruleReference returns [EObject current=null] : (otherlv_0= 'reference' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) ( (lv_cardinality_3_0= ruleCardinality ) )? (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )? ( (lv_required_6_0= 'required' ) )? ( (lv_unique_7_0= 'unique' ) )? ( (lv_nonUnique_8_0= 'nonUnique' ) )? ( (lv_ordered_9_0= 'ordered' ) )? ( (lv_unordered_10_0= 'unordered' ) )? ( (lv_ui_11_0= ruleUiOptions ) )? ) ;
     public final EObject ruleReference() throws RecognitionException {
         EObject current = null;
 
@@ -2989,21 +2991,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:1273:2: ( (otherlv_0= 'reference' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) ( (lv_cardinality_3_0= ruleCardinality ) )? (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )? ( (lv_required_6_0= 'required' ) )? ( (lv_unique_7_0= 'unique' ) )? ( (lv_nonUnique_8_0= 'nonUnique' ) )? ( (lv_ordered_9_0= 'ordered' ) )? ( (lv_unordered_10_0= 'unordered' ) )? ( (lv_ui_11_0= ruleUiOptions ) )? ) )
-            // InternalModel2Blockly.g:1274:2: (otherlv_0= 'reference' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) ( (lv_cardinality_3_0= ruleCardinality ) )? (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )? ( (lv_required_6_0= 'required' ) )? ( (lv_unique_7_0= 'unique' ) )? ( (lv_nonUnique_8_0= 'nonUnique' ) )? ( (lv_ordered_9_0= 'ordered' ) )? ( (lv_unordered_10_0= 'unordered' ) )? ( (lv_ui_11_0= ruleUiOptions ) )? )
+            // InternalModel2Blockly.g:1275:2: ( (otherlv_0= 'reference' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) ( (lv_cardinality_3_0= ruleCardinality ) )? (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )? ( (lv_required_6_0= 'required' ) )? ( (lv_unique_7_0= 'unique' ) )? ( (lv_nonUnique_8_0= 'nonUnique' ) )? ( (lv_ordered_9_0= 'ordered' ) )? ( (lv_unordered_10_0= 'unordered' ) )? ( (lv_ui_11_0= ruleUiOptions ) )? ) )
+            // InternalModel2Blockly.g:1276:2: (otherlv_0= 'reference' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) ( (lv_cardinality_3_0= ruleCardinality ) )? (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )? ( (lv_required_6_0= 'required' ) )? ( (lv_unique_7_0= 'unique' ) )? ( (lv_nonUnique_8_0= 'nonUnique' ) )? ( (lv_ordered_9_0= 'ordered' ) )? ( (lv_unordered_10_0= 'unordered' ) )? ( (lv_ui_11_0= ruleUiOptions ) )? )
             {
-            // InternalModel2Blockly.g:1274:2: (otherlv_0= 'reference' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) ( (lv_cardinality_3_0= ruleCardinality ) )? (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )? ( (lv_required_6_0= 'required' ) )? ( (lv_unique_7_0= 'unique' ) )? ( (lv_nonUnique_8_0= 'nonUnique' ) )? ( (lv_ordered_9_0= 'ordered' ) )? ( (lv_unordered_10_0= 'unordered' ) )? ( (lv_ui_11_0= ruleUiOptions ) )? )
-            // InternalModel2Blockly.g:1275:3: otherlv_0= 'reference' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) ( (lv_cardinality_3_0= ruleCardinality ) )? (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )? ( (lv_required_6_0= 'required' ) )? ( (lv_unique_7_0= 'unique' ) )? ( (lv_nonUnique_8_0= 'nonUnique' ) )? ( (lv_ordered_9_0= 'ordered' ) )? ( (lv_unordered_10_0= 'unordered' ) )? ( (lv_ui_11_0= ruleUiOptions ) )?
+            // InternalModel2Blockly.g:1276:2: (otherlv_0= 'reference' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) ( (lv_cardinality_3_0= ruleCardinality ) )? (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )? ( (lv_required_6_0= 'required' ) )? ( (lv_unique_7_0= 'unique' ) )? ( (lv_nonUnique_8_0= 'nonUnique' ) )? ( (lv_ordered_9_0= 'ordered' ) )? ( (lv_unordered_10_0= 'unordered' ) )? ( (lv_ui_11_0= ruleUiOptions ) )? )
+            // InternalModel2Blockly.g:1277:3: otherlv_0= 'reference' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) ( (lv_cardinality_3_0= ruleCardinality ) )? (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )? ( (lv_required_6_0= 'required' ) )? ( (lv_unique_7_0= 'unique' ) )? ( (lv_nonUnique_8_0= 'nonUnique' ) )? ( (lv_ordered_9_0= 'ordered' ) )? ( (lv_unordered_10_0= 'unordered' ) )? ( (lv_ui_11_0= ruleUiOptions ) )?
             {
             otherlv_0=(Token)match(input,50,FOLLOW_3); 
 
             			newLeafNode(otherlv_0, grammarAccess.getReferenceAccess().getReferenceKeyword_0());
             		
-            // InternalModel2Blockly.g:1279:3: ( (otherlv_1= RULE_ID ) )
-            // InternalModel2Blockly.g:1280:4: (otherlv_1= RULE_ID )
+            // InternalModel2Blockly.g:1281:3: ( (otherlv_1= RULE_ID ) )
+            // InternalModel2Blockly.g:1282:4: (otherlv_1= RULE_ID )
             {
-            // InternalModel2Blockly.g:1280:4: (otherlv_1= RULE_ID )
-            // InternalModel2Blockly.g:1281:5: otherlv_1= RULE_ID
+            // InternalModel2Blockly.g:1282:4: (otherlv_1= RULE_ID )
+            // InternalModel2Blockly.g:1283:5: otherlv_1= RULE_ID
             {
 
             					if (current==null) {
@@ -3020,13 +3022,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1292:3: ( (lv_name_2_0= RULE_ID ) )
-            // InternalModel2Blockly.g:1293:4: (lv_name_2_0= RULE_ID )
+            // InternalModel2Blockly.g:1294:3: ( (lv_name_2_0= RULE_ID ) )
+            // InternalModel2Blockly.g:1295:4: (lv_name_2_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:1293:4: (lv_name_2_0= RULE_ID )
-            // InternalModel2Blockly.g:1294:5: lv_name_2_0= RULE_ID
+            // InternalModel2Blockly.g:1295:4: (lv_name_2_0= RULE_ID )
+            // InternalModel2Blockly.g:1296:5: lv_name_2_0= RULE_ID
             {
-            lv_name_2_0=(Token)match(input,RULE_ID,FOLLOW_54); 
+            lv_name_2_0=(Token)match(input,RULE_ID,FOLLOW_55); 
 
             					newLeafNode(lv_name_2_0, grammarAccess.getReferenceAccess().getNameIDTerminalRuleCall_2_0());
             				
@@ -3046,7 +3048,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1310:3: ( (lv_cardinality_3_0= ruleCardinality ) )?
+            // InternalModel2Blockly.g:1312:3: ( (lv_cardinality_3_0= ruleCardinality ) )?
             int alt45=2;
             int LA45_0 = input.LA(1);
 
@@ -3055,15 +3057,15 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt45) {
                 case 1 :
-                    // InternalModel2Blockly.g:1311:4: (lv_cardinality_3_0= ruleCardinality )
+                    // InternalModel2Blockly.g:1313:4: (lv_cardinality_3_0= ruleCardinality )
                     {
-                    // InternalModel2Blockly.g:1311:4: (lv_cardinality_3_0= ruleCardinality )
-                    // InternalModel2Blockly.g:1312:5: lv_cardinality_3_0= ruleCardinality
+                    // InternalModel2Blockly.g:1313:4: (lv_cardinality_3_0= ruleCardinality )
+                    // InternalModel2Blockly.g:1314:5: lv_cardinality_3_0= ruleCardinality
                     {
 
                     					newCompositeNode(grammarAccess.getReferenceAccess().getCardinalityCardinalityParserRuleCall_3_0());
                     				
-                    pushFollow(FOLLOW_55);
+                    pushFollow(FOLLOW_56);
                     lv_cardinality_3_0=ruleCardinality();
 
                     state._fsp--;
@@ -3088,7 +3090,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1329:3: (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )?
+            // InternalModel2Blockly.g:1331:3: (otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) ) )?
             int alt46=2;
             int LA46_0 = input.LA(1);
 
@@ -3097,19 +3099,19 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt46) {
                 case 1 :
-                    // InternalModel2Blockly.g:1330:4: otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) )
+                    // InternalModel2Blockly.g:1332:4: otherlv_4= 'opposite' ( (lv_oppositeName_5_0= RULE_ID ) )
                     {
                     otherlv_4=(Token)match(input,51,FOLLOW_3); 
 
                     				newLeafNode(otherlv_4, grammarAccess.getReferenceAccess().getOppositeKeyword_4_0());
                     			
-                    // InternalModel2Blockly.g:1334:4: ( (lv_oppositeName_5_0= RULE_ID ) )
-                    // InternalModel2Blockly.g:1335:5: (lv_oppositeName_5_0= RULE_ID )
+                    // InternalModel2Blockly.g:1336:4: ( (lv_oppositeName_5_0= RULE_ID ) )
+                    // InternalModel2Blockly.g:1337:5: (lv_oppositeName_5_0= RULE_ID )
                     {
-                    // InternalModel2Blockly.g:1335:5: (lv_oppositeName_5_0= RULE_ID )
-                    // InternalModel2Blockly.g:1336:6: lv_oppositeName_5_0= RULE_ID
+                    // InternalModel2Blockly.g:1337:5: (lv_oppositeName_5_0= RULE_ID )
+                    // InternalModel2Blockly.g:1338:6: lv_oppositeName_5_0= RULE_ID
                     {
-                    lv_oppositeName_5_0=(Token)match(input,RULE_ID,FOLLOW_56); 
+                    lv_oppositeName_5_0=(Token)match(input,RULE_ID,FOLLOW_57); 
 
                     						newLeafNode(lv_oppositeName_5_0, grammarAccess.getReferenceAccess().getOppositeNameIDTerminalRuleCall_4_1_0());
                     					
@@ -3135,7 +3137,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1353:3: ( (lv_required_6_0= 'required' ) )?
+            // InternalModel2Blockly.g:1355:3: ( (lv_required_6_0= 'required' ) )?
             int alt47=2;
             int LA47_0 = input.LA(1);
 
@@ -3144,12 +3146,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt47) {
                 case 1 :
-                    // InternalModel2Blockly.g:1354:4: (lv_required_6_0= 'required' )
+                    // InternalModel2Blockly.g:1356:4: (lv_required_6_0= 'required' )
                     {
-                    // InternalModel2Blockly.g:1354:4: (lv_required_6_0= 'required' )
-                    // InternalModel2Blockly.g:1355:5: lv_required_6_0= 'required'
+                    // InternalModel2Blockly.g:1356:4: (lv_required_6_0= 'required' )
+                    // InternalModel2Blockly.g:1357:5: lv_required_6_0= 'required'
                     {
-                    lv_required_6_0=(Token)match(input,40,FOLLOW_46); 
+                    lv_required_6_0=(Token)match(input,40,FOLLOW_47); 
 
                     					newLeafNode(lv_required_6_0, grammarAccess.getReferenceAccess().getRequiredRequiredKeyword_5_0());
                     				
@@ -3168,7 +3170,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1367:3: ( (lv_unique_7_0= 'unique' ) )?
+            // InternalModel2Blockly.g:1369:3: ( (lv_unique_7_0= 'unique' ) )?
             int alt48=2;
             int LA48_0 = input.LA(1);
 
@@ -3177,12 +3179,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt48) {
                 case 1 :
-                    // InternalModel2Blockly.g:1368:4: (lv_unique_7_0= 'unique' )
+                    // InternalModel2Blockly.g:1370:4: (lv_unique_7_0= 'unique' )
                     {
-                    // InternalModel2Blockly.g:1368:4: (lv_unique_7_0= 'unique' )
-                    // InternalModel2Blockly.g:1369:5: lv_unique_7_0= 'unique'
+                    // InternalModel2Blockly.g:1370:4: (lv_unique_7_0= 'unique' )
+                    // InternalModel2Blockly.g:1371:5: lv_unique_7_0= 'unique'
                     {
-                    lv_unique_7_0=(Token)match(input,42,FOLLOW_47); 
+                    lv_unique_7_0=(Token)match(input,42,FOLLOW_48); 
 
                     					newLeafNode(lv_unique_7_0, grammarAccess.getReferenceAccess().getUniqueUniqueKeyword_6_0());
                     				
@@ -3201,7 +3203,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1381:3: ( (lv_nonUnique_8_0= 'nonUnique' ) )?
+            // InternalModel2Blockly.g:1383:3: ( (lv_nonUnique_8_0= 'nonUnique' ) )?
             int alt49=2;
             int LA49_0 = input.LA(1);
 
@@ -3210,12 +3212,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt49) {
                 case 1 :
-                    // InternalModel2Blockly.g:1382:4: (lv_nonUnique_8_0= 'nonUnique' )
+                    // InternalModel2Blockly.g:1384:4: (lv_nonUnique_8_0= 'nonUnique' )
                     {
-                    // InternalModel2Blockly.g:1382:4: (lv_nonUnique_8_0= 'nonUnique' )
-                    // InternalModel2Blockly.g:1383:5: lv_nonUnique_8_0= 'nonUnique'
+                    // InternalModel2Blockly.g:1384:4: (lv_nonUnique_8_0= 'nonUnique' )
+                    // InternalModel2Blockly.g:1385:5: lv_nonUnique_8_0= 'nonUnique'
                     {
-                    lv_nonUnique_8_0=(Token)match(input,43,FOLLOW_48); 
+                    lv_nonUnique_8_0=(Token)match(input,43,FOLLOW_49); 
 
                     					newLeafNode(lv_nonUnique_8_0, grammarAccess.getReferenceAccess().getNonUniqueNonUniqueKeyword_7_0());
                     				
@@ -3234,7 +3236,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1395:3: ( (lv_ordered_9_0= 'ordered' ) )?
+            // InternalModel2Blockly.g:1397:3: ( (lv_ordered_9_0= 'ordered' ) )?
             int alt50=2;
             int LA50_0 = input.LA(1);
 
@@ -3243,12 +3245,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt50) {
                 case 1 :
-                    // InternalModel2Blockly.g:1396:4: (lv_ordered_9_0= 'ordered' )
+                    // InternalModel2Blockly.g:1398:4: (lv_ordered_9_0= 'ordered' )
                     {
-                    // InternalModel2Blockly.g:1396:4: (lv_ordered_9_0= 'ordered' )
-                    // InternalModel2Blockly.g:1397:5: lv_ordered_9_0= 'ordered'
+                    // InternalModel2Blockly.g:1398:4: (lv_ordered_9_0= 'ordered' )
+                    // InternalModel2Blockly.g:1399:5: lv_ordered_9_0= 'ordered'
                     {
-                    lv_ordered_9_0=(Token)match(input,44,FOLLOW_49); 
+                    lv_ordered_9_0=(Token)match(input,44,FOLLOW_50); 
 
                     					newLeafNode(lv_ordered_9_0, grammarAccess.getReferenceAccess().getOrderedOrderedKeyword_8_0());
                     				
@@ -3267,7 +3269,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1409:3: ( (lv_unordered_10_0= 'unordered' ) )?
+            // InternalModel2Blockly.g:1411:3: ( (lv_unordered_10_0= 'unordered' ) )?
             int alt51=2;
             int LA51_0 = input.LA(1);
 
@@ -3276,12 +3278,12 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt51) {
                 case 1 :
-                    // InternalModel2Blockly.g:1410:4: (lv_unordered_10_0= 'unordered' )
+                    // InternalModel2Blockly.g:1412:4: (lv_unordered_10_0= 'unordered' )
                     {
-                    // InternalModel2Blockly.g:1410:4: (lv_unordered_10_0= 'unordered' )
-                    // InternalModel2Blockly.g:1411:5: lv_unordered_10_0= 'unordered'
+                    // InternalModel2Blockly.g:1412:4: (lv_unordered_10_0= 'unordered' )
+                    // InternalModel2Blockly.g:1413:5: lv_unordered_10_0= 'unordered'
                     {
-                    lv_unordered_10_0=(Token)match(input,45,FOLLOW_50); 
+                    lv_unordered_10_0=(Token)match(input,45,FOLLOW_51); 
 
                     					newLeafNode(lv_unordered_10_0, grammarAccess.getReferenceAccess().getUnorderedUnorderedKeyword_9_0());
                     				
@@ -3300,7 +3302,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1423:3: ( (lv_ui_11_0= ruleUiOptions ) )?
+            // InternalModel2Blockly.g:1425:3: ( (lv_ui_11_0= ruleUiOptions ) )?
             int alt52=2;
             int LA52_0 = input.LA(1);
 
@@ -3309,10 +3311,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt52) {
                 case 1 :
-                    // InternalModel2Blockly.g:1424:4: (lv_ui_11_0= ruleUiOptions )
+                    // InternalModel2Blockly.g:1426:4: (lv_ui_11_0= ruleUiOptions )
                     {
-                    // InternalModel2Blockly.g:1424:4: (lv_ui_11_0= ruleUiOptions )
-                    // InternalModel2Blockly.g:1425:5: lv_ui_11_0= ruleUiOptions
+                    // InternalModel2Blockly.g:1426:4: (lv_ui_11_0= ruleUiOptions )
+                    // InternalModel2Blockly.g:1427:5: lv_ui_11_0= ruleUiOptions
                     {
 
                     					newCompositeNode(grammarAccess.getReferenceAccess().getUiUiOptionsParserRuleCall_10_0());
@@ -3365,7 +3367,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleValueInput"
-    // InternalModel2Blockly.g:1446:1: entryRuleValueInput returns [EObject current=null] : iv_ruleValueInput= ruleValueInput EOF ;
+    // InternalModel2Blockly.g:1448:1: entryRuleValueInput returns [EObject current=null] : iv_ruleValueInput= ruleValueInput EOF ;
     public final EObject entryRuleValueInput() throws RecognitionException {
         EObject current = null;
 
@@ -3373,8 +3375,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:1446:51: (iv_ruleValueInput= ruleValueInput EOF )
-            // InternalModel2Blockly.g:1447:2: iv_ruleValueInput= ruleValueInput EOF
+            // InternalModel2Blockly.g:1448:51: (iv_ruleValueInput= ruleValueInput EOF )
+            // InternalModel2Blockly.g:1449:2: iv_ruleValueInput= ruleValueInput EOF
             {
              newCompositeNode(grammarAccess.getValueInputRule()); 
             pushFollow(FOLLOW_1);
@@ -3401,7 +3403,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleValueInput"
-    // InternalModel2Blockly.g:1453:1: ruleValueInput returns [EObject current=null] : (otherlv_0= 'value' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )? ( (lv_ui_5_0= ruleUiOptions ) )? ) ;
+    // InternalModel2Blockly.g:1455:1: ruleValueInput returns [EObject current=null] : (otherlv_0= 'value' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )? ( (lv_ui_5_0= ruleUiOptions ) )? ) ;
     public final EObject ruleValueInput() throws RecognitionException {
         EObject current = null;
 
@@ -3417,21 +3419,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:1459:2: ( (otherlv_0= 'value' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )? ( (lv_ui_5_0= ruleUiOptions ) )? ) )
-            // InternalModel2Blockly.g:1460:2: (otherlv_0= 'value' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )? ( (lv_ui_5_0= ruleUiOptions ) )? )
+            // InternalModel2Blockly.g:1461:2: ( (otherlv_0= 'value' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )? ( (lv_ui_5_0= ruleUiOptions ) )? ) )
+            // InternalModel2Blockly.g:1462:2: (otherlv_0= 'value' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )? ( (lv_ui_5_0= ruleUiOptions ) )? )
             {
-            // InternalModel2Blockly.g:1460:2: (otherlv_0= 'value' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )? ( (lv_ui_5_0= ruleUiOptions ) )? )
-            // InternalModel2Blockly.g:1461:3: otherlv_0= 'value' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )? ( (lv_ui_5_0= ruleUiOptions ) )?
+            // InternalModel2Blockly.g:1462:2: (otherlv_0= 'value' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )? ( (lv_ui_5_0= ruleUiOptions ) )? )
+            // InternalModel2Blockly.g:1463:3: otherlv_0= 'value' ( (otherlv_1= RULE_ID ) ) ( (lv_name_2_0= RULE_ID ) ) (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )? ( (lv_ui_5_0= ruleUiOptions ) )?
             {
             otherlv_0=(Token)match(input,52,FOLLOW_3); 
 
             			newLeafNode(otherlv_0, grammarAccess.getValueInputAccess().getValueKeyword_0());
             		
-            // InternalModel2Blockly.g:1465:3: ( (otherlv_1= RULE_ID ) )
-            // InternalModel2Blockly.g:1466:4: (otherlv_1= RULE_ID )
+            // InternalModel2Blockly.g:1467:3: ( (otherlv_1= RULE_ID ) )
+            // InternalModel2Blockly.g:1468:4: (otherlv_1= RULE_ID )
             {
-            // InternalModel2Blockly.g:1466:4: (otherlv_1= RULE_ID )
-            // InternalModel2Blockly.g:1467:5: otherlv_1= RULE_ID
+            // InternalModel2Blockly.g:1468:4: (otherlv_1= RULE_ID )
+            // InternalModel2Blockly.g:1469:5: otherlv_1= RULE_ID
             {
 
             					if (current==null) {
@@ -3448,13 +3450,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1478:3: ( (lv_name_2_0= RULE_ID ) )
-            // InternalModel2Blockly.g:1479:4: (lv_name_2_0= RULE_ID )
+            // InternalModel2Blockly.g:1480:3: ( (lv_name_2_0= RULE_ID ) )
+            // InternalModel2Blockly.g:1481:4: (lv_name_2_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:1479:4: (lv_name_2_0= RULE_ID )
-            // InternalModel2Blockly.g:1480:5: lv_name_2_0= RULE_ID
+            // InternalModel2Blockly.g:1481:4: (lv_name_2_0= RULE_ID )
+            // InternalModel2Blockly.g:1482:5: lv_name_2_0= RULE_ID
             {
-            lv_name_2_0=(Token)match(input,RULE_ID,FOLLOW_57); 
+            lv_name_2_0=(Token)match(input,RULE_ID,FOLLOW_58); 
 
             					newLeafNode(lv_name_2_0, grammarAccess.getValueInputAccess().getNameIDTerminalRuleCall_2_0());
             				
@@ -3474,7 +3476,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1496:3: (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )?
+            // InternalModel2Blockly.g:1498:3: (otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) ) )?
             int alt53=2;
             int LA53_0 = input.LA(1);
 
@@ -3483,24 +3485,24 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt53) {
                 case 1 :
-                    // InternalModel2Blockly.g:1497:4: otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) )
+                    // InternalModel2Blockly.g:1499:4: otherlv_3= 'shadow' ( (otherlv_4= RULE_ID ) )
                     {
                     otherlv_3=(Token)match(input,53,FOLLOW_3); 
 
                     				newLeafNode(otherlv_3, grammarAccess.getValueInputAccess().getShadowKeyword_3_0());
                     			
-                    // InternalModel2Blockly.g:1501:4: ( (otherlv_4= RULE_ID ) )
-                    // InternalModel2Blockly.g:1502:5: (otherlv_4= RULE_ID )
+                    // InternalModel2Blockly.g:1503:4: ( (otherlv_4= RULE_ID ) )
+                    // InternalModel2Blockly.g:1504:5: (otherlv_4= RULE_ID )
                     {
-                    // InternalModel2Blockly.g:1502:5: (otherlv_4= RULE_ID )
-                    // InternalModel2Blockly.g:1503:6: otherlv_4= RULE_ID
+                    // InternalModel2Blockly.g:1504:5: (otherlv_4= RULE_ID )
+                    // InternalModel2Blockly.g:1505:6: otherlv_4= RULE_ID
                     {
 
                     						if (current==null) {
                     							current = createModelElement(grammarAccess.getValueInputRule());
                     						}
                     					
-                    otherlv_4=(Token)match(input,RULE_ID,FOLLOW_50); 
+                    otherlv_4=(Token)match(input,RULE_ID,FOLLOW_51); 
 
                     						newLeafNode(otherlv_4, grammarAccess.getValueInputAccess().getShadowTypeClassDefCrossReference_3_1_0());
                     					
@@ -3516,7 +3518,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1515:3: ( (lv_ui_5_0= ruleUiOptions ) )?
+            // InternalModel2Blockly.g:1517:3: ( (lv_ui_5_0= ruleUiOptions ) )?
             int alt54=2;
             int LA54_0 = input.LA(1);
 
@@ -3525,10 +3527,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt54) {
                 case 1 :
-                    // InternalModel2Blockly.g:1516:4: (lv_ui_5_0= ruleUiOptions )
+                    // InternalModel2Blockly.g:1518:4: (lv_ui_5_0= ruleUiOptions )
                     {
-                    // InternalModel2Blockly.g:1516:4: (lv_ui_5_0= ruleUiOptions )
-                    // InternalModel2Blockly.g:1517:5: lv_ui_5_0= ruleUiOptions
+                    // InternalModel2Blockly.g:1518:4: (lv_ui_5_0= ruleUiOptions )
+                    // InternalModel2Blockly.g:1519:5: lv_ui_5_0= ruleUiOptions
                     {
 
                     					newCompositeNode(grammarAccess.getValueInputAccess().getUiUiOptionsParserRuleCall_4_0());
@@ -3581,7 +3583,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleCardinality"
-    // InternalModel2Blockly.g:1538:1: entryRuleCardinality returns [EObject current=null] : iv_ruleCardinality= ruleCardinality EOF ;
+    // InternalModel2Blockly.g:1540:1: entryRuleCardinality returns [EObject current=null] : iv_ruleCardinality= ruleCardinality EOF ;
     public final EObject entryRuleCardinality() throws RecognitionException {
         EObject current = null;
 
@@ -3589,8 +3591,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:1538:52: (iv_ruleCardinality= ruleCardinality EOF )
-            // InternalModel2Blockly.g:1539:2: iv_ruleCardinality= ruleCardinality EOF
+            // InternalModel2Blockly.g:1540:52: (iv_ruleCardinality= ruleCardinality EOF )
+            // InternalModel2Blockly.g:1541:2: iv_ruleCardinality= ruleCardinality EOF
             {
              newCompositeNode(grammarAccess.getCardinalityRule()); 
             pushFollow(FOLLOW_1);
@@ -3617,7 +3619,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleCardinality"
-    // InternalModel2Blockly.g:1545:1: ruleCardinality returns [EObject current=null] : (otherlv_0= '[' ( (lv_lower_1_0= RULE_INT ) ) otherlv_2= '..' ( (lv_upper_3_0= RULE_INT ) ) otherlv_4= ']' ) ;
+    // InternalModel2Blockly.g:1547:1: ruleCardinality returns [EObject current=null] : (otherlv_0= '[' ( (lv_lower_1_0= RULE_INT ) ) otherlv_2= '..' ( (lv_upper_3_0= RULE_INT ) ) otherlv_4= ']' ) ;
     public final EObject ruleCardinality() throws RecognitionException {
         EObject current = null;
 
@@ -3631,23 +3633,23 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:1551:2: ( (otherlv_0= '[' ( (lv_lower_1_0= RULE_INT ) ) otherlv_2= '..' ( (lv_upper_3_0= RULE_INT ) ) otherlv_4= ']' ) )
-            // InternalModel2Blockly.g:1552:2: (otherlv_0= '[' ( (lv_lower_1_0= RULE_INT ) ) otherlv_2= '..' ( (lv_upper_3_0= RULE_INT ) ) otherlv_4= ']' )
+            // InternalModel2Blockly.g:1553:2: ( (otherlv_0= '[' ( (lv_lower_1_0= RULE_INT ) ) otherlv_2= '..' ( (lv_upper_3_0= RULE_INT ) ) otherlv_4= ']' ) )
+            // InternalModel2Blockly.g:1554:2: (otherlv_0= '[' ( (lv_lower_1_0= RULE_INT ) ) otherlv_2= '..' ( (lv_upper_3_0= RULE_INT ) ) otherlv_4= ']' )
             {
-            // InternalModel2Blockly.g:1552:2: (otherlv_0= '[' ( (lv_lower_1_0= RULE_INT ) ) otherlv_2= '..' ( (lv_upper_3_0= RULE_INT ) ) otherlv_4= ']' )
-            // InternalModel2Blockly.g:1553:3: otherlv_0= '[' ( (lv_lower_1_0= RULE_INT ) ) otherlv_2= '..' ( (lv_upper_3_0= RULE_INT ) ) otherlv_4= ']'
+            // InternalModel2Blockly.g:1554:2: (otherlv_0= '[' ( (lv_lower_1_0= RULE_INT ) ) otherlv_2= '..' ( (lv_upper_3_0= RULE_INT ) ) otherlv_4= ']' )
+            // InternalModel2Blockly.g:1555:3: otherlv_0= '[' ( (lv_lower_1_0= RULE_INT ) ) otherlv_2= '..' ( (lv_upper_3_0= RULE_INT ) ) otherlv_4= ']'
             {
-            otherlv_0=(Token)match(input,47,FOLLOW_15); 
+            otherlv_0=(Token)match(input,47,FOLLOW_42); 
 
             			newLeafNode(otherlv_0, grammarAccess.getCardinalityAccess().getLeftSquareBracketKeyword_0());
             		
-            // InternalModel2Blockly.g:1557:3: ( (lv_lower_1_0= RULE_INT ) )
-            // InternalModel2Blockly.g:1558:4: (lv_lower_1_0= RULE_INT )
+            // InternalModel2Blockly.g:1559:3: ( (lv_lower_1_0= RULE_INT ) )
+            // InternalModel2Blockly.g:1560:4: (lv_lower_1_0= RULE_INT )
             {
-            // InternalModel2Blockly.g:1558:4: (lv_lower_1_0= RULE_INT )
-            // InternalModel2Blockly.g:1559:5: lv_lower_1_0= RULE_INT
+            // InternalModel2Blockly.g:1560:4: (lv_lower_1_0= RULE_INT )
+            // InternalModel2Blockly.g:1561:5: lv_lower_1_0= RULE_INT
             {
-            lv_lower_1_0=(Token)match(input,RULE_INT,FOLLOW_52); 
+            lv_lower_1_0=(Token)match(input,RULE_INT,FOLLOW_53); 
 
             					newLeafNode(lv_lower_1_0, grammarAccess.getCardinalityAccess().getLowerINTTerminalRuleCall_1_0());
             				
@@ -3667,17 +3669,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_2=(Token)match(input,48,FOLLOW_15); 
+            otherlv_2=(Token)match(input,48,FOLLOW_42); 
 
             			newLeafNode(otherlv_2, grammarAccess.getCardinalityAccess().getFullStopFullStopKeyword_2());
             		
-            // InternalModel2Blockly.g:1579:3: ( (lv_upper_3_0= RULE_INT ) )
-            // InternalModel2Blockly.g:1580:4: (lv_upper_3_0= RULE_INT )
+            // InternalModel2Blockly.g:1581:3: ( (lv_upper_3_0= RULE_INT ) )
+            // InternalModel2Blockly.g:1582:4: (lv_upper_3_0= RULE_INT )
             {
-            // InternalModel2Blockly.g:1580:4: (lv_upper_3_0= RULE_INT )
-            // InternalModel2Blockly.g:1581:5: lv_upper_3_0= RULE_INT
+            // InternalModel2Blockly.g:1582:4: (lv_upper_3_0= RULE_INT )
+            // InternalModel2Blockly.g:1583:5: lv_upper_3_0= RULE_INT
             {
-            lv_upper_3_0=(Token)match(input,RULE_INT,FOLLOW_53); 
+            lv_upper_3_0=(Token)match(input,RULE_INT,FOLLOW_54); 
 
             					newLeafNode(lv_upper_3_0, grammarAccess.getCardinalityAccess().getUpperINTTerminalRuleCall_3_0());
             				
@@ -3724,7 +3726,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleUiOptions"
-    // InternalModel2Blockly.g:1605:1: entryRuleUiOptions returns [EObject current=null] : iv_ruleUiOptions= ruleUiOptions EOF ;
+    // InternalModel2Blockly.g:1607:1: entryRuleUiOptions returns [EObject current=null] : iv_ruleUiOptions= ruleUiOptions EOF ;
     public final EObject entryRuleUiOptions() throws RecognitionException {
         EObject current = null;
 
@@ -3732,8 +3734,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:1605:50: (iv_ruleUiOptions= ruleUiOptions EOF )
-            // InternalModel2Blockly.g:1606:2: iv_ruleUiOptions= ruleUiOptions EOF
+            // InternalModel2Blockly.g:1607:50: (iv_ruleUiOptions= ruleUiOptions EOF )
+            // InternalModel2Blockly.g:1608:2: iv_ruleUiOptions= ruleUiOptions EOF
             {
              newCompositeNode(grammarAccess.getUiOptionsRule()); 
             pushFollow(FOLLOW_1);
@@ -3760,7 +3762,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleUiOptions"
-    // InternalModel2Blockly.g:1612:1: ruleUiOptions returns [EObject current=null] : ( (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) ) | (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) ) | (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) ) | (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) ) | (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) ) | (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) ) | ( (lv_uiReadonly_12_0= 'readonly' ) ) | ( (lv_uiHidden_13_0= 'hidden' ) ) | (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) ) | (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) ) )+ ;
+    // InternalModel2Blockly.g:1614:1: ruleUiOptions returns [EObject current=null] : ( (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) ) | (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) ) | (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) ) | (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) ) | (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) ) | (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) ) | ( (lv_uiReadonly_12_0= 'readonly' ) ) | ( (lv_uiHidden_13_0= 'hidden' ) ) | (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) ) | (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) ) )+ ;
     public final EObject ruleUiOptions() throws RecognitionException {
         EObject current = null;
 
@@ -3789,10 +3791,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:1618:2: ( ( (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) ) | (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) ) | (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) ) | (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) ) | (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) ) | (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) ) | ( (lv_uiReadonly_12_0= 'readonly' ) ) | ( (lv_uiHidden_13_0= 'hidden' ) ) | (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) ) | (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) ) )+ )
-            // InternalModel2Blockly.g:1619:2: ( (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) ) | (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) ) | (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) ) | (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) ) | (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) ) | (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) ) | ( (lv_uiReadonly_12_0= 'readonly' ) ) | ( (lv_uiHidden_13_0= 'hidden' ) ) | (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) ) | (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) ) )+
+            // InternalModel2Blockly.g:1620:2: ( ( (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) ) | (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) ) | (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) ) | (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) ) | (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) ) | (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) ) | ( (lv_uiReadonly_12_0= 'readonly' ) ) | ( (lv_uiHidden_13_0= 'hidden' ) ) | (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) ) | (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) ) )+ )
+            // InternalModel2Blockly.g:1621:2: ( (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) ) | (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) ) | (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) ) | (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) ) | (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) ) | (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) ) | ( (lv_uiReadonly_12_0= 'readonly' ) ) | ( (lv_uiHidden_13_0= 'hidden' ) ) | (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) ) | (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) ) )+
             {
-            // InternalModel2Blockly.g:1619:2: ( (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) ) | (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) ) | (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) ) | (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) ) | (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) ) | (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) ) | ( (lv_uiReadonly_12_0= 'readonly' ) ) | ( (lv_uiHidden_13_0= 'hidden' ) ) | (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) ) | (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) ) )+
+            // InternalModel2Blockly.g:1621:2: ( (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) ) | (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) ) | (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) ) | (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) ) | (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) ) | (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) ) | ( (lv_uiReadonly_12_0= 'readonly' ) ) | ( (lv_uiHidden_13_0= 'hidden' ) ) | (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) ) | (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) ) )+
             int cnt55=0;
             loop55:
             do {
@@ -3853,25 +3855,25 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
                 switch (alt55) {
             	case 1 :
-            	    // InternalModel2Blockly.g:1620:3: (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) )
+            	    // InternalModel2Blockly.g:1622:3: (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) )
             	    {
-            	    // InternalModel2Blockly.g:1620:3: (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) )
-            	    // InternalModel2Blockly.g:1621:4: otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) )
+            	    // InternalModel2Blockly.g:1622:3: (otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) ) )
+            	    // InternalModel2Blockly.g:1623:4: otherlv_0= 'widget' ( (lv_widget_1_0= ruleUiWidget ) )
             	    {
-            	    otherlv_0=(Token)match(input,54,FOLLOW_58); 
+            	    otherlv_0=(Token)match(input,54,FOLLOW_59); 
 
             	    				newLeafNode(otherlv_0, grammarAccess.getUiOptionsAccess().getWidgetKeyword_0_0());
             	    			
-            	    // InternalModel2Blockly.g:1625:4: ( (lv_widget_1_0= ruleUiWidget ) )
-            	    // InternalModel2Blockly.g:1626:5: (lv_widget_1_0= ruleUiWidget )
+            	    // InternalModel2Blockly.g:1627:4: ( (lv_widget_1_0= ruleUiWidget ) )
+            	    // InternalModel2Blockly.g:1628:5: (lv_widget_1_0= ruleUiWidget )
             	    {
-            	    // InternalModel2Blockly.g:1626:5: (lv_widget_1_0= ruleUiWidget )
-            	    // InternalModel2Blockly.g:1627:6: lv_widget_1_0= ruleUiWidget
+            	    // InternalModel2Blockly.g:1628:5: (lv_widget_1_0= ruleUiWidget )
+            	    // InternalModel2Blockly.g:1629:6: lv_widget_1_0= ruleUiWidget
             	    {
 
             	    						newCompositeNode(grammarAccess.getUiOptionsAccess().getWidgetUiWidgetEnumRuleCall_0_1_0());
             	    					
-            	    pushFollow(FOLLOW_50);
+            	    pushFollow(FOLLOW_51);
             	    lv_widget_1_0=ruleUiWidget();
 
             	    state._fsp--;
@@ -3900,22 +3902,22 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 2 :
-            	    // InternalModel2Blockly.g:1646:3: (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) )
+            	    // InternalModel2Blockly.g:1648:3: (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) )
             	    {
-            	    // InternalModel2Blockly.g:1646:3: (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) )
-            	    // InternalModel2Blockly.g:1647:4: otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) )
+            	    // InternalModel2Blockly.g:1648:3: (otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) ) )
+            	    // InternalModel2Blockly.g:1649:4: otherlv_2= 'uiLabel' ( (lv_uiLabel_3_0= RULE_STRING ) )
             	    {
             	    otherlv_2=(Token)match(input,55,FOLLOW_5); 
 
             	    				newLeafNode(otherlv_2, grammarAccess.getUiOptionsAccess().getUiLabelKeyword_1_0());
             	    			
-            	    // InternalModel2Blockly.g:1651:4: ( (lv_uiLabel_3_0= RULE_STRING ) )
-            	    // InternalModel2Blockly.g:1652:5: (lv_uiLabel_3_0= RULE_STRING )
+            	    // InternalModel2Blockly.g:1653:4: ( (lv_uiLabel_3_0= RULE_STRING ) )
+            	    // InternalModel2Blockly.g:1654:5: (lv_uiLabel_3_0= RULE_STRING )
             	    {
-            	    // InternalModel2Blockly.g:1652:5: (lv_uiLabel_3_0= RULE_STRING )
-            	    // InternalModel2Blockly.g:1653:6: lv_uiLabel_3_0= RULE_STRING
+            	    // InternalModel2Blockly.g:1654:5: (lv_uiLabel_3_0= RULE_STRING )
+            	    // InternalModel2Blockly.g:1655:6: lv_uiLabel_3_0= RULE_STRING
             	    {
-            	    lv_uiLabel_3_0=(Token)match(input,RULE_STRING,FOLLOW_50); 
+            	    lv_uiLabel_3_0=(Token)match(input,RULE_STRING,FOLLOW_51); 
 
             	    						newLeafNode(lv_uiLabel_3_0, grammarAccess.getUiOptionsAccess().getUiLabelSTRINGTerminalRuleCall_1_1_0());
             	    					
@@ -3942,22 +3944,22 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 3 :
-            	    // InternalModel2Blockly.g:1671:3: (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) )
+            	    // InternalModel2Blockly.g:1673:3: (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) )
             	    {
-            	    // InternalModel2Blockly.g:1671:3: (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) )
-            	    // InternalModel2Blockly.g:1672:4: otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) )
+            	    // InternalModel2Blockly.g:1673:3: (otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) ) )
+            	    // InternalModel2Blockly.g:1674:4: otherlv_4= 'help' ( (lv_help_5_0= RULE_STRING ) )
             	    {
             	    otherlv_4=(Token)match(input,56,FOLLOW_5); 
 
             	    				newLeafNode(otherlv_4, grammarAccess.getUiOptionsAccess().getHelpKeyword_2_0());
             	    			
-            	    // InternalModel2Blockly.g:1676:4: ( (lv_help_5_0= RULE_STRING ) )
-            	    // InternalModel2Blockly.g:1677:5: (lv_help_5_0= RULE_STRING )
+            	    // InternalModel2Blockly.g:1678:4: ( (lv_help_5_0= RULE_STRING ) )
+            	    // InternalModel2Blockly.g:1679:5: (lv_help_5_0= RULE_STRING )
             	    {
-            	    // InternalModel2Blockly.g:1677:5: (lv_help_5_0= RULE_STRING )
-            	    // InternalModel2Blockly.g:1678:6: lv_help_5_0= RULE_STRING
+            	    // InternalModel2Blockly.g:1679:5: (lv_help_5_0= RULE_STRING )
+            	    // InternalModel2Blockly.g:1680:6: lv_help_5_0= RULE_STRING
             	    {
-            	    lv_help_5_0=(Token)match(input,RULE_STRING,FOLLOW_50); 
+            	    lv_help_5_0=(Token)match(input,RULE_STRING,FOLLOW_51); 
 
             	    						newLeafNode(lv_help_5_0, grammarAccess.getUiOptionsAccess().getHelpSTRINGTerminalRuleCall_2_1_0());
             	    					
@@ -3984,22 +3986,22 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 4 :
-            	    // InternalModel2Blockly.g:1696:3: (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) )
+            	    // InternalModel2Blockly.g:1698:3: (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) )
             	    {
-            	    // InternalModel2Blockly.g:1696:3: (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) )
-            	    // InternalModel2Blockly.g:1697:4: otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) )
+            	    // InternalModel2Blockly.g:1698:3: (otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) ) )
+            	    // InternalModel2Blockly.g:1699:4: otherlv_6= 'placeholder' ( (lv_placeholder_7_0= RULE_STRING ) )
             	    {
             	    otherlv_6=(Token)match(input,57,FOLLOW_5); 
 
             	    				newLeafNode(otherlv_6, grammarAccess.getUiOptionsAccess().getPlaceholderKeyword_3_0());
             	    			
-            	    // InternalModel2Blockly.g:1701:4: ( (lv_placeholder_7_0= RULE_STRING ) )
-            	    // InternalModel2Blockly.g:1702:5: (lv_placeholder_7_0= RULE_STRING )
+            	    // InternalModel2Blockly.g:1703:4: ( (lv_placeholder_7_0= RULE_STRING ) )
+            	    // InternalModel2Blockly.g:1704:5: (lv_placeholder_7_0= RULE_STRING )
             	    {
-            	    // InternalModel2Blockly.g:1702:5: (lv_placeholder_7_0= RULE_STRING )
-            	    // InternalModel2Blockly.g:1703:6: lv_placeholder_7_0= RULE_STRING
+            	    // InternalModel2Blockly.g:1704:5: (lv_placeholder_7_0= RULE_STRING )
+            	    // InternalModel2Blockly.g:1705:6: lv_placeholder_7_0= RULE_STRING
             	    {
-            	    lv_placeholder_7_0=(Token)match(input,RULE_STRING,FOLLOW_50); 
+            	    lv_placeholder_7_0=(Token)match(input,RULE_STRING,FOLLOW_51); 
 
             	    						newLeafNode(lv_placeholder_7_0, grammarAccess.getUiOptionsAccess().getPlaceholderSTRINGTerminalRuleCall_3_1_0());
             	    					
@@ -4026,22 +4028,22 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 5 :
-            	    // InternalModel2Blockly.g:1721:3: (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) )
+            	    // InternalModel2Blockly.g:1723:3: (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) )
             	    {
-            	    // InternalModel2Blockly.g:1721:3: (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) )
-            	    // InternalModel2Blockly.g:1722:4: otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) )
+            	    // InternalModel2Blockly.g:1723:3: (otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) ) )
+            	    // InternalModel2Blockly.g:1724:4: otherlv_8= 'group' ( (lv_group_9_0= RULE_STRING ) )
             	    {
             	    otherlv_8=(Token)match(input,58,FOLLOW_5); 
 
             	    				newLeafNode(otherlv_8, grammarAccess.getUiOptionsAccess().getGroupKeyword_4_0());
             	    			
-            	    // InternalModel2Blockly.g:1726:4: ( (lv_group_9_0= RULE_STRING ) )
-            	    // InternalModel2Blockly.g:1727:5: (lv_group_9_0= RULE_STRING )
+            	    // InternalModel2Blockly.g:1728:4: ( (lv_group_9_0= RULE_STRING ) )
+            	    // InternalModel2Blockly.g:1729:5: (lv_group_9_0= RULE_STRING )
             	    {
-            	    // InternalModel2Blockly.g:1727:5: (lv_group_9_0= RULE_STRING )
-            	    // InternalModel2Blockly.g:1728:6: lv_group_9_0= RULE_STRING
+            	    // InternalModel2Blockly.g:1729:5: (lv_group_9_0= RULE_STRING )
+            	    // InternalModel2Blockly.g:1730:6: lv_group_9_0= RULE_STRING
             	    {
-            	    lv_group_9_0=(Token)match(input,RULE_STRING,FOLLOW_50); 
+            	    lv_group_9_0=(Token)match(input,RULE_STRING,FOLLOW_51); 
 
             	    						newLeafNode(lv_group_9_0, grammarAccess.getUiOptionsAccess().getGroupSTRINGTerminalRuleCall_4_1_0());
             	    					
@@ -4068,22 +4070,22 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 6 :
-            	    // InternalModel2Blockly.g:1746:3: (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) )
+            	    // InternalModel2Blockly.g:1748:3: (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) )
             	    {
-            	    // InternalModel2Blockly.g:1746:3: (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) )
-            	    // InternalModel2Blockly.g:1747:4: otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) )
+            	    // InternalModel2Blockly.g:1748:3: (otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) ) )
+            	    // InternalModel2Blockly.g:1749:4: otherlv_10= 'order' ( (lv_order_11_0= RULE_INT ) )
             	    {
-            	    otherlv_10=(Token)match(input,59,FOLLOW_15); 
+            	    otherlv_10=(Token)match(input,59,FOLLOW_42); 
 
             	    				newLeafNode(otherlv_10, grammarAccess.getUiOptionsAccess().getOrderKeyword_5_0());
             	    			
-            	    // InternalModel2Blockly.g:1751:4: ( (lv_order_11_0= RULE_INT ) )
-            	    // InternalModel2Blockly.g:1752:5: (lv_order_11_0= RULE_INT )
+            	    // InternalModel2Blockly.g:1753:4: ( (lv_order_11_0= RULE_INT ) )
+            	    // InternalModel2Blockly.g:1754:5: (lv_order_11_0= RULE_INT )
             	    {
-            	    // InternalModel2Blockly.g:1752:5: (lv_order_11_0= RULE_INT )
-            	    // InternalModel2Blockly.g:1753:6: lv_order_11_0= RULE_INT
+            	    // InternalModel2Blockly.g:1754:5: (lv_order_11_0= RULE_INT )
+            	    // InternalModel2Blockly.g:1755:6: lv_order_11_0= RULE_INT
             	    {
-            	    lv_order_11_0=(Token)match(input,RULE_INT,FOLLOW_50); 
+            	    lv_order_11_0=(Token)match(input,RULE_INT,FOLLOW_51); 
 
             	    						newLeafNode(lv_order_11_0, grammarAccess.getUiOptionsAccess().getOrderINTTerminalRuleCall_5_1_0());
             	    					
@@ -4110,15 +4112,15 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 7 :
-            	    // InternalModel2Blockly.g:1771:3: ( (lv_uiReadonly_12_0= 'readonly' ) )
+            	    // InternalModel2Blockly.g:1773:3: ( (lv_uiReadonly_12_0= 'readonly' ) )
             	    {
-            	    // InternalModel2Blockly.g:1771:3: ( (lv_uiReadonly_12_0= 'readonly' ) )
-            	    // InternalModel2Blockly.g:1772:4: (lv_uiReadonly_12_0= 'readonly' )
+            	    // InternalModel2Blockly.g:1773:3: ( (lv_uiReadonly_12_0= 'readonly' ) )
+            	    // InternalModel2Blockly.g:1774:4: (lv_uiReadonly_12_0= 'readonly' )
             	    {
-            	    // InternalModel2Blockly.g:1772:4: (lv_uiReadonly_12_0= 'readonly' )
-            	    // InternalModel2Blockly.g:1773:5: lv_uiReadonly_12_0= 'readonly'
+            	    // InternalModel2Blockly.g:1774:4: (lv_uiReadonly_12_0= 'readonly' )
+            	    // InternalModel2Blockly.g:1775:5: lv_uiReadonly_12_0= 'readonly'
             	    {
-            	    lv_uiReadonly_12_0=(Token)match(input,60,FOLLOW_50); 
+            	    lv_uiReadonly_12_0=(Token)match(input,60,FOLLOW_51); 
 
             	    					newLeafNode(lv_uiReadonly_12_0, grammarAccess.getUiOptionsAccess().getUiReadonlyReadonlyKeyword_6_0());
             	    				
@@ -4138,15 +4140,15 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 8 :
-            	    // InternalModel2Blockly.g:1786:3: ( (lv_uiHidden_13_0= 'hidden' ) )
+            	    // InternalModel2Blockly.g:1788:3: ( (lv_uiHidden_13_0= 'hidden' ) )
             	    {
-            	    // InternalModel2Blockly.g:1786:3: ( (lv_uiHidden_13_0= 'hidden' ) )
-            	    // InternalModel2Blockly.g:1787:4: (lv_uiHidden_13_0= 'hidden' )
+            	    // InternalModel2Blockly.g:1788:3: ( (lv_uiHidden_13_0= 'hidden' ) )
+            	    // InternalModel2Blockly.g:1789:4: (lv_uiHidden_13_0= 'hidden' )
             	    {
-            	    // InternalModel2Blockly.g:1787:4: (lv_uiHidden_13_0= 'hidden' )
-            	    // InternalModel2Blockly.g:1788:5: lv_uiHidden_13_0= 'hidden'
+            	    // InternalModel2Blockly.g:1789:4: (lv_uiHidden_13_0= 'hidden' )
+            	    // InternalModel2Blockly.g:1790:5: lv_uiHidden_13_0= 'hidden'
             	    {
-            	    lv_uiHidden_13_0=(Token)match(input,61,FOLLOW_50); 
+            	    lv_uiHidden_13_0=(Token)match(input,61,FOLLOW_51); 
 
             	    					newLeafNode(lv_uiHidden_13_0, grammarAccess.getUiOptionsAccess().getUiHiddenHiddenKeyword_7_0());
             	    				
@@ -4166,25 +4168,25 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 9 :
-            	    // InternalModel2Blockly.g:1801:3: (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) )
+            	    // InternalModel2Blockly.g:1803:3: (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) )
             	    {
-            	    // InternalModel2Blockly.g:1801:3: (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) )
-            	    // InternalModel2Blockly.g:1802:4: otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) )
+            	    // InternalModel2Blockly.g:1803:3: (otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) ) )
+            	    // InternalModel2Blockly.g:1804:4: otherlv_14= 'variant' ( (lv_variant_15_0= ruleUiVariant ) )
             	    {
-            	    otherlv_14=(Token)match(input,62,FOLLOW_59); 
+            	    otherlv_14=(Token)match(input,62,FOLLOW_60); 
 
             	    				newLeafNode(otherlv_14, grammarAccess.getUiOptionsAccess().getVariantKeyword_8_0());
             	    			
-            	    // InternalModel2Blockly.g:1806:4: ( (lv_variant_15_0= ruleUiVariant ) )
-            	    // InternalModel2Blockly.g:1807:5: (lv_variant_15_0= ruleUiVariant )
+            	    // InternalModel2Blockly.g:1808:4: ( (lv_variant_15_0= ruleUiVariant ) )
+            	    // InternalModel2Blockly.g:1809:5: (lv_variant_15_0= ruleUiVariant )
             	    {
-            	    // InternalModel2Blockly.g:1807:5: (lv_variant_15_0= ruleUiVariant )
-            	    // InternalModel2Blockly.g:1808:6: lv_variant_15_0= ruleUiVariant
+            	    // InternalModel2Blockly.g:1809:5: (lv_variant_15_0= ruleUiVariant )
+            	    // InternalModel2Blockly.g:1810:6: lv_variant_15_0= ruleUiVariant
             	    {
 
             	    						newCompositeNode(grammarAccess.getUiOptionsAccess().getVariantUiVariantEnumRuleCall_8_1_0());
             	    					
-            	    pushFollow(FOLLOW_50);
+            	    pushFollow(FOLLOW_51);
             	    lv_variant_15_0=ruleUiVariant();
 
             	    state._fsp--;
@@ -4213,22 +4215,22 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             	    }
             	    break;
             	case 10 :
-            	    // InternalModel2Blockly.g:1827:3: (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) )
+            	    // InternalModel2Blockly.g:1829:3: (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) )
             	    {
-            	    // InternalModel2Blockly.g:1827:3: (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) )
-            	    // InternalModel2Blockly.g:1828:4: otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) )
+            	    // InternalModel2Blockly.g:1829:3: (otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) ) )
+            	    // InternalModel2Blockly.g:1830:4: otherlv_16= 'referenceLabelField' ( (lv_referenceLabelField_17_0= RULE_ID ) )
             	    {
             	    otherlv_16=(Token)match(input,63,FOLLOW_3); 
 
             	    				newLeafNode(otherlv_16, grammarAccess.getUiOptionsAccess().getReferenceLabelFieldKeyword_9_0());
             	    			
-            	    // InternalModel2Blockly.g:1832:4: ( (lv_referenceLabelField_17_0= RULE_ID ) )
-            	    // InternalModel2Blockly.g:1833:5: (lv_referenceLabelField_17_0= RULE_ID )
+            	    // InternalModel2Blockly.g:1834:4: ( (lv_referenceLabelField_17_0= RULE_ID ) )
+            	    // InternalModel2Blockly.g:1835:5: (lv_referenceLabelField_17_0= RULE_ID )
             	    {
-            	    // InternalModel2Blockly.g:1833:5: (lv_referenceLabelField_17_0= RULE_ID )
-            	    // InternalModel2Blockly.g:1834:6: lv_referenceLabelField_17_0= RULE_ID
+            	    // InternalModel2Blockly.g:1835:5: (lv_referenceLabelField_17_0= RULE_ID )
+            	    // InternalModel2Blockly.g:1836:6: lv_referenceLabelField_17_0= RULE_ID
             	    {
-            	    lv_referenceLabelField_17_0=(Token)match(input,RULE_ID,FOLLOW_50); 
+            	    lv_referenceLabelField_17_0=(Token)match(input,RULE_ID,FOLLOW_51); 
 
             	    						newLeafNode(lv_referenceLabelField_17_0, grammarAccess.getUiOptionsAccess().getReferenceLabelFieldIDTerminalRuleCall_9_1_0());
             	    					
@@ -4284,7 +4286,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleAttributeType"
-    // InternalModel2Blockly.g:1855:1: entryRuleAttributeType returns [EObject current=null] : iv_ruleAttributeType= ruleAttributeType EOF ;
+    // InternalModel2Blockly.g:1857:1: entryRuleAttributeType returns [EObject current=null] : iv_ruleAttributeType= ruleAttributeType EOF ;
     public final EObject entryRuleAttributeType() throws RecognitionException {
         EObject current = null;
 
@@ -4292,8 +4294,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:1855:54: (iv_ruleAttributeType= ruleAttributeType EOF )
-            // InternalModel2Blockly.g:1856:2: iv_ruleAttributeType= ruleAttributeType EOF
+            // InternalModel2Blockly.g:1857:54: (iv_ruleAttributeType= ruleAttributeType EOF )
+            // InternalModel2Blockly.g:1858:2: iv_ruleAttributeType= ruleAttributeType EOF
             {
              newCompositeNode(grammarAccess.getAttributeTypeRule()); 
             pushFollow(FOLLOW_1);
@@ -4320,7 +4322,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleAttributeType"
-    // InternalModel2Blockly.g:1862:1: ruleAttributeType returns [EObject current=null] : (this_SimpleType_0= ruleSimpleType | this_EnumType_1= ruleEnumType ) ;
+    // InternalModel2Blockly.g:1864:1: ruleAttributeType returns [EObject current=null] : (this_SimpleType_0= ruleSimpleType | this_EnumType_1= ruleEnumType ) ;
     public final EObject ruleAttributeType() throws RecognitionException {
         EObject current = null;
 
@@ -4333,10 +4335,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:1868:2: ( (this_SimpleType_0= ruleSimpleType | this_EnumType_1= ruleEnumType ) )
-            // InternalModel2Blockly.g:1869:2: (this_SimpleType_0= ruleSimpleType | this_EnumType_1= ruleEnumType )
+            // InternalModel2Blockly.g:1870:2: ( (this_SimpleType_0= ruleSimpleType | this_EnumType_1= ruleEnumType ) )
+            // InternalModel2Blockly.g:1871:2: (this_SimpleType_0= ruleSimpleType | this_EnumType_1= ruleEnumType )
             {
-            // InternalModel2Blockly.g:1869:2: (this_SimpleType_0= ruleSimpleType | this_EnumType_1= ruleEnumType )
+            // InternalModel2Blockly.g:1871:2: (this_SimpleType_0= ruleSimpleType | this_EnumType_1= ruleEnumType )
             int alt56=2;
             int LA56_0 = input.LA(1);
 
@@ -4354,7 +4356,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt56) {
                 case 1 :
-                    // InternalModel2Blockly.g:1870:3: this_SimpleType_0= ruleSimpleType
+                    // InternalModel2Blockly.g:1872:3: this_SimpleType_0= ruleSimpleType
                     {
 
                     			newCompositeNode(grammarAccess.getAttributeTypeAccess().getSimpleTypeParserRuleCall_0());
@@ -4372,7 +4374,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:1879:3: this_EnumType_1= ruleEnumType
+                    // InternalModel2Blockly.g:1881:3: this_EnumType_1= ruleEnumType
                     {
 
                     			newCompositeNode(grammarAccess.getAttributeTypeAccess().getEnumTypeParserRuleCall_1());
@@ -4412,7 +4414,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleSimpleType"
-    // InternalModel2Blockly.g:1891:1: entryRuleSimpleType returns [EObject current=null] : iv_ruleSimpleType= ruleSimpleType EOF ;
+    // InternalModel2Blockly.g:1893:1: entryRuleSimpleType returns [EObject current=null] : iv_ruleSimpleType= ruleSimpleType EOF ;
     public final EObject entryRuleSimpleType() throws RecognitionException {
         EObject current = null;
 
@@ -4420,8 +4422,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:1891:51: (iv_ruleSimpleType= ruleSimpleType EOF )
-            // InternalModel2Blockly.g:1892:2: iv_ruleSimpleType= ruleSimpleType EOF
+            // InternalModel2Blockly.g:1893:51: (iv_ruleSimpleType= ruleSimpleType EOF )
+            // InternalModel2Blockly.g:1894:2: iv_ruleSimpleType= ruleSimpleType EOF
             {
              newCompositeNode(grammarAccess.getSimpleTypeRule()); 
             pushFollow(FOLLOW_1);
@@ -4448,7 +4450,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleSimpleType"
-    // InternalModel2Blockly.g:1898:1: ruleSimpleType returns [EObject current=null] : ( (lv_typeName_0_0= ruleSimpleTypeName ) ) ;
+    // InternalModel2Blockly.g:1900:1: ruleSimpleType returns [EObject current=null] : ( (lv_typeName_0_0= ruleSimpleTypeName ) ) ;
     public final EObject ruleSimpleType() throws RecognitionException {
         EObject current = null;
 
@@ -4459,14 +4461,14 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:1904:2: ( ( (lv_typeName_0_0= ruleSimpleTypeName ) ) )
-            // InternalModel2Blockly.g:1905:2: ( (lv_typeName_0_0= ruleSimpleTypeName ) )
+            // InternalModel2Blockly.g:1906:2: ( ( (lv_typeName_0_0= ruleSimpleTypeName ) ) )
+            // InternalModel2Blockly.g:1907:2: ( (lv_typeName_0_0= ruleSimpleTypeName ) )
             {
-            // InternalModel2Blockly.g:1905:2: ( (lv_typeName_0_0= ruleSimpleTypeName ) )
-            // InternalModel2Blockly.g:1906:3: (lv_typeName_0_0= ruleSimpleTypeName )
+            // InternalModel2Blockly.g:1907:2: ( (lv_typeName_0_0= ruleSimpleTypeName ) )
+            // InternalModel2Blockly.g:1908:3: (lv_typeName_0_0= ruleSimpleTypeName )
             {
-            // InternalModel2Blockly.g:1906:3: (lv_typeName_0_0= ruleSimpleTypeName )
-            // InternalModel2Blockly.g:1907:4: lv_typeName_0_0= ruleSimpleTypeName
+            // InternalModel2Blockly.g:1908:3: (lv_typeName_0_0= ruleSimpleTypeName )
+            // InternalModel2Blockly.g:1909:4: lv_typeName_0_0= ruleSimpleTypeName
             {
 
             				newCompositeNode(grammarAccess.getSimpleTypeAccess().getTypeNameSimpleTypeNameEnumRuleCall_0());
@@ -4513,7 +4515,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleEnumType"
-    // InternalModel2Blockly.g:1927:1: entryRuleEnumType returns [EObject current=null] : iv_ruleEnumType= ruleEnumType EOF ;
+    // InternalModel2Blockly.g:1929:1: entryRuleEnumType returns [EObject current=null] : iv_ruleEnumType= ruleEnumType EOF ;
     public final EObject entryRuleEnumType() throws RecognitionException {
         EObject current = null;
 
@@ -4521,8 +4523,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:1927:49: (iv_ruleEnumType= ruleEnumType EOF )
-            // InternalModel2Blockly.g:1928:2: iv_ruleEnumType= ruleEnumType EOF
+            // InternalModel2Blockly.g:1929:49: (iv_ruleEnumType= ruleEnumType EOF )
+            // InternalModel2Blockly.g:1930:2: iv_ruleEnumType= ruleEnumType EOF
             {
              newCompositeNode(grammarAccess.getEnumTypeRule()); 
             pushFollow(FOLLOW_1);
@@ -4549,7 +4551,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleEnumType"
-    // InternalModel2Blockly.g:1934:1: ruleEnumType returns [EObject current=null] : (otherlv_0= 'enum' otherlv_1= '{' ( (lv_literals_2_0= ruleEnumLiteral ) ) (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )* otherlv_5= '}' ) ;
+    // InternalModel2Blockly.g:1936:1: ruleEnumType returns [EObject current=null] : (otherlv_0= 'enum' otherlv_1= '{' ( (lv_literals_2_0= ruleEnumLiteral ) ) (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )* otherlv_5= '}' ) ;
     public final EObject ruleEnumType() throws RecognitionException {
         EObject current = null;
 
@@ -4566,11 +4568,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:1940:2: ( (otherlv_0= 'enum' otherlv_1= '{' ( (lv_literals_2_0= ruleEnumLiteral ) ) (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )* otherlv_5= '}' ) )
-            // InternalModel2Blockly.g:1941:2: (otherlv_0= 'enum' otherlv_1= '{' ( (lv_literals_2_0= ruleEnumLiteral ) ) (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )* otherlv_5= '}' )
+            // InternalModel2Blockly.g:1942:2: ( (otherlv_0= 'enum' otherlv_1= '{' ( (lv_literals_2_0= ruleEnumLiteral ) ) (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )* otherlv_5= '}' ) )
+            // InternalModel2Blockly.g:1943:2: (otherlv_0= 'enum' otherlv_1= '{' ( (lv_literals_2_0= ruleEnumLiteral ) ) (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )* otherlv_5= '}' )
             {
-            // InternalModel2Blockly.g:1941:2: (otherlv_0= 'enum' otherlv_1= '{' ( (lv_literals_2_0= ruleEnumLiteral ) ) (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )* otherlv_5= '}' )
-            // InternalModel2Blockly.g:1942:3: otherlv_0= 'enum' otherlv_1= '{' ( (lv_literals_2_0= ruleEnumLiteral ) ) (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )* otherlv_5= '}'
+            // InternalModel2Blockly.g:1943:2: (otherlv_0= 'enum' otherlv_1= '{' ( (lv_literals_2_0= ruleEnumLiteral ) ) (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )* otherlv_5= '}' )
+            // InternalModel2Blockly.g:1944:3: otherlv_0= 'enum' otherlv_1= '{' ( (lv_literals_2_0= ruleEnumLiteral ) ) (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )* otherlv_5= '}'
             {
             otherlv_0=(Token)match(input,64,FOLLOW_32); 
 
@@ -4580,16 +4582,16 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getEnumTypeAccess().getLeftCurlyBracketKeyword_1());
             		
-            // InternalModel2Blockly.g:1950:3: ( (lv_literals_2_0= ruleEnumLiteral ) )
-            // InternalModel2Blockly.g:1951:4: (lv_literals_2_0= ruleEnumLiteral )
+            // InternalModel2Blockly.g:1952:3: ( (lv_literals_2_0= ruleEnumLiteral ) )
+            // InternalModel2Blockly.g:1953:4: (lv_literals_2_0= ruleEnumLiteral )
             {
-            // InternalModel2Blockly.g:1951:4: (lv_literals_2_0= ruleEnumLiteral )
-            // InternalModel2Blockly.g:1952:5: lv_literals_2_0= ruleEnumLiteral
+            // InternalModel2Blockly.g:1953:4: (lv_literals_2_0= ruleEnumLiteral )
+            // InternalModel2Blockly.g:1954:5: lv_literals_2_0= ruleEnumLiteral
             {
 
             					newCompositeNode(grammarAccess.getEnumTypeAccess().getLiteralsEnumLiteralParserRuleCall_2_0());
             				
-            pushFollow(FOLLOW_60);
+            pushFollow(FOLLOW_61);
             lv_literals_2_0=ruleEnumLiteral();
 
             state._fsp--;
@@ -4611,7 +4613,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:1969:3: (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )*
+            // InternalModel2Blockly.g:1971:3: (otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) ) )*
             loop57:
             do {
                 int alt57=2;
@@ -4624,22 +4626,22 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
                 switch (alt57) {
             	case 1 :
-            	    // InternalModel2Blockly.g:1970:4: otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) )
+            	    // InternalModel2Blockly.g:1972:4: otherlv_3= ',' ( (lv_literals_4_0= ruleEnumLiteral ) )
             	    {
             	    otherlv_3=(Token)match(input,65,FOLLOW_3); 
 
             	    				newLeafNode(otherlv_3, grammarAccess.getEnumTypeAccess().getCommaKeyword_3_0());
             	    			
-            	    // InternalModel2Blockly.g:1974:4: ( (lv_literals_4_0= ruleEnumLiteral ) )
-            	    // InternalModel2Blockly.g:1975:5: (lv_literals_4_0= ruleEnumLiteral )
+            	    // InternalModel2Blockly.g:1976:4: ( (lv_literals_4_0= ruleEnumLiteral ) )
+            	    // InternalModel2Blockly.g:1977:5: (lv_literals_4_0= ruleEnumLiteral )
             	    {
-            	    // InternalModel2Blockly.g:1975:5: (lv_literals_4_0= ruleEnumLiteral )
-            	    // InternalModel2Blockly.g:1976:6: lv_literals_4_0= ruleEnumLiteral
+            	    // InternalModel2Blockly.g:1977:5: (lv_literals_4_0= ruleEnumLiteral )
+            	    // InternalModel2Blockly.g:1978:6: lv_literals_4_0= ruleEnumLiteral
             	    {
 
             	    						newCompositeNode(grammarAccess.getEnumTypeAccess().getLiteralsEnumLiteralParserRuleCall_3_1_0());
             	    					
-            	    pushFollow(FOLLOW_60);
+            	    pushFollow(FOLLOW_61);
             	    lv_literals_4_0=ruleEnumLiteral();
 
             	    state._fsp--;
@@ -4697,7 +4699,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleEnumLiteral"
-    // InternalModel2Blockly.g:2002:1: entryRuleEnumLiteral returns [EObject current=null] : iv_ruleEnumLiteral= ruleEnumLiteral EOF ;
+    // InternalModel2Blockly.g:2004:1: entryRuleEnumLiteral returns [EObject current=null] : iv_ruleEnumLiteral= ruleEnumLiteral EOF ;
     public final EObject entryRuleEnumLiteral() throws RecognitionException {
         EObject current = null;
 
@@ -4705,8 +4707,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:2002:52: (iv_ruleEnumLiteral= ruleEnumLiteral EOF )
-            // InternalModel2Blockly.g:2003:2: iv_ruleEnumLiteral= ruleEnumLiteral EOF
+            // InternalModel2Blockly.g:2004:52: (iv_ruleEnumLiteral= ruleEnumLiteral EOF )
+            // InternalModel2Blockly.g:2005:2: iv_ruleEnumLiteral= ruleEnumLiteral EOF
             {
              newCompositeNode(grammarAccess.getEnumLiteralRule()); 
             pushFollow(FOLLOW_1);
@@ -4733,7 +4735,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleEnumLiteral"
-    // InternalModel2Blockly.g:2009:1: ruleEnumLiteral returns [EObject current=null] : ( ( (lv_name_0_0= RULE_ID ) ) (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )? ) ;
+    // InternalModel2Blockly.g:2011:1: ruleEnumLiteral returns [EObject current=null] : ( ( (lv_name_0_0= RULE_ID ) ) (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )? ) ;
     public final EObject ruleEnumLiteral() throws RecognitionException {
         EObject current = null;
 
@@ -4745,19 +4747,19 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2015:2: ( ( ( (lv_name_0_0= RULE_ID ) ) (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )? ) )
-            // InternalModel2Blockly.g:2016:2: ( ( (lv_name_0_0= RULE_ID ) ) (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )? )
+            // InternalModel2Blockly.g:2017:2: ( ( ( (lv_name_0_0= RULE_ID ) ) (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )? ) )
+            // InternalModel2Blockly.g:2018:2: ( ( (lv_name_0_0= RULE_ID ) ) (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )? )
             {
-            // InternalModel2Blockly.g:2016:2: ( ( (lv_name_0_0= RULE_ID ) ) (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )? )
-            // InternalModel2Blockly.g:2017:3: ( (lv_name_0_0= RULE_ID ) ) (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:2018:2: ( ( (lv_name_0_0= RULE_ID ) ) (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )? )
+            // InternalModel2Blockly.g:2019:3: ( (lv_name_0_0= RULE_ID ) ) (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )?
             {
-            // InternalModel2Blockly.g:2017:3: ( (lv_name_0_0= RULE_ID ) )
-            // InternalModel2Blockly.g:2018:4: (lv_name_0_0= RULE_ID )
+            // InternalModel2Blockly.g:2019:3: ( (lv_name_0_0= RULE_ID ) )
+            // InternalModel2Blockly.g:2020:4: (lv_name_0_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:2018:4: (lv_name_0_0= RULE_ID )
-            // InternalModel2Blockly.g:2019:5: lv_name_0_0= RULE_ID
+            // InternalModel2Blockly.g:2020:4: (lv_name_0_0= RULE_ID )
+            // InternalModel2Blockly.g:2021:5: lv_name_0_0= RULE_ID
             {
-            lv_name_0_0=(Token)match(input,RULE_ID,FOLLOW_61); 
+            lv_name_0_0=(Token)match(input,RULE_ID,FOLLOW_62); 
 
             					newLeafNode(lv_name_0_0, grammarAccess.getEnumLiteralAccess().getNameIDTerminalRuleCall_0_0());
             				
@@ -4777,7 +4779,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:2035:3: (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:2037:3: (otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) ) )?
             int alt58=2;
             int LA58_0 = input.LA(1);
 
@@ -4786,17 +4788,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt58) {
                 case 1 :
-                    // InternalModel2Blockly.g:2036:4: otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:2038:4: otherlv_1= '=' ( (lv_label_2_0= RULE_STRING ) )
                     {
                     otherlv_1=(Token)match(input,66,FOLLOW_5); 
 
                     				newLeafNode(otherlv_1, grammarAccess.getEnumLiteralAccess().getEqualsSignKeyword_1_0());
                     			
-                    // InternalModel2Blockly.g:2040:4: ( (lv_label_2_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:2041:5: (lv_label_2_0= RULE_STRING )
+                    // InternalModel2Blockly.g:2042:4: ( (lv_label_2_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:2043:5: (lv_label_2_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:2041:5: (lv_label_2_0= RULE_STRING )
-                    // InternalModel2Blockly.g:2042:6: lv_label_2_0= RULE_STRING
+                    // InternalModel2Blockly.g:2043:5: (lv_label_2_0= RULE_STRING )
+                    // InternalModel2Blockly.g:2044:6: lv_label_2_0= RULE_STRING
                     {
                     lv_label_2_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -4847,7 +4849,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleConstraintDef"
-    // InternalModel2Blockly.g:2063:1: entryRuleConstraintDef returns [EObject current=null] : iv_ruleConstraintDef= ruleConstraintDef EOF ;
+    // InternalModel2Blockly.g:2065:1: entryRuleConstraintDef returns [EObject current=null] : iv_ruleConstraintDef= ruleConstraintDef EOF ;
     public final EObject entryRuleConstraintDef() throws RecognitionException {
         EObject current = null;
 
@@ -4855,8 +4857,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:2063:54: (iv_ruleConstraintDef= ruleConstraintDef EOF )
-            // InternalModel2Blockly.g:2064:2: iv_ruleConstraintDef= ruleConstraintDef EOF
+            // InternalModel2Blockly.g:2065:54: (iv_ruleConstraintDef= ruleConstraintDef EOF )
+            // InternalModel2Blockly.g:2066:2: iv_ruleConstraintDef= ruleConstraintDef EOF
             {
              newCompositeNode(grammarAccess.getConstraintDefRule()); 
             pushFollow(FOLLOW_1);
@@ -4883,7 +4885,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleConstraintDef"
-    // InternalModel2Blockly.g:2070:1: ruleConstraintDef returns [EObject current=null] : (otherlv_0= 'constraint' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' otherlv_5= 'must' otherlv_6= 'follow' ( (otherlv_7= RULE_ID ) ) ) ;
+    // InternalModel2Blockly.g:2072:1: ruleConstraintDef returns [EObject current=null] : (otherlv_0= 'constraint' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' otherlv_5= 'must' otherlv_6= 'follow' ( (otherlv_7= RULE_ID ) ) ) ;
     public final EObject ruleConstraintDef() throws RecognitionException {
         EObject current = null;
 
@@ -4900,23 +4902,23 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2076:2: ( (otherlv_0= 'constraint' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' otherlv_5= 'must' otherlv_6= 'follow' ( (otherlv_7= RULE_ID ) ) ) )
-            // InternalModel2Blockly.g:2077:2: (otherlv_0= 'constraint' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' otherlv_5= 'must' otherlv_6= 'follow' ( (otherlv_7= RULE_ID ) ) )
+            // InternalModel2Blockly.g:2078:2: ( (otherlv_0= 'constraint' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' otherlv_5= 'must' otherlv_6= 'follow' ( (otherlv_7= RULE_ID ) ) ) )
+            // InternalModel2Blockly.g:2079:2: (otherlv_0= 'constraint' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' otherlv_5= 'must' otherlv_6= 'follow' ( (otherlv_7= RULE_ID ) ) )
             {
-            // InternalModel2Blockly.g:2077:2: (otherlv_0= 'constraint' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' otherlv_5= 'must' otherlv_6= 'follow' ( (otherlv_7= RULE_ID ) ) )
-            // InternalModel2Blockly.g:2078:3: otherlv_0= 'constraint' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' otherlv_5= 'must' otherlv_6= 'follow' ( (otherlv_7= RULE_ID ) )
+            // InternalModel2Blockly.g:2079:2: (otherlv_0= 'constraint' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' otherlv_5= 'must' otherlv_6= 'follow' ( (otherlv_7= RULE_ID ) ) )
+            // InternalModel2Blockly.g:2080:3: otherlv_0= 'constraint' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' otherlv_5= 'must' otherlv_6= 'follow' ( (otherlv_7= RULE_ID ) )
             {
             otherlv_0=(Token)match(input,67,FOLLOW_3); 
 
             			newLeafNode(otherlv_0, grammarAccess.getConstraintDefAccess().getConstraintKeyword_0());
             		
-            // InternalModel2Blockly.g:2082:3: ( (lv_name_1_0= RULE_ID ) )
-            // InternalModel2Blockly.g:2083:4: (lv_name_1_0= RULE_ID )
+            // InternalModel2Blockly.g:2084:3: ( (lv_name_1_0= RULE_ID ) )
+            // InternalModel2Blockly.g:2085:4: (lv_name_1_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:2083:4: (lv_name_1_0= RULE_ID )
-            // InternalModel2Blockly.g:2084:5: lv_name_1_0= RULE_ID
+            // InternalModel2Blockly.g:2085:4: (lv_name_1_0= RULE_ID )
+            // InternalModel2Blockly.g:2086:5: lv_name_1_0= RULE_ID
             {
-            lv_name_1_0=(Token)match(input,RULE_ID,FOLLOW_62); 
+            lv_name_1_0=(Token)match(input,RULE_ID,FOLLOW_63); 
 
             					newLeafNode(lv_name_1_0, grammarAccess.getConstraintDefAccess().getNameIDTerminalRuleCall_1_0());
             				
@@ -4940,11 +4942,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_2, grammarAccess.getConstraintDefAccess().getOnKeyword_2());
             		
-            // InternalModel2Blockly.g:2104:3: ( (otherlv_3= RULE_ID ) )
-            // InternalModel2Blockly.g:2105:4: (otherlv_3= RULE_ID )
+            // InternalModel2Blockly.g:2106:3: ( (otherlv_3= RULE_ID ) )
+            // InternalModel2Blockly.g:2107:4: (otherlv_3= RULE_ID )
             {
-            // InternalModel2Blockly.g:2105:4: (otherlv_3= RULE_ID )
-            // InternalModel2Blockly.g:2106:5: otherlv_3= RULE_ID
+            // InternalModel2Blockly.g:2107:4: (otherlv_3= RULE_ID )
+            // InternalModel2Blockly.g:2108:5: otherlv_3= RULE_ID
             {
 
             					if (current==null) {
@@ -4961,11 +4963,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_4=(Token)match(input,32,FOLLOW_63); 
+            otherlv_4=(Token)match(input,32,FOLLOW_64); 
 
             			newLeafNode(otherlv_4, grammarAccess.getConstraintDefAccess().getColonKeyword_4());
             		
-            otherlv_5=(Token)match(input,69,FOLLOW_64); 
+            otherlv_5=(Token)match(input,69,FOLLOW_65); 
 
             			newLeafNode(otherlv_5, grammarAccess.getConstraintDefAccess().getMustKeyword_5());
             		
@@ -4973,11 +4975,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_6, grammarAccess.getConstraintDefAccess().getFollowKeyword_6());
             		
-            // InternalModel2Blockly.g:2129:3: ( (otherlv_7= RULE_ID ) )
-            // InternalModel2Blockly.g:2130:4: (otherlv_7= RULE_ID )
+            // InternalModel2Blockly.g:2131:3: ( (otherlv_7= RULE_ID ) )
+            // InternalModel2Blockly.g:2132:4: (otherlv_7= RULE_ID )
             {
-            // InternalModel2Blockly.g:2130:4: (otherlv_7= RULE_ID )
-            // InternalModel2Blockly.g:2131:5: otherlv_7= RULE_ID
+            // InternalModel2Blockly.g:2132:4: (otherlv_7= RULE_ID )
+            // InternalModel2Blockly.g:2133:5: otherlv_7= RULE_ID
             {
 
             					if (current==null) {
@@ -5017,7 +5019,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleValidationDef"
-    // InternalModel2Blockly.g:2146:1: entryRuleValidationDef returns [EObject current=null] : iv_ruleValidationDef= ruleValidationDef EOF ;
+    // InternalModel2Blockly.g:2148:1: entryRuleValidationDef returns [EObject current=null] : iv_ruleValidationDef= ruleValidationDef EOF ;
     public final EObject entryRuleValidationDef() throws RecognitionException {
         EObject current = null;
 
@@ -5025,8 +5027,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:2146:54: (iv_ruleValidationDef= ruleValidationDef EOF )
-            // InternalModel2Blockly.g:2147:2: iv_ruleValidationDef= ruleValidationDef EOF
+            // InternalModel2Blockly.g:2148:54: (iv_ruleValidationDef= ruleValidationDef EOF )
+            // InternalModel2Blockly.g:2149:2: iv_ruleValidationDef= ruleValidationDef EOF
             {
              newCompositeNode(grammarAccess.getValidationDefRule()); 
             pushFollow(FOLLOW_1);
@@ -5053,7 +5055,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleValidationDef"
-    // InternalModel2Blockly.g:2153:1: ruleValidationDef returns [EObject current=null] : (otherlv_0= 'validation' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' ( (lv_kind_5_0= ruleValidationKind ) ) ( (lv_expression_6_0= RULE_STRING ) ) (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )? ) ;
+    // InternalModel2Blockly.g:2155:1: ruleValidationDef returns [EObject current=null] : (otherlv_0= 'validation' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' ( (lv_kind_5_0= ruleValidationKind ) ) ( (lv_expression_6_0= RULE_STRING ) ) (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )? ) ;
     public final EObject ruleValidationDef() throws RecognitionException {
         EObject current = null;
 
@@ -5072,23 +5074,23 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2159:2: ( (otherlv_0= 'validation' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' ( (lv_kind_5_0= ruleValidationKind ) ) ( (lv_expression_6_0= RULE_STRING ) ) (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )? ) )
-            // InternalModel2Blockly.g:2160:2: (otherlv_0= 'validation' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' ( (lv_kind_5_0= ruleValidationKind ) ) ( (lv_expression_6_0= RULE_STRING ) ) (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )? )
+            // InternalModel2Blockly.g:2161:2: ( (otherlv_0= 'validation' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' ( (lv_kind_5_0= ruleValidationKind ) ) ( (lv_expression_6_0= RULE_STRING ) ) (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )? ) )
+            // InternalModel2Blockly.g:2162:2: (otherlv_0= 'validation' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' ( (lv_kind_5_0= ruleValidationKind ) ) ( (lv_expression_6_0= RULE_STRING ) ) (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )? )
             {
-            // InternalModel2Blockly.g:2160:2: (otherlv_0= 'validation' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' ( (lv_kind_5_0= ruleValidationKind ) ) ( (lv_expression_6_0= RULE_STRING ) ) (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )? )
-            // InternalModel2Blockly.g:2161:3: otherlv_0= 'validation' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' ( (lv_kind_5_0= ruleValidationKind ) ) ( (lv_expression_6_0= RULE_STRING ) ) (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:2162:2: (otherlv_0= 'validation' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' ( (lv_kind_5_0= ruleValidationKind ) ) ( (lv_expression_6_0= RULE_STRING ) ) (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )? )
+            // InternalModel2Blockly.g:2163:3: otherlv_0= 'validation' ( (lv_name_1_0= RULE_ID ) ) otherlv_2= 'on' ( (otherlv_3= RULE_ID ) ) otherlv_4= ':' ( (lv_kind_5_0= ruleValidationKind ) ) ( (lv_expression_6_0= RULE_STRING ) ) (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )?
             {
             otherlv_0=(Token)match(input,71,FOLLOW_3); 
 
             			newLeafNode(otherlv_0, grammarAccess.getValidationDefAccess().getValidationKeyword_0());
             		
-            // InternalModel2Blockly.g:2165:3: ( (lv_name_1_0= RULE_ID ) )
-            // InternalModel2Blockly.g:2166:4: (lv_name_1_0= RULE_ID )
+            // InternalModel2Blockly.g:2167:3: ( (lv_name_1_0= RULE_ID ) )
+            // InternalModel2Blockly.g:2168:4: (lv_name_1_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:2166:4: (lv_name_1_0= RULE_ID )
-            // InternalModel2Blockly.g:2167:5: lv_name_1_0= RULE_ID
+            // InternalModel2Blockly.g:2168:4: (lv_name_1_0= RULE_ID )
+            // InternalModel2Blockly.g:2169:5: lv_name_1_0= RULE_ID
             {
-            lv_name_1_0=(Token)match(input,RULE_ID,FOLLOW_62); 
+            lv_name_1_0=(Token)match(input,RULE_ID,FOLLOW_63); 
 
             					newLeafNode(lv_name_1_0, grammarAccess.getValidationDefAccess().getNameIDTerminalRuleCall_1_0());
             				
@@ -5112,11 +5114,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_2, grammarAccess.getValidationDefAccess().getOnKeyword_2());
             		
-            // InternalModel2Blockly.g:2187:3: ( (otherlv_3= RULE_ID ) )
-            // InternalModel2Blockly.g:2188:4: (otherlv_3= RULE_ID )
+            // InternalModel2Blockly.g:2189:3: ( (otherlv_3= RULE_ID ) )
+            // InternalModel2Blockly.g:2190:4: (otherlv_3= RULE_ID )
             {
-            // InternalModel2Blockly.g:2188:4: (otherlv_3= RULE_ID )
-            // InternalModel2Blockly.g:2189:5: otherlv_3= RULE_ID
+            // InternalModel2Blockly.g:2190:4: (otherlv_3= RULE_ID )
+            // InternalModel2Blockly.g:2191:5: otherlv_3= RULE_ID
             {
 
             					if (current==null) {
@@ -5133,15 +5135,15 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_4=(Token)match(input,32,FOLLOW_65); 
+            otherlv_4=(Token)match(input,32,FOLLOW_66); 
 
             			newLeafNode(otherlv_4, grammarAccess.getValidationDefAccess().getColonKeyword_4());
             		
-            // InternalModel2Blockly.g:2204:3: ( (lv_kind_5_0= ruleValidationKind ) )
-            // InternalModel2Blockly.g:2205:4: (lv_kind_5_0= ruleValidationKind )
+            // InternalModel2Blockly.g:2206:3: ( (lv_kind_5_0= ruleValidationKind ) )
+            // InternalModel2Blockly.g:2207:4: (lv_kind_5_0= ruleValidationKind )
             {
-            // InternalModel2Blockly.g:2205:4: (lv_kind_5_0= ruleValidationKind )
-            // InternalModel2Blockly.g:2206:5: lv_kind_5_0= ruleValidationKind
+            // InternalModel2Blockly.g:2207:4: (lv_kind_5_0= ruleValidationKind )
+            // InternalModel2Blockly.g:2208:5: lv_kind_5_0= ruleValidationKind
             {
 
             					newCompositeNode(grammarAccess.getValidationDefAccess().getKindValidationKindEnumRuleCall_5_0());
@@ -5168,13 +5170,13 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:2223:3: ( (lv_expression_6_0= RULE_STRING ) )
-            // InternalModel2Blockly.g:2224:4: (lv_expression_6_0= RULE_STRING )
+            // InternalModel2Blockly.g:2225:3: ( (lv_expression_6_0= RULE_STRING ) )
+            // InternalModel2Blockly.g:2226:4: (lv_expression_6_0= RULE_STRING )
             {
-            // InternalModel2Blockly.g:2224:4: (lv_expression_6_0= RULE_STRING )
-            // InternalModel2Blockly.g:2225:5: lv_expression_6_0= RULE_STRING
+            // InternalModel2Blockly.g:2226:4: (lv_expression_6_0= RULE_STRING )
+            // InternalModel2Blockly.g:2227:5: lv_expression_6_0= RULE_STRING
             {
-            lv_expression_6_0=(Token)match(input,RULE_STRING,FOLLOW_66); 
+            lv_expression_6_0=(Token)match(input,RULE_STRING,FOLLOW_67); 
 
             					newLeafNode(lv_expression_6_0, grammarAccess.getValidationDefAccess().getExpressionSTRINGTerminalRuleCall_6_0());
             				
@@ -5194,7 +5196,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            // InternalModel2Blockly.g:2241:3: (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )?
+            // InternalModel2Blockly.g:2243:3: (otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) ) )?
             int alt59=2;
             int LA59_0 = input.LA(1);
 
@@ -5203,17 +5205,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt59) {
                 case 1 :
-                    // InternalModel2Blockly.g:2242:4: otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:2244:4: otherlv_7= 'errorMessage' ( (lv_message_8_0= RULE_STRING ) )
                     {
                     otherlv_7=(Token)match(input,72,FOLLOW_5); 
 
                     				newLeafNode(otherlv_7, grammarAccess.getValidationDefAccess().getErrorMessageKeyword_7_0());
                     			
-                    // InternalModel2Blockly.g:2246:4: ( (lv_message_8_0= RULE_STRING ) )
-                    // InternalModel2Blockly.g:2247:5: (lv_message_8_0= RULE_STRING )
+                    // InternalModel2Blockly.g:2248:4: ( (lv_message_8_0= RULE_STRING ) )
+                    // InternalModel2Blockly.g:2249:5: (lv_message_8_0= RULE_STRING )
                     {
-                    // InternalModel2Blockly.g:2247:5: (lv_message_8_0= RULE_STRING )
-                    // InternalModel2Blockly.g:2248:6: lv_message_8_0= RULE_STRING
+                    // InternalModel2Blockly.g:2249:5: (lv_message_8_0= RULE_STRING )
+                    // InternalModel2Blockly.g:2250:6: lv_message_8_0= RULE_STRING
                     {
                     lv_message_8_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -5264,7 +5266,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleWorkspaceConfig"
-    // InternalModel2Blockly.g:2269:1: entryRuleWorkspaceConfig returns [EObject current=null] : iv_ruleWorkspaceConfig= ruleWorkspaceConfig EOF ;
+    // InternalModel2Blockly.g:2271:1: entryRuleWorkspaceConfig returns [EObject current=null] : iv_ruleWorkspaceConfig= ruleWorkspaceConfig EOF ;
     public final EObject entryRuleWorkspaceConfig() throws RecognitionException {
         EObject current = null;
 
@@ -5272,8 +5274,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:2269:56: (iv_ruleWorkspaceConfig= ruleWorkspaceConfig EOF )
-            // InternalModel2Blockly.g:2270:2: iv_ruleWorkspaceConfig= ruleWorkspaceConfig EOF
+            // InternalModel2Blockly.g:2271:56: (iv_ruleWorkspaceConfig= ruleWorkspaceConfig EOF )
+            // InternalModel2Blockly.g:2272:2: iv_ruleWorkspaceConfig= ruleWorkspaceConfig EOF
             {
              newCompositeNode(grammarAccess.getWorkspaceConfigRule()); 
             pushFollow(FOLLOW_1);
@@ -5300,7 +5302,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleWorkspaceConfig"
-    // InternalModel2Blockly.g:2276:1: ruleWorkspaceConfig returns [EObject current=null] : (otherlv_0= 'workspace' otherlv_1= '{' ( (lv_options_2_0= ruleWorkspaceOption ) )* otherlv_3= '}' ) ;
+    // InternalModel2Blockly.g:2278:1: ruleWorkspaceConfig returns [EObject current=null] : (otherlv_0= 'workspace' otherlv_1= '{' ( (lv_options_2_0= ruleWorkspaceOption ) )* otherlv_3= '}' ) ;
     public final EObject ruleWorkspaceConfig() throws RecognitionException {
         EObject current = null;
 
@@ -5314,21 +5316,21 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2282:2: ( (otherlv_0= 'workspace' otherlv_1= '{' ( (lv_options_2_0= ruleWorkspaceOption ) )* otherlv_3= '}' ) )
-            // InternalModel2Blockly.g:2283:2: (otherlv_0= 'workspace' otherlv_1= '{' ( (lv_options_2_0= ruleWorkspaceOption ) )* otherlv_3= '}' )
+            // InternalModel2Blockly.g:2284:2: ( (otherlv_0= 'workspace' otherlv_1= '{' ( (lv_options_2_0= ruleWorkspaceOption ) )* otherlv_3= '}' ) )
+            // InternalModel2Blockly.g:2285:2: (otherlv_0= 'workspace' otherlv_1= '{' ( (lv_options_2_0= ruleWorkspaceOption ) )* otherlv_3= '}' )
             {
-            // InternalModel2Blockly.g:2283:2: (otherlv_0= 'workspace' otherlv_1= '{' ( (lv_options_2_0= ruleWorkspaceOption ) )* otherlv_3= '}' )
-            // InternalModel2Blockly.g:2284:3: otherlv_0= 'workspace' otherlv_1= '{' ( (lv_options_2_0= ruleWorkspaceOption ) )* otherlv_3= '}'
+            // InternalModel2Blockly.g:2285:2: (otherlv_0= 'workspace' otherlv_1= '{' ( (lv_options_2_0= ruleWorkspaceOption ) )* otherlv_3= '}' )
+            // InternalModel2Blockly.g:2286:3: otherlv_0= 'workspace' otherlv_1= '{' ( (lv_options_2_0= ruleWorkspaceOption ) )* otherlv_3= '}'
             {
             otherlv_0=(Token)match(input,73,FOLLOW_32); 
 
             			newLeafNode(otherlv_0, grammarAccess.getWorkspaceConfigAccess().getWorkspaceKeyword_0());
             		
-            otherlv_1=(Token)match(input,18,FOLLOW_67); 
+            otherlv_1=(Token)match(input,18,FOLLOW_68); 
 
             			newLeafNode(otherlv_1, grammarAccess.getWorkspaceConfigAccess().getLeftCurlyBracketKeyword_1());
             		
-            // InternalModel2Blockly.g:2292:3: ( (lv_options_2_0= ruleWorkspaceOption ) )*
+            // InternalModel2Blockly.g:2294:3: ( (lv_options_2_0= ruleWorkspaceOption ) )*
             loop60:
             do {
                 int alt60=2;
@@ -5341,15 +5343,15 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
                 switch (alt60) {
             	case 1 :
-            	    // InternalModel2Blockly.g:2293:4: (lv_options_2_0= ruleWorkspaceOption )
+            	    // InternalModel2Blockly.g:2295:4: (lv_options_2_0= ruleWorkspaceOption )
             	    {
-            	    // InternalModel2Blockly.g:2293:4: (lv_options_2_0= ruleWorkspaceOption )
-            	    // InternalModel2Blockly.g:2294:5: lv_options_2_0= ruleWorkspaceOption
+            	    // InternalModel2Blockly.g:2295:4: (lv_options_2_0= ruleWorkspaceOption )
+            	    // InternalModel2Blockly.g:2296:5: lv_options_2_0= ruleWorkspaceOption
             	    {
 
             	    					newCompositeNode(grammarAccess.getWorkspaceConfigAccess().getOptionsWorkspaceOptionParserRuleCall_2_0());
             	    				
-            	    pushFollow(FOLLOW_67);
+            	    pushFollow(FOLLOW_68);
             	    lv_options_2_0=ruleWorkspaceOption();
 
             	    state._fsp--;
@@ -5404,7 +5406,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleWorkspaceOption"
-    // InternalModel2Blockly.g:2319:1: entryRuleWorkspaceOption returns [EObject current=null] : iv_ruleWorkspaceOption= ruleWorkspaceOption EOF ;
+    // InternalModel2Blockly.g:2321:1: entryRuleWorkspaceOption returns [EObject current=null] : iv_ruleWorkspaceOption= ruleWorkspaceOption EOF ;
     public final EObject entryRuleWorkspaceOption() throws RecognitionException {
         EObject current = null;
 
@@ -5412,8 +5414,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:2319:56: (iv_ruleWorkspaceOption= ruleWorkspaceOption EOF )
-            // InternalModel2Blockly.g:2320:2: iv_ruleWorkspaceOption= ruleWorkspaceOption EOF
+            // InternalModel2Blockly.g:2321:56: (iv_ruleWorkspaceOption= ruleWorkspaceOption EOF )
+            // InternalModel2Blockly.g:2322:2: iv_ruleWorkspaceOption= ruleWorkspaceOption EOF
             {
              newCompositeNode(grammarAccess.getWorkspaceOptionRule()); 
             pushFollow(FOLLOW_1);
@@ -5440,7 +5442,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleWorkspaceOption"
-    // InternalModel2Blockly.g:2326:1: ruleWorkspaceOption returns [EObject current=null] : (this_StringOption_0= ruleStringOption | this_IntOption_1= ruleIntOption | this_BoolOption_2= ruleBoolOption | this_ObjectOption_3= ruleObjectOption ) ;
+    // InternalModel2Blockly.g:2328:1: ruleWorkspaceOption returns [EObject current=null] : (this_StringOption_0= ruleStringOption | this_IntOption_1= ruleIntOption | this_BoolOption_2= ruleBoolOption | this_ObjectOption_3= ruleObjectOption ) ;
     public final EObject ruleWorkspaceOption() throws RecognitionException {
         EObject current = null;
 
@@ -5457,10 +5459,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2332:2: ( (this_StringOption_0= ruleStringOption | this_IntOption_1= ruleIntOption | this_BoolOption_2= ruleBoolOption | this_ObjectOption_3= ruleObjectOption ) )
-            // InternalModel2Blockly.g:2333:2: (this_StringOption_0= ruleStringOption | this_IntOption_1= ruleIntOption | this_BoolOption_2= ruleBoolOption | this_ObjectOption_3= ruleObjectOption )
+            // InternalModel2Blockly.g:2334:2: ( (this_StringOption_0= ruleStringOption | this_IntOption_1= ruleIntOption | this_BoolOption_2= ruleBoolOption | this_ObjectOption_3= ruleObjectOption ) )
+            // InternalModel2Blockly.g:2335:2: (this_StringOption_0= ruleStringOption | this_IntOption_1= ruleIntOption | this_BoolOption_2= ruleBoolOption | this_ObjectOption_3= ruleObjectOption )
             {
-            // InternalModel2Blockly.g:2333:2: (this_StringOption_0= ruleStringOption | this_IntOption_1= ruleIntOption | this_BoolOption_2= ruleBoolOption | this_ObjectOption_3= ruleObjectOption )
+            // InternalModel2Blockly.g:2335:2: (this_StringOption_0= ruleStringOption | this_IntOption_1= ruleIntOption | this_BoolOption_2= ruleBoolOption | this_ObjectOption_3= ruleObjectOption )
             int alt61=4;
             int LA61_0 = input.LA(1);
 
@@ -5469,11 +5471,6 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
                 if ( (LA61_1==32) ) {
                     switch ( input.LA(3) ) {
-                    case 18:
-                        {
-                        alt61=4;
-                        }
-                        break;
                     case RULE_INT:
                         {
                         alt61=2;
@@ -5488,6 +5485,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     case RULE_STRING:
                         {
                         alt61=1;
+                        }
+                        break;
+                    case 18:
+                        {
+                        alt61=4;
                         }
                         break;
                     default:
@@ -5513,7 +5515,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
             }
             switch (alt61) {
                 case 1 :
-                    // InternalModel2Blockly.g:2334:3: this_StringOption_0= ruleStringOption
+                    // InternalModel2Blockly.g:2336:3: this_StringOption_0= ruleStringOption
                     {
 
                     			newCompositeNode(grammarAccess.getWorkspaceOptionAccess().getStringOptionParserRuleCall_0());
@@ -5531,7 +5533,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:2343:3: this_IntOption_1= ruleIntOption
+                    // InternalModel2Blockly.g:2345:3: this_IntOption_1= ruleIntOption
                     {
 
                     			newCompositeNode(grammarAccess.getWorkspaceOptionAccess().getIntOptionParserRuleCall_1());
@@ -5549,7 +5551,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:2352:3: this_BoolOption_2= ruleBoolOption
+                    // InternalModel2Blockly.g:2354:3: this_BoolOption_2= ruleBoolOption
                     {
 
                     			newCompositeNode(grammarAccess.getWorkspaceOptionAccess().getBoolOptionParserRuleCall_2());
@@ -5567,7 +5569,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:2361:3: this_ObjectOption_3= ruleObjectOption
+                    // InternalModel2Blockly.g:2363:3: this_ObjectOption_3= ruleObjectOption
                     {
 
                     			newCompositeNode(grammarAccess.getWorkspaceOptionAccess().getObjectOptionParserRuleCall_3());
@@ -5607,7 +5609,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleStringOption"
-    // InternalModel2Blockly.g:2373:1: entryRuleStringOption returns [EObject current=null] : iv_ruleStringOption= ruleStringOption EOF ;
+    // InternalModel2Blockly.g:2375:1: entryRuleStringOption returns [EObject current=null] : iv_ruleStringOption= ruleStringOption EOF ;
     public final EObject entryRuleStringOption() throws RecognitionException {
         EObject current = null;
 
@@ -5615,8 +5617,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:2373:53: (iv_ruleStringOption= ruleStringOption EOF )
-            // InternalModel2Blockly.g:2374:2: iv_ruleStringOption= ruleStringOption EOF
+            // InternalModel2Blockly.g:2375:53: (iv_ruleStringOption= ruleStringOption EOF )
+            // InternalModel2Blockly.g:2376:2: iv_ruleStringOption= ruleStringOption EOF
             {
              newCompositeNode(grammarAccess.getStringOptionRule()); 
             pushFollow(FOLLOW_1);
@@ -5643,7 +5645,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleStringOption"
-    // InternalModel2Blockly.g:2380:1: ruleStringOption returns [EObject current=null] : ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_STRING ) ) ) ;
+    // InternalModel2Blockly.g:2382:1: ruleStringOption returns [EObject current=null] : ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_STRING ) ) ) ;
     public final EObject ruleStringOption() throws RecognitionException {
         EObject current = null;
 
@@ -5655,17 +5657,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2386:2: ( ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_STRING ) ) ) )
-            // InternalModel2Blockly.g:2387:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_STRING ) ) )
+            // InternalModel2Blockly.g:2388:2: ( ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_STRING ) ) ) )
+            // InternalModel2Blockly.g:2389:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_STRING ) ) )
             {
-            // InternalModel2Blockly.g:2387:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_STRING ) ) )
-            // InternalModel2Blockly.g:2388:3: ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_STRING ) )
+            // InternalModel2Blockly.g:2389:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_STRING ) ) )
+            // InternalModel2Blockly.g:2390:3: ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_STRING ) )
             {
-            // InternalModel2Blockly.g:2388:3: ( (lv_key_0_0= RULE_ID ) )
-            // InternalModel2Blockly.g:2389:4: (lv_key_0_0= RULE_ID )
+            // InternalModel2Blockly.g:2390:3: ( (lv_key_0_0= RULE_ID ) )
+            // InternalModel2Blockly.g:2391:4: (lv_key_0_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:2389:4: (lv_key_0_0= RULE_ID )
-            // InternalModel2Blockly.g:2390:5: lv_key_0_0= RULE_ID
+            // InternalModel2Blockly.g:2391:4: (lv_key_0_0= RULE_ID )
+            // InternalModel2Blockly.g:2392:5: lv_key_0_0= RULE_ID
             {
             lv_key_0_0=(Token)match(input,RULE_ID,FOLLOW_34); 
 
@@ -5691,11 +5693,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getStringOptionAccess().getColonKeyword_1());
             		
-            // InternalModel2Blockly.g:2410:3: ( (lv_value_2_0= RULE_STRING ) )
-            // InternalModel2Blockly.g:2411:4: (lv_value_2_0= RULE_STRING )
+            // InternalModel2Blockly.g:2412:3: ( (lv_value_2_0= RULE_STRING ) )
+            // InternalModel2Blockly.g:2413:4: (lv_value_2_0= RULE_STRING )
             {
-            // InternalModel2Blockly.g:2411:4: (lv_value_2_0= RULE_STRING )
-            // InternalModel2Blockly.g:2412:5: lv_value_2_0= RULE_STRING
+            // InternalModel2Blockly.g:2413:4: (lv_value_2_0= RULE_STRING )
+            // InternalModel2Blockly.g:2414:5: lv_value_2_0= RULE_STRING
             {
             lv_value_2_0=(Token)match(input,RULE_STRING,FOLLOW_2); 
 
@@ -5740,7 +5742,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleIntOption"
-    // InternalModel2Blockly.g:2432:1: entryRuleIntOption returns [EObject current=null] : iv_ruleIntOption= ruleIntOption EOF ;
+    // InternalModel2Blockly.g:2434:1: entryRuleIntOption returns [EObject current=null] : iv_ruleIntOption= ruleIntOption EOF ;
     public final EObject entryRuleIntOption() throws RecognitionException {
         EObject current = null;
 
@@ -5748,8 +5750,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:2432:50: (iv_ruleIntOption= ruleIntOption EOF )
-            // InternalModel2Blockly.g:2433:2: iv_ruleIntOption= ruleIntOption EOF
+            // InternalModel2Blockly.g:2434:50: (iv_ruleIntOption= ruleIntOption EOF )
+            // InternalModel2Blockly.g:2435:2: iv_ruleIntOption= ruleIntOption EOF
             {
              newCompositeNode(grammarAccess.getIntOptionRule()); 
             pushFollow(FOLLOW_1);
@@ -5776,7 +5778,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleIntOption"
-    // InternalModel2Blockly.g:2439:1: ruleIntOption returns [EObject current=null] : ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_INT ) ) ) ;
+    // InternalModel2Blockly.g:2441:1: ruleIntOption returns [EObject current=null] : ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_INT ) ) ) ;
     public final EObject ruleIntOption() throws RecognitionException {
         EObject current = null;
 
@@ -5788,17 +5790,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2445:2: ( ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_INT ) ) ) )
-            // InternalModel2Blockly.g:2446:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_INT ) ) )
+            // InternalModel2Blockly.g:2447:2: ( ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_INT ) ) ) )
+            // InternalModel2Blockly.g:2448:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_INT ) ) )
             {
-            // InternalModel2Blockly.g:2446:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_INT ) ) )
-            // InternalModel2Blockly.g:2447:3: ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_INT ) )
+            // InternalModel2Blockly.g:2448:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_INT ) ) )
+            // InternalModel2Blockly.g:2449:3: ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= RULE_INT ) )
             {
-            // InternalModel2Blockly.g:2447:3: ( (lv_key_0_0= RULE_ID ) )
-            // InternalModel2Blockly.g:2448:4: (lv_key_0_0= RULE_ID )
+            // InternalModel2Blockly.g:2449:3: ( (lv_key_0_0= RULE_ID ) )
+            // InternalModel2Blockly.g:2450:4: (lv_key_0_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:2448:4: (lv_key_0_0= RULE_ID )
-            // InternalModel2Blockly.g:2449:5: lv_key_0_0= RULE_ID
+            // InternalModel2Blockly.g:2450:4: (lv_key_0_0= RULE_ID )
+            // InternalModel2Blockly.g:2451:5: lv_key_0_0= RULE_ID
             {
             lv_key_0_0=(Token)match(input,RULE_ID,FOLLOW_34); 
 
@@ -5820,15 +5822,15 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             }
 
-            otherlv_1=(Token)match(input,32,FOLLOW_15); 
+            otherlv_1=(Token)match(input,32,FOLLOW_42); 
 
             			newLeafNode(otherlv_1, grammarAccess.getIntOptionAccess().getColonKeyword_1());
             		
-            // InternalModel2Blockly.g:2469:3: ( (lv_value_2_0= RULE_INT ) )
-            // InternalModel2Blockly.g:2470:4: (lv_value_2_0= RULE_INT )
+            // InternalModel2Blockly.g:2471:3: ( (lv_value_2_0= RULE_INT ) )
+            // InternalModel2Blockly.g:2472:4: (lv_value_2_0= RULE_INT )
             {
-            // InternalModel2Blockly.g:2470:4: (lv_value_2_0= RULE_INT )
-            // InternalModel2Blockly.g:2471:5: lv_value_2_0= RULE_INT
+            // InternalModel2Blockly.g:2472:4: (lv_value_2_0= RULE_INT )
+            // InternalModel2Blockly.g:2473:5: lv_value_2_0= RULE_INT
             {
             lv_value_2_0=(Token)match(input,RULE_INT,FOLLOW_2); 
 
@@ -5873,7 +5875,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleBoolOption"
-    // InternalModel2Blockly.g:2491:1: entryRuleBoolOption returns [EObject current=null] : iv_ruleBoolOption= ruleBoolOption EOF ;
+    // InternalModel2Blockly.g:2493:1: entryRuleBoolOption returns [EObject current=null] : iv_ruleBoolOption= ruleBoolOption EOF ;
     public final EObject entryRuleBoolOption() throws RecognitionException {
         EObject current = null;
 
@@ -5881,8 +5883,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:2491:51: (iv_ruleBoolOption= ruleBoolOption EOF )
-            // InternalModel2Blockly.g:2492:2: iv_ruleBoolOption= ruleBoolOption EOF
+            // InternalModel2Blockly.g:2493:51: (iv_ruleBoolOption= ruleBoolOption EOF )
+            // InternalModel2Blockly.g:2494:2: iv_ruleBoolOption= ruleBoolOption EOF
             {
              newCompositeNode(grammarAccess.getBoolOptionRule()); 
             pushFollow(FOLLOW_1);
@@ -5909,7 +5911,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleBoolOption"
-    // InternalModel2Blockly.g:2498:1: ruleBoolOption returns [EObject current=null] : ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= ruleBoolVal ) ) ) ;
+    // InternalModel2Blockly.g:2500:1: ruleBoolOption returns [EObject current=null] : ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= ruleBoolVal ) ) ) ;
     public final EObject ruleBoolOption() throws RecognitionException {
         EObject current = null;
 
@@ -5922,17 +5924,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2504:2: ( ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= ruleBoolVal ) ) ) )
-            // InternalModel2Blockly.g:2505:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= ruleBoolVal ) ) )
+            // InternalModel2Blockly.g:2506:2: ( ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= ruleBoolVal ) ) ) )
+            // InternalModel2Blockly.g:2507:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= ruleBoolVal ) ) )
             {
-            // InternalModel2Blockly.g:2505:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= ruleBoolVal ) ) )
-            // InternalModel2Blockly.g:2506:3: ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= ruleBoolVal ) )
+            // InternalModel2Blockly.g:2507:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= ruleBoolVal ) ) )
+            // InternalModel2Blockly.g:2508:3: ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' ( (lv_value_2_0= ruleBoolVal ) )
             {
-            // InternalModel2Blockly.g:2506:3: ( (lv_key_0_0= RULE_ID ) )
-            // InternalModel2Blockly.g:2507:4: (lv_key_0_0= RULE_ID )
+            // InternalModel2Blockly.g:2508:3: ( (lv_key_0_0= RULE_ID ) )
+            // InternalModel2Blockly.g:2509:4: (lv_key_0_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:2507:4: (lv_key_0_0= RULE_ID )
-            // InternalModel2Blockly.g:2508:5: lv_key_0_0= RULE_ID
+            // InternalModel2Blockly.g:2509:4: (lv_key_0_0= RULE_ID )
+            // InternalModel2Blockly.g:2510:5: lv_key_0_0= RULE_ID
             {
             lv_key_0_0=(Token)match(input,RULE_ID,FOLLOW_34); 
 
@@ -5958,11 +5960,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getBoolOptionAccess().getColonKeyword_1());
             		
-            // InternalModel2Blockly.g:2528:3: ( (lv_value_2_0= ruleBoolVal ) )
-            // InternalModel2Blockly.g:2529:4: (lv_value_2_0= ruleBoolVal )
+            // InternalModel2Blockly.g:2530:3: ( (lv_value_2_0= ruleBoolVal ) )
+            // InternalModel2Blockly.g:2531:4: (lv_value_2_0= ruleBoolVal )
             {
-            // InternalModel2Blockly.g:2529:4: (lv_value_2_0= ruleBoolVal )
-            // InternalModel2Blockly.g:2530:5: lv_value_2_0= ruleBoolVal
+            // InternalModel2Blockly.g:2531:4: (lv_value_2_0= ruleBoolVal )
+            // InternalModel2Blockly.g:2532:5: lv_value_2_0= ruleBoolVal
             {
 
             					newCompositeNode(grammarAccess.getBoolOptionAccess().getValueBoolValEnumRuleCall_2_0());
@@ -6012,7 +6014,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "entryRuleObjectOption"
-    // InternalModel2Blockly.g:2551:1: entryRuleObjectOption returns [EObject current=null] : iv_ruleObjectOption= ruleObjectOption EOF ;
+    // InternalModel2Blockly.g:2553:1: entryRuleObjectOption returns [EObject current=null] : iv_ruleObjectOption= ruleObjectOption EOF ;
     public final EObject entryRuleObjectOption() throws RecognitionException {
         EObject current = null;
 
@@ -6020,8 +6022,8 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
         try {
-            // InternalModel2Blockly.g:2551:53: (iv_ruleObjectOption= ruleObjectOption EOF )
-            // InternalModel2Blockly.g:2552:2: iv_ruleObjectOption= ruleObjectOption EOF
+            // InternalModel2Blockly.g:2553:53: (iv_ruleObjectOption= ruleObjectOption EOF )
+            // InternalModel2Blockly.g:2554:2: iv_ruleObjectOption= ruleObjectOption EOF
             {
              newCompositeNode(grammarAccess.getObjectOptionRule()); 
             pushFollow(FOLLOW_1);
@@ -6048,7 +6050,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleObjectOption"
-    // InternalModel2Blockly.g:2558:1: ruleObjectOption returns [EObject current=null] : ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' otherlv_2= '{' ( (lv_entries_3_0= ruleWorkspaceOption ) )* otherlv_4= '}' ) ;
+    // InternalModel2Blockly.g:2560:1: ruleObjectOption returns [EObject current=null] : ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' otherlv_2= '{' ( (lv_entries_3_0= ruleWorkspaceOption ) )* otherlv_4= '}' ) ;
     public final EObject ruleObjectOption() throws RecognitionException {
         EObject current = null;
 
@@ -6063,17 +6065,17 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2564:2: ( ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' otherlv_2= '{' ( (lv_entries_3_0= ruleWorkspaceOption ) )* otherlv_4= '}' ) )
-            // InternalModel2Blockly.g:2565:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' otherlv_2= '{' ( (lv_entries_3_0= ruleWorkspaceOption ) )* otherlv_4= '}' )
+            // InternalModel2Blockly.g:2566:2: ( ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' otherlv_2= '{' ( (lv_entries_3_0= ruleWorkspaceOption ) )* otherlv_4= '}' ) )
+            // InternalModel2Blockly.g:2567:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' otherlv_2= '{' ( (lv_entries_3_0= ruleWorkspaceOption ) )* otherlv_4= '}' )
             {
-            // InternalModel2Blockly.g:2565:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' otherlv_2= '{' ( (lv_entries_3_0= ruleWorkspaceOption ) )* otherlv_4= '}' )
-            // InternalModel2Blockly.g:2566:3: ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' otherlv_2= '{' ( (lv_entries_3_0= ruleWorkspaceOption ) )* otherlv_4= '}'
+            // InternalModel2Blockly.g:2567:2: ( ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' otherlv_2= '{' ( (lv_entries_3_0= ruleWorkspaceOption ) )* otherlv_4= '}' )
+            // InternalModel2Blockly.g:2568:3: ( (lv_key_0_0= RULE_ID ) ) otherlv_1= ':' otherlv_2= '{' ( (lv_entries_3_0= ruleWorkspaceOption ) )* otherlv_4= '}'
             {
-            // InternalModel2Blockly.g:2566:3: ( (lv_key_0_0= RULE_ID ) )
-            // InternalModel2Blockly.g:2567:4: (lv_key_0_0= RULE_ID )
+            // InternalModel2Blockly.g:2568:3: ( (lv_key_0_0= RULE_ID ) )
+            // InternalModel2Blockly.g:2569:4: (lv_key_0_0= RULE_ID )
             {
-            // InternalModel2Blockly.g:2567:4: (lv_key_0_0= RULE_ID )
-            // InternalModel2Blockly.g:2568:5: lv_key_0_0= RULE_ID
+            // InternalModel2Blockly.g:2569:4: (lv_key_0_0= RULE_ID )
+            // InternalModel2Blockly.g:2570:5: lv_key_0_0= RULE_ID
             {
             lv_key_0_0=(Token)match(input,RULE_ID,FOLLOW_34); 
 
@@ -6099,11 +6101,11 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
             			newLeafNode(otherlv_1, grammarAccess.getObjectOptionAccess().getColonKeyword_1());
             		
-            otherlv_2=(Token)match(input,18,FOLLOW_67); 
+            otherlv_2=(Token)match(input,18,FOLLOW_68); 
 
             			newLeafNode(otherlv_2, grammarAccess.getObjectOptionAccess().getLeftCurlyBracketKeyword_2());
             		
-            // InternalModel2Blockly.g:2592:3: ( (lv_entries_3_0= ruleWorkspaceOption ) )*
+            // InternalModel2Blockly.g:2594:3: ( (lv_entries_3_0= ruleWorkspaceOption ) )*
             loop62:
             do {
                 int alt62=2;
@@ -6116,15 +6118,15 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
                 switch (alt62) {
             	case 1 :
-            	    // InternalModel2Blockly.g:2593:4: (lv_entries_3_0= ruleWorkspaceOption )
+            	    // InternalModel2Blockly.g:2595:4: (lv_entries_3_0= ruleWorkspaceOption )
             	    {
-            	    // InternalModel2Blockly.g:2593:4: (lv_entries_3_0= ruleWorkspaceOption )
-            	    // InternalModel2Blockly.g:2594:5: lv_entries_3_0= ruleWorkspaceOption
+            	    // InternalModel2Blockly.g:2595:4: (lv_entries_3_0= ruleWorkspaceOption )
+            	    // InternalModel2Blockly.g:2596:5: lv_entries_3_0= ruleWorkspaceOption
             	    {
 
             	    					newCompositeNode(grammarAccess.getObjectOptionAccess().getEntriesWorkspaceOptionParserRuleCall_3_0());
             	    				
-            	    pushFollow(FOLLOW_67);
+            	    pushFollow(FOLLOW_68);
             	    lv_entries_3_0=ruleWorkspaceOption();
 
             	    state._fsp--;
@@ -6178,8 +6180,124 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
     // $ANTLR end "ruleObjectOption"
 
 
+    // $ANTLR start "entryRuleColourValue"
+    // InternalModel2Blockly.g:2621:1: entryRuleColourValue returns [String current=null] : iv_ruleColourValue= ruleColourValue EOF ;
+    public final String entryRuleColourValue() throws RecognitionException {
+        String current = null;
+
+        AntlrDatatypeRuleToken iv_ruleColourValue = null;
+
+
+        try {
+            // InternalModel2Blockly.g:2621:51: (iv_ruleColourValue= ruleColourValue EOF )
+            // InternalModel2Blockly.g:2622:2: iv_ruleColourValue= ruleColourValue EOF
+            {
+             newCompositeNode(grammarAccess.getColourValueRule()); 
+            pushFollow(FOLLOW_1);
+            iv_ruleColourValue=ruleColourValue();
+
+            state._fsp--;
+
+             current =iv_ruleColourValue.getText(); 
+            match(input,EOF,FOLLOW_2); 
+
+            }
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "entryRuleColourValue"
+
+
+    // $ANTLR start "ruleColourValue"
+    // InternalModel2Blockly.g:2628:1: ruleColourValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()] : (this_INT_0= RULE_INT | this_ID_1= RULE_ID ) ;
+    public final AntlrDatatypeRuleToken ruleColourValue() throws RecognitionException {
+        AntlrDatatypeRuleToken current = new AntlrDatatypeRuleToken();
+
+        Token this_INT_0=null;
+        Token this_ID_1=null;
+
+
+        	enterRule();
+
+        try {
+            // InternalModel2Blockly.g:2634:2: ( (this_INT_0= RULE_INT | this_ID_1= RULE_ID ) )
+            // InternalModel2Blockly.g:2635:2: (this_INT_0= RULE_INT | this_ID_1= RULE_ID )
+            {
+            // InternalModel2Blockly.g:2635:2: (this_INT_0= RULE_INT | this_ID_1= RULE_ID )
+            int alt63=2;
+            int LA63_0 = input.LA(1);
+
+            if ( (LA63_0==RULE_INT) ) {
+                alt63=1;
+            }
+            else if ( (LA63_0==RULE_ID) ) {
+                alt63=2;
+            }
+            else {
+                NoViableAltException nvae =
+                    new NoViableAltException("", 63, 0, input);
+
+                throw nvae;
+            }
+            switch (alt63) {
+                case 1 :
+                    // InternalModel2Blockly.g:2636:3: this_INT_0= RULE_INT
+                    {
+                    this_INT_0=(Token)match(input,RULE_INT,FOLLOW_2); 
+
+                    			current.merge(this_INT_0);
+                    		
+
+                    			newLeafNode(this_INT_0, grammarAccess.getColourValueAccess().getINTTerminalRuleCall_0());
+                    		
+
+                    }
+                    break;
+                case 2 :
+                    // InternalModel2Blockly.g:2644:3: this_ID_1= RULE_ID
+                    {
+                    this_ID_1=(Token)match(input,RULE_ID,FOLLOW_2); 
+
+                    			current.merge(this_ID_1);
+                    		
+
+                    			newLeafNode(this_ID_1, grammarAccess.getColourValueAccess().getIDTerminalRuleCall_1());
+                    		
+
+                    }
+                    break;
+
+            }
+
+
+            }
+
+
+            	leaveRule();
+
+        }
+
+            catch (RecognitionException re) {
+                recover(input,re);
+                appendSkippedTokens();
+            }
+        finally {
+        }
+        return current;
+    }
+    // $ANTLR end "ruleColourValue"
+
+
     // $ANTLR start "ruleUiWidget"
-    // InternalModel2Blockly.g:2619:1: ruleUiWidget returns [Enumerator current=null] : ( (enumLiteral_0= 'text' ) | (enumLiteral_1= 'textarea' ) | (enumLiteral_2= 'number' ) | (enumLiteral_3= 'slider' ) | (enumLiteral_4= 'switch' ) | (enumLiteral_5= 'checkbox' ) | (enumLiteral_6= 'select' ) | (enumLiteral_7= 'radio' ) | (enumLiteral_8= 'color' ) | (enumLiteral_9= 'angle' ) | (enumLiteral_10= 'image' ) | (enumLiteral_11= 'reference-select' ) | (enumLiteral_12= 'slot' ) | (enumLiteral_13= 'expression-slot' ) ) ;
+    // InternalModel2Blockly.g:2655:1: ruleUiWidget returns [Enumerator current=null] : ( (enumLiteral_0= 'text' ) | (enumLiteral_1= 'textarea' ) | (enumLiteral_2= 'number' ) | (enumLiteral_3= 'slider' ) | (enumLiteral_4= 'switch' ) | (enumLiteral_5= 'checkbox' ) | (enumLiteral_6= 'select' ) | (enumLiteral_7= 'radio' ) | (enumLiteral_8= 'color' ) | (enumLiteral_9= 'angle' ) | (enumLiteral_10= 'image' ) | (enumLiteral_11= 'reference-select' ) | (enumLiteral_12= 'slot' ) | (enumLiteral_13= 'expression-slot' ) ) ;
     public final Enumerator ruleUiWidget() throws RecognitionException {
         Enumerator current = null;
 
@@ -6202,95 +6320,95 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2625:2: ( ( (enumLiteral_0= 'text' ) | (enumLiteral_1= 'textarea' ) | (enumLiteral_2= 'number' ) | (enumLiteral_3= 'slider' ) | (enumLiteral_4= 'switch' ) | (enumLiteral_5= 'checkbox' ) | (enumLiteral_6= 'select' ) | (enumLiteral_7= 'radio' ) | (enumLiteral_8= 'color' ) | (enumLiteral_9= 'angle' ) | (enumLiteral_10= 'image' ) | (enumLiteral_11= 'reference-select' ) | (enumLiteral_12= 'slot' ) | (enumLiteral_13= 'expression-slot' ) ) )
-            // InternalModel2Blockly.g:2626:2: ( (enumLiteral_0= 'text' ) | (enumLiteral_1= 'textarea' ) | (enumLiteral_2= 'number' ) | (enumLiteral_3= 'slider' ) | (enumLiteral_4= 'switch' ) | (enumLiteral_5= 'checkbox' ) | (enumLiteral_6= 'select' ) | (enumLiteral_7= 'radio' ) | (enumLiteral_8= 'color' ) | (enumLiteral_9= 'angle' ) | (enumLiteral_10= 'image' ) | (enumLiteral_11= 'reference-select' ) | (enumLiteral_12= 'slot' ) | (enumLiteral_13= 'expression-slot' ) )
+            // InternalModel2Blockly.g:2661:2: ( ( (enumLiteral_0= 'text' ) | (enumLiteral_1= 'textarea' ) | (enumLiteral_2= 'number' ) | (enumLiteral_3= 'slider' ) | (enumLiteral_4= 'switch' ) | (enumLiteral_5= 'checkbox' ) | (enumLiteral_6= 'select' ) | (enumLiteral_7= 'radio' ) | (enumLiteral_8= 'color' ) | (enumLiteral_9= 'angle' ) | (enumLiteral_10= 'image' ) | (enumLiteral_11= 'reference-select' ) | (enumLiteral_12= 'slot' ) | (enumLiteral_13= 'expression-slot' ) ) )
+            // InternalModel2Blockly.g:2662:2: ( (enumLiteral_0= 'text' ) | (enumLiteral_1= 'textarea' ) | (enumLiteral_2= 'number' ) | (enumLiteral_3= 'slider' ) | (enumLiteral_4= 'switch' ) | (enumLiteral_5= 'checkbox' ) | (enumLiteral_6= 'select' ) | (enumLiteral_7= 'radio' ) | (enumLiteral_8= 'color' ) | (enumLiteral_9= 'angle' ) | (enumLiteral_10= 'image' ) | (enumLiteral_11= 'reference-select' ) | (enumLiteral_12= 'slot' ) | (enumLiteral_13= 'expression-slot' ) )
             {
-            // InternalModel2Blockly.g:2626:2: ( (enumLiteral_0= 'text' ) | (enumLiteral_1= 'textarea' ) | (enumLiteral_2= 'number' ) | (enumLiteral_3= 'slider' ) | (enumLiteral_4= 'switch' ) | (enumLiteral_5= 'checkbox' ) | (enumLiteral_6= 'select' ) | (enumLiteral_7= 'radio' ) | (enumLiteral_8= 'color' ) | (enumLiteral_9= 'angle' ) | (enumLiteral_10= 'image' ) | (enumLiteral_11= 'reference-select' ) | (enumLiteral_12= 'slot' ) | (enumLiteral_13= 'expression-slot' ) )
-            int alt63=14;
+            // InternalModel2Blockly.g:2662:2: ( (enumLiteral_0= 'text' ) | (enumLiteral_1= 'textarea' ) | (enumLiteral_2= 'number' ) | (enumLiteral_3= 'slider' ) | (enumLiteral_4= 'switch' ) | (enumLiteral_5= 'checkbox' ) | (enumLiteral_6= 'select' ) | (enumLiteral_7= 'radio' ) | (enumLiteral_8= 'color' ) | (enumLiteral_9= 'angle' ) | (enumLiteral_10= 'image' ) | (enumLiteral_11= 'reference-select' ) | (enumLiteral_12= 'slot' ) | (enumLiteral_13= 'expression-slot' ) )
+            int alt64=14;
             switch ( input.LA(1) ) {
             case 74:
                 {
-                alt63=1;
+                alt64=1;
                 }
                 break;
             case 75:
                 {
-                alt63=2;
+                alt64=2;
                 }
                 break;
             case 76:
                 {
-                alt63=3;
+                alt64=3;
                 }
                 break;
             case 77:
                 {
-                alt63=4;
+                alt64=4;
                 }
                 break;
             case 78:
                 {
-                alt63=5;
+                alt64=5;
                 }
                 break;
             case 79:
                 {
-                alt63=6;
+                alt64=6;
                 }
                 break;
             case 80:
                 {
-                alt63=7;
+                alt64=7;
                 }
                 break;
             case 81:
                 {
-                alt63=8;
+                alt64=8;
                 }
                 break;
             case 82:
                 {
-                alt63=9;
+                alt64=9;
                 }
                 break;
             case 83:
                 {
-                alt63=10;
+                alt64=10;
                 }
                 break;
             case 84:
                 {
-                alt63=11;
+                alt64=11;
                 }
                 break;
             case 85:
                 {
-                alt63=12;
+                alt64=12;
                 }
                 break;
             case 86:
                 {
-                alt63=13;
+                alt64=13;
                 }
                 break;
             case 87:
                 {
-                alt63=14;
+                alt64=14;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 63, 0, input);
+                    new NoViableAltException("", 64, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt63) {
+            switch (alt64) {
                 case 1 :
-                    // InternalModel2Blockly.g:2627:3: (enumLiteral_0= 'text' )
+                    // InternalModel2Blockly.g:2663:3: (enumLiteral_0= 'text' )
                     {
-                    // InternalModel2Blockly.g:2627:3: (enumLiteral_0= 'text' )
-                    // InternalModel2Blockly.g:2628:4: enumLiteral_0= 'text'
+                    // InternalModel2Blockly.g:2663:3: (enumLiteral_0= 'text' )
+                    // InternalModel2Blockly.g:2664:4: enumLiteral_0= 'text'
                     {
                     enumLiteral_0=(Token)match(input,74,FOLLOW_2); 
 
@@ -6304,10 +6422,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:2635:3: (enumLiteral_1= 'textarea' )
+                    // InternalModel2Blockly.g:2671:3: (enumLiteral_1= 'textarea' )
                     {
-                    // InternalModel2Blockly.g:2635:3: (enumLiteral_1= 'textarea' )
-                    // InternalModel2Blockly.g:2636:4: enumLiteral_1= 'textarea'
+                    // InternalModel2Blockly.g:2671:3: (enumLiteral_1= 'textarea' )
+                    // InternalModel2Blockly.g:2672:4: enumLiteral_1= 'textarea'
                     {
                     enumLiteral_1=(Token)match(input,75,FOLLOW_2); 
 
@@ -6321,10 +6439,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:2643:3: (enumLiteral_2= 'number' )
+                    // InternalModel2Blockly.g:2679:3: (enumLiteral_2= 'number' )
                     {
-                    // InternalModel2Blockly.g:2643:3: (enumLiteral_2= 'number' )
-                    // InternalModel2Blockly.g:2644:4: enumLiteral_2= 'number'
+                    // InternalModel2Blockly.g:2679:3: (enumLiteral_2= 'number' )
+                    // InternalModel2Blockly.g:2680:4: enumLiteral_2= 'number'
                     {
                     enumLiteral_2=(Token)match(input,76,FOLLOW_2); 
 
@@ -6338,10 +6456,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:2651:3: (enumLiteral_3= 'slider' )
+                    // InternalModel2Blockly.g:2687:3: (enumLiteral_3= 'slider' )
                     {
-                    // InternalModel2Blockly.g:2651:3: (enumLiteral_3= 'slider' )
-                    // InternalModel2Blockly.g:2652:4: enumLiteral_3= 'slider'
+                    // InternalModel2Blockly.g:2687:3: (enumLiteral_3= 'slider' )
+                    // InternalModel2Blockly.g:2688:4: enumLiteral_3= 'slider'
                     {
                     enumLiteral_3=(Token)match(input,77,FOLLOW_2); 
 
@@ -6355,10 +6473,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalModel2Blockly.g:2659:3: (enumLiteral_4= 'switch' )
+                    // InternalModel2Blockly.g:2695:3: (enumLiteral_4= 'switch' )
                     {
-                    // InternalModel2Blockly.g:2659:3: (enumLiteral_4= 'switch' )
-                    // InternalModel2Blockly.g:2660:4: enumLiteral_4= 'switch'
+                    // InternalModel2Blockly.g:2695:3: (enumLiteral_4= 'switch' )
+                    // InternalModel2Blockly.g:2696:4: enumLiteral_4= 'switch'
                     {
                     enumLiteral_4=(Token)match(input,78,FOLLOW_2); 
 
@@ -6372,10 +6490,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 6 :
-                    // InternalModel2Blockly.g:2667:3: (enumLiteral_5= 'checkbox' )
+                    // InternalModel2Blockly.g:2703:3: (enumLiteral_5= 'checkbox' )
                     {
-                    // InternalModel2Blockly.g:2667:3: (enumLiteral_5= 'checkbox' )
-                    // InternalModel2Blockly.g:2668:4: enumLiteral_5= 'checkbox'
+                    // InternalModel2Blockly.g:2703:3: (enumLiteral_5= 'checkbox' )
+                    // InternalModel2Blockly.g:2704:4: enumLiteral_5= 'checkbox'
                     {
                     enumLiteral_5=(Token)match(input,79,FOLLOW_2); 
 
@@ -6389,10 +6507,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 7 :
-                    // InternalModel2Blockly.g:2675:3: (enumLiteral_6= 'select' )
+                    // InternalModel2Blockly.g:2711:3: (enumLiteral_6= 'select' )
                     {
-                    // InternalModel2Blockly.g:2675:3: (enumLiteral_6= 'select' )
-                    // InternalModel2Blockly.g:2676:4: enumLiteral_6= 'select'
+                    // InternalModel2Blockly.g:2711:3: (enumLiteral_6= 'select' )
+                    // InternalModel2Blockly.g:2712:4: enumLiteral_6= 'select'
                     {
                     enumLiteral_6=(Token)match(input,80,FOLLOW_2); 
 
@@ -6406,10 +6524,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 8 :
-                    // InternalModel2Blockly.g:2683:3: (enumLiteral_7= 'radio' )
+                    // InternalModel2Blockly.g:2719:3: (enumLiteral_7= 'radio' )
                     {
-                    // InternalModel2Blockly.g:2683:3: (enumLiteral_7= 'radio' )
-                    // InternalModel2Blockly.g:2684:4: enumLiteral_7= 'radio'
+                    // InternalModel2Blockly.g:2719:3: (enumLiteral_7= 'radio' )
+                    // InternalModel2Blockly.g:2720:4: enumLiteral_7= 'radio'
                     {
                     enumLiteral_7=(Token)match(input,81,FOLLOW_2); 
 
@@ -6423,10 +6541,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 9 :
-                    // InternalModel2Blockly.g:2691:3: (enumLiteral_8= 'color' )
+                    // InternalModel2Blockly.g:2727:3: (enumLiteral_8= 'color' )
                     {
-                    // InternalModel2Blockly.g:2691:3: (enumLiteral_8= 'color' )
-                    // InternalModel2Blockly.g:2692:4: enumLiteral_8= 'color'
+                    // InternalModel2Blockly.g:2727:3: (enumLiteral_8= 'color' )
+                    // InternalModel2Blockly.g:2728:4: enumLiteral_8= 'color'
                     {
                     enumLiteral_8=(Token)match(input,82,FOLLOW_2); 
 
@@ -6440,10 +6558,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 10 :
-                    // InternalModel2Blockly.g:2699:3: (enumLiteral_9= 'angle' )
+                    // InternalModel2Blockly.g:2735:3: (enumLiteral_9= 'angle' )
                     {
-                    // InternalModel2Blockly.g:2699:3: (enumLiteral_9= 'angle' )
-                    // InternalModel2Blockly.g:2700:4: enumLiteral_9= 'angle'
+                    // InternalModel2Blockly.g:2735:3: (enumLiteral_9= 'angle' )
+                    // InternalModel2Blockly.g:2736:4: enumLiteral_9= 'angle'
                     {
                     enumLiteral_9=(Token)match(input,83,FOLLOW_2); 
 
@@ -6457,10 +6575,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 11 :
-                    // InternalModel2Blockly.g:2707:3: (enumLiteral_10= 'image' )
+                    // InternalModel2Blockly.g:2743:3: (enumLiteral_10= 'image' )
                     {
-                    // InternalModel2Blockly.g:2707:3: (enumLiteral_10= 'image' )
-                    // InternalModel2Blockly.g:2708:4: enumLiteral_10= 'image'
+                    // InternalModel2Blockly.g:2743:3: (enumLiteral_10= 'image' )
+                    // InternalModel2Blockly.g:2744:4: enumLiteral_10= 'image'
                     {
                     enumLiteral_10=(Token)match(input,84,FOLLOW_2); 
 
@@ -6474,10 +6592,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 12 :
-                    // InternalModel2Blockly.g:2715:3: (enumLiteral_11= 'reference-select' )
+                    // InternalModel2Blockly.g:2751:3: (enumLiteral_11= 'reference-select' )
                     {
-                    // InternalModel2Blockly.g:2715:3: (enumLiteral_11= 'reference-select' )
-                    // InternalModel2Blockly.g:2716:4: enumLiteral_11= 'reference-select'
+                    // InternalModel2Blockly.g:2751:3: (enumLiteral_11= 'reference-select' )
+                    // InternalModel2Blockly.g:2752:4: enumLiteral_11= 'reference-select'
                     {
                     enumLiteral_11=(Token)match(input,85,FOLLOW_2); 
 
@@ -6491,10 +6609,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 13 :
-                    // InternalModel2Blockly.g:2723:3: (enumLiteral_12= 'slot' )
+                    // InternalModel2Blockly.g:2759:3: (enumLiteral_12= 'slot' )
                     {
-                    // InternalModel2Blockly.g:2723:3: (enumLiteral_12= 'slot' )
-                    // InternalModel2Blockly.g:2724:4: enumLiteral_12= 'slot'
+                    // InternalModel2Blockly.g:2759:3: (enumLiteral_12= 'slot' )
+                    // InternalModel2Blockly.g:2760:4: enumLiteral_12= 'slot'
                     {
                     enumLiteral_12=(Token)match(input,86,FOLLOW_2); 
 
@@ -6508,10 +6626,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 14 :
-                    // InternalModel2Blockly.g:2731:3: (enumLiteral_13= 'expression-slot' )
+                    // InternalModel2Blockly.g:2767:3: (enumLiteral_13= 'expression-slot' )
                     {
-                    // InternalModel2Blockly.g:2731:3: (enumLiteral_13= 'expression-slot' )
-                    // InternalModel2Blockly.g:2732:4: enumLiteral_13= 'expression-slot'
+                    // InternalModel2Blockly.g:2767:3: (enumLiteral_13= 'expression-slot' )
+                    // InternalModel2Blockly.g:2768:4: enumLiteral_13= 'expression-slot'
                     {
                     enumLiteral_13=(Token)match(input,87,FOLLOW_2); 
 
@@ -6547,7 +6665,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleUiVariant"
-    // InternalModel2Blockly.g:2742:1: ruleUiVariant returns [Enumerator current=null] : ( (enumLiteral_0= 'default' ) | (enumLiteral_1= 'compact' ) | (enumLiteral_2= 'prominent' ) ) ;
+    // InternalModel2Blockly.g:2778:1: ruleUiVariant returns [Enumerator current=null] : ( (enumLiteral_0= 'default' ) | (enumLiteral_1= 'compact' ) | (enumLiteral_2= 'prominent' ) ) ;
     public final Enumerator ruleUiVariant() throws RecognitionException {
         Enumerator current = null;
 
@@ -6559,40 +6677,40 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2748:2: ( ( (enumLiteral_0= 'default' ) | (enumLiteral_1= 'compact' ) | (enumLiteral_2= 'prominent' ) ) )
-            // InternalModel2Blockly.g:2749:2: ( (enumLiteral_0= 'default' ) | (enumLiteral_1= 'compact' ) | (enumLiteral_2= 'prominent' ) )
+            // InternalModel2Blockly.g:2784:2: ( ( (enumLiteral_0= 'default' ) | (enumLiteral_1= 'compact' ) | (enumLiteral_2= 'prominent' ) ) )
+            // InternalModel2Blockly.g:2785:2: ( (enumLiteral_0= 'default' ) | (enumLiteral_1= 'compact' ) | (enumLiteral_2= 'prominent' ) )
             {
-            // InternalModel2Blockly.g:2749:2: ( (enumLiteral_0= 'default' ) | (enumLiteral_1= 'compact' ) | (enumLiteral_2= 'prominent' ) )
-            int alt64=3;
+            // InternalModel2Blockly.g:2785:2: ( (enumLiteral_0= 'default' ) | (enumLiteral_1= 'compact' ) | (enumLiteral_2= 'prominent' ) )
+            int alt65=3;
             switch ( input.LA(1) ) {
             case 33:
                 {
-                alt64=1;
+                alt65=1;
                 }
                 break;
             case 88:
                 {
-                alt64=2;
+                alt65=2;
                 }
                 break;
             case 89:
                 {
-                alt64=3;
+                alt65=3;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 64, 0, input);
+                    new NoViableAltException("", 65, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt64) {
+            switch (alt65) {
                 case 1 :
-                    // InternalModel2Blockly.g:2750:3: (enumLiteral_0= 'default' )
+                    // InternalModel2Blockly.g:2786:3: (enumLiteral_0= 'default' )
                     {
-                    // InternalModel2Blockly.g:2750:3: (enumLiteral_0= 'default' )
-                    // InternalModel2Blockly.g:2751:4: enumLiteral_0= 'default'
+                    // InternalModel2Blockly.g:2786:3: (enumLiteral_0= 'default' )
+                    // InternalModel2Blockly.g:2787:4: enumLiteral_0= 'default'
                     {
                     enumLiteral_0=(Token)match(input,33,FOLLOW_2); 
 
@@ -6606,10 +6724,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:2758:3: (enumLiteral_1= 'compact' )
+                    // InternalModel2Blockly.g:2794:3: (enumLiteral_1= 'compact' )
                     {
-                    // InternalModel2Blockly.g:2758:3: (enumLiteral_1= 'compact' )
-                    // InternalModel2Blockly.g:2759:4: enumLiteral_1= 'compact'
+                    // InternalModel2Blockly.g:2794:3: (enumLiteral_1= 'compact' )
+                    // InternalModel2Blockly.g:2795:4: enumLiteral_1= 'compact'
                     {
                     enumLiteral_1=(Token)match(input,88,FOLLOW_2); 
 
@@ -6623,10 +6741,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:2766:3: (enumLiteral_2= 'prominent' )
+                    // InternalModel2Blockly.g:2802:3: (enumLiteral_2= 'prominent' )
                     {
-                    // InternalModel2Blockly.g:2766:3: (enumLiteral_2= 'prominent' )
-                    // InternalModel2Blockly.g:2767:4: enumLiteral_2= 'prominent'
+                    // InternalModel2Blockly.g:2802:3: (enumLiteral_2= 'prominent' )
+                    // InternalModel2Blockly.g:2803:4: enumLiteral_2= 'prominent'
                     {
                     enumLiteral_2=(Token)match(input,89,FOLLOW_2); 
 
@@ -6662,7 +6780,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleSimpleTypeName"
-    // InternalModel2Blockly.g:2777:1: ruleSimpleTypeName returns [Enumerator current=null] : ( (enumLiteral_0= 'string' ) | (enumLiteral_1= 'int' ) | (enumLiteral_2= 'boolean' ) | (enumLiteral_3= 'float' ) | (enumLiteral_4= 'colour' ) | (enumLiteral_5= 'angle' ) | (enumLiteral_6= 'image' ) | (enumLiteral_7= 'label' ) ) ;
+    // InternalModel2Blockly.g:2813:1: ruleSimpleTypeName returns [Enumerator current=null] : ( (enumLiteral_0= 'string' ) | (enumLiteral_1= 'int' ) | (enumLiteral_2= 'boolean' ) | (enumLiteral_3= 'float' ) | (enumLiteral_4= 'colour' ) | (enumLiteral_5= 'angle' ) | (enumLiteral_6= 'image' ) | (enumLiteral_7= 'label' ) ) ;
     public final Enumerator ruleSimpleTypeName() throws RecognitionException {
         Enumerator current = null;
 
@@ -6679,65 +6797,65 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2783:2: ( ( (enumLiteral_0= 'string' ) | (enumLiteral_1= 'int' ) | (enumLiteral_2= 'boolean' ) | (enumLiteral_3= 'float' ) | (enumLiteral_4= 'colour' ) | (enumLiteral_5= 'angle' ) | (enumLiteral_6= 'image' ) | (enumLiteral_7= 'label' ) ) )
-            // InternalModel2Blockly.g:2784:2: ( (enumLiteral_0= 'string' ) | (enumLiteral_1= 'int' ) | (enumLiteral_2= 'boolean' ) | (enumLiteral_3= 'float' ) | (enumLiteral_4= 'colour' ) | (enumLiteral_5= 'angle' ) | (enumLiteral_6= 'image' ) | (enumLiteral_7= 'label' ) )
+            // InternalModel2Blockly.g:2819:2: ( ( (enumLiteral_0= 'string' ) | (enumLiteral_1= 'int' ) | (enumLiteral_2= 'boolean' ) | (enumLiteral_3= 'float' ) | (enumLiteral_4= 'colour' ) | (enumLiteral_5= 'angle' ) | (enumLiteral_6= 'image' ) | (enumLiteral_7= 'label' ) ) )
+            // InternalModel2Blockly.g:2820:2: ( (enumLiteral_0= 'string' ) | (enumLiteral_1= 'int' ) | (enumLiteral_2= 'boolean' ) | (enumLiteral_3= 'float' ) | (enumLiteral_4= 'colour' ) | (enumLiteral_5= 'angle' ) | (enumLiteral_6= 'image' ) | (enumLiteral_7= 'label' ) )
             {
-            // InternalModel2Blockly.g:2784:2: ( (enumLiteral_0= 'string' ) | (enumLiteral_1= 'int' ) | (enumLiteral_2= 'boolean' ) | (enumLiteral_3= 'float' ) | (enumLiteral_4= 'colour' ) | (enumLiteral_5= 'angle' ) | (enumLiteral_6= 'image' ) | (enumLiteral_7= 'label' ) )
-            int alt65=8;
+            // InternalModel2Blockly.g:2820:2: ( (enumLiteral_0= 'string' ) | (enumLiteral_1= 'int' ) | (enumLiteral_2= 'boolean' ) | (enumLiteral_3= 'float' ) | (enumLiteral_4= 'colour' ) | (enumLiteral_5= 'angle' ) | (enumLiteral_6= 'image' ) | (enumLiteral_7= 'label' ) )
+            int alt66=8;
             switch ( input.LA(1) ) {
             case 90:
                 {
-                alt65=1;
+                alt66=1;
                 }
                 break;
             case 91:
                 {
-                alt65=2;
+                alt66=2;
                 }
                 break;
             case 92:
                 {
-                alt65=3;
+                alt66=3;
                 }
                 break;
             case 93:
                 {
-                alt65=4;
+                alt66=4;
                 }
                 break;
             case 17:
                 {
-                alt65=5;
+                alt66=5;
                 }
                 break;
             case 83:
                 {
-                alt65=6;
+                alt66=6;
                 }
                 break;
             case 84:
                 {
-                alt65=7;
+                alt66=7;
                 }
                 break;
             case 16:
                 {
-                alt65=8;
+                alt66=8;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 65, 0, input);
+                    new NoViableAltException("", 66, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt65) {
+            switch (alt66) {
                 case 1 :
-                    // InternalModel2Blockly.g:2785:3: (enumLiteral_0= 'string' )
+                    // InternalModel2Blockly.g:2821:3: (enumLiteral_0= 'string' )
                     {
-                    // InternalModel2Blockly.g:2785:3: (enumLiteral_0= 'string' )
-                    // InternalModel2Blockly.g:2786:4: enumLiteral_0= 'string'
+                    // InternalModel2Blockly.g:2821:3: (enumLiteral_0= 'string' )
+                    // InternalModel2Blockly.g:2822:4: enumLiteral_0= 'string'
                     {
                     enumLiteral_0=(Token)match(input,90,FOLLOW_2); 
 
@@ -6751,10 +6869,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:2793:3: (enumLiteral_1= 'int' )
+                    // InternalModel2Blockly.g:2829:3: (enumLiteral_1= 'int' )
                     {
-                    // InternalModel2Blockly.g:2793:3: (enumLiteral_1= 'int' )
-                    // InternalModel2Blockly.g:2794:4: enumLiteral_1= 'int'
+                    // InternalModel2Blockly.g:2829:3: (enumLiteral_1= 'int' )
+                    // InternalModel2Blockly.g:2830:4: enumLiteral_1= 'int'
                     {
                     enumLiteral_1=(Token)match(input,91,FOLLOW_2); 
 
@@ -6768,10 +6886,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:2801:3: (enumLiteral_2= 'boolean' )
+                    // InternalModel2Blockly.g:2837:3: (enumLiteral_2= 'boolean' )
                     {
-                    // InternalModel2Blockly.g:2801:3: (enumLiteral_2= 'boolean' )
-                    // InternalModel2Blockly.g:2802:4: enumLiteral_2= 'boolean'
+                    // InternalModel2Blockly.g:2837:3: (enumLiteral_2= 'boolean' )
+                    // InternalModel2Blockly.g:2838:4: enumLiteral_2= 'boolean'
                     {
                     enumLiteral_2=(Token)match(input,92,FOLLOW_2); 
 
@@ -6785,10 +6903,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:2809:3: (enumLiteral_3= 'float' )
+                    // InternalModel2Blockly.g:2845:3: (enumLiteral_3= 'float' )
                     {
-                    // InternalModel2Blockly.g:2809:3: (enumLiteral_3= 'float' )
-                    // InternalModel2Blockly.g:2810:4: enumLiteral_3= 'float'
+                    // InternalModel2Blockly.g:2845:3: (enumLiteral_3= 'float' )
+                    // InternalModel2Blockly.g:2846:4: enumLiteral_3= 'float'
                     {
                     enumLiteral_3=(Token)match(input,93,FOLLOW_2); 
 
@@ -6802,10 +6920,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 5 :
-                    // InternalModel2Blockly.g:2817:3: (enumLiteral_4= 'colour' )
+                    // InternalModel2Blockly.g:2853:3: (enumLiteral_4= 'colour' )
                     {
-                    // InternalModel2Blockly.g:2817:3: (enumLiteral_4= 'colour' )
-                    // InternalModel2Blockly.g:2818:4: enumLiteral_4= 'colour'
+                    // InternalModel2Blockly.g:2853:3: (enumLiteral_4= 'colour' )
+                    // InternalModel2Blockly.g:2854:4: enumLiteral_4= 'colour'
                     {
                     enumLiteral_4=(Token)match(input,17,FOLLOW_2); 
 
@@ -6819,10 +6937,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 6 :
-                    // InternalModel2Blockly.g:2825:3: (enumLiteral_5= 'angle' )
+                    // InternalModel2Blockly.g:2861:3: (enumLiteral_5= 'angle' )
                     {
-                    // InternalModel2Blockly.g:2825:3: (enumLiteral_5= 'angle' )
-                    // InternalModel2Blockly.g:2826:4: enumLiteral_5= 'angle'
+                    // InternalModel2Blockly.g:2861:3: (enumLiteral_5= 'angle' )
+                    // InternalModel2Blockly.g:2862:4: enumLiteral_5= 'angle'
                     {
                     enumLiteral_5=(Token)match(input,83,FOLLOW_2); 
 
@@ -6836,10 +6954,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 7 :
-                    // InternalModel2Blockly.g:2833:3: (enumLiteral_6= 'image' )
+                    // InternalModel2Blockly.g:2869:3: (enumLiteral_6= 'image' )
                     {
-                    // InternalModel2Blockly.g:2833:3: (enumLiteral_6= 'image' )
-                    // InternalModel2Blockly.g:2834:4: enumLiteral_6= 'image'
+                    // InternalModel2Blockly.g:2869:3: (enumLiteral_6= 'image' )
+                    // InternalModel2Blockly.g:2870:4: enumLiteral_6= 'image'
                     {
                     enumLiteral_6=(Token)match(input,84,FOLLOW_2); 
 
@@ -6853,10 +6971,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 8 :
-                    // InternalModel2Blockly.g:2841:3: (enumLiteral_7= 'label' )
+                    // InternalModel2Blockly.g:2877:3: (enumLiteral_7= 'label' )
                     {
-                    // InternalModel2Blockly.g:2841:3: (enumLiteral_7= 'label' )
-                    // InternalModel2Blockly.g:2842:4: enumLiteral_7= 'label'
+                    // InternalModel2Blockly.g:2877:3: (enumLiteral_7= 'label' )
+                    // InternalModel2Blockly.g:2878:4: enumLiteral_7= 'label'
                     {
                     enumLiteral_7=(Token)match(input,16,FOLLOW_2); 
 
@@ -6892,7 +7010,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleValidationKind"
-    // InternalModel2Blockly.g:2852:1: ruleValidationKind returns [Enumerator current=null] : ( (enumLiteral_0= 'expression' ) | (enumLiteral_1= 'condition' ) | (enumLiteral_2= 'js' ) | (enumLiteral_3= 'ocl' ) ) ;
+    // InternalModel2Blockly.g:2888:1: ruleValidationKind returns [Enumerator current=null] : ( (enumLiteral_0= 'expression' ) | (enumLiteral_1= 'condition' ) | (enumLiteral_2= 'js' ) | (enumLiteral_3= 'ocl' ) ) ;
     public final Enumerator ruleValidationKind() throws RecognitionException {
         Enumerator current = null;
 
@@ -6905,45 +7023,45 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2858:2: ( ( (enumLiteral_0= 'expression' ) | (enumLiteral_1= 'condition' ) | (enumLiteral_2= 'js' ) | (enumLiteral_3= 'ocl' ) ) )
-            // InternalModel2Blockly.g:2859:2: ( (enumLiteral_0= 'expression' ) | (enumLiteral_1= 'condition' ) | (enumLiteral_2= 'js' ) | (enumLiteral_3= 'ocl' ) )
+            // InternalModel2Blockly.g:2894:2: ( ( (enumLiteral_0= 'expression' ) | (enumLiteral_1= 'condition' ) | (enumLiteral_2= 'js' ) | (enumLiteral_3= 'ocl' ) ) )
+            // InternalModel2Blockly.g:2895:2: ( (enumLiteral_0= 'expression' ) | (enumLiteral_1= 'condition' ) | (enumLiteral_2= 'js' ) | (enumLiteral_3= 'ocl' ) )
             {
-            // InternalModel2Blockly.g:2859:2: ( (enumLiteral_0= 'expression' ) | (enumLiteral_1= 'condition' ) | (enumLiteral_2= 'js' ) | (enumLiteral_3= 'ocl' ) )
-            int alt66=4;
+            // InternalModel2Blockly.g:2895:2: ( (enumLiteral_0= 'expression' ) | (enumLiteral_1= 'condition' ) | (enumLiteral_2= 'js' ) | (enumLiteral_3= 'ocl' ) )
+            int alt67=4;
             switch ( input.LA(1) ) {
             case 94:
                 {
-                alt66=1;
+                alt67=1;
                 }
                 break;
             case 95:
                 {
-                alt66=2;
+                alt67=2;
                 }
                 break;
             case 96:
                 {
-                alt66=3;
+                alt67=3;
                 }
                 break;
             case 97:
                 {
-                alt66=4;
+                alt67=4;
                 }
                 break;
             default:
                 NoViableAltException nvae =
-                    new NoViableAltException("", 66, 0, input);
+                    new NoViableAltException("", 67, 0, input);
 
                 throw nvae;
             }
 
-            switch (alt66) {
+            switch (alt67) {
                 case 1 :
-                    // InternalModel2Blockly.g:2860:3: (enumLiteral_0= 'expression' )
+                    // InternalModel2Blockly.g:2896:3: (enumLiteral_0= 'expression' )
                     {
-                    // InternalModel2Blockly.g:2860:3: (enumLiteral_0= 'expression' )
-                    // InternalModel2Blockly.g:2861:4: enumLiteral_0= 'expression'
+                    // InternalModel2Blockly.g:2896:3: (enumLiteral_0= 'expression' )
+                    // InternalModel2Blockly.g:2897:4: enumLiteral_0= 'expression'
                     {
                     enumLiteral_0=(Token)match(input,94,FOLLOW_2); 
 
@@ -6957,10 +7075,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:2868:3: (enumLiteral_1= 'condition' )
+                    // InternalModel2Blockly.g:2904:3: (enumLiteral_1= 'condition' )
                     {
-                    // InternalModel2Blockly.g:2868:3: (enumLiteral_1= 'condition' )
-                    // InternalModel2Blockly.g:2869:4: enumLiteral_1= 'condition'
+                    // InternalModel2Blockly.g:2904:3: (enumLiteral_1= 'condition' )
+                    // InternalModel2Blockly.g:2905:4: enumLiteral_1= 'condition'
                     {
                     enumLiteral_1=(Token)match(input,95,FOLLOW_2); 
 
@@ -6974,10 +7092,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 3 :
-                    // InternalModel2Blockly.g:2876:3: (enumLiteral_2= 'js' )
+                    // InternalModel2Blockly.g:2912:3: (enumLiteral_2= 'js' )
                     {
-                    // InternalModel2Blockly.g:2876:3: (enumLiteral_2= 'js' )
-                    // InternalModel2Blockly.g:2877:4: enumLiteral_2= 'js'
+                    // InternalModel2Blockly.g:2912:3: (enumLiteral_2= 'js' )
+                    // InternalModel2Blockly.g:2913:4: enumLiteral_2= 'js'
                     {
                     enumLiteral_2=(Token)match(input,96,FOLLOW_2); 
 
@@ -6991,10 +7109,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 4 :
-                    // InternalModel2Blockly.g:2884:3: (enumLiteral_3= 'ocl' )
+                    // InternalModel2Blockly.g:2920:3: (enumLiteral_3= 'ocl' )
                     {
-                    // InternalModel2Blockly.g:2884:3: (enumLiteral_3= 'ocl' )
-                    // InternalModel2Blockly.g:2885:4: enumLiteral_3= 'ocl'
+                    // InternalModel2Blockly.g:2920:3: (enumLiteral_3= 'ocl' )
+                    // InternalModel2Blockly.g:2921:4: enumLiteral_3= 'ocl'
                     {
                     enumLiteral_3=(Token)match(input,97,FOLLOW_2); 
 
@@ -7030,7 +7148,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
 
 
     // $ANTLR start "ruleBoolVal"
-    // InternalModel2Blockly.g:2895:1: ruleBoolVal returns [Enumerator current=null] : ( (enumLiteral_0= 'true' ) | (enumLiteral_1= 'false' ) ) ;
+    // InternalModel2Blockly.g:2931:1: ruleBoolVal returns [Enumerator current=null] : ( (enumLiteral_0= 'true' ) | (enumLiteral_1= 'false' ) ) ;
     public final Enumerator ruleBoolVal() throws RecognitionException {
         Enumerator current = null;
 
@@ -7041,31 +7159,31 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
         	enterRule();
 
         try {
-            // InternalModel2Blockly.g:2901:2: ( ( (enumLiteral_0= 'true' ) | (enumLiteral_1= 'false' ) ) )
-            // InternalModel2Blockly.g:2902:2: ( (enumLiteral_0= 'true' ) | (enumLiteral_1= 'false' ) )
+            // InternalModel2Blockly.g:2937:2: ( ( (enumLiteral_0= 'true' ) | (enumLiteral_1= 'false' ) ) )
+            // InternalModel2Blockly.g:2938:2: ( (enumLiteral_0= 'true' ) | (enumLiteral_1= 'false' ) )
             {
-            // InternalModel2Blockly.g:2902:2: ( (enumLiteral_0= 'true' ) | (enumLiteral_1= 'false' ) )
-            int alt67=2;
-            int LA67_0 = input.LA(1);
+            // InternalModel2Blockly.g:2938:2: ( (enumLiteral_0= 'true' ) | (enumLiteral_1= 'false' ) )
+            int alt68=2;
+            int LA68_0 = input.LA(1);
 
-            if ( (LA67_0==98) ) {
-                alt67=1;
+            if ( (LA68_0==98) ) {
+                alt68=1;
             }
-            else if ( (LA67_0==99) ) {
-                alt67=2;
+            else if ( (LA68_0==99) ) {
+                alt68=2;
             }
             else {
                 NoViableAltException nvae =
-                    new NoViableAltException("", 67, 0, input);
+                    new NoViableAltException("", 68, 0, input);
 
                 throw nvae;
             }
-            switch (alt67) {
+            switch (alt68) {
                 case 1 :
-                    // InternalModel2Blockly.g:2903:3: (enumLiteral_0= 'true' )
+                    // InternalModel2Blockly.g:2939:3: (enumLiteral_0= 'true' )
                     {
-                    // InternalModel2Blockly.g:2903:3: (enumLiteral_0= 'true' )
-                    // InternalModel2Blockly.g:2904:4: enumLiteral_0= 'true'
+                    // InternalModel2Blockly.g:2939:3: (enumLiteral_0= 'true' )
+                    // InternalModel2Blockly.g:2940:4: enumLiteral_0= 'true'
                     {
                     enumLiteral_0=(Token)match(input,98,FOLLOW_2); 
 
@@ -7079,10 +7197,10 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
                     }
                     break;
                 case 2 :
-                    // InternalModel2Blockly.g:2911:3: (enumLiteral_1= 'false' )
+                    // InternalModel2Blockly.g:2947:3: (enumLiteral_1= 'false' )
                     {
-                    // InternalModel2Blockly.g:2911:3: (enumLiteral_1= 'false' )
-                    // InternalModel2Blockly.g:2912:4: enumLiteral_1= 'false'
+                    // InternalModel2Blockly.g:2947:3: (enumLiteral_1= 'false' )
+                    // InternalModel2Blockly.g:2948:4: enumLiteral_1= 'false'
                     {
                     enumLiteral_1=(Token)match(input,99,FOLLOW_2); 
 
@@ -7135,7 +7253,7 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
     public static final BitSet FOLLOW_12 = new BitSet(new long[]{0x0000000000000002L,0x0000000000000080L});
     public static final BitSet FOLLOW_13 = new BitSet(new long[]{0x0000000000070002L});
     public static final BitSet FOLLOW_14 = new BitSet(new long[]{0x0000000000060002L});
-    public static final BitSet FOLLOW_15 = new BitSet(new long[]{0x0000000000000040L});
+    public static final BitSet FOLLOW_15 = new BitSet(new long[]{0x0000000000000050L});
     public static final BitSet FOLLOW_16 = new BitSet(new long[]{0x0000000000040002L});
     public static final BitSet FOLLOW_17 = new BitSet(new long[]{0x0000000000088000L});
     public static final BitSet FOLLOW_18 = new BitSet(new long[]{0x0000000000A00000L});
@@ -7162,31 +7280,32 @@ public class InternalModel2BlocklyParser extends AbstractInternalAntlrParser {
     public static final BitSet FOLLOW_39 = new BitSet(new long[]{0xFFC03FF800000002L});
     public static final BitSet FOLLOW_40 = new BitSet(new long[]{0xFFC03FF000000002L});
     public static final BitSet FOLLOW_41 = new BitSet(new long[]{0xFFC03FE000000002L});
-    public static final BitSet FOLLOW_42 = new BitSet(new long[]{0xFFC03FC000000002L});
-    public static final BitSet FOLLOW_43 = new BitSet(new long[]{0xFFC03F8000000002L});
-    public static final BitSet FOLLOW_44 = new BitSet(new long[]{0xFFC03F0000000002L});
-    public static final BitSet FOLLOW_45 = new BitSet(new long[]{0xFFC03E0000000002L});
-    public static final BitSet FOLLOW_46 = new BitSet(new long[]{0xFFC03C0000000002L});
-    public static final BitSet FOLLOW_47 = new BitSet(new long[]{0xFFC0380000000002L});
-    public static final BitSet FOLLOW_48 = new BitSet(new long[]{0xFFC0300000000002L});
-    public static final BitSet FOLLOW_49 = new BitSet(new long[]{0xFFC0200000000002L});
-    public static final BitSet FOLLOW_50 = new BitSet(new long[]{0xFFC0000000000002L});
-    public static final BitSet FOLLOW_51 = new BitSet(new long[]{0xFFC0800000000002L});
-    public static final BitSet FOLLOW_52 = new BitSet(new long[]{0x0001000000000000L});
-    public static final BitSet FOLLOW_53 = new BitSet(new long[]{0x0002000000000000L});
-    public static final BitSet FOLLOW_54 = new BitSet(new long[]{0xFFC8BD0000000002L});
-    public static final BitSet FOLLOW_55 = new BitSet(new long[]{0xFFC83D0000000002L});
-    public static final BitSet FOLLOW_56 = new BitSet(new long[]{0xFFC03D0000000002L});
-    public static final BitSet FOLLOW_57 = new BitSet(new long[]{0xFFE0000000000002L});
-    public static final BitSet FOLLOW_58 = new BitSet(new long[]{0x0000000000000000L,0x0000000000FFFC00L});
-    public static final BitSet FOLLOW_59 = new BitSet(new long[]{0x0000000200000000L,0x0000000003000000L});
-    public static final BitSet FOLLOW_60 = new BitSet(new long[]{0x0000000000080000L,0x0000000000000002L});
-    public static final BitSet FOLLOW_61 = new BitSet(new long[]{0x0000000000000002L,0x0000000000000004L});
-    public static final BitSet FOLLOW_62 = new BitSet(new long[]{0x0000000000000000L,0x0000000000000010L});
-    public static final BitSet FOLLOW_63 = new BitSet(new long[]{0x0000000000000000L,0x0000000000000020L});
-    public static final BitSet FOLLOW_64 = new BitSet(new long[]{0x0000000000000000L,0x0000000000000040L});
-    public static final BitSet FOLLOW_65 = new BitSet(new long[]{0x0000000000000000L,0x00000003C0000000L});
-    public static final BitSet FOLLOW_66 = new BitSet(new long[]{0x0000000000000002L,0x0000000000000100L});
-    public static final BitSet FOLLOW_67 = new BitSet(new long[]{0x0000000000080010L});
+    public static final BitSet FOLLOW_42 = new BitSet(new long[]{0x0000000000000040L});
+    public static final BitSet FOLLOW_43 = new BitSet(new long[]{0xFFC03FC000000002L});
+    public static final BitSet FOLLOW_44 = new BitSet(new long[]{0xFFC03F8000000002L});
+    public static final BitSet FOLLOW_45 = new BitSet(new long[]{0xFFC03F0000000002L});
+    public static final BitSet FOLLOW_46 = new BitSet(new long[]{0xFFC03E0000000002L});
+    public static final BitSet FOLLOW_47 = new BitSet(new long[]{0xFFC03C0000000002L});
+    public static final BitSet FOLLOW_48 = new BitSet(new long[]{0xFFC0380000000002L});
+    public static final BitSet FOLLOW_49 = new BitSet(new long[]{0xFFC0300000000002L});
+    public static final BitSet FOLLOW_50 = new BitSet(new long[]{0xFFC0200000000002L});
+    public static final BitSet FOLLOW_51 = new BitSet(new long[]{0xFFC0000000000002L});
+    public static final BitSet FOLLOW_52 = new BitSet(new long[]{0xFFC0800000000002L});
+    public static final BitSet FOLLOW_53 = new BitSet(new long[]{0x0001000000000000L});
+    public static final BitSet FOLLOW_54 = new BitSet(new long[]{0x0002000000000000L});
+    public static final BitSet FOLLOW_55 = new BitSet(new long[]{0xFFC8BD0000000002L});
+    public static final BitSet FOLLOW_56 = new BitSet(new long[]{0xFFC83D0000000002L});
+    public static final BitSet FOLLOW_57 = new BitSet(new long[]{0xFFC03D0000000002L});
+    public static final BitSet FOLLOW_58 = new BitSet(new long[]{0xFFE0000000000002L});
+    public static final BitSet FOLLOW_59 = new BitSet(new long[]{0x0000000000000000L,0x0000000000FFFC00L});
+    public static final BitSet FOLLOW_60 = new BitSet(new long[]{0x0000000200000000L,0x0000000003000000L});
+    public static final BitSet FOLLOW_61 = new BitSet(new long[]{0x0000000000080000L,0x0000000000000002L});
+    public static final BitSet FOLLOW_62 = new BitSet(new long[]{0x0000000000000002L,0x0000000000000004L});
+    public static final BitSet FOLLOW_63 = new BitSet(new long[]{0x0000000000000000L,0x0000000000000010L});
+    public static final BitSet FOLLOW_64 = new BitSet(new long[]{0x0000000000000000L,0x0000000000000020L});
+    public static final BitSet FOLLOW_65 = new BitSet(new long[]{0x0000000000000000L,0x0000000000000040L});
+    public static final BitSet FOLLOW_66 = new BitSet(new long[]{0x0000000000000000L,0x00000003C0000000L});
+    public static final BitSet FOLLOW_67 = new BitSet(new long[]{0x0000000000000002L,0x0000000000000100L});
+    public static final BitSet FOLLOW_68 = new BitSet(new long[]{0x0000000000080010L});
 
 }

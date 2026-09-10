@@ -1,49 +1,57 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="LinkedApp" nsURI="http://www.example.org/linkedapp" nsPrefix="linkedapp" codeLanguage="javascript" codeFileExtension="js">
-  <categories name="Application" label="Application" colour="210"/>
-  <categories name="Pages" label="Pages" colour="160"/>
-  <categories name="Components" label="Components" colour="290"/>
-  <categories name="Expressions" label="Expressions" colour="230"/>
-  <blockTypes typeName="App" label="Application" colour="210" categoryName="Application" connectionType="NONE" inputsInline="false" tooltip="Application root with pages and keyword tags." codeTemplate="app('{{name}}', () => { {{statements:pages}} });">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>keywords</orderedInputNames>
-    <orderedInputNames>pages</orderedInputNames>
-    <fields name="name" defaultValue="Welcome App" required="true" lowerBound="1"/>
-    <fields name="keywords" defaultValue="demo,welcome" upperBound="5"/>
-    <statementInputs name="pages" checkType="Page" lowerBound="1" upperBound="5"/>
-  </blockTypes>
-  <blockTypes typeName="Page" label="Page" colour="160" categoryName="Pages" connectionType="TYPED" connectionTypeName="Page" inputsInline="false" tooltip="A page with optional next/previous links." codeTemplate="page('{{title}}', () => { {{statements:components}} });" idFieldName="id">
-    <orderedInputNames>id</orderedInputNames>
-    <orderedInputNames>title</orderedInputNames>
-    <orderedInputNames>next</orderedInputNames>
-    <orderedInputNames>previous</orderedInputNames>
-    <orderedInputNames>components</orderedInputNames>
-    <fields name="id" defaultValue="home" required="true" lowerBound="1" id="true"/>
-    <fields name="title" defaultValue="Home" required="true" lowerBound="1"/>
-    <statementInputs name="components" checkType="Component" upperBound="10"/>
-    <referenceFields name="next" targetTypeName="Page" oppositeName="previous" referenceLabelField="id"/>
-    <referenceFields name="previous" targetTypeName="Page" oppositeName="next" referenceLabelField="id"/>
-  </blockTypes>
-  <blockTypes typeName="Component" label="Component" abstract="true" connectionType="TYPED" connectionTypeName="Component" inputsInline="false"/>
-  <blockTypes typeName="Label" label="Label" colour="290" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" codeTemplate="label('{{text}}');">
-    <orderedInputNames>text</orderedInputNames>
-    <fields name="text" defaultValue="Welcome" required="true" lowerBound="1"/>
-  </blockTypes>
-  <blockTypes typeName="Button" label="Button" colour="20" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" tooltip="Button; enabledWhen shows annotation boundary (value input)." codeTemplate="button('{{text}}', {{value:enabledWhen}});">
-    <orderedInputNames>text</orderedInputNames>
-    <orderedInputNames>enabledWhen</orderedInputNames>
-    <fields name="text" defaultValue="Continue" required="true" lowerBound="1"/>
-    <valueInputs name="enabledWhen" checkType="Expression" shadowBlockType="BoolLiteral"/>
-  </blockTypes>
-  <blockTypes typeName="Image" label="Image" colour="65" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" codeTemplate="image('{{url}}');">
-    <orderedInputNames>url</orderedInputNames>
-    <fields name="url" defaultValue="https://example.org/welcome.png" required="true" lowerBound="1"/>
-  </blockTypes>
-  <blockTypes typeName="Expression" label="Expression" abstract="true" connectionType="OUTPUT" outputType="Expression" inputsInline="false"/>
-  <blockTypes typeName="BoolLiteral" label="Boolean" colour="230" categoryName="Expressions" superTypeName="Expression" connectionType="OUTPUT_TYPED" outputType="Expression" inputsInline="false" codeTemplate="{{literal}}">
-    <orderedInputNames>literal</orderedInputNames>
-    <fields name="literal" fieldType="BOOLEAN" defaultValue="true"/>
-  </blockTypes>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="https://plortinus.github.io/model2blockly/ns/blockly-editor-spec" domainName="LinkedApp" nsURI="http://www.example.org/linkedapp" nsPrefix="linkedapp" codeLanguage="javascript" codeFileExtension="js">
+  <categories name="Application" label="Application" colour="210">
+    <blockTypes typeName="App" label="Application" colour="210" connectionType="NONE" inputsInline="false" tooltip="Application root with pages and keyword tags." codeTemplate="app('{{name}}', () => { {{statements:pages}} });">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>keywords</orderedInputNames>
+      <orderedInputNames>pages</orderedInputNames>
+      <fields name="name" defaultValue="Welcome App" required="true" lowerBound="1"/>
+      <fields name="keywords" defaultValue="demo,welcome" upperBound="5"/>
+      <statementInputs name="pages" checkType="Page" lowerBound="1" upperBound="5"/>
+    </blockTypes>
+  </categories>
+  <categories name="Pages" label="Pages" colour="160">
+    <blockTypes typeName="Page" label="Page" colour="160" connectionType="TYPED" connectionTypeName="Page" inputsInline="false" tooltip="A page with optional next/previous links." codeTemplate="page('{{title}}', () => { {{statements:components}} });" idFieldName="id">
+      <orderedInputNames>id</orderedInputNames>
+      <orderedInputNames>title</orderedInputNames>
+      <orderedInputNames>next</orderedInputNames>
+      <orderedInputNames>previous</orderedInputNames>
+      <orderedInputNames>components</orderedInputNames>
+      <fields name="id" defaultValue="home" required="true" lowerBound="1" id="true"/>
+      <fields name="title" defaultValue="Home" required="true" lowerBound="1"/>
+      <statementInputs name="components" checkType="Component" upperBound="10"/>
+      <referenceFields name="next" targetType="//@categories.1/@blockTypes.0" oppositeName="previous" referenceLabelField="id"/>
+      <referenceFields name="previous" targetType="//@categories.1/@blockTypes.0" oppositeName="next" referenceLabelField="id"/>
+    </blockTypes>
+  </categories>
+  <categories name="Components" label="Components" colour="290">
+    <blockTypes typeName="Label" label="Label" colour="290" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" codeTemplate="label('{{text}}');">
+      <orderedInputNames>text</orderedInputNames>
+      <fields name="text" defaultValue="Welcome" required="true" lowerBound="1"/>
+    </blockTypes>
+    <blockTypes typeName="Button" label="Button" colour="20" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" tooltip="Button; enabledWhen shows annotation boundary (value input)." codeTemplate="button('{{text}}', {{value:enabledWhen}});">
+      <orderedInputNames>text</orderedInputNames>
+      <orderedInputNames>enabledWhen</orderedInputNames>
+      <fields name="text" defaultValue="Continue" required="true" lowerBound="1"/>
+      <valueInputs name="enabledWhen" checkType="Expression" shadowBlockType="BoolLiteral"/>
+    </blockTypes>
+    <blockTypes typeName="Image" label="Image" colour="65" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="false" codeTemplate="image('{{url}}');">
+      <orderedInputNames>url</orderedInputNames>
+      <fields name="url" defaultValue="https://example.org/welcome.png" required="true" lowerBound="1"/>
+    </blockTypes>
+  </categories>
+  <categories name="Expressions" label="Expressions" colour="230">
+    <blockTypes typeName="BoolLiteral" label="Boolean" colour="230" superTypeName="Expression" connectionType="OUTPUT_TYPED" outputType="Expression" inputsInline="false" codeTemplate="{{literal}}">
+      <orderedInputNames>literal</orderedInputNames>
+      <fields name="literal" fieldType="BOOLEAN" defaultValue="true"/>
+    </blockTypes>
+  </categories>
+  <categories name="Component" label="Component">
+    <blockTypes typeName="Component" label="Component" abstract="true" connectionType="TYPED" connectionTypeName="Component" inputsInline="false"/>
+  </categories>
+  <categories name="Expression" label="Expression">
+    <blockTypes typeName="Expression" label="Expression" abstract="true" connectionType="OUTPUT" outputType="Expression" inputsInline="false"/>
+  </categories>
   <validations type="CARDINALITY" name="App_pages" ownerType="App" containmentName="pages" lowerBound="1" upperBound="5">
     <visualBlock blocklyBlockType="validation_statement_cardinality">
       <fields name="TYPE" value="App"/>

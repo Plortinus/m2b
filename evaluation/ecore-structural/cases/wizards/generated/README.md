@@ -1,6 +1,6 @@
 # Generated Blockly Editor
 
-Input Ecore metamodel: `/Users/wxy/model2blockly/pruebas/wizards.ecore`
+Input Ecore metamodel: `evaluation/ecore-structural/cases/wizards/wizards.ecore`
 
 Output: EMF EditorSpec intermediate XMI and HTML Blockly editor
 

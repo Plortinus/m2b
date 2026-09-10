@@ -1,7 +1,7 @@
 // Block definitions for domain "SimpleBPMN".
 // Auto-generated from metamodel.
 window.BLOCKLY_REFERENCE_TARGETS = {
-"FlowObject": ["XOR", "OR", "AND", "StartEv", "IntermediateEv", "EndEv", "Activity"]
+"FlowObject": ["StartEv", "IntermediateEv", "EndEv", "Activity", "XOR", "OR", "AND"]
 };
 
 (function() {
@@ -526,6 +526,15 @@ window.BLOCKLY_BLOCKS = [
 	"helpUrl": ""
 },
 {
+	"type": "DataObject",
+	"message0": "DataObject %1",
+					"args0": [{"type": "field_input", "name": "name", "text": ""}],
+	"previousStatement": "BPMNElement", "nextStatement": "BPMNElement",
+	"colour": 200,
+	"tooltip": "DataObject",
+	"helpUrl": ""
+},
+{
 	"type": "Message",
 	"message0": "Message %1 %2 %3",
 					"args0": [{"type": "field_input", "name": "name", "text": ""}, {"type": "field_dropdown", "name": "from", "options": [["(none)", ""]]}, {"type": "field_dropdown", "name": "to", "options": [["(none)", ""]]}],
@@ -550,33 +559,6 @@ window.BLOCKLY_BLOCKS = [
 	"previousStatement": "BPMNElement", "nextStatement": "BPMNElement",
 	"colour": 200,
 	"tooltip": "Association",
-	"helpUrl": ""
-},
-{
-	"type": "XOR",
-	"message0": "XOR %1",
-					"args0": [{"type": "field_input", "name": "name", "text": ""}],
-	"previousStatement": "BPMNElement", "nextStatement": "BPMNElement",
-	"colour": 200,
-	"tooltip": "XOR",
-	"helpUrl": ""
-},
-{
-	"type": "OR",
-	"message0": "OR %1",
-					"args0": [{"type": "field_input", "name": "name", "text": ""}],
-	"previousStatement": "BPMNElement", "nextStatement": "BPMNElement",
-	"colour": 200,
-	"tooltip": "OR",
-	"helpUrl": ""
-},
-{
-	"type": "AND",
-	"message0": "AND %1",
-					"args0": [{"type": "field_input", "name": "name", "text": ""}],
-	"previousStatement": "BPMNElement", "nextStatement": "BPMNElement",
-	"colour": 200,
-	"tooltip": "AND",
 	"helpUrl": ""
 },
 {
@@ -616,12 +598,30 @@ window.BLOCKLY_BLOCKS = [
 	"helpUrl": ""
 },
 {
-	"type": "DataObject",
-	"message0": "DataObject %1",
+	"type": "XOR",
+	"message0": "XOR %1",
 					"args0": [{"type": "field_input", "name": "name", "text": ""}],
 	"previousStatement": "BPMNElement", "nextStatement": "BPMNElement",
 	"colour": 200,
-	"tooltip": "DataObject",
+	"tooltip": "XOR",
+	"helpUrl": ""
+},
+{
+	"type": "OR",
+	"message0": "OR %1",
+					"args0": [{"type": "field_input", "name": "name", "text": ""}],
+	"previousStatement": "BPMNElement", "nextStatement": "BPMNElement",
+	"colour": 200,
+	"tooltip": "OR",
+	"helpUrl": ""
+},
+{
+	"type": "AND",
+	"message0": "AND %1",
+					"args0": [{"type": "field_input", "name": "name", "text": ""}],
+	"previousStatement": "BPMNElement", "nextStatement": "BPMNElement",
+	"colour": 200,
+	"tooltip": "AND",
 	"helpUrl": ""
 }
 ];

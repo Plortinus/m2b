@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maze · Official Blockly</title>
+  <base href="../assets/">
+  <script src="https://unpkg.com/blockly@13.1.1/blockly.min.js"></script>
+  <script src="https://unpkg.com/blockly@13.1.1/javascript_compressed.js"></script>
+  <style>
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;font:14px system-ui,sans-serif}body{display:grid;grid-template-rows:56px 1fr;background:#f4f6f8}header{display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#fff;border-bottom:1px solid #d8dee6}h1{margin:0;font-size:18px}nav{display:flex;align-items:center;gap:16px}#status{color:#596575}#status.error{color:#b42318}a{color:#175cd3;font-weight:600}#workspace{width:100%;height:100%}
+  </style>
+</head>
+<body>
+  <header><h1>Maze · Official Blockly</h1><nav><span id="status">Loading…</span><a target="_blank" href="../generated/html/Maze_standalone.html">Open Model2Blockly version</a></nav></header>
+  <main id="workspace"></main>
+  <script>
+    var BlocklyGames = {getMsg(key){return ({
+      'Maze.moveForward':'move forward','Maze.turnLeft':'turn left','Maze.turnRight':'turn right','Maze.doCode':'do',
+      'Maze.helpIfElse':'If-else blocks will do one thing or the other.','Maze.pathAhead':'if path ahead',
+      'Maze.pathLeft':'if path to the left','Maze.pathRight':'if path to the right','Maze.repeatUntil':'repeat until',
+      'Maze.moveForwardTooltip':'Moves the player forward one space.','Maze.turnTooltip':'Turns the player left or right by 90 degrees.',
+      'Maze.ifTooltip':'If there is a path in the specified direction, then do some actions.',
+      'Maze.ifelseTooltip':'If there is a path in the specified direction, then do the first block of actions. Otherwise, do the second block of actions.',
+      'Maze.whileTooltip':'Repeat the enclosed actions until finish point is reached.'
+    })[key] ?? key}};
+    var Maze = {Blocks:{},html:{}};
+    window.BlocklyMsg = Blockly.Msg;
+    Blockly.JavaScript = javascript.javascriptGenerator;
+  </script>
+  <script src="../baseline/upstream/block-definitions.js"></script>
+  <script>Maze.Blocks.init();</script>
+  <script src="../baseline/upstream/generators.js"></script>
+  <script src="../baseline/upstream/level-10-toolbox.js"></script>
+  <script>
+    try {
+      const toolboxXml = Blockly.utils.xml.textToDom(Maze.html.toolbox_(10));
+      const workspace = Blockly.inject('workspace', {toolbox:Blockly.utils.toolbox.convertToolboxDefToJson(toolboxXml),renderer:'geras',theme:Blockly.Themes.Classic,trashcan:true,scrollbars:true,zoom:{controls:true,wheel:true}});
+      document.getElementById('status').textContent = `Official source · Blockly ${Blockly.VERSION}`;
+      window.addEventListener('resize', () => Blockly.svgResize(workspace));
+    } catch (error) {
+      const status = document.getElementById('status'); status.textContent = `Load failed: ${error.message}`; status.className = 'error';
+    }
+  </script>
+</body>
+</html>

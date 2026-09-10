@@ -38,8 +38,10 @@ function parseBlocklyTypedListField(value, type) {
   });
 }
 window.parseBlocklyTypedListField = parseBlocklyTypedListField;
+var modelJsonGenerator = new Blockly.Generator('MODEL_JSON');
 
-/* ── Built-in block generators (JSON AST output) ── */
+	/* ── Built-in block generators (JSON AST output) ── */
+	(function(javascript) {
 
 /* --- Logic --- */
 javascript.javascriptGenerator.forBlock['controls_if'] = function(block) {
@@ -287,221 +289,216 @@ javascript.javascriptGenerator.forBlock['procedures_ifreturn'] = function(block)
       };
     }
   });
-})();
-javascript.javascriptGenerator.forBlock['StateMachine'] = function(block) {
+	})();
+	})({ javascriptGenerator: modelJsonGenerator });
+	modelJsonGenerator.forBlock['StateMachine'] = function(block) {
   var description = block.getFieldValue('description');
-  var states_code = javascript.javascriptGenerator.statementToCode(block, 'states');
+  var states_code = modelJsonGenerator.statementToCode(block, 'states');
   var states_stmt = (states_code || '').trim().replace(/,\\s*$/, '');
-  var transitions_code = javascript.javascriptGenerator.statementToCode(block, 'transitions');
+  var transitions_code = modelJsonGenerator.statementToCode(block, 'transitions');
   var transitions_stmt = (transitions_code || '').trim().replace(/,\\s*$/, '');
   return '{' +   '"_type": "StateMachine", "_blockId": ' + JSON.stringify(block.id) +  ', "description": ' + JSON.stringify(description) +   ', "states": ' + (states_stmt ? '[' + states_stmt + ']' : '[]') +   ', "transitions": ' + (transitions_stmt ? '[' + transitions_stmt + ']' : '[]') + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['State'] = function(block) {
+	modelJsonGenerator.forBlock['State'] = function(block) {
   var isInitial = block.getFieldValue('isInitial');
   var isFinal = block.getFieldValue('isFinal');
   var name = block.getFieldValue('name');
   return '{' +   '"_type": "State", "_blockId": ' + JSON.stringify(block.id) +  ', "isInitial": ' + JSON.stringify(isInitial) +  ', "isFinal": ' + JSON.stringify(isFinal) +  ', "name": ' + JSON.stringify(name) + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['Transition'] = function(block) {
-  var from = block.getFieldValue('from');
-  var to = block.getFieldValue('to');
-  var event_code = javascript.javascriptGenerator.statementToCode(block, 'event');
-  var event_stmt = (event_code || '').trim().replace(/,\\s*$/, '');
-  var action_code = javascript.javascriptGenerator.statementToCode(block, 'action');
-  var action_stmt = (action_code || '').trim().replace(/,\\s*$/, '');
-  var guard_code = javascript.javascriptGenerator.statementToCode(block, 'guard');
-  var guard_stmt = (guard_code || '').trim().replace(/,\\s*$/, '');
-  return '{' +   '"_type": "Transition", "_blockId": ' + JSON.stringify(block.id) +  ', "from": ' + JSON.stringify(from) +  ', "to": ' + JSON.stringify(to) +   ', "event": ' + (event_stmt ? '[' + event_stmt + ']' : '[]') +   ', "action": ' + (action_stmt ? '[' + action_stmt + ']' : '[]') +   ', "guard": ' + (guard_stmt ? '[' + guard_stmt + ']' : '[]') + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['Event'] = function(block) {
-  var name = block.getFieldValue('name');
-  return '{' +   '"_type": "Event", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['CompositeState'] = function(block) {
+	modelJsonGenerator.forBlock['CompositeState'] = function(block) {
   var isInitial = block.getFieldValue('isInitial');
   var isFinal = block.getFieldValue('isFinal');
   var name = block.getFieldValue('name');
   var description = block.getFieldValue('description');
-  var states_code = javascript.javascriptGenerator.statementToCode(block, 'states');
+  var states_code = modelJsonGenerator.statementToCode(block, 'states');
   var states_stmt = (states_code || '').trim().replace(/,\\s*$/, '');
-  var transitions_code = javascript.javascriptGenerator.statementToCode(block, 'transitions');
+  var transitions_code = modelJsonGenerator.statementToCode(block, 'transitions');
   var transitions_stmt = (transitions_code || '').trim().replace(/,\\s*$/, '');
   return '{' +   '"_type": "CompositeState", "_blockId": ' + JSON.stringify(block.id) +  ', "isInitial": ' + JSON.stringify(isInitial) +  ', "isFinal": ' + JSON.stringify(isFinal) +  ', "name": ' + JSON.stringify(name) +  ', "description": ' + JSON.stringify(description) +   ', "states": ' + (states_stmt ? '[' + states_stmt + ']' : '[]') +   ', "transitions": ' + (transitions_stmt ? '[' + transitions_stmt + ']' : '[]') + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['Action'] = function(block) {
-  var code = block.getFieldValue('code');
-  return '{' +   '"_type": "Action", "_blockId": ' + JSON.stringify(block.id) +  ', "code": ' + JSON.stringify(code) + ' },\n';
+	modelJsonGenerator.forBlock['Transition'] = function(block) {
+  var from = block.getFieldValue('from');
+  var to = block.getFieldValue('to');
+  var event_code = modelJsonGenerator.statementToCode(block, 'event');
+  var event_stmt = (event_code || '').trim().replace(/,\\s*$/, '');
+  var action_code = modelJsonGenerator.statementToCode(block, 'action');
+  var action_stmt = (action_code || '').trim().replace(/,\\s*$/, '');
+  var guard_code = modelJsonGenerator.statementToCode(block, 'guard');
+  var guard_stmt = (guard_code || '').trim().replace(/,\\s*$/, '');
+  return '{' +   '"_type": "Transition", "_blockId": ' + JSON.stringify(block.id) +  ', "from": ' + JSON.stringify(from) +  ', "to": ' + JSON.stringify(to) +   ', "event": ' + (event_stmt ? '[' + event_stmt + ']' : '[]') +   ', "action": ' + (action_stmt ? '[' + action_stmt + ']' : '[]') +   ', "guard": ' + (guard_stmt ? '[' + guard_stmt + ']' : '[]') + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['Guard'] = function(block) {
-  var condition = block.getFieldValue('condition');
-  return '{' +   '"_type": "Guard", "_blockId": ' + JSON.stringify(block.id) +  ', "condition": ' + JSON.stringify(condition) + ' },\n';
+	modelJsonGenerator.forBlock['Event'] = function(block) {
+  var name = block.getFieldValue('name');
+  return '{' +   '"_type": "Event", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) + ' },\n';
 };
-javascript.javascriptGenerator.forBlock['TimeEvent'] = function(block) {
+	modelJsonGenerator.forBlock['TimeEvent'] = function(block) {
   var name = block.getFieldValue('name');
   var time = block.getFieldValue('time');
   return '{' +   '"_type": "TimeEvent", "_blockId": ' + JSON.stringify(block.id) +  ', "name": ' + JSON.stringify(name) +  ', "time": ' + JSON.stringify(time) + ' },\n';
 };
-/* ── Domain code generation (template based) ── */
+	modelJsonGenerator.forBlock['Action'] = function(block) {
+  var code = block.getFieldValue('code');
+  return '{' +   '"_type": "Action", "_blockId": ' + JSON.stringify(block.id) +  ', "code": ' + JSON.stringify(code) + ' },\n';
+};
+	modelJsonGenerator.forBlock['Guard'] = function(block) {
+  var condition = block.getFieldValue('condition');
+  return '{' +   '"_type": "Guard", "_blockId": ' + JSON.stringify(block.id) +  ', "condition": ' + JSON.stringify(condition) + ' },\n';
+};
+/* ── Target-language code generation ── */
 window.BLOCKLY_DOMAIN_CODEGEN = {
   language: 'text',
   fileExtension: 'txt',
   blocks: {
 'StateMachine': {
   label: 'StateMachine',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['description'],
   fieldTypes: {'description': 'TEXT'},
-  references: [],
-  values: [],
-  statements: ['states', 'transitions']
-},
+		      references: [],
+		      values: [],
+		      statements: ['states', 'transitions']
+		    },
 'State': {
   label: 'State',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['isInitial', 'isFinal', 'name'],
   fieldTypes: {'isInitial': 'BOOLEAN', 'isFinal': 'BOOLEAN', 'name': 'TEXT'},
-  references: [],
-  values: [],
-  statements: []
-},
-'Transition': {
-  label: 'Transition',
-  template: null,
-  fields: [],
-  fieldTypes: {},
-  references: ['from', 'to'],
-  values: [],
-  statements: ['event', 'action', 'guard']
-},
-'Event': {
-  label: 'Event',
-  template: null,
-  fields: ['name'],
-  fieldTypes: {'name': 'TEXT'},
-  references: [],
-  values: [],
-  statements: []
-},
+		      references: [],
+		      values: [],
+		      statements: []
+		    },
 'CompositeState': {
   label: 'CompositeState',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['isInitial', 'isFinal', 'name', 'description'],
   fieldTypes: {'isInitial': 'BOOLEAN', 'isFinal': 'BOOLEAN', 'name': 'TEXT', 'description': 'TEXT'},
-  references: [],
-  values: [],
-  statements: ['states', 'transitions']
-},
-'Action': {
-  label: 'Action',
-  template: null,
-  fields: ['code'],
-  fieldTypes: {'code': 'TEXT'},
-  references: [],
-  values: [],
-  statements: []
-},
-'Guard': {
-  label: 'Guard',
-  template: null,
-  fields: ['condition'],
-  fieldTypes: {'condition': 'TEXT'},
-  references: [],
-  values: [],
-  statements: []
-},
+		      references: [],
+		      values: [],
+		      statements: ['states', 'transitions']
+		    },
+'Transition': {
+  label: 'Transition',
+  templates: {},
+  output: false,
+  fields: [],
+  fieldTypes: {},
+		      references: ['from', 'to'],
+		      values: [],
+		      statements: ['event', 'action', 'guard']
+		    },
+'Event': {
+  label: 'Event',
+  templates: {},
+  output: false,
+  fields: ['name'],
+  fieldTypes: {'name': 'TEXT'},
+		      references: [],
+		      values: [],
+		      statements: []
+		    },
 'TimeEvent': {
   label: 'TimeEvent',
-  template: null,
+  templates: {},
+  output: false,
   fields: ['name', 'time'],
   fieldTypes: {'name': 'TEXT', 'time': 'FLOAT'},
-  references: [],
-  values: [],
-  statements: []
-}
+		      references: [],
+		      values: [],
+		      statements: []
+		    },
+'Action': {
+  label: 'Action',
+  templates: {},
+  output: false,
+  fields: ['code'],
+  fieldTypes: {'code': 'TEXT'},
+		      references: [],
+		      values: [],
+		      statements: []
+		    },
+'Guard': {
+  label: 'Guard',
+  templates: {},
+  output: false,
+  fields: ['condition'],
+  fieldTypes: {'condition': 'TEXT'},
+		      references: [],
+		      values: [],
+		      statements: []
+		    }
   }
 };
 
-function generateDomainCode(workspace) {
-  if (!workspace) return '';
-  var topBlocks = workspace.getTopBlocks(true).filter(function(block) {
-    return !block.outputConnection;
-  });
-  if (topBlocks.length === 0) topBlocks = workspace.getTopBlocks(true);
-  return topBlocks.map(renderDomainBlock).filter(Boolean).join('\n');
+window.BLOCKLY_CODE_TARGETS = {
+  javascript: { label: 'JavaScript', extension: 'js', generator: javascript.javascriptGenerator },
+  python: { label: 'Python', extension: 'py', generator: python.pythonGenerator },
+  lua: { label: 'Lua', extension: 'lua', generator: lua.luaGenerator },
+  php: { label: 'PHP', extension: 'php', generator: php.phpGenerator },
+  dart: { label: 'Dart', extension: 'dart', generator: dart.dartGenerator }
+};
+
+function configuredCodeLanguage() {
+  var configured = window.BLOCKLY_DOMAIN_CODEGEN.language;
+  return window.BLOCKLY_CODE_TARGETS[configured] ? configured : 'javascript';
 }
 
-function renderDomainBlock(block) {
-  if (!block) return '';
-  var config = window.BLOCKLY_DOMAIN_CODEGEN.blocks[block.type] || null;
-  if (!config) return renderFallbackDomainBlock(block);
-  var template = config.template;
-  if (!template) return renderFallbackDomainBlock(block, config);
-  return applyDomainTemplate(block, config, template);
+function domainTemplateFor(config, language) {
+  return config && config.templates ? config.templates[language] || null : null;
 }
 
-function applyDomainTemplate(block, config, template) {
+function applyDomainTemplate(block, config, template, generator, language) {
   return template
     .replace(/\{\{\s*(value|statement|statements|children):\s*([A-Za-z_][\w-]*)\s*\}\}/g, function(_, kind, name) {
-      if (kind === 'value') return renderDomainValue(block, name);
-      return renderDomainStatement(block, name);
+      if (kind === 'value') return generator.valueToCode(block, name, 0) || '';
+      return generator.statementToCode(block, name) || '';
     })
     .replace(/\{\{\s*type\s*\}\}/g, block.type)
     .replace(/\{\{\s*([A-Za-z_][\w-]*)\s*\}\}/g, function(_, name) {
-      return domainFieldText(block, config, name);
+      return domainFieldText(block, config, name, language);
     });
 }
 
-function domainFieldText(block, config, name) {
+function domainFieldText(block, config, name, language) {
   var value = block.getFieldValue(name);
   if (value === null || value === undefined) return '';
   var type = config && config.fieldTypes ? config.fieldTypes[name] : null;
   if (type === 'BOOLEAN') {
-    if (value === true || value === 'TRUE' || value === 'true') return 'true';
-    if (value === false || value === 'FALSE' || value === 'false') return 'false';
+    var truthy = value === true || value === 'TRUE' || value === 'true';
+    if (language === 'python') return truthy ? 'True' : 'False';
+    return truthy ? 'true' : 'false';
   }
   return String(value);
 }
 
-function renderDomainValue(block, inputName) {
-  var child = block.getInputTargetBlock(inputName);
-  return child ? renderDomainBlock(child) : '';
+function registerDomainCodeGenerators() {
+  Object.keys(window.BLOCKLY_CODE_TARGETS).forEach(function(language) {
+    var target = window.BLOCKLY_CODE_TARGETS[language];
+    Object.keys(window.BLOCKLY_DOMAIN_CODEGEN.blocks).forEach(function(type) {
+      var config = window.BLOCKLY_DOMAIN_CODEGEN.blocks[type];
+      target.generator.forBlock[type] = function(block, generator) {
+        var template = domainTemplateFor(config, language);
+        if (!template) {
+          throw new Error('No ' + target.label + ' code template is configured for custom block "' + type + '".');
+        }
+        var code = applyDomainTemplate(block, config, template, generator, language);
+        if (config.output) return [code, 0];
+        return code && !code.endsWith('\n') ? code + '\n' : code;
+      };
+    });
+  });
 }
 
-function renderDomainStatement(block, inputName) {
-  var child = block.getInputTargetBlock(inputName);
-  var lines = [];
-  while (child) {
-    var rendered = renderDomainBlock(child);
-    if (rendered) lines.push(rendered);
-    child = child.getNextBlock();
-  }
-  return lines.join('\n');
+function generateCodeForTarget(workspace, language) {
+  var target = window.BLOCKLY_CODE_TARGETS[language];
+  if (!target) throw new Error('Unsupported code language: ' + language);
+  return target.generator.workspaceToCode(workspace);
 }
 
-function renderFallbackDomainBlock(block, config) {
-  config = config || { fields: [], references: [], values: [], statements: [] };
-  var parts = [];
-  (config.fields || []).forEach(function(name) {
-    var value = block.getFieldValue(name);
-    if (value !== null && value !== undefined && value !== '') parts.push(name + '=' + JSON.stringify(value));
-  });
-  (config.references || []).forEach(function(name) {
-    var value = block.getFieldValue(name);
-    if (value !== null && value !== undefined && value !== '') parts.push(name + '=' + JSON.stringify(value));
-  });
-  (config.values || []).forEach(function(name) {
-    var valueCode = renderDomainValue(block, name);
-    if (valueCode) parts.push(name + '=' + valueCode);
-  });
-  (config.statements || []).forEach(function(name) {
-    var stmtCode = renderDomainStatement(block, name);
-    if (stmtCode) parts.push(name + '={\n' + indentDomainCode(stmtCode) + '\n}');
-  });
-  return block.type + (parts.length ? '(' + parts.join(', ') + ')' : '');
+function generateDomainCode(workspace) {
+  return generateCodeForTarget(workspace, configuredCodeLanguage());
 }
 
-function indentDomainCode(text) {
-  return String(text || '').split('\n').map(function(line) {
-    return line ? '  ' + line : line;
-  }).join('\n');
-}
+registerDomainCodeGenerators();

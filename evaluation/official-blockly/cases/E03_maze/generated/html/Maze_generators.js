@@ -3,38 +3,45 @@
 function parseBlocklyListField(value) {
   if (Array.isArray(value)) return value;
   if (value === null || value === undefined) return [];
-  return String(value).split(/[,\n]/).map(function(part) { return part.trim(); }).filter(function(part) { return part.length > 0; });
+  var text = String(value).trim();
+  if (!text) return [];
+  if (text.charAt(0) === '[') {
+    try {
+      var parsed = JSON.parse(text);
+      if (Array.isArray(parsed)) return parsed;
+    } catch (ignored) {}
+  }
+  return text.split(/[,\n]/).map(function(part) { return part.trim(); }).filter(function(part) { return part.length > 0; });
 }
 window.parseBlocklyListField = parseBlocklyListField;
 
-javascript.javascriptGenerator.forBlock['maze_moveForward'] = function(block) {
-  return '{' +   '"_type": "maze_moveForward", "_blockId": ' + JSON.stringify(block.id) + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['maze_turn'] = function(block) {
-  var DIR = block.getFieldValue('DIR');
-  return '{' +   '"_type": "maze_turn", "_blockId": ' + JSON.stringify(block.id) +  ', "DIR": ' + JSON.stringify(DIR) + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['maze_forever'] = function(block) {
-  var MARKER = block.getFieldValue('MARKER');
-  var DO_code = javascript.javascriptGenerator.statementToCode(block, 'DO');
-  var DO_stmt = (DO_code || '').trim().replace(/,\\s*$/, '');
-  return '{' +   '"_type": "maze_forever", "_blockId": ' + JSON.stringify(block.id) +  ', "MARKER": ' + JSON.stringify(MARKER) +   ', "DO": ' + (DO_stmt ? '[' + DO_stmt + ']' : '[]') + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['maze_if'] = function(block) {
-  var DIR = block.getFieldValue('DIR');
-  var DO_code = javascript.javascriptGenerator.statementToCode(block, 'DO');
-  var DO_stmt = (DO_code || '').trim().replace(/,\\s*$/, '');
-  return '{' +   '"_type": "maze_if", "_blockId": ' + JSON.stringify(block.id) +  ', "DIR": ' + JSON.stringify(DIR) +   ', "DO": ' + (DO_stmt ? '[' + DO_stmt + ']' : '[]') + ' },\n';
-};
-javascript.javascriptGenerator.forBlock['maze_ifElse'] = function(block) {
-  var DIR = block.getFieldValue('DIR');
-  var DO_code = javascript.javascriptGenerator.statementToCode(block, 'DO');
-  var DO_stmt = (DO_code || '').trim().replace(/,\\s*$/, '');
-  var ELSE_code = javascript.javascriptGenerator.statementToCode(block, 'ELSE');
-  var ELSE_stmt = (ELSE_code || '').trim().replace(/,\\s*$/, '');
-  return '{' +   '"_type": "maze_ifElse", "_blockId": ' + JSON.stringify(block.id) +  ', "DIR": ' + JSON.stringify(DIR) +   ', "DO": ' + (DO_stmt ? '[' + DO_stmt + ']' : '[]') +   ', "ELSE": ' + (ELSE_stmt ? '[' + ELSE_stmt + ']' : '[]') + ' },\n';
-};
-/* ── Built-in block generators (JSON AST output) ── */
+function parseBlocklyTypedListField(value, type) {
+  var itemType = String(type || 'TEXT').toUpperCase();
+  return parseBlocklyListField(value).map(function(item) {
+    if (itemType === 'INTEGER' || itemType === 'ANGLE') {
+      if (typeof item === 'number' && Number.isInteger(item)) return item;
+      var integerText = String(item).trim();
+      return /^[+-]?\d+$/.test(integerText) ? Number(integerText) : item;
+    }
+    if (itemType === 'FLOAT') {
+      if (typeof item === 'number' && Number.isFinite(item)) return item;
+      var floatText = String(item).trim();
+      return floatText !== '' && Number.isFinite(Number(floatText)) ? Number(floatText) : item;
+    }
+    if (itemType === 'BOOLEAN') {
+      if (item === true || item === false) return item;
+      var booleanText = String(item).trim().toLowerCase();
+      if (booleanText === 'true' || booleanText === '1' || booleanText === 'yes') return true;
+      if (booleanText === 'false' || booleanText === '0' || booleanText === 'no') return false;
+    }
+    return item === null || item === undefined ? '' : String(item);
+  });
+}
+window.parseBlocklyTypedListField = parseBlocklyTypedListField;
+var modelJsonGenerator = new Blockly.Generator('MODEL_JSON');
+
+	/* ── Built-in block generators (JSON AST output) ── */
+	(function(javascript) {
 
 /* --- Logic --- */
 javascript.javascriptGenerator.forBlock['controls_if'] = function(block) {
@@ -282,130 +289,160 @@ javascript.javascriptGenerator.forBlock['procedures_ifreturn'] = function(block)
       };
     }
   });
-})();
-/* ── Domain code generation (template based) ── */
+	})();
+	})({ javascriptGenerator: modelJsonGenerator });
+	modelJsonGenerator.forBlock['maze_moveForward'] = function(block) {
+  return '{' +   '"_type": "maze_moveForward", "_blockId": ' + JSON.stringify(block.id) + ' },\n';
+};
+	modelJsonGenerator.forBlock['maze_turn'] = function(block) {
+  var DIR = block.getFieldValue('DIR');
+  return '{' +   '"_type": "maze_turn", "_blockId": ' + JSON.stringify(block.id) +  ', "DIR": ' + JSON.stringify(DIR) + ' },\n';
+};
+	modelJsonGenerator.forBlock['maze_forever'] = function(block) {
+  var MARKER = block.getFieldValue('MARKER');
+  var DO_code = modelJsonGenerator.statementToCode(block, 'DO');
+  var DO_stmt = (DO_code || '').trim().replace(/,\\s*$/, '');
+  return '{' +   '"_type": "maze_forever", "_blockId": ' + JSON.stringify(block.id) +  ', "MARKER": ' + JSON.stringify(MARKER) +   ', "DO": ' + (DO_stmt ? '[' + DO_stmt + ']' : '[]') + ' },\n';
+};
+	modelJsonGenerator.forBlock['maze_if'] = function(block) {
+  var DIR = block.getFieldValue('DIR');
+  var DO_code = modelJsonGenerator.statementToCode(block, 'DO');
+  var DO_stmt = (DO_code || '').trim().replace(/,\\s*$/, '');
+  return '{' +   '"_type": "maze_if", "_blockId": ' + JSON.stringify(block.id) +  ', "DIR": ' + JSON.stringify(DIR) +   ', "DO": ' + (DO_stmt ? '[' + DO_stmt + ']' : '[]') + ' },\n';
+};
+	modelJsonGenerator.forBlock['maze_ifElse'] = function(block) {
+  var DIR = block.getFieldValue('DIR');
+  var DO_code = modelJsonGenerator.statementToCode(block, 'DO');
+  var DO_stmt = (DO_code || '').trim().replace(/,\\s*$/, '');
+  var ELSE_code = modelJsonGenerator.statementToCode(block, 'ELSE');
+  var ELSE_stmt = (ELSE_code || '').trim().replace(/,\\s*$/, '');
+  return '{' +   '"_type": "maze_ifElse", "_blockId": ' + JSON.stringify(block.id) +  ', "DIR": ' + JSON.stringify(DIR) +   ', "DO": ' + (DO_stmt ? '[' + DO_stmt + ']' : '[]') +   ', "ELSE": ' + (ELSE_stmt ? '[' + ELSE_stmt + ']' : '[]') + ' },\n';
+};
+/* ── Target-language code generation ── */
 window.BLOCKLY_DOMAIN_CODEGEN = {
   language: 'javascript',
   fileExtension: 'js',
   blocks: {
 'maze_moveForward': {
   label: 'move forward',
-  template: 'moveForward();',
+  templates: {'javascript': 'moveForward();'},
+  output: false,
   fields: [],
   fieldTypes: {},
-  references: [],
-  values: [],
-  statements: []
-},
+		      references: [],
+		      values: [],
+		      statements: []
+		    },
 'maze_turn': {
   label: 'turn',
-  template: '{{DIR}}();',
+  templates: {'javascript': '{{DIR}}();'},
+  output: false,
   fields: ['DIR'],
   fieldTypes: {'DIR': 'DROPDOWN'},
-  references: [],
-  values: [],
-  statements: []
-},
+		      references: [],
+		      values: [],
+		      statements: []
+		    },
 'maze_forever': {
   label: 'repeat until',
-  template: 'while (notDone()) {\n{{statements:DO}}\n}',
+  templates: {'javascript': 'while (notDone()) {\n{{statements:DO}}\n}'},
+  output: false,
   fields: ['MARKER'],
   fieldTypes: {'MARKER': 'IMAGE'},
-  references: [],
-  values: [],
-  statements: ['DO']
-},
+		      references: [],
+		      values: [],
+		      statements: ['DO']
+		    },
 'maze_if': {
   label: 'if path',
-  template: 'if ({{DIR}}()) {\n{{statements:DO}}\n}',
+  templates: {'javascript': 'if ({{DIR}}()) {\n{{statements:DO}}\n}'},
+  output: false,
   fields: ['DIR'],
   fieldTypes: {'DIR': 'DROPDOWN'},
-  references: [],
-  values: [],
-  statements: ['DO']
-},
+		      references: [],
+		      values: [],
+		      statements: ['DO']
+		    },
 'maze_ifElse': {
   label: 'if path, else',
-  template: 'if ({{DIR}}()) {\n{{statements:DO}}\n} else {\n{{statements:ELSE}}\n}',
+  templates: {'javascript': 'if ({{DIR}}()) {\n{{statements:DO}}\n} else {\n{{statements:ELSE}}\n}'},
+  output: false,
   fields: ['DIR'],
   fieldTypes: {'DIR': 'DROPDOWN'},
-  references: [],
-  values: [],
-  statements: ['DO', 'ELSE']
-}
+		      references: [],
+		      values: [],
+		      statements: ['DO', 'ELSE']
+		    }
   }
 };
 
-function generateDomainCode(workspace) {
-  if (!workspace) return '';
-  var topBlocks = workspace.getTopBlocks(true).filter(function(block) {
-    return !block.outputConnection;
-  });
-  if (topBlocks.length === 0) topBlocks = workspace.getTopBlocks(true);
-  return topBlocks.map(renderDomainBlock).filter(Boolean).join('\n');
+window.BLOCKLY_CODE_TARGETS = {
+  javascript: { label: 'JavaScript', extension: 'js', generator: javascript.javascriptGenerator },
+  python: { label: 'Python', extension: 'py', generator: python.pythonGenerator },
+  lua: { label: 'Lua', extension: 'lua', generator: lua.luaGenerator },
+  php: { label: 'PHP', extension: 'php', generator: php.phpGenerator },
+  dart: { label: 'Dart', extension: 'dart', generator: dart.dartGenerator }
+};
+
+function configuredCodeLanguage() {
+  var configured = window.BLOCKLY_DOMAIN_CODEGEN.language;
+  return window.BLOCKLY_CODE_TARGETS[configured] ? configured : 'javascript';
 }
 
-function renderDomainBlock(block) {
-  if (!block) return '';
-  var config = window.BLOCKLY_DOMAIN_CODEGEN.blocks[block.type] || null;
-  if (!config) return renderFallbackDomainBlock(block);
-  var template = config.template;
-  if (!template) return renderFallbackDomainBlock(block, config);
-  return applyDomainTemplate(block, config, template);
+function domainTemplateFor(config, language) {
+  return config && config.templates ? config.templates[language] || null : null;
 }
 
-function applyDomainTemplate(block, config, template) {
+function applyDomainTemplate(block, config, template, generator, language) {
   return template
     .replace(/\{\{\s*(value|statement|statements|children):\s*([A-Za-z_][\w-]*)\s*\}\}/g, function(_, kind, name) {
-      if (kind === 'value') return renderDomainValue(block, name);
-      return renderDomainStatement(block, name);
+      if (kind === 'value') return generator.valueToCode(block, name, 0) || '';
+      return generator.statementToCode(block, name) || '';
     })
     .replace(/\{\{\s*type\s*\}\}/g, block.type)
     .replace(/\{\{\s*([A-Za-z_][\w-]*)\s*\}\}/g, function(_, name) {
-      return block.getFieldValue(name) || '';
+      return domainFieldText(block, config, name, language);
     });
 }
 
-function renderDomainValue(block, inputName) {
-  var child = block.getInputTargetBlock(inputName);
-  return child ? renderDomainBlock(child) : '';
-}
-
-function renderDomainStatement(block, inputName) {
-  var child = block.getInputTargetBlock(inputName);
-  var lines = [];
-  while (child) {
-    var rendered = renderDomainBlock(child);
-    if (rendered) lines.push(rendered);
-    child = child.getNextBlock();
+function domainFieldText(block, config, name, language) {
+  var value = block.getFieldValue(name);
+  if (value === null || value === undefined) return '';
+  var type = config && config.fieldTypes ? config.fieldTypes[name] : null;
+  if (type === 'BOOLEAN') {
+    var truthy = value === true || value === 'TRUE' || value === 'true';
+    if (language === 'python') return truthy ? 'True' : 'False';
+    return truthy ? 'true' : 'false';
   }
-  return lines.join('\n');
+  return String(value);
 }
 
-function renderFallbackDomainBlock(block, config) {
-  config = config || { fields: [], references: [], values: [], statements: [] };
-  var parts = [];
-  (config.fields || []).forEach(function(name) {
-    var value = block.getFieldValue(name);
-    if (value !== null && value !== undefined && value !== '') parts.push(name + '=' + JSON.stringify(value));
+function registerDomainCodeGenerators() {
+  Object.keys(window.BLOCKLY_CODE_TARGETS).forEach(function(language) {
+    var target = window.BLOCKLY_CODE_TARGETS[language];
+    Object.keys(window.BLOCKLY_DOMAIN_CODEGEN.blocks).forEach(function(type) {
+      var config = window.BLOCKLY_DOMAIN_CODEGEN.blocks[type];
+      target.generator.forBlock[type] = function(block, generator) {
+        var template = domainTemplateFor(config, language);
+        if (!template) {
+          throw new Error('No ' + target.label + ' code template is configured for custom block "' + type + '".');
+        }
+        var code = applyDomainTemplate(block, config, template, generator, language);
+        if (config.output) return [code, 0];
+        return code && !code.endsWith('\n') ? code + '\n' : code;
+      };
+    });
   });
-  (config.references || []).forEach(function(name) {
-    var value = block.getFieldValue(name);
-    if (value !== null && value !== undefined && value !== '') parts.push(name + '=' + JSON.stringify(value));
-  });
-  (config.values || []).forEach(function(name) {
-    var valueCode = renderDomainValue(block, name);
-    if (valueCode) parts.push(name + '=' + valueCode);
-  });
-  (config.statements || []).forEach(function(name) {
-    var stmtCode = renderDomainStatement(block, name);
-    if (stmtCode) parts.push(name + '={\n' + indentDomainCode(stmtCode) + '\n}');
-  });
-  return block.type + (parts.length ? '(' + parts.join(', ') + ')' : '');
 }
 
-function indentDomainCode(text) {
-  return String(text || '').split('\n').map(function(line) {
-    return line ? '  ' + line : line;
-  }).join('\n');
+function generateCodeForTarget(workspace, language) {
+  var target = window.BLOCKLY_CODE_TARGETS[language];
+  if (!target) throw new Error('Unsupported code language: ' + language);
+  return target.generator.workspaceToCode(workspace);
 }
+
+function generateDomainCode(workspace) {
+  return generateCodeForTarget(workspace, configuredCodeLanguage());
+}
+
+registerDomainCodeGenerators();

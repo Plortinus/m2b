@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turtle · Official Blockly</title>
+  <script src="https://unpkg.com/blockly@13.1.1/blockly.min.js"></script>
+  <script src="https://unpkg.com/blockly@13.1.1/javascript_compressed.js"></script>
+  <style>
+    *{box-sizing:border-box}html,body{width:100%;height:100%;margin:0;font:14px system-ui,sans-serif}body{display:grid;grid-template-rows:56px 1fr;background:#f4f6f8}header{display:flex;align-items:center;justify-content:space-between;padding:0 18px;background:#fff;border-bottom:1px solid #d8dee6}h1{margin:0;font-size:18px}nav{display:flex;align-items:center;gap:16px}#status{color:#596575}#status.error{color:#b42318}a{color:#175cd3;font-weight:600}#workspace{width:100%;height:100%}
+  </style>
+</head>
+<body>
+  <header><h1>Turtle · Official Blockly</h1><nav><span id="status">Loading…</span><a target="_blank" href="../generated/html/Turtle_standalone.html">Open Model2Blockly version</a></nav></header>
+  <main id="workspace"></main>
+  <script>
+    var BlocklyGames = {LEVEL:10,MAX_LEVEL:10,getMsg(key){return ({
+      'Games.turtle':'Turtle','Games.catLogic':'Logic','Games.catLoops':'Loops','Games.catMath':'Math','Games.catText':'Text',
+      'Games.catLists':'Lists','Games.catColour':'Colour','Games.catVariables':'Variables','Games.catProcedures':'Functions',
+      'Turtle.moveTooltip':'Moves the turtle forward or backward by the specified amount.','Turtle.moveForward':'move forward by',
+      'Turtle.moveBackward':'move backward by','Turtle.turnTooltip':'Turns the turtle left or right by the specified number of degrees.',
+      'Turtle.turnRight':'turn right by','Turtle.turnLeft':'turn left by','Turtle.widthTooltip':'Changes the width of the pen.',
+      'Turtle.setWidth':'set width to','Turtle.colourTooltip':'Changes the colour of the pen.','Turtle.setColour':'set colour to',
+      'Turtle.penTooltip':'Lifts or lowers the pen, to stop or start drawing.','Turtle.penUp':'pen up','Turtle.penDown':'pen down',
+      'Turtle.turtleVisibilityTooltip':'Makes the turtle (circle and arrow) visible or invisible.','Turtle.hideTurtle':'hide turtle',
+      'Turtle.showTurtle':'show turtle','Turtle.printHelpUrl':'https://en.wikipedia.org/wiki/Printing',
+      'Turtle.printTooltip':"Draws text in the turtle's direction at its location.",'Turtle.print':'print',
+      'Turtle.fontHelpUrl':'https://en.wikipedia.org/wiki/Font','Turtle.fontTooltip':'Sets the font used by the print block.',
+      'Turtle.font':'font','Turtle.fontSize':'font size','Turtle.fontNormal':'normal','Turtle.fontBold':'bold','Turtle.fontItalic':'italic'
+    })[key] ?? key}};
+    var Turtle = {Blocks:{},html:{}};
+    window.BlocklyMsg = Blockly.Msg;
+    Blockly.JavaScript = javascript.javascriptGenerator;
+  </script>
+  <script src="./upstream/block-definitions.js"></script>
+  <script>Turtle.Blocks.init(); Blockly.JavaScript.controls_repeat = javascript.javascriptGenerator.forBlock.controls_repeat_ext;</script>
+  <script src="./upstream/generators.js"></script>
+  <script src="./upstream/level-10-toolbox.js"></script>
+  <script>
+    var initialWorkspace = null;
+    var BlocklyInterface = {loadBlocks(xmlText){const temporary = new Blockly.Workspace();try{Blockly.Xml.domToWorkspace(Blockly.utils.xml.textToDom(xmlText),temporary);initialWorkspace=Blockly.serialization.workspaces.save(temporary)}finally{temporary.dispose()}}};
+    var transform10 = xml => xml;
+  </script>
+  <script src="./upstream/level-10-initial-workspace.js"></script>
+  <script>
+    try {
+      const toolboxXml = Blockly.utils.xml.textToDom(Turtle.html.toolbox_(10));
+      const workspace = Blockly.inject('workspace', {toolbox:Blockly.utils.toolbox.convertToolboxDefToJson(toolboxXml),renderer:'geras',theme:Blockly.Themes.Classic,trashcan:true,scrollbars:true,zoom:{controls:true,wheel:true}});
+      if(initialWorkspace) Blockly.serialization.workspaces.load(initialWorkspace,workspace);
+      document.getElementById('status').textContent = `Official source · Blockly ${Blockly.VERSION}`;
+      window.addEventListener('resize', () => Blockly.svgResize(workspace));
+    } catch (error) {
+      const status = document.getElementById('status'); status.textContent = `Load failed: ${error.message}`; status.className = 'error';
+    }
+  </script>
+</body>
+</html>

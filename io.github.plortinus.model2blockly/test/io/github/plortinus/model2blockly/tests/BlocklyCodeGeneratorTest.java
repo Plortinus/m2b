@@ -58,11 +58,11 @@ class BlocklyCodeGeneratorTest {
 	}
 
 	private String generatorFunction(String generators, String typeName) {
-		String marker = "javascriptGenerator.forBlock['" + typeName + "']";
+		String marker = "modelJsonGenerator.forBlock['" + typeName + "']";
 		int start = generators.indexOf(marker);
 		assertTrue(start >= 0, "Generator function not found for " + typeName);
-		int next = generators.indexOf("javascriptGenerator.forBlock['", start + marker.length());
-		return next >= 0 ? generators.substring(start, next) : generators.substring(start);
+		int end = generators.indexOf("\n};", start + marker.length());
+		return end >= 0 ? generators.substring(start, end + 3) : generators.substring(start);
 	}
 
 	// ═══════════════════════════════════════════════════════════════
@@ -913,13 +913,22 @@ class BlocklyCodeGeneratorTest {
 		assertTrue(generators.contains("language: 'javascript'"));
 		assertTrue(generators.contains("fileExtension: 'js'"));
 		assertTrue(generators.contains("fieldTypes: {'steps': 'INTEGER'}"));
-		assertTrue(generators.contains("template: 'move({{steps}});'"));
+		assertTrue(generators.contains("templates: {'javascript': 'move({{steps}});'}"));
+		assertTrue(generators.contains("var modelJsonGenerator = new Blockly.Generator('MODEL_JSON')"));
+		assertTrue(generators.contains("generator: javascript.javascriptGenerator"));
+		assertTrue(generators.contains("generator: python.pythonGenerator"));
+		assertTrue(generators.contains("function generateCodeForTarget(workspace, language)"));
 		assertTrue(generators.contains("function generateDomainCode(workspace)"));
-		assertTrue(generators.contains("function renderFallbackDomainBlock(block, config)"));
+		assertTrue(generators.contains("registerDomainCodeGenerators();"));
 		assertTrue(standalone.contains("<button onclick=\"exportCode()\""));
 		assertTrue(standalone.contains("data-tab=\"code\""));
-		assertTrue(standalone.contains("codeView.textContent = generatedCode"));
-		assertTrue(standalone.contains("var code = generateDomainCode(workspace);"));
+		assertTrue(standalone.contains("id=\"codeLanguageSelect\""));
+		assertTrue(standalone.contains("<option value=\"python\">Python</option>"));
+		assertTrue(standalone.contains("codeOutput.textContent = generatedCode"));
+		assertTrue(standalone.contains("generateCodeForTarget(workspace, selectedCodeLanguage)"));
+		assertTrue(standalone.contains("var workspaceEmpty = workspace.getAllBlocks(false).length === 0"));
+		assertTrue(standalone.contains("No domain-model JSON for official Blockly-only blocks"));
+		assertTrue(standalone.contains("blockly@13.1.1/python_compressed.js"));
 		assertTrue(standalone.contains("if (!confirmExportIfInvalid(workspace)) return;"));
 	}
 
@@ -935,7 +944,32 @@ class BlocklyCodeGeneratorTest {
 
 		String generators = generator.generate(spec).get("Robot_generators.js");
 
-		assertTrue(generators.contains("template: 'console.log(\\'{{message}}\\');'"));
+		assertTrue(generators.contains("templates: {'text': 'console.log(\\'{{message}}\\');'}"));
+	}
+
+	@Test
+	@DisplayName("Custom blocks can provide distinct templates for every export language")
+	void testPerLanguageDomainCodeTemplates() {
+		BlocklyEditorSpec spec = minimalSpec("Robot");
+		BlockTypeSpec bt = makeBlock("Say", "Say", 200,
+				BlockTypeSpec.ConnectionType.FREE);
+		Map<String, String> templates = new LinkedHashMap<>();
+		templates.put("js", "console.log('{{message}}');");
+		templates.put("python", "print('{{message}}')");
+		templates.put("lua", "print('{{message}}')");
+		templates.put("php", "echo '{{message}}';");
+		templates.put("dart", "print('{{message}}');");
+		bt.setCodeTemplate(CodeTemplateBundle.encode(templates));
+		bt.getFields().add(makeField("message", FieldSpec.FieldType.TEXT, "hello"));
+		spec.getBlockTypes().add(bt);
+
+		String generators = generator.generate(spec).get("Robot_generators.js");
+
+		assertTrue(generators.contains("'javascript': 'console.log(\\'{{message}}\\');'"));
+		assertTrue(generators.contains("'python': 'print(\\'{{message}}\\')'"));
+		assertTrue(generators.contains("'lua': 'print(\\'{{message}}\\')'"));
+		assertTrue(generators.contains("'php': 'echo \\'{{message}}\\';'"));
+		assertTrue(generators.contains("'dart': 'print(\\'{{message}}\\');'"));
 	}
 
 	// ═══════════════════════════════════════════════════════════════

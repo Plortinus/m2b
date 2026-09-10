@@ -1,206 +1,212 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="http://www.example.org/model2blockly/intermediate/BlocklyEditorSpec" domainName="Appmaker" nsURI="http://www.example.org/appmaker" nsPrefix="appmaker" toolboxType="categoryToolbox" codeLanguage="javascript" codeFileExtension="js" runtimeKind="appMaker">
-  <categories name="Pages" label="Pages" colour="260"/>
-  <categories name="Data" label="Data" colour="210"/>
-  <categories name="Components" label="Components" colour="160"/>
-  <categories name="Layout" label="Layout" colour="120"/>
-  <categories name="Actions" label="Actions" colour="20"/>
-  <categories name="Expressions" label="Expressions" colour="45"/>
-  <blockTypes typeName="App" label="App" colour="260" categoryName="Pages" connectionType="NONE" inputsInline="true" tooltip="Root low-code app model containing data sources and pages.">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>theme</orderedInputNames>
-    <orderedInputNames>dataSources</orderedInputNames>
-    <orderedInputNames>pages</orderedInputNames>
-    <fields name="name" defaultValue="Task Tracker" required="true" uiWidget="text" uiLabel="App name" uiGroup="App" uiOrder="1" uiVariant="default"/>
-    <fields name="theme" fieldType="DROPDOWN" defaultValue="light" uiWidget="text" uiLabel="Theme" uiGroup="App" uiOrder="2" uiVariant="default">
-      <options value="light" label="light"/>
-      <options value="dark" label="dark"/>
-      <options value="system" label="system"/>
-    </fields>
-    <statementInputs name="dataSources" checkType="DataSource" lowerBound="1" upperBound="20" uiWidget="text" uiLabel="Data sources" uiGroup="Data" uiOrder="3" uiVariant="default"/>
-    <statementInputs name="pages" checkType="Page" lowerBound="1" upperBound="20" uiWidget="text" uiLabel="Pages" uiGroup="Pages" uiOrder="4" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="DataSource" label="Data source" colour="210" categoryName="Data" connectionType="TYPED" connectionTypeName="DataSource" inputsInline="true" tooltip="HTTP data source that components and actions can reference." idFieldName="name">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>url</orderedInputNames>
-    <orderedInputNames>method</orderedInputNames>
-    <orderedInputNames>cacheEnabled</orderedInputNames>
-    <fields name="name" defaultValue="tasks" required="true" id="true" uiWidget="text" uiLabel="Name" uiGroup="Data" uiOrder="1" uiVariant="default"/>
-    <fields name="url" defaultValue="https://example.com/api/tasks" required="true" uiWidget="text" uiLabel="URL" uiGroup="Data" uiOrder="2" uiVariant="default"/>
-    <fields name="method" fieldType="DROPDOWN" defaultValue="get" uiWidget="text" uiLabel="Method" uiGroup="Data" uiOrder="3" uiVariant="default">
-      <options value="get" label="get"/>
-      <options value="post" label="post"/>
-      <options value="put" label="put"/>
-      <options value="delete" label="delete"/>
-    </fields>
-    <fields name="cacheEnabled" fieldType="BOOLEAN" defaultValue="true" uiWidget="checkbox" uiLabel="Cache" uiGroup="Data" uiOrder="4" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="Page" label="Page" colour="260" categoryName="Pages" connectionType="TYPED" connectionTypeName="Page" inputsInline="true" tooltip="A navigable page with design settings, components and optional lifecycle actions.">
-    <orderedInputNames>title</orderedInputNames>
-    <orderedInputNames>route</orderedInputNames>
-    <orderedInputNames>layout</orderedInputNames>
-    <orderedInputNames>navigationStyle</orderedInputNames>
-    <orderedInputNames>backgroundColor</orderedInputNames>
-    <orderedInputNames>scrollable</orderedInputNames>
-    <orderedInputNames>components</orderedInputNames>
-    <orderedInputNames>onEnter</orderedInputNames>
-    <fields name="title" defaultValue="Home" required="true" uiWidget="text" uiLabel="Title" uiGroup="Page" uiOrder="1" uiVariant="default"/>
-    <fields name="route" defaultValue="/home" required="true" uiWidget="text" uiLabel="Route" uiGroup="Page" uiOrder="2" uiVariant="default"/>
-    <fields name="layout" fieldType="DROPDOWN" defaultValue="column" uiWidget="text" uiLabel="Layout" uiGroup="Design" uiOrder="3" uiVariant="default">
-      <options value="column" label="column"/>
-      <options value="row" label="row"/>
-      <options value="grid" label="grid"/>
-      <options value="tabs" label="tabs"/>
-    </fields>
-    <fields name="navigationStyle" fieldType="DROPDOWN" defaultValue="standard" uiWidget="text" uiLabel="Navigation" uiGroup="Design" uiOrder="4" uiVariant="default">
-      <options value="standard" label="standard"/>
-      <options value="none" label="none"/>
-      <options value="bottomTabs" label="bottomTabs"/>
-      <options value="drawer" label="drawer"/>
-    </fields>
-    <fields name="backgroundColor" fieldType="COLOUR" defaultValue="#ffffff" uiWidget="color" uiLabel="Background" uiGroup="Design" uiOrder="5" uiVariant="default"/>
-    <fields name="scrollable" fieldType="BOOLEAN" defaultValue="true" uiWidget="checkbox" uiLabel="Scrollable" uiGroup="Design" uiOrder="6" uiVariant="default"/>
-    <statementInputs name="components" checkType="Component" lowerBound="1" upperBound="40" uiWidget="text" uiLabel="Components" uiGroup="Components" uiOrder="7" uiVariant="default"/>
-    <statementInputs name="onEnter" checkType="Action" upperBound="10" uiWidget="text" uiLabel="On enter" uiGroup="Actions" uiOrder="8" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="Component" label="Component" colour="160" categoryName="Components" abstract="true" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Abstract base class for page components."/>
-  <blockTypes typeName="TextLabel" label="Text" colour="160" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Static or computed text component.">
-    <orderedInputNames>content</orderedInputNames>
-    <orderedInputNames>textStyle</orderedInputNames>
-    <orderedInputNames>alignment</orderedInputNames>
-    <fields name="textStyle" fieldType="DROPDOWN" defaultValue="body" uiWidget="text" uiLabel="Variant" uiGroup="Text" uiOrder="2" uiVariant="default">
-      <options value="title" label="title"/>
-      <options value="subtitle" label="subtitle"/>
-      <options value="body" label="body"/>
-      <options value="caption" label="caption"/>
-    </fields>
-    <fields name="alignment" fieldType="DROPDOWN" defaultValue="start" uiWidget="text" uiLabel="Align" uiGroup="Text" uiOrder="3" uiVariant="default">
-      <options value="start" label="start"/>
-      <options value="center" label="center"/>
-      <options value="end" label="end"/>
-    </fields>
-    <valueInputs name="content" checkType="TextExpression" shadowBlockType="TextLiteral" uiWidget="expression-slot" uiLabel="Text" uiGroup="Text" uiOrder="1" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="Button" label="Button" colour="160" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Button component with click actions.">
-    <orderedInputNames>labelText</orderedInputNames>
-    <orderedInputNames>style</orderedInputNames>
-    <orderedInputNames>onClick</orderedInputNames>
-    <fields name="labelText" defaultValue="Save" required="true" uiWidget="text" uiLabel="Label" uiGroup="Button" uiOrder="1" uiVariant="default"/>
-    <fields name="style" fieldType="DROPDOWN" defaultValue="primary" uiWidget="text" uiLabel="Style" uiGroup="Button" uiOrder="2" uiVariant="default">
-      <options value="primary" label="primary"/>
-      <options value="secondary" label="secondary"/>
-      <options value="danger" label="danger"/>
-      <options value="ghost" label="ghost"/>
-    </fields>
-    <statementInputs name="onClick" checkType="Action" upperBound="10" uiWidget="text" uiLabel="On click" uiGroup="Actions" uiOrder="3" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="TextInput" label="Text input" colour="160" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Text input field." idFieldName="name">
-    <orderedInputNames>name</orderedInputNames>
-    <orderedInputNames>labelText</orderedInputNames>
-    <orderedInputNames>hint</orderedInputNames>
-    <orderedInputNames>inputType</orderedInputNames>
-    <orderedInputNames>mandatory</orderedInputNames>
-    <fields name="name" defaultValue="taskTitle" required="true" id="true" uiWidget="text" uiLabel="Name" uiGroup="Input" uiOrder="1" uiVariant="default"/>
-    <fields name="labelText" defaultValue="Task title" required="true" uiWidget="text" uiLabel="Label" uiGroup="Input" uiOrder="2" uiVariant="default"/>
-    <fields name="hint" defaultValue="Write a task" required="true" uiWidget="text" uiLabel="Hint" uiGroup="Input" uiOrder="3" uiVariant="default"/>
-    <fields name="inputType" fieldType="DROPDOWN" defaultValue="plainText" uiWidget="text" uiLabel="Type" uiGroup="Input" uiOrder="4" uiVariant="default">
-      <options value="plainText" label="plainText"/>
-      <options value="email" label="email"/>
-      <options value="password" label="password"/>
-      <options value="numeric" label="numeric"/>
-    </fields>
-    <fields name="mandatory" fieldType="BOOLEAN" defaultValue="false" uiWidget="checkbox" uiLabel="Required" uiGroup="Input" uiOrder="5" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="ImageView" label="Image" colour="160" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Image component with URL expression.">
-    <orderedInputNames>url</orderedInputNames>
-    <orderedInputNames>altText</orderedInputNames>
-    <orderedInputNames>fit</orderedInputNames>
-    <fields name="altText" defaultValue="Image" required="true" uiWidget="text" uiLabel="Alt text" uiGroup="Image" uiOrder="2" uiVariant="default"/>
-    <fields name="fit" fieldType="DROPDOWN" defaultValue="cover" uiWidget="text" uiLabel="Fit" uiGroup="Image" uiOrder="3" uiVariant="default">
-      <options value="cover" label="cover"/>
-      <options value="contain" label="contain"/>
-      <options value="fill" label="fill"/>
-    </fields>
-    <valueInputs name="url" checkType="TextExpression" shadowBlockType="TextLiteral" uiWidget="expression-slot" uiLabel="URL" uiGroup="Image" uiOrder="1" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="ListView" label="List" colour="160" categoryName="Components" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="List component fed by a data source.">
-    <orderedInputNames>source</orderedInputNames>
-    <orderedInputNames>itemTitle</orderedInputNames>
-    <orderedInputNames>emptyText</orderedInputNames>
-    <fields name="emptyText" defaultValue="No items" required="true" uiWidget="text" uiLabel="Empty text" uiGroup="Data" uiOrder="3" uiVariant="default"/>
-    <referenceFields name="source" targetTypeName="DataSource" required="true" uiWidget="reference-select" uiLabel="Source" uiGroup="Data" uiOrder="1" uiVariant="default" referenceLabelField="name"/>
-    <valueInputs name="itemTitle" checkType="TextExpression" shadowBlockType="DataField" uiWidget="expression-slot" uiLabel="Item title" uiGroup="Data" uiOrder="2" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="Container" label="Container" colour="120" categoryName="Layout" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Layout container for child components.">
-    <orderedInputNames>layout</orderedInputNames>
-    <orderedInputNames>gap</orderedInputNames>
-    <orderedInputNames>padding</orderedInputNames>
-    <orderedInputNames>children</orderedInputNames>
-    <fields name="layout" fieldType="DROPDOWN" defaultValue="column" uiWidget="text" uiLabel="Layout" uiGroup="Layout" uiOrder="1" uiVariant="default">
-      <options value="column" label="column"/>
-      <options value="row" label="row"/>
-      <options value="wrap" label="wrap"/>
-    </fields>
-    <fields name="gap" fieldType="INTEGER" defaultValue="12" min="0" max="64" uiWidget="number" uiLabel="Gap" uiGroup="Layout" uiOrder="2" uiVariant="default"/>
-    <fields name="padding" fieldType="INTEGER" defaultValue="16" min="0" max="96" uiWidget="number" uiLabel="Padding" uiGroup="Layout" uiOrder="3" uiVariant="default"/>
-    <statementInputs name="children" checkType="Component" lowerBound="1" upperBound="40" uiWidget="text" uiLabel="Children" uiGroup="Components" uiOrder="4" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="Form" label="Form" colour="120" categoryName="Layout" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Form component with fields and submit actions.">
-    <orderedInputNames>title</orderedInputNames>
-    <orderedInputNames>endpoint</orderedInputNames>
-    <orderedInputNames>children</orderedInputNames>
-    <orderedInputNames>onSubmit</orderedInputNames>
-    <fields name="title" defaultValue="New task" required="true" uiWidget="text" uiLabel="Title" uiGroup="Form" uiOrder="1" uiVariant="default"/>
-    <statementInputs name="children" checkType="Component" lowerBound="1" upperBound="30" uiWidget="text" uiLabel="Fields" uiGroup="Form" uiOrder="3" uiVariant="default"/>
-    <statementInputs name="onSubmit" checkType="Action" upperBound="10" uiWidget="text" uiLabel="On submit" uiGroup="Actions" uiOrder="4" uiVariant="default"/>
-    <referenceFields name="endpoint" targetTypeName="DataSource" uiWidget="reference-select" uiLabel="Endpoint" uiGroup="Data" uiOrder="2" uiVariant="default" referenceLabelField="name"/>
-  </blockTypes>
-  <blockTypes typeName="Action" label="Action" colour="20" categoryName="Actions" abstract="true" connectionType="TYPED" connectionTypeName="Action" inputsInline="true" tooltip="Abstract base class for event actions."/>
-  <blockTypes typeName="Navigate" label="Navigate" colour="20" categoryName="Actions" superTypeName="Action" connectionType="TYPED" connectionTypeName="Action" inputsInline="true" tooltip="Navigate to another page.">
-    <orderedInputNames>target</orderedInputNames>
-    <referenceFields name="target" targetTypeName="Page" required="true" uiWidget="reference-select" uiLabel="Target" uiGroup="Navigation" uiOrder="1" uiVariant="default" referenceLabelField="title"/>
-  </blockTypes>
-  <blockTypes typeName="Alert" label="Alert" colour="20" categoryName="Actions" superTypeName="Action" connectionType="TYPED" connectionTypeName="Action" inputsInline="true" tooltip="Show a message.">
-    <orderedInputNames>message</orderedInputNames>
-    <valueInputs name="message" checkType="TextExpression" shadowBlockType="TextLiteral" uiWidget="expression-slot" uiLabel="Message" uiGroup="Alert" uiOrder="1" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="SubmitForm" label="Submit form" colour="20" categoryName="Actions" superTypeName="Action" connectionType="TYPED" connectionTypeName="Action" inputsInline="true" tooltip="Submit a form to a data source.">
-    <orderedInputNames>endpoint</orderedInputNames>
-    <orderedInputNames>successTarget</orderedInputNames>
-    <referenceFields name="endpoint" targetTypeName="DataSource" required="true" uiWidget="reference-select" uiLabel="Endpoint" uiGroup="Data" uiOrder="1" uiVariant="default" referenceLabelField="name"/>
-    <referenceFields name="successTarget" targetTypeName="Page" uiWidget="reference-select" uiLabel="Success page" uiGroup="Navigation" uiOrder="2" uiVariant="default" referenceLabelField="title"/>
-  </blockTypes>
-  <blockTypes typeName="TextExpression" label="Text expression" colour="45" categoryName="Expressions" abstract="true" inputsInline="true" tooltip="Abstract expression that returns text."/>
-  <blockTypes typeName="TextLiteral" label="Text literal" colour="45" categoryName="Expressions" superTypeName="TextExpression" connectionType="OUTPUT_TYPED" outputType="TextExpression" inputsInline="true" tooltip="Constant text expression.">
-    <orderedInputNames>content</orderedInputNames>
-    <fields name="content" defaultValue="Hello" required="true" uiWidget="text" uiLabel="Text" uiGroup="Expression" uiOrder="1" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="InputValue" label="Input value" colour="45" categoryName="Expressions" superTypeName="TextExpression" connectionType="OUTPUT_TYPED" outputType="TextExpression" inputsInline="true" tooltip="Value read from an input component.">
-    <orderedInputNames>input</orderedInputNames>
-    <referenceFields name="input" targetTypeName="TextInput" required="true" uiWidget="reference-select" uiLabel="Input" uiGroup="Expression" uiOrder="1" uiVariant="default" referenceLabelField="name"/>
-  </blockTypes>
-  <blockTypes typeName="DataField" label="Data field" colour="45" categoryName="Expressions" superTypeName="TextExpression" connectionType="OUTPUT_TYPED" outputType="TextExpression" inputsInline="true" tooltip="Field read from the current data row.">
-    <orderedInputNames>fieldName</orderedInputNames>
-    <fields name="fieldName" defaultValue="title" required="true" uiWidget="text" uiLabel="Field" uiGroup="Expression" uiOrder="1" uiVariant="default"/>
-  </blockTypes>
-  <blockTypes typeName="JoinText" label="Join text" colour="45" categoryName="Expressions" superTypeName="TextExpression" connectionType="OUTPUT_TYPED" outputType="TextExpression" inputsInline="true" tooltip="Concatenate two text expressions.">
-    <orderedInputNames>left</orderedInputNames>
-    <orderedInputNames>right</orderedInputNames>
-    <valueInputs name="left" checkType="TextExpression" shadowBlockType="TextLiteral" uiWidget="expression-slot" uiLabel="Left" uiGroup="Expression" uiOrder="1" uiVariant="default"/>
-    <valueInputs name="right" checkType="TextExpression" shadowBlockType="TextLiteral" uiWidget="expression-slot" uiLabel="Right" uiGroup="Expression" uiOrder="2" uiVariant="default"/>
-  </blockTypes>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="https://plortinus.github.io/model2blockly/ns/blockly-editor-spec" domainName="Appmaker" nsURI="http://www.example.org/appmaker" nsPrefix="appmaker" toolboxType="categoryToolbox" codeLanguage="javascript" codeFileExtension="js" runtimeKind="appMaker">
+  <categories name="Pages" label="Pages" colour="260">
+    <blockTypes typeName="App" label="App" colour="260" connectionType="NONE" inputsInline="true" tooltip="Root low-code app model containing data sources and pages.">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>theme</orderedInputNames>
+      <orderedInputNames>dataSources</orderedInputNames>
+      <orderedInputNames>pages</orderedInputNames>
+      <fields name="name" defaultValue="Task Tracker" required="true" uiWidget="text" uiLabel="App name" uiGroup="App" uiOrder="1" uiVariant="default"/>
+      <fields name="theme" fieldType="DROPDOWN" defaultValue="light" uiWidget="text" uiLabel="Theme" uiGroup="App" uiOrder="2" uiVariant="default">
+        <options value="light" label="light"/>
+        <options value="dark" label="dark"/>
+        <options value="system" label="system"/>
+      </fields>
+      <statementInputs name="dataSources" checkType="DataSource" lowerBound="1" upperBound="20" uiWidget="text" uiLabel="Data sources" uiGroup="Data" uiOrder="3" uiVariant="default"/>
+      <statementInputs name="pages" checkType="Page" lowerBound="1" upperBound="20" uiWidget="text" uiLabel="Pages" uiGroup="Pages" uiOrder="4" uiVariant="default"/>
+    </blockTypes>
+    <blockTypes typeName="Page" label="Page" colour="260" connectionType="TYPED" connectionTypeName="Page" inputsInline="true" tooltip="A navigable page with design settings, components and optional lifecycle actions.">
+      <orderedInputNames>title</orderedInputNames>
+      <orderedInputNames>route</orderedInputNames>
+      <orderedInputNames>layout</orderedInputNames>
+      <orderedInputNames>navigationStyle</orderedInputNames>
+      <orderedInputNames>backgroundColor</orderedInputNames>
+      <orderedInputNames>scrollable</orderedInputNames>
+      <orderedInputNames>components</orderedInputNames>
+      <orderedInputNames>onEnter</orderedInputNames>
+      <fields name="title" defaultValue="Home" required="true" uiWidget="text" uiLabel="Title" uiGroup="Page" uiOrder="1" uiVariant="default"/>
+      <fields name="route" defaultValue="/home" required="true" uiWidget="text" uiLabel="Route" uiGroup="Page" uiOrder="2" uiVariant="default"/>
+      <fields name="layout" fieldType="DROPDOWN" defaultValue="column" uiWidget="text" uiLabel="Layout" uiGroup="Design" uiOrder="3" uiVariant="default">
+        <options value="column" label="column"/>
+        <options value="row" label="row"/>
+        <options value="grid" label="grid"/>
+        <options value="tabs" label="tabs"/>
+      </fields>
+      <fields name="navigationStyle" fieldType="DROPDOWN" defaultValue="standard" uiWidget="text" uiLabel="Navigation" uiGroup="Design" uiOrder="4" uiVariant="default">
+        <options value="standard" label="standard"/>
+        <options value="none" label="none"/>
+        <options value="bottomTabs" label="bottomTabs"/>
+        <options value="drawer" label="drawer"/>
+      </fields>
+      <fields name="backgroundColor" fieldType="COLOUR" defaultValue="#ffffff" uiWidget="color" uiLabel="Background" uiGroup="Design" uiOrder="5" uiVariant="default"/>
+      <fields name="scrollable" fieldType="BOOLEAN" defaultValue="true" uiWidget="checkbox" uiLabel="Scrollable" uiGroup="Design" uiOrder="6" uiVariant="default"/>
+      <statementInputs name="components" checkType="Component" lowerBound="1" upperBound="40" uiWidget="text" uiLabel="Components" uiGroup="Components" uiOrder="7" uiVariant="default"/>
+      <statementInputs name="onEnter" checkType="Action" upperBound="10" uiWidget="text" uiLabel="On enter" uiGroup="Actions" uiOrder="8" uiVariant="default"/>
+    </blockTypes>
+  </categories>
+  <categories name="Data" label="Data" colour="210">
+    <blockTypes typeName="DataSource" label="Data source" colour="210" connectionType="TYPED" connectionTypeName="DataSource" inputsInline="true" tooltip="HTTP data source that components and actions can reference." idFieldName="name">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>url</orderedInputNames>
+      <orderedInputNames>method</orderedInputNames>
+      <orderedInputNames>cacheEnabled</orderedInputNames>
+      <fields name="name" defaultValue="tasks" required="true" id="true" uiWidget="text" uiLabel="Name" uiGroup="Data" uiOrder="1" uiVariant="default"/>
+      <fields name="url" defaultValue="https://example.com/api/tasks" required="true" uiWidget="text" uiLabel="URL" uiGroup="Data" uiOrder="2" uiVariant="default"/>
+      <fields name="method" fieldType="DROPDOWN" defaultValue="get" uiWidget="text" uiLabel="Method" uiGroup="Data" uiOrder="3" uiVariant="default">
+        <options value="get" label="get"/>
+        <options value="post" label="post"/>
+        <options value="put" label="put"/>
+        <options value="delete" label="delete"/>
+      </fields>
+      <fields name="cacheEnabled" fieldType="BOOLEAN" defaultValue="true" uiWidget="checkbox" uiLabel="Cache" uiGroup="Data" uiOrder="4" uiVariant="default"/>
+    </blockTypes>
+  </categories>
+  <categories name="Components" label="Components" colour="160">
+    <blockTypes typeName="Component" label="Component" colour="160" abstract="true" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Abstract base class for page components."/>
+    <blockTypes typeName="TextLabel" label="Text" colour="160" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Static or computed text component.">
+      <orderedInputNames>content</orderedInputNames>
+      <orderedInputNames>textStyle</orderedInputNames>
+      <orderedInputNames>alignment</orderedInputNames>
+      <fields name="textStyle" fieldType="DROPDOWN" defaultValue="body" uiWidget="text" uiLabel="Variant" uiGroup="Text" uiOrder="2" uiVariant="default">
+        <options value="title" label="title"/>
+        <options value="subtitle" label="subtitle"/>
+        <options value="body" label="body"/>
+        <options value="caption" label="caption"/>
+      </fields>
+      <fields name="alignment" fieldType="DROPDOWN" defaultValue="start" uiWidget="text" uiLabel="Align" uiGroup="Text" uiOrder="3" uiVariant="default">
+        <options value="start" label="start"/>
+        <options value="center" label="center"/>
+        <options value="end" label="end"/>
+      </fields>
+      <valueInputs name="content" checkType="TextExpression" shadowBlockType="TextLiteral" uiWidget="expression-slot" uiLabel="Text" uiGroup="Text" uiOrder="1" uiVariant="default"/>
+    </blockTypes>
+    <blockTypes typeName="Button" label="Button" colour="160" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Button component with click actions.">
+      <orderedInputNames>labelText</orderedInputNames>
+      <orderedInputNames>style</orderedInputNames>
+      <orderedInputNames>onClick</orderedInputNames>
+      <fields name="labelText" defaultValue="Save" required="true" uiWidget="text" uiLabel="Label" uiGroup="Button" uiOrder="1" uiVariant="default"/>
+      <fields name="style" fieldType="DROPDOWN" defaultValue="primary" uiWidget="text" uiLabel="Style" uiGroup="Button" uiOrder="2" uiVariant="default">
+        <options value="primary" label="primary"/>
+        <options value="secondary" label="secondary"/>
+        <options value="danger" label="danger"/>
+        <options value="ghost" label="ghost"/>
+      </fields>
+      <statementInputs name="onClick" checkType="Action" upperBound="10" uiWidget="text" uiLabel="On click" uiGroup="Actions" uiOrder="3" uiVariant="default"/>
+    </blockTypes>
+    <blockTypes typeName="TextInput" label="Text input" colour="160" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Text input field." idFieldName="name">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>labelText</orderedInputNames>
+      <orderedInputNames>hint</orderedInputNames>
+      <orderedInputNames>inputType</orderedInputNames>
+      <orderedInputNames>mandatory</orderedInputNames>
+      <fields name="name" defaultValue="taskTitle" required="true" id="true" uiWidget="text" uiLabel="Name" uiGroup="Input" uiOrder="1" uiVariant="default"/>
+      <fields name="labelText" defaultValue="Task title" required="true" uiWidget="text" uiLabel="Label" uiGroup="Input" uiOrder="2" uiVariant="default"/>
+      <fields name="hint" defaultValue="Write a task" required="true" uiWidget="text" uiLabel="Hint" uiGroup="Input" uiOrder="3" uiVariant="default"/>
+      <fields name="inputType" fieldType="DROPDOWN" defaultValue="plainText" uiWidget="text" uiLabel="Type" uiGroup="Input" uiOrder="4" uiVariant="default">
+        <options value="plainText" label="plainText"/>
+        <options value="email" label="email"/>
+        <options value="password" label="password"/>
+        <options value="numeric" label="numeric"/>
+      </fields>
+      <fields name="mandatory" fieldType="BOOLEAN" defaultValue="false" uiWidget="checkbox" uiLabel="Required" uiGroup="Input" uiOrder="5" uiVariant="default"/>
+    </blockTypes>
+    <blockTypes typeName="ImageView" label="Image" colour="160" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Image component with URL expression.">
+      <orderedInputNames>url</orderedInputNames>
+      <orderedInputNames>altText</orderedInputNames>
+      <orderedInputNames>fit</orderedInputNames>
+      <fields name="altText" defaultValue="Image" required="true" uiWidget="text" uiLabel="Alt text" uiGroup="Image" uiOrder="2" uiVariant="default"/>
+      <fields name="fit" fieldType="DROPDOWN" defaultValue="cover" uiWidget="text" uiLabel="Fit" uiGroup="Image" uiOrder="3" uiVariant="default">
+        <options value="cover" label="cover"/>
+        <options value="contain" label="contain"/>
+        <options value="fill" label="fill"/>
+      </fields>
+      <valueInputs name="url" checkType="TextExpression" shadowBlockType="TextLiteral" uiWidget="expression-slot" uiLabel="URL" uiGroup="Image" uiOrder="1" uiVariant="default"/>
+    </blockTypes>
+    <blockTypes typeName="ListView" label="List" colour="160" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="List component fed by a data source.">
+      <orderedInputNames>source</orderedInputNames>
+      <orderedInputNames>itemTitle</orderedInputNames>
+      <orderedInputNames>emptyText</orderedInputNames>
+      <fields name="emptyText" defaultValue="No items" required="true" uiWidget="text" uiLabel="Empty text" uiGroup="Data" uiOrder="3" uiVariant="default"/>
+      <referenceFields name="source" targetType="//@categories.1/@blockTypes.0" required="true" uiWidget="reference-select" uiLabel="Source" uiGroup="Data" uiOrder="1" uiVariant="default" referenceLabelField="name"/>
+      <valueInputs name="itemTitle" checkType="TextExpression" shadowBlockType="DataField" uiWidget="expression-slot" uiLabel="Item title" uiGroup="Data" uiOrder="2" uiVariant="default"/>
+    </blockTypes>
+  </categories>
+  <categories name="Layout" label="Layout" colour="120">
+    <blockTypes typeName="Container" label="Container" colour="120" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Layout container for child components.">
+      <orderedInputNames>layout</orderedInputNames>
+      <orderedInputNames>gap</orderedInputNames>
+      <orderedInputNames>padding</orderedInputNames>
+      <orderedInputNames>children</orderedInputNames>
+      <fields name="layout" fieldType="DROPDOWN" defaultValue="column" uiWidget="text" uiLabel="Layout" uiGroup="Layout" uiOrder="1" uiVariant="default">
+        <options value="column" label="column"/>
+        <options value="row" label="row"/>
+        <options value="wrap" label="wrap"/>
+      </fields>
+      <fields name="gap" fieldType="INTEGER" defaultValue="12" min="0" max="64" uiWidget="number" uiLabel="Gap" uiGroup="Layout" uiOrder="2" uiVariant="default"/>
+      <fields name="padding" fieldType="INTEGER" defaultValue="16" min="0" max="96" uiWidget="number" uiLabel="Padding" uiGroup="Layout" uiOrder="3" uiVariant="default"/>
+      <statementInputs name="children" checkType="Component" lowerBound="1" upperBound="40" uiWidget="text" uiLabel="Children" uiGroup="Components" uiOrder="4" uiVariant="default"/>
+    </blockTypes>
+    <blockTypes typeName="Form" label="Form" colour="120" superTypeName="Component" connectionType="TYPED" connectionTypeName="Component" inputsInline="true" tooltip="Form component with fields and submit actions.">
+      <orderedInputNames>title</orderedInputNames>
+      <orderedInputNames>endpoint</orderedInputNames>
+      <orderedInputNames>children</orderedInputNames>
+      <orderedInputNames>onSubmit</orderedInputNames>
+      <fields name="title" defaultValue="New task" required="true" uiWidget="text" uiLabel="Title" uiGroup="Form" uiOrder="1" uiVariant="default"/>
+      <statementInputs name="children" checkType="Component" lowerBound="1" upperBound="30" uiWidget="text" uiLabel="Fields" uiGroup="Form" uiOrder="3" uiVariant="default"/>
+      <statementInputs name="onSubmit" checkType="Action" upperBound="10" uiWidget="text" uiLabel="On submit" uiGroup="Actions" uiOrder="4" uiVariant="default"/>
+      <referenceFields name="endpoint" targetType="//@categories.1/@blockTypes.0" uiWidget="reference-select" uiLabel="Endpoint" uiGroup="Data" uiOrder="2" uiVariant="default" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <categories name="Actions" label="Actions" colour="20">
+    <blockTypes typeName="Action" label="Action" colour="20" abstract="true" connectionType="TYPED" connectionTypeName="Action" inputsInline="true" tooltip="Abstract base class for event actions."/>
+    <blockTypes typeName="Navigate" label="Navigate" colour="20" superTypeName="Action" connectionType="TYPED" connectionTypeName="Action" inputsInline="true" tooltip="Navigate to another page.">
+      <orderedInputNames>target</orderedInputNames>
+      <referenceFields name="target" targetType="//@categories.0/@blockTypes.1" required="true" uiWidget="reference-select" uiLabel="Target" uiGroup="Navigation" uiOrder="1" uiVariant="default" referenceLabelField="title"/>
+    </blockTypes>
+    <blockTypes typeName="Alert" label="Alert" colour="20" superTypeName="Action" connectionType="TYPED" connectionTypeName="Action" inputsInline="true" tooltip="Show a message.">
+      <orderedInputNames>message</orderedInputNames>
+      <valueInputs name="message" checkType="TextExpression" shadowBlockType="TextLiteral" uiWidget="expression-slot" uiLabel="Message" uiGroup="Alert" uiOrder="1" uiVariant="default"/>
+    </blockTypes>
+    <blockTypes typeName="SubmitForm" label="Submit form" colour="20" superTypeName="Action" connectionType="TYPED" connectionTypeName="Action" inputsInline="true" tooltip="Submit a form to a data source.">
+      <orderedInputNames>endpoint</orderedInputNames>
+      <orderedInputNames>successTarget</orderedInputNames>
+      <referenceFields name="endpoint" targetType="//@categories.1/@blockTypes.0" required="true" uiWidget="reference-select" uiLabel="Endpoint" uiGroup="Data" uiOrder="1" uiVariant="default" referenceLabelField="name"/>
+      <referenceFields name="successTarget" targetType="//@categories.0/@blockTypes.1" uiWidget="reference-select" uiLabel="Success page" uiGroup="Navigation" uiOrder="2" uiVariant="default" referenceLabelField="title"/>
+    </blockTypes>
+  </categories>
+  <categories name="Expressions" label="Expressions" colour="45">
+    <blockTypes typeName="TextExpression" label="Text expression" colour="45" abstract="true" inputsInline="true" tooltip="Abstract expression that returns text."/>
+    <blockTypes typeName="TextLiteral" label="Text literal" colour="45" superTypeName="TextExpression" connectionType="OUTPUT_TYPED" outputType="TextExpression" inputsInline="true" tooltip="Constant text expression.">
+      <orderedInputNames>content</orderedInputNames>
+      <fields name="content" defaultValue="Hello" required="true" uiWidget="text" uiLabel="Text" uiGroup="Expression" uiOrder="1" uiVariant="default"/>
+    </blockTypes>
+    <blockTypes typeName="InputValue" label="Input value" colour="45" superTypeName="TextExpression" connectionType="OUTPUT_TYPED" outputType="TextExpression" inputsInline="true" tooltip="Value read from an input component.">
+      <orderedInputNames>input</orderedInputNames>
+      <referenceFields name="input" targetType="//@categories.2/@blockTypes.3" required="true" uiWidget="reference-select" uiLabel="Input" uiGroup="Expression" uiOrder="1" uiVariant="default" referenceLabelField="name"/>
+    </blockTypes>
+    <blockTypes typeName="DataField" label="Data field" colour="45" superTypeName="TextExpression" connectionType="OUTPUT_TYPED" outputType="TextExpression" inputsInline="true" tooltip="Field read from the current data row.">
+      <orderedInputNames>fieldName</orderedInputNames>
+      <fields name="fieldName" defaultValue="title" required="true" uiWidget="text" uiLabel="Field" uiGroup="Expression" uiOrder="1" uiVariant="default"/>
+    </blockTypes>
+    <blockTypes typeName="JoinText" label="Join text" colour="45" superTypeName="TextExpression" connectionType="OUTPUT_TYPED" outputType="TextExpression" inputsInline="true" tooltip="Concatenate two text expressions.">
+      <orderedInputNames>left</orderedInputNames>
+      <orderedInputNames>right</orderedInputNames>
+      <valueInputs name="left" checkType="TextExpression" shadowBlockType="TextLiteral" uiWidget="expression-slot" uiLabel="Left" uiGroup="Expression" uiOrder="1" uiVariant="default"/>
+      <valueInputs name="right" checkType="TextExpression" shadowBlockType="TextLiteral" uiWidget="expression-slot" uiLabel="Right" uiGroup="Expression" uiOrder="2" uiVariant="default"/>
+    </blockTypes>
+  </categories>
+  <validations type="EXPRESSION" name="Page_pageHasRoute" ownerType="Page" expression="value('route').startsWith('/')" message="Page routes must start with /">
+    <visualBlock blocklyBlockType="validation_expression_rule">
+      <fields name="TYPE" value="Page"/>
+      <fields name="EXPRESSION" value="value('route').startsWith('/')"/>
+    </visualBlock>
+  </validations>
   <validations name="buttonAfterText" targetType="Button" predecessorType="TextLabel">
     <visualBlock blocklyBlockType="validation_previous_block_is">
       <fields name="TARGET" value="Button"/>
       <fields name="TYPE" value="TextLabel"/>
     </visualBlock>
     <visualExpression kind="PREVIOUS_BLOCK_IS" typeName="TextLabel"/>
-  </validations>
-  <validations type="EXPRESSION" name="Page_pageHasRoute" ownerType="Page" expression="value('route').startsWith('/')" message="Page routes must start with /">
-    <visualBlock blocklyBlockType="validation_expression_rule">
-      <fields name="TYPE" value="Page"/>
-      <fields name="EXPRESSION" value="value('route').startsWith('/')"/>
-    </visualBlock>
   </validations>
   <validations type="CARDINALITY" name="App_dataSources" ownerType="App" containmentName="dataSources" lowerBound="1" upperBound="20">
     <visualBlock blocklyBlockType="validation_statement_cardinality">

@@ -192,6 +192,42 @@
   ],
   "rules": [
     {
+      "name": "Page_pageHasRoute",
+      "validationType": "EXPRESSION",
+      "targetType": "Page",
+      "message": "Page routes must start with /",
+      "blockTree": {
+        "type": "validation_rule",
+        "fields": {
+          "NAME": "Page_pageHasRoute",
+          "TARGET": "Page",
+          "VALIDATION_TYPE": "EXPRESSION",
+          "MESSAGE": "Page routes must start with /"
+        },
+        "inputs": {
+          "CONDITION": {
+            "type": "validation_expression_rule",
+            "fields": {
+              "TYPE": "Page",
+              "EXPRESSION": "value('route').startsWith('/')"
+            }
+          }
+        }
+      },
+      "generator": {
+        "format": "model2blockly.validationGenerator.v1",
+        "source": "visualBlock",
+        "blockType": "validation_expression_rule",
+        "runtimeCheck": "semanticExpression",
+        "runtimeExpression": "value('route').startsWith('/')",
+        "parameters": {
+          "TYPE": "Page",
+          "EXPRESSION": "value('route').startsWith('/')"
+        }
+      },
+      "runtimeExpression": "value('route').startsWith('/')"
+    },
+    {
       "name": "buttonAfterText",
       "validationType": "MUST_FOLLOW",
       "targetType": "Button",
@@ -229,42 +265,6 @@
           "TYPE": "TextLabel"
         }
       }
-    },
-    {
-      "name": "Page_pageHasRoute",
-      "validationType": "EXPRESSION",
-      "targetType": "Page",
-      "message": "Page routes must start with /",
-      "blockTree": {
-        "type": "validation_rule",
-        "fields": {
-          "NAME": "Page_pageHasRoute",
-          "TARGET": "Page",
-          "VALIDATION_TYPE": "EXPRESSION",
-          "MESSAGE": "Page routes must start with /"
-        },
-        "inputs": {
-          "CONDITION": {
-            "type": "validation_expression_rule",
-            "fields": {
-              "TYPE": "Page",
-              "EXPRESSION": "value('route').startsWith('/')"
-            }
-          }
-        }
-      },
-      "generator": {
-        "format": "model2blockly.validationGenerator.v1",
-        "source": "visualBlock",
-        "blockType": "validation_expression_rule",
-        "runtimeCheck": "semanticExpression",
-        "runtimeExpression": "value('route').startsWith('/')",
-        "parameters": {
-          "TYPE": "Page",
-          "EXPRESSION": "value('route').startsWith('/')"
-        }
-      },
-      "runtimeExpression": "value('route').startsWith('/')"
     },
     {
       "name": "App_dataSources",

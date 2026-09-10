@@ -1,6 +1,6 @@
 # Generated Blockly Editor
 
-Input Ecore metamodel: `/Users/wxy/model2blockly/pruebas/SecurityPolicy.ecore`
+Input Ecore metamodel: `evaluation/ecore-structural/cases/SecurityPolicy/SecurityPolicy.ecore`
 
 Output: EMF EditorSpec intermediate XMI and HTML Blockly editor
 

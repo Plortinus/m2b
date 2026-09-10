@@ -338,19 +338,20 @@ ruleCategoryDef returns [EObject current=null]
 			}
 			(
 				(
-					lv_colour_5_0=(RULE_INT|RULE_ID)
 					{
-						newLeafNode(lv_colour_5_0, grammarAccess.getCategoryDefAccess().getColourINTTerminalRuleCall_3_1_0());
+						newCompositeNode(grammarAccess.getCategoryDefAccess().getColourColourValueParserRuleCall_3_1_0());
 					}
+					lv_colour_5_0=ruleColourValue
 					{
 						if ($current==null) {
-							$current = createModelElement(grammarAccess.getCategoryDefRule());
+							$current = createModelElementForParent(grammarAccess.getCategoryDefRule());
 						}
-						setWithLastConsumed(
+						set(
 							$current,
 							"colour",
 							lv_colour_5_0,
-							"ColourValue");
+							"io.github.plortinus.model2blockly.Model2Blockly.ColourValue");
+						afterParserOrEnumRuleCall();
 					}
 				)
 			)
@@ -519,19 +520,20 @@ ruleClassDef returns [EObject current=null]
 			}
 			(
 				(
-					lv_colour_11_0=(RULE_INT|RULE_ID)
 					{
-						newLeafNode(lv_colour_11_0, grammarAccess.getClassDefAccess().getColourINTTerminalRuleCall_6_1_0());
+						newCompositeNode(grammarAccess.getClassDefAccess().getColourColourValueParserRuleCall_6_1_0());
 					}
+					lv_colour_11_0=ruleColourValue
 					{
 						if ($current==null) {
-							$current = createModelElement(grammarAccess.getClassDefRule());
+							$current = createModelElementForParent(grammarAccess.getClassDefRule());
 						}
-						setWithLastConsumed(
+						set(
 							$current,
 							"colour",
 							lv_colour_11_0,
-							"ColourValue");
+							"io.github.plortinus.model2blockly.Model2Blockly.ColourValue");
+						afterParserOrEnumRuleCall();
 					}
 				)
 			)
@@ -2611,6 +2613,40 @@ ruleObjectOption returns [EObject current=null]
 		otherlv_4='}'
 		{
 			newLeafNode(otherlv_4, grammarAccess.getObjectOptionAccess().getRightCurlyBracketKeyword_4());
+		}
+	)
+;
+
+// Entry rule entryRuleColourValue
+entryRuleColourValue returns [String current=null]:
+	{ newCompositeNode(grammarAccess.getColourValueRule()); }
+	iv_ruleColourValue=ruleColourValue
+	{ $current=$iv_ruleColourValue.current.getText(); }
+	EOF;
+
+// Rule ColourValue
+ruleColourValue returns [AntlrDatatypeRuleToken current=new AntlrDatatypeRuleToken()]
+@init {
+	enterRule();
+}
+@after {
+	leaveRule();
+}:
+	(
+		this_INT_0=RULE_INT
+		{
+			$current.merge(this_INT_0);
+		}
+		{
+			newLeafNode(this_INT_0, grammarAccess.getColourValueAccess().getINTTerminalRuleCall_0());
+		}
+		    |
+		this_ID_1=RULE_ID
+		{
+			$current.merge(this_ID_1);
+		}
+		{
+			newLeafNode(this_ID_1, grammarAccess.getColourValueAccess().getIDTerminalRuleCall_1());
 		}
 	)
 ;

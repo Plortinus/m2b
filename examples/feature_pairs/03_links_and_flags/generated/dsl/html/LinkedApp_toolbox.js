@@ -40,6 +40,20 @@ window.BLOCKLY_TOOLBOX = {
 				{"kind": "block", "type": "BoolLiteral"}
 			]
 		},
+					{
+			"kind": "category",
+			"name": "Component",
+			"colour": "200",
+			"contents": [
+			]
+		},
+					{
+			"kind": "category",
+			"name": "Expression",
+			"colour": "200",
+			"contents": [
+			]
+		},
 						{"kind": "sep", "gap": "32"},
 		{
 			"kind": "category",

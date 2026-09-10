@@ -1,6 +1,6 @@
 # Generated Blockly Editor
 
-Input Ecore metamodel: `/Users/wxy/model2blockly/pruebas/MindMap.ecore`
+Input Ecore metamodel: `evaluation/ecore-structural/cases/MindMap/MindMap.ecore`
 
 Output: EMF EditorSpec intermediate XMI and HTML Blockly editor
 

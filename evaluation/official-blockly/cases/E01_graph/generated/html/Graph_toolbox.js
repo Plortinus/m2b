@@ -12,6 +12,13 @@ window.BLOCKLY_TOOLBOX = {
 								{"kind": "block", "type": "graph_set_y"}
 			]
 		},
+					{
+			"kind": "category",
+			"name": "Number",
+			"colour": "200",
+			"contents": [
+			]
+		},
 						{"kind": "sep", "gap": "32"},
 		{
 			"kind": "category",

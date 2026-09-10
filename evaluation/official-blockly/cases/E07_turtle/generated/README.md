@@ -1,6 +1,6 @@
 # Generated Blockly Editor
 
-Input DSL model: `/Users/wxy/model2blockly/evaluation/official-blockly/cases/E07_turtle/source.m2b`
+Input DSL model: `evaluation/official-blockly/cases/E07_turtle/source.m2b`
 
 Output: EMF EditorSpec intermediate XMI and HTML Blockly editor
 

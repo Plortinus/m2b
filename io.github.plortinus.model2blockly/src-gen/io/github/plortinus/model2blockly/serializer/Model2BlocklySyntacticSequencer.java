@@ -53,7 +53,7 @@ public class Model2BlocklySyntacticSequencer extends AbstractSyntacticSequencer 
 	 *     ('{' '}')?
 	 *
 	 * This ambiguous syntax occurs at:
-	 *     colour=INT (ambiguity) (rule end)
+	 *     colour=ColourValue (ambiguity) (rule end)
 	 *     label=STRING (ambiguity) (rule end)
 	 *     name=ID (ambiguity) (rule end)
 	 

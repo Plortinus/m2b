@@ -16,7 +16,8 @@ window.BLOCKLY_TOOLBOX = {
 			"name": "State",
 			"colour": "60",
 			"contents": [
-				{"kind": "block", "type": "CompositeState"}
+				{"kind": "block", "type": "State"},
+								{"kind": "block", "type": "CompositeState"}
 			]
 		},
 					{
@@ -32,7 +33,8 @@ window.BLOCKLY_TOOLBOX = {
 			"name": "Event",
 			"colour": "180",
 			"contents": [
-				{"kind": "block", "type": "TimeEvent"}
+				{"kind": "block", "type": "Event"},
+								{"kind": "block", "type": "TimeEvent"}
 			]
 		},
 					{
@@ -51,15 +53,6 @@ window.BLOCKLY_TOOLBOX = {
 				{"kind": "block", "type": "Guard"}
 			]
 		},
-					{
-						"kind": "category",
-						"name": "Other",
-						"colour": "0",
-						"contents": [
-							{"kind": "block", "type": "State"},
-												{"kind": "block", "type": "Event"}
-						]
-					},
 						{"kind": "sep", "gap": "32"},
 		{
 			"kind": "category",

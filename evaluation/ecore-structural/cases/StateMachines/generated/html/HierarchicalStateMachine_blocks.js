@@ -535,6 +535,15 @@ window.BLOCKLY_BLOCKS = [
 	"helpUrl": ""
 },
 {
+	"type": "CompositeState",
+	"message0": "CompositeState %1 %2 %3 %4 %5 %6",
+					"args0": [{"type": "field_checkbox", "name": "isInitial", "checked": false}, {"type": "field_checkbox", "name": "isFinal", "checked": false}, {"type": "field_input", "name": "name", "text": ""}, {"type": "input_statement", "name": "states", "check": "State"}, {"type": "input_statement", "name": "transitions", "check": "Transition"}, {"type": "field_input", "name": "description", "text": ""}],
+	"previousStatement": "State", "nextStatement": "State",
+	"colour": 200,
+	"tooltip": "CompositeState",
+	"helpUrl": ""
+},
+{
 	"type": "Transition",
 	"message0": "Transition %1 %2 %3 %4 %5",
 					"args0": [{"type": "field_dropdown", "name": "from", "options": [["(none)", ""]]}, {"type": "field_dropdown", "name": "to", "options": [["(none)", ""]]}, {"type": "input_statement", "name": "event", "check": "Event"}, {"type": "input_statement", "name": "action", "check": "Action"}, {"type": "input_statement", "name": "guard", "check": "Guard"}],
@@ -553,12 +562,12 @@ window.BLOCKLY_BLOCKS = [
 	"helpUrl": ""
 },
 {
-	"type": "CompositeState",
-	"message0": "CompositeState %1 %2 %3 %4 %5 %6",
-					"args0": [{"type": "field_checkbox", "name": "isInitial", "checked": false}, {"type": "field_checkbox", "name": "isFinal", "checked": false}, {"type": "field_input", "name": "name", "text": ""}, {"type": "input_statement", "name": "states", "check": "State"}, {"type": "input_statement", "name": "transitions", "check": "Transition"}, {"type": "field_input", "name": "description", "text": ""}],
-	"previousStatement": "State", "nextStatement": "State",
+	"type": "TimeEvent",
+	"message0": "TimeEvent %1 %2",
+					"args0": [{"type": "field_input", "name": "name", "text": ""}, {"type": "field_number", "name": "time", "value": 0, "precision": 0.1}],
+	"previousStatement": "Event", "nextStatement": "Event",
 	"colour": 200,
-	"tooltip": "CompositeState",
+	"tooltip": "TimeEvent",
 	"helpUrl": ""
 },
 {
@@ -577,15 +586,6 @@ window.BLOCKLY_BLOCKS = [
 	"previousStatement": "Guard", "nextStatement": "Guard",
 	"colour": 200,
 	"tooltip": "Guard",
-	"helpUrl": ""
-},
-{
-	"type": "TimeEvent",
-	"message0": "TimeEvent %1 %2",
-					"args0": [{"type": "field_input", "name": "name", "text": ""}, {"type": "field_number", "name": "time", "value": 0, "precision": 0.1}],
-	"previousStatement": "Event", "nextStatement": "Event",
-	"colour": 200,
-	"tooltip": "TimeEvent",
 	"helpUrl": ""
 }
 ];

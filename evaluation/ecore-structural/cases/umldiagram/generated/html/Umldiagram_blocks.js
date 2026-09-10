@@ -1,10 +1,10 @@
 // Block definitions for domain "Umldiagram".
 // Auto-generated from metamodel.
 window.BLOCKLY_REFERENCE_TARGETS = {
-"TypedElement": ["Attribute", "Operation", "DataType", "Class", "Object"],
+"TypedElement": ["Attribute", "Operation", "DataType", "Object", "Class"],
 "Instantiable": ["Class"],
-"Class": ["Class"],
-"Object": ["Object"]
+"Object": ["Object"],
+"Class": ["Class"]
 };
 
 (function() {
@@ -529,21 +529,21 @@ window.BLOCKLY_BLOCKS = [
 	"helpUrl": ""
 },
 {
-	"type": "Attribute",
-	"message0": "Attribute %1 %2 %3",
-					"args0": [{"type": "field_input", "name": "name", "text": ""}, {"type": "field_dropdown", "name": "type", "options": [["(none)", ""]]}, {"type": "field_checkbox", "name": "public", "checked": false}],
-	"previousStatement": "Attribute", "nextStatement": "Attribute",
-	"colour": 200,
-	"tooltip": "Attribute",
-	"helpUrl": ""
-},
-{
 	"type": "Connection",
 	"message0": "Connection %1 %2 %3",
 					"args0": [{"type": "field_input", "name": "name", "text": ""}, {"type": "field_input", "name": "multiplicitySource", "text": ""}, {"type": "field_input", "name": "multiplicityTarget", "text": ""}],
 	"previousStatement": "NamedElement", "nextStatement": "NamedElement",
 	"colour": 200,
 	"tooltip": "Connection",
+	"helpUrl": ""
+},
+{
+	"type": "Attribute",
+	"message0": "Attribute %1 %2 %3",
+					"args0": [{"type": "field_input", "name": "name", "text": ""}, {"type": "field_dropdown", "name": "type", "options": [["(none)", ""]]}, {"type": "field_checkbox", "name": "public", "checked": false}],
+	"previousStatement": "Attribute", "nextStatement": "Attribute",
+	"colour": 200,
+	"tooltip": "Attribute",
 	"helpUrl": ""
 },
 {
@@ -565,12 +565,12 @@ window.BLOCKLY_BLOCKS = [
 	"helpUrl": ""
 },
 {
-	"type": "ClassDiagram",
-	"message0": "ClassDiagram %1 %2 %3 %4 %5 %6",
-					"args0": [{"type": "input_statement", "name": "classes", "check": "Class"}, {"type": "input_statement", "name": "dependencies", "check": "ClassDependency"}, {"type": "input_statement", "name": "associations", "check": "ClassAssociation"}, {"type": "input_statement", "name": "datatypes", "check": "DataType"}, {"type": "input_statement", "name": "compositions", "check": "ClassComposition"}, {"type": "input_statement", "name": "aggregations", "check": "ClassAggregation"}],
-	"previousStatement": "ClassDiagram", "nextStatement": "ClassDiagram",
+	"type": "Object",
+	"message0": "Object %1 %2 %3 %4 %5 %6 %7 %8",
+					"args0": [{"type": "field_input", "name": "name", "text": ""}, {"type": "field_dropdown", "name": "type", "options": [["(none)", ""]]}, {"type": "field_checkbox", "name": "public", "checked": false}, {"type": "field_multivalue", "name": "ownedAttributeValues", "label": "ownedAttributeValues", "text": "", "itemType": "TEXT", "options": [], "min": "", "max": "", "lowerBound": 0, "upperBound": 0, "unique": true, "ordered": true}, {"type": "field_multivalue", "name": "ownedOperationValues", "label": "ownedOperationValues", "text": "", "itemType": "TEXT", "options": [], "min": "", "max": "", "lowerBound": 0, "upperBound": 0, "unique": true, "ordered": true}, {"type": "field_dropdown", "name": "nestedIn", "options": [["(none)", ""]]}, {"type": "field_reference_multiselect", "name": "nested", "text": "", "targetType": "Object", "labelField": "name"}, {"type": "field_dropdown", "name": "class", "options": [["(none)", ""]]}],
+	"previousStatement": "Object", "nextStatement": "Object",
 	"colour": 200,
-	"tooltip": "ClassDiagram",
+	"tooltip": "Object",
 	"helpUrl": ""
 },
 {
@@ -583,12 +583,39 @@ window.BLOCKLY_BLOCKS = [
 	"helpUrl": ""
 },
 {
+	"type": "ClassDiagram",
+	"message0": "ClassDiagram %1 %2 %3 %4 %5 %6",
+					"args0": [{"type": "input_statement", "name": "classes", "check": "Class"}, {"type": "input_statement", "name": "dependencies", "check": "ClassDependency"}, {"type": "input_statement", "name": "associations", "check": "ClassAssociation"}, {"type": "input_statement", "name": "datatypes", "check": "DataType"}, {"type": "input_statement", "name": "compositions", "check": "ClassComposition"}, {"type": "input_statement", "name": "aggregations", "check": "ClassAggregation"}],
+	"previousStatement": "ClassDiagram", "nextStatement": "ClassDiagram",
+	"colour": 200,
+	"tooltip": "ClassDiagram",
+	"helpUrl": ""
+},
+{
 	"type": "ClassDependency",
 	"message0": "ClassDependency %1 %2",
 					"args0": [{"type": "field_dropdown", "name": "dependee", "options": [["(none)", ""]]}, {"type": "field_dropdown", "name": "depender", "options": [["(none)", ""]]}],
 	"previousStatement": "ClassDependency", "nextStatement": "ClassDependency",
 	"colour": 200,
 	"tooltip": "ClassDependency",
+	"helpUrl": ""
+},
+{
+	"type": "ObjectDiagram",
+	"message0": "ObjectDiagram %1 %2 %3 %4 %5",
+					"args0": [{"type": "input_statement", "name": "objects", "check": "Object"}, {"type": "input_statement", "name": "dependencies", "check": "ObjectDependency"}, {"type": "input_statement", "name": "associations", "check": "ObjectAssociation"}, {"type": "input_statement", "name": "datatypes", "check": "DataType"}, {"type": "input_statement", "name": "compositions", "check": "ObjectComposition"}],
+	"previousStatement": "ObjectDiagram", "nextStatement": "ObjectDiagram",
+	"colour": 200,
+	"tooltip": "ObjectDiagram",
+	"helpUrl": ""
+},
+{
+	"type": "ObjectDependency",
+	"message0": "ObjectDependency %1 %2",
+					"args0": [{"type": "field_dropdown", "name": "dependee", "options": [["(none)", ""]]}, {"type": "field_dropdown", "name": "depender", "options": [["(none)", ""]]}],
+	"previousStatement": "ObjectDependency", "nextStatement": "ObjectDependency",
+	"colour": 200,
+	"tooltip": "ObjectDependency",
 	"helpUrl": ""
 },
 {
@@ -616,33 +643,6 @@ window.BLOCKLY_BLOCKS = [
 	"previousStatement": "ClassAggregation", "nextStatement": "ClassAggregation",
 	"colour": 200,
 	"tooltip": "ClassAggregation",
-	"helpUrl": ""
-},
-{
-	"type": "ObjectDiagram",
-	"message0": "ObjectDiagram %1 %2 %3 %4 %5",
-					"args0": [{"type": "input_statement", "name": "objects", "check": "Object"}, {"type": "input_statement", "name": "dependencies", "check": "ObjectDependency"}, {"type": "input_statement", "name": "associations", "check": "ObjectAssociation"}, {"type": "input_statement", "name": "datatypes", "check": "DataType"}, {"type": "input_statement", "name": "compositions", "check": "ObjectComposition"}],
-	"previousStatement": "ObjectDiagram", "nextStatement": "ObjectDiagram",
-	"colour": 200,
-	"tooltip": "ObjectDiagram",
-	"helpUrl": ""
-},
-{
-	"type": "Object",
-	"message0": "Object %1 %2 %3 %4 %5 %6 %7 %8",
-					"args0": [{"type": "field_input", "name": "name", "text": ""}, {"type": "field_dropdown", "name": "type", "options": [["(none)", ""]]}, {"type": "field_checkbox", "name": "public", "checked": false}, {"type": "field_multivalue", "name": "ownedAttributeValues", "label": "ownedAttributeValues", "text": "", "itemType": "TEXT", "options": [], "min": "", "max": "", "lowerBound": 0, "upperBound": 0, "unique": true, "ordered": true}, {"type": "field_multivalue", "name": "ownedOperationValues", "label": "ownedOperationValues", "text": "", "itemType": "TEXT", "options": [], "min": "", "max": "", "lowerBound": 0, "upperBound": 0, "unique": true, "ordered": true}, {"type": "field_dropdown", "name": "nestedIn", "options": [["(none)", ""]]}, {"type": "field_reference_multiselect", "name": "nested", "text": "", "targetType": "Object", "labelField": "name"}, {"type": "field_dropdown", "name": "class", "options": [["(none)", ""]]}],
-	"previousStatement": "Object", "nextStatement": "Object",
-	"colour": 200,
-	"tooltip": "Object",
-	"helpUrl": ""
-},
-{
-	"type": "ObjectDependency",
-	"message0": "ObjectDependency %1 %2",
-					"args0": [{"type": "field_dropdown", "name": "dependee", "options": [["(none)", ""]]}, {"type": "field_dropdown", "name": "depender", "options": [["(none)", ""]]}],
-	"previousStatement": "ObjectDependency", "nextStatement": "ObjectDependency",
-	"colour": 200,
-	"tooltip": "ObjectDependency",
 	"helpUrl": ""
 },
 {

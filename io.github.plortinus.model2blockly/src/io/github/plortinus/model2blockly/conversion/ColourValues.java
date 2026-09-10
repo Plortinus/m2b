@@ -22,9 +22,9 @@ public final class ColourValues {
 		Map<String, Integer> names = new LinkedHashMap<>();
 		names.put("red", 0);
 		names.put("maroon", 0);
-		names.put("orange", 30);
-		names.put("yellow", 60);
-		names.put("olive", 60);
+		names.put("orange", 20);
+		names.put("yellow", 65);
+		names.put("olive", 65);
 		names.put("lime", 90);
 		names.put("green", 120);
 		names.put("teal", 160);
@@ -34,7 +34,7 @@ public final class ColourValues {
 		names.put("navy", 230);
 		names.put("purple", 260);
 		names.put("fuchsia", 300);
-		names.put("magenta", 300);
+		names.put("magenta", 290);
 		names.put("pink", 330);
 		NAMES = Collections.unmodifiableMap(names);
 	}

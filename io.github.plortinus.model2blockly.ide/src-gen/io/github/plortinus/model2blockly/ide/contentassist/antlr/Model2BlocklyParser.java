@@ -35,6 +35,7 @@ public class Model2BlocklyParser extends AbstractContentAssistParser {
 			builder.put(grammarAccess.getUiOptionsAccess().getAlternatives(), "rule__UiOptions__Alternatives");
 			builder.put(grammarAccess.getAttributeTypeAccess().getAlternatives(), "rule__AttributeType__Alternatives");
 			builder.put(grammarAccess.getWorkspaceOptionAccess().getAlternatives(), "rule__WorkspaceOption__Alternatives");
+			builder.put(grammarAccess.getColourValueAccess().getAlternatives(), "rule__ColourValue__Alternatives");
 			builder.put(grammarAccess.getUiWidgetAccess().getAlternatives(), "rule__UiWidget__Alternatives");
 			builder.put(grammarAccess.getUiVariantAccess().getAlternatives(), "rule__UiVariant__Alternatives");
 			builder.put(grammarAccess.getSimpleTypeNameAccess().getAlternatives(), "rule__SimpleTypeName__Alternatives");

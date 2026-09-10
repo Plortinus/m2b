@@ -26,6 +26,9 @@ class ColourValuesTest {
 		assertEquals(120, ColourValues.parse("Green"));
 		assertEquals(210, ColourValues.parse("blue"));
 		assertEquals(260, ColourValues.parse("purple"));
+		assertEquals(20, ColourValues.parse("orange"));
+		assertEquals(65, ColourValues.parse("yellow"));
+		assertEquals(290, ColourValues.parse("magenta"));
 	}
 
 	@Test
