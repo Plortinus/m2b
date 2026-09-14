@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const pluginVersion = '1.0.12.qualifier';
+const pluginVersion = '1.0.13.qualifier';
 const failures = [];
 
 checkRequiredFiles();
@@ -250,8 +250,14 @@ function checkFeatureAndUpdateSite() {
     'io.github.plortinus.model2blockly.ide',
     'io.github.plortinus.model2blockly.ui',
   ];
+  const representativeClasses = [
+    'bin/io/github/plortinus/model2blockly/generator/BlocklyCodeGenerator.class',
+    'bin/io/github/plortinus/model2blockly/ide/contentassist/antlr/Model2BlocklyParser.class',
+    'bin/io/github/plortinus/model2blockly/ui/handlers/GenerateBlocklyEditorAction.class',
+  ];
   for (const [index, file] of pluginJars.entries()) {
     assertExists(file);
+    assertClassMajorAtMost(file, representativeClasses[index], 65);
     const packagedBytes = execFileSync('unzip', ['-p', abs(file)], {
       encoding: 'latin1',
       maxBuffer: 64 * 1024 * 1024,
@@ -549,6 +555,22 @@ function assertIncludesAny(text, needles, message) {
 
 function assertNotIncludes(text, needle, message) {
   if (text.includes(needle)) fail(message);
+}
+
+function assertClassMajorAtMost(file, entry, maximum) {
+  try {
+    const bytes = execFileSync('unzip', ['-p', abs(file), entry]);
+    if (bytes.length < 8 || bytes.readUInt32BE(0) !== 0xcafebabe) {
+      fail(`${file} has an unreadable class file: ${entry}`);
+      return;
+    }
+    const major = bytes.readUInt16BE(6);
+    if (major > maximum) {
+      fail(`${file} contains Java class version ${major} in ${entry}; expected at most ${maximum} (Java 21)`);
+    }
+  } catch (error) {
+    fail(`${file} is missing representative class ${entry}: ${error.message}`);
+  }
 }
 
 function read(file) {
