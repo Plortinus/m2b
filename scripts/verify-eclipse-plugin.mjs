@@ -6,7 +6,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const pluginVersion = '1.0.11.qualifier';
+const pluginVersion = '1.0.12.qualifier';
 const failures = [];
 
 checkRequiredFiles();
@@ -252,6 +252,12 @@ function checkFeatureAndUpdateSite() {
   ];
   for (const [index, file] of pluginJars.entries()) {
     assertExists(file);
+    const packagedBytes = execFileSync('unzip', ['-p', abs(file)], {
+      encoding: 'latin1',
+      maxBuffer: 64 * 1024 * 1024,
+    });
+    assertNotIncludes(packagedBytes, 'Unresolved compilation problem',
+      `${file} does not contain Eclipse compiler error-stub bytecode`);
     const manifest = unfoldManifest(
       execFileSync('unzip', ['-p', abs(file), 'META-INF/MANIFEST.MF'], { encoding: 'utf8' }));
     assertIncludes(manifest, `Bundle-SymbolicName: ${expectedBundleIds[index]};`,
@@ -291,6 +297,8 @@ function checkFeatureAndUpdateSite() {
     'Core update-site jar contains intermediate XMI serializer');
   assertIncludes(coreListing, 'bin/io/github/plortinus/model2blockly/blocklyspec/ValidationExpressionSyntax.class',
     'Core update-site jar contains validation expression syntax checker');
+  assertIncludes(coreListing, 'bin/io/github/plortinus/model2blockly/blocklyspec/CodeTemplateBundle.class',
+    'Core update-site jar contains the code-template bundle used by BlocklyCodeGenerator');
   const serializerSource = execFileSync('unzip', ['-p', abs(pluginJars[0]),
     'src/io/github/plortinus/model2blockly/intermediate/BlocklySpecXmiSerializer.java'], { encoding: 'utf8' });
   assertIncludes(serializerSource, 'fromXmi(String xmi)',

@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
 import { execFileSync } from 'node:child_process';
-import { existsSync, readdirSync, rmSync } from 'node:fs';
+import { accessSync, constants, existsSync, readdirSync, rmSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -76,9 +76,26 @@ function eclipseLauncherFallback() {
     .at(-1);
   if (!javaHome) throw new Error(`Eclipse JustJ Java runtime not found under ${pluginsDir}`);
   return {
-    java: path.join(pluginsDir, javaHome, 'jre', 'bin', 'java'),
+    java: executableJava(path.join(pluginsDir, javaHome, 'jre', 'bin', 'java')),
     launcher: path.join(pluginsDir, launcher),
   };
+}
+
+function executableJava(embeddedJava) {
+  for (const candidate of [
+    embeddedJava,
+    process.env.JAVA_HOME && path.join(process.env.JAVA_HOME, 'bin', 'java'),
+    process.platform === 'win32' ? null : '/usr/bin/java',
+  ].filter(Boolean)) {
+    try {
+      accessSync(candidate, constants.X_OK);
+      return candidate;
+    } catch {
+      // Try the next Java runtime. Some Eclipse distributions contain a
+      // readable JustJ image whose executable bits were lost during install.
+    }
+  }
+  throw new Error(`No executable Java runtime found (checked ${embeddedJava}, JAVA_HOME and /usr/bin/java)`);
 }
 
 function assertExists(file, label) {

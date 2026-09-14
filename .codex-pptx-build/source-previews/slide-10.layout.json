@@ -1,0 +1,1518 @@
+{
+  "schema": "openai.presentation.layout/v4",
+  "unit": "px",
+  "slide": {
+    "aid": "sl/m90b6t0r",
+    "id": "m90b6t0r",
+    "slide": 10,
+    "layoutId": "/ppt/slideLayouts/slideLayout1.xml",
+    "layoutName": "TITLE",
+    "layoutType": "title",
+    "masterLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+    "backgroundColor": "#F2F7FC",
+    "frame": {
+      "left": 0,
+      "top": 0,
+      "width": 1280,
+      "height": 720
+    }
+  },
+  "theme": {
+    "colorSchemeName": "ChatGPT",
+    "colors": {
+      "accent1": "#156082",
+      "accent2": "#E97132",
+      "accent3": "#196B24",
+      "accent4": "#0F9ED5",
+      "accent5": "#A02B93",
+      "accent6": "#4EA72E",
+      "dk1": "#000000",
+      "lt1": "#FFFFFF",
+      "dk2": "#0E2841",
+      "lt2": "#E8E8E8",
+      "hlink": "#467886",
+      "folHlink": "#96607D"
+    },
+    "fontScheme": {
+      "name": "Office",
+      "majorFont": {
+        "latinTypeface": "Arial"
+      },
+      "minorFont": {
+        "latinTypeface": "Arial"
+      }
+    },
+    "typefaces": [
+      "Arial",
+      "Helvetica Neue"
+    ]
+  },
+  "inheritedLayers": [
+    {
+      "scope": "layout",
+      "id": "/ppt/slideLayouts/slideLayout1.xml",
+      "name": "TITLE",
+      "type": "title",
+      "parentLayoutId": "/ppt/slideMasters/slideMaster1.xml",
+      "elements": []
+    },
+    {
+      "scope": "master",
+      "id": "/ppt/slideMasters/slideMaster1.xml",
+      "type": "master",
+      "backgroundColor": "lt1",
+      "elements": []
+    }
+  ],
+  "elements": [
+    {
+      "order": 1,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/290ba50n",
+      "id": "287",
+      "name": "Google Shape;287;p10",
+      "bbox": [
+        1172,
+        670,
+        50,
+        22
+      ],
+      "geometry": "rect",
+      "text": "10",
+      "textPreview": "10",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "10"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "10",
+          "lineSpacingPercent": 106000,
+          "resolvedTextStyle": {
+            "alignment": "center"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "10",
+              "fontSize": 14,
+              "typeface": "Helvetica Neue",
+              "color": "#5E7283",
+              "textTransform": "none"
+            }
+          ]
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 2,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/5gna90ju",
+      "id": "288",
+      "name": "Google Shape;288;p10",
+      "bbox": [
+        118,
+        670,
+        500,
+        22
+      ],
+      "geometry": "rect",
+      "text": "Model2Blockly",
+      "textPreview": "Model2Blockly",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 0,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Model2Blockly"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Model2Blockly",
+          "lineSpacingPercent": 106000,
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Model2Blockly",
+              "fontSize": 13,
+              "typeface": "Helvetica Neue",
+              "color": "#60758A",
+              "textTransform": "none"
+            }
+          ]
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 3,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kfet0v29",
+      "id": "289",
+      "name": "Google Shape;289;p10",
+      "bbox": [
+        58,
+        678,
+        48,
+        4
+      ],
+      "geometry": "roundRect",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 9.6,
+          "right": 9.6,
+          "bottom": 9.6,
+          "left": 9.6
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#13A8D3",
+      "lineWidth": 0
+    },
+    {
+      "order": 4,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/alc7a1g7",
+      "id": "290",
+      "name": "Google Shape;290;p10",
+      "bbox": [
+        58,
+        664,
+        1164,
+        1
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 9.6,
+          "right": 9.6,
+          "bottom": 9.6,
+          "left": 9.6
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#C5D3DE",
+      "lineWidth": 0
+    },
+    {
+      "order": 5,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/bml8jmhs",
+      "id": "291",
+      "name": "Google Shape;291;p10",
+      "bbox": [
+        58,
+        66,
+        1164,
+        74
+      ],
+      "geometry": "rect",
+      "text": "Funciones principales de Ecore",
+      "textPreview": "Funciones principales de Ecore",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 2,
+          "right": 2,
+          "bottom": 0,
+          "left": 3
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "Funciones principales de Ecore"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "Funciones principales de Ecore",
+          "lineSpacingPercent": 106000,
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "Funciones principales de Ecore",
+              "fontSize": 46,
+              "typeface": "Helvetica Neue",
+              "color": "#102A43",
+              "bold": true,
+              "textTransform": "none"
+            }
+          ]
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 6,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/wnupcryx",
+      "id": "292",
+      "name": "Google Shape;292;p10",
+      "bbox": [
+        78,
+        25,
+        420,
+        34
+      ],
+      "geometry": "rect",
+      "text": "ALCANCE Y LIMITACIONES",
+      "textPreview": "ALCANCE Y LIMITACIONES",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 2,
+          "right": 0,
+          "bottom": 0,
+          "left": 0
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "ALCANCE Y LIMITACIONES"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "ALCANCE Y LIMITACIONES",
+          "lineSpacingPercent": 106000,
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "ALCANCE Y LIMITACIONES",
+              "fontSize": 22,
+              "typeface": "Helvetica Neue",
+              "color": "#1464A0",
+              "bold": true,
+              "textTransform": "none"
+            }
+          ]
+        }
+      ],
+      "lineWidth": 0
+    },
+    {
+      "order": 7,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/xo3qlwzi",
+      "id": "293",
+      "name": "Google Shape;293;p10",
+      "bbox": [
+        58,
+        28,
+        7,
+        28
+      ],
+      "geometry": "roundRect",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 9.6,
+          "right": 9.6,
+          "bottom": 9.6,
+          "left": 9.6
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#1464A0",
+      "lineWidth": 0
+    },
+    {
+      "order": 8,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ipw7e1g3",
+      "id": "294",
+      "name": "Google Shape;294;p10",
+      "bbox": [
+        1100,
+        16,
+        164,
+        120
+      ],
+      "geometry": "ellipse",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 9.6,
+          "right": 9.6,
+          "bottom": 9.6,
+          "left": 9.6
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#E5F1F8",
+      "lineWidth": 0
+    },
+    {
+      "order": 9,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/jq58n6ho",
+      "id": "295",
+      "name": "Google Shape;295;p10",
+      "bbox": [
+        14,
+        0,
+        1266,
+        8
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 9.6,
+          "right": 9.6,
+          "bottom": 9.6,
+          "left": 9.6
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#13A8D3",
+      "lineWidth": 0
+    },
+    {
+      "order": 10,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/kre9gby9",
+      "id": "296",
+      "name": "Google Shape;296;p10",
+      "bbox": [
+        0,
+        0,
+        14,
+        720
+      ],
+      "geometry": "rect",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 2,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "middle",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 9.6,
+          "right": 9.6,
+          "bottom": 9.6,
+          "left": 9.6
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": ""
+          }
+        ]
+      },
+      "fillColor": "#0A2742",
+      "lineWidth": 0
+    },
+    {
+      "order": 11,
+      "kind": "table",
+      "scope": "slide",
+      "aid": "tb/6pk3ep8r",
+      "id": "299",
+      "name": "Google Shape;297;p10",
+      "bbox": [
+        58,
+        165,
+        1164,
+        440
+      ],
+      "text": "Función principal | Soporte | Resultado o límite\nEClass y herencia | ✓ | Clases concretas, tipos abstractos y conexiones tipadas\nEAttribute y EEnum | ✓ | Campos de tipos básicos y listas de enumeración\nEReference de contención | ✓ | Entradas para bloques hijos\nEReference no contenida | ✓ | Selección de objetos existentes\nCardinalidad y restricciones | ✓ | Obligatoriedad, límites de cantidad y unicidad\nInvariantes OCL | △ | Subconjunto simple. \nEOperations | ✗ | No se convierten en comportamiento del editor",
+      "textPreview": "Función principal | Soporte | Resultado o límite | EClass y herencia | ✓ | Clases concretas, tipos abstractos y conexiones tipadas | EAtt...",
+      "rows": 8,
+      "cols": 3,
+      "cells": [
+        {
+          "index": 1,
+          "row": 1,
+          "column": 1,
+          "bbox": [
+            58,
+            165,
+            363,
+            55
+          ],
+          "text": "Función principal",
+          "textPreview": "Función principal",
+          "fillColor": "#102A43",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Función principal",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Función principal",
+                  "fontSize": 22,
+                  "typeface": "Helvetica Neue",
+                  "color": "#FFFFFF",
+                  "bold": true,
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "row": 1,
+          "column": 2,
+          "bbox": [
+            421,
+            165,
+            125,
+            55
+          ],
+          "text": "Soporte",
+          "textPreview": "Soporte",
+          "fillColor": "#102A43",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Soporte",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Soporte",
+                  "fontSize": 22,
+                  "typeface": "Helvetica Neue",
+                  "color": "#FFFFFF",
+                  "bold": true,
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "row": 1,
+          "column": 3,
+          "bbox": [
+            546,
+            165,
+            676,
+            55
+          ],
+          "text": "Resultado o límite",
+          "textPreview": "Resultado o límite",
+          "fillColor": "#102A43",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Resultado o límite",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Resultado o límite",
+                  "fontSize": 22,
+                  "typeface": "Helvetica Neue",
+                  "color": "#FFFFFF",
+                  "bold": true,
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "row": 2,
+          "column": 1,
+          "bbox": [
+            58,
+            220,
+            363,
+            55
+          ],
+          "text": "EClass y herencia",
+          "textPreview": "EClass y herencia",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "EClass y herencia",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "EClass y herencia",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "row": 2,
+          "column": 2,
+          "bbox": [
+            421,
+            220,
+            125,
+            55
+          ],
+          "text": "✓",
+          "textPreview": "✓",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "✓",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "✓",
+                  "fontSize": 22,
+                  "typeface": "Helvetica Neue",
+                  "color": "#008F64",
+                  "bold": true,
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "row": 2,
+          "column": 3,
+          "bbox": [
+            546,
+            220,
+            676,
+            55
+          ],
+          "text": "Clases concretas, tipos abstractos y conexiones tipadas",
+          "textPreview": "Clases concretas, tipos abstractos y conexiones tipadas",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Clases concretas, tipos abstractos y conexiones tipadas",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Clases concretas, tipos abstractos y conexiones tipadas",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 7,
+          "row": 3,
+          "column": 1,
+          "bbox": [
+            58,
+            275,
+            363,
+            55
+          ],
+          "text": "EAttribute y EEnum",
+          "textPreview": "EAttribute y EEnum",
+          "fillColor": "#EAF2F8",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "EAttribute y EEnum",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "EAttribute y EEnum",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 8,
+          "row": 3,
+          "column": 2,
+          "bbox": [
+            421,
+            275,
+            125,
+            55
+          ],
+          "text": "✓",
+          "textPreview": "✓",
+          "fillColor": "#EAF2F8",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "✓",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "✓",
+                  "fontSize": 22,
+                  "typeface": "Helvetica Neue",
+                  "color": "#008F64",
+                  "bold": true,
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 9,
+          "row": 3,
+          "column": 3,
+          "bbox": [
+            546,
+            275,
+            676,
+            55
+          ],
+          "text": "Campos de tipos básicos y listas de enumeración",
+          "textPreview": "Campos de tipos básicos y listas de enumeración",
+          "fillColor": "#EAF2F8",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Campos de tipos básicos y listas de enumeración",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Campos de tipos básicos y listas de enumeración",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 10,
+          "row": 4,
+          "column": 1,
+          "bbox": [
+            58,
+            330,
+            363,
+            55
+          ],
+          "text": "EReference de contención",
+          "textPreview": "EReference de contención",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "EReference de contención",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "EReference de contención",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 11,
+          "row": 4,
+          "column": 2,
+          "bbox": [
+            421,
+            330,
+            125,
+            55
+          ],
+          "text": "✓",
+          "textPreview": "✓",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "✓",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "✓",
+                  "fontSize": 22,
+                  "typeface": "Helvetica Neue",
+                  "color": "#008F64",
+                  "bold": true,
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 12,
+          "row": 4,
+          "column": 3,
+          "bbox": [
+            546,
+            330,
+            676,
+            55
+          ],
+          "text": "Entradas para bloques hijos",
+          "textPreview": "Entradas para bloques hijos",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Entradas para bloques hijos",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Entradas para bloques hijos",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 13,
+          "row": 5,
+          "column": 1,
+          "bbox": [
+            58,
+            385,
+            363,
+            55
+          ],
+          "text": "EReference no contenida",
+          "textPreview": "EReference no contenida",
+          "fillColor": "#EAF2F8",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "EReference no contenida",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "EReference no contenida",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 14,
+          "row": 5,
+          "column": 2,
+          "bbox": [
+            421,
+            385,
+            125,
+            55
+          ],
+          "text": "✓",
+          "textPreview": "✓",
+          "fillColor": "#EAF2F8",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "✓",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "✓",
+                  "fontSize": 22,
+                  "typeface": "Helvetica Neue",
+                  "color": "#008F64",
+                  "bold": true,
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 15,
+          "row": 5,
+          "column": 3,
+          "bbox": [
+            546,
+            385,
+            676,
+            55
+          ],
+          "text": "Selección de objetos existentes",
+          "textPreview": "Selección de objetos existentes",
+          "fillColor": "#EAF2F8",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Selección de objetos existentes",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Selección de objetos existentes",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 16,
+          "row": 6,
+          "column": 1,
+          "bbox": [
+            58,
+            440,
+            363,
+            55
+          ],
+          "text": "Cardinalidad y restricciones",
+          "textPreview": "Cardinalidad y restricciones",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Cardinalidad y restricciones",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Cardinalidad y restricciones",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 17,
+          "row": 6,
+          "column": 2,
+          "bbox": [
+            421,
+            440,
+            125,
+            55
+          ],
+          "text": "✓",
+          "textPreview": "✓",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "✓",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "✓",
+                  "fontSize": 22,
+                  "typeface": "Helvetica Neue",
+                  "color": "#008F64",
+                  "bold": true,
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 18,
+          "row": 6,
+          "column": 3,
+          "bbox": [
+            546,
+            440,
+            676,
+            55
+          ],
+          "text": "Obligatoriedad, límites de cantidad y unicidad",
+          "textPreview": "Obligatoriedad, límites de cantidad y unicidad",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Obligatoriedad, límites de cantidad y unicidad",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Obligatoriedad, límites de cantidad y unicidad",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 19,
+          "row": 7,
+          "column": 1,
+          "bbox": [
+            58,
+            495,
+            363,
+            55
+          ],
+          "text": "Invariantes OCL",
+          "textPreview": "Invariantes OCL",
+          "fillColor": "#EAF2F8",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Invariantes OCL",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Invariantes OCL",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 20,
+          "row": 7,
+          "column": 2,
+          "bbox": [
+            421,
+            495,
+            125,
+            55
+          ],
+          "text": "△",
+          "textPreview": "△",
+          "fillColor": "#EAF2F8",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "△",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "△",
+                  "fontSize": 22,
+                  "typeface": "Helvetica Neue",
+                  "color": "#A76A00",
+                  "bold": true,
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 21,
+          "row": 7,
+          "column": 3,
+          "bbox": [
+            546,
+            495,
+            676,
+            55
+          ],
+          "text": "Subconjunto simple. ",
+          "textPreview": "Subconjunto simple.",
+          "fillColor": "#EAF2F8",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "Subconjunto simple. ",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "Subconjunto simple. ",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 22,
+          "row": 8,
+          "column": 1,
+          "bbox": [
+            58,
+            550,
+            363,
+            55
+          ],
+          "text": "EOperations",
+          "textPreview": "EOperations",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "EOperations",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "EOperations",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 23,
+          "row": 8,
+          "column": 2,
+          "bbox": [
+            421,
+            550,
+            125,
+            55
+          ],
+          "text": "✗",
+          "textPreview": "✗",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "✗",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "center"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "✗",
+                  "fontSize": 22,
+                  "typeface": "Helvetica Neue",
+                  "color": "#B33A3A",
+                  "bold": true,
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 24,
+          "row": 8,
+          "column": 3,
+          "bbox": [
+            546,
+            550,
+            676,
+            55
+          ],
+          "text": "No se convierten en comportamiento del editor",
+          "textPreview": "No se convierten en comportamiento del editor",
+          "fillColor": "#FFFFFF",
+          "paragraphs": [
+            {
+              "index": 1,
+              "text": "No se convierten en comportamiento del editor",
+              "lineSpacingPercent": 100000,
+              "resolvedTextStyle": {
+                "alignment": "left"
+              },
+              "runs": [
+                {
+                  "index": 1,
+                  "text": "No se convierten en comportamiento del editor",
+                  "fontSize": 20,
+                  "typeface": "Helvetica Neue",
+                  "color": "#102A43",
+                  "textTransform": "none"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "kind": "shape",
+      "scope": "slide",
+      "aid": "sh/ets72h0z",
+      "id": "298",
+      "name": "Google Shape;298;p10",
+      "bbox": [
+        60,
+        617,
+        1150,
+        34
+      ],
+      "geometry": "rect",
+      "text": "✓ Soportado     △ Parcial     ✗ No convertido     Resumen del alcance implementado",
+      "textPreview": "✓ Soportado     △ Parcial     ✗ No convertido     Resumen del alcance implementado",
+      "resolvedFontSize": 18.67,
+      "resolvedTextStyle": {
+        "anchor": 1,
+        "fontSize": 18.67,
+        "typeface": "Arial",
+        "color": "#000000",
+        "alignment": "left",
+        "verticalAlignment": "top",
+        "textTransform": "none",
+        "wrap": "square",
+        "autoFit": "none",
+        "insets": {
+          "top": 4.8,
+          "right": 9.6,
+          "bottom": 4.8,
+          "left": 9.6
+        },
+        "useParagraphSpacing": true
+      },
+      "textLayout": {
+        "lineCount": 1,
+        "lines": [
+          {
+            "index": 1,
+            "text": "✓ Soportado     △ Parcial     ✗ No convertido     Resumen del alcance implementado"
+          }
+        ]
+      },
+      "paragraphs": [
+        {
+          "index": 1,
+          "text": "✓ Soportado     △ Parcial     ✗ No convertido     Resumen del alcance implementado",
+          "lineSpacingPercent": 100000,
+          "resolvedTextStyle": {
+            "alignment": "left"
+          },
+          "runs": [
+            {
+              "index": 1,
+              "text": "✓ Soportado     △ Parcial     ✗ No convertido     Resumen del alcance implementado",
+              "fontSize": 18,
+              "typeface": "Helvetica Neue",
+              "color": "#102A43",
+              "textTransform": "none"
+            }
+          ]
+        }
+      ],
+      "lineWidth": 0
+    }
+  ],
+  "composeRuns": []
+}

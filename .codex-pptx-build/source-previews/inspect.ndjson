@@ -1,0 +1,458 @@
+{"kind":"deck","id":"pr/bfyb2g","name":"Deck"}
+{"kind":"layout","layoutId":"/ppt/slideMasters/slideMaster1.xml","name":"","type":"master"}
+{"kind":"layout","layoutId":"/ppt/slideLayouts/slideLayout1.xml","name":"TITLE","type":"title"}
+{"kind":"slide","id":"sl/y90nupkv","slide":1,"title":"TRABAJO FIN DE MÁSTER","textShapes":5}
+{"kind":"shape","id":"sh/ipovexwn","slide":1,"name":"Google Shape;16;p1","bbox":[0,0,1280,9]}
+{"kind":"shape","id":"sh/3qxwn2x8","slide":1,"name":"Google Shape;17;p1","bbox":[590,0,690,720]}
+{"kind":"shape","id":"sh/sfqdkrep","slide":1,"name":"Google Shape;18;p1","bbox":[42,34,430,88]}
+{"kind":"textbox","id":"sh/1cvuxc7e","slide":1,"textChars":21,"textLines":1}
+{"kind":"textbox","id":"sh/0bmd476t","slide":1,"textChars":93,"textLines":1}
+{"kind":"shape","id":"sh/zadcv2p8","slide":1,"name":"Google Shape;22;p1","bbox":[58,456,92,5]}
+{"kind":"textbox","id":"sh/e94v2hon","slide":1,"textChars":72,"textLines":2}
+{"kind":"textbox","id":"sh/90ve1w7q","slide":1,"textChars":57,"textLines":2}
+{"kind":"textbox","id":"sh/ozmd8r65","slide":1,"textChars":13,"textLines":1}
+{"kind":"image","id":"im/0jmxony1","slide":1,"name":"Google Shape;19;p1","bbox":[60,52,390,50]}
+{"kind":"image","id":"im/1kvyhsfm","slide":1,"name":"Google Shape;26;p1","bbox":[615,206.15,650,228.7]}
+{"kind":"notes","id":"nt/y90nupkv","slide":1,"text":"Buenos días. Soy Xiaoyong Wang y voy a presentar mi Trabajo Fin de Máster，tit..."}
+{"kind":"slide","id":"sl/hwbqtkby","slide":2,"title":"ÍNDICE","textShapes":14}
+{"kind":"shape","id":"sh/onydsbmd","slide":2,"name":"Google Shape;32;p2","bbox":[0,0,14.02,720]}
+{"kind":"shape","id":"sh/9o7ulg3y","slide":2,"name":"Google Shape;33;p2","bbox":[14,0,1266.02,8]}
+{"kind":"shape","id":"sh/a9gvulkj","slide":2,"name":"Google Shape;34;p2","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/ba9cn6l4","slide":2,"name":"Google Shape;35;p2","bbox":[58,28,6.99,28]}
+{"kind":"textbox","id":"sh/wbidwb29","slide":2,"textChars":6,"textLines":1}
+{"kind":"textbox","id":"sh/xcrupg3u","slide":2,"textChars":28,"textLines":1}
+{"kind":"shape","id":"sh/id0vylkf","slide":2,"name":"Google Shape;38;p2","bbox":[58,664,1164,1.01]}
+{"kind":"shape","id":"sh/je9crql0","slide":2,"name":"Google Shape;39;p2","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/ru5cbqd4","slide":2,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/69wbilcj","slide":2,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/tw7ud0va","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/svedkvup","slide":2,"textChars":23,"textLines":1}
+{"kind":"textbox","id":"sh/fypcfqdg","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/exgvmlcv","slide":2,"textChars":29,"textLines":1}
+{"kind":"textbox","id":"sh/107uh0v6","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/gzydovul","slide":2,"textChars":29,"textLines":1}
+{"kind":"textbox","id":"sh/v2lc36dw","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/a1cba1wb","slide":2,"textChars":23,"textLines":1}
+{"kind":"textbox","id":"sh/0vq1o36x","slide":2,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/1wzix87i","slide":2,"textChars":27,"textLines":1}
+{"kind":"notes","id":"nt/hwbqtkby","slide":2,"text":"La presentación tiene cinco partes. |  | En la introducción explicaré qué es ..."}
+{"kind":"slide","id":"sl/ofy9wn61","slide":3,"title":"¿QUÉ ES BLOCKLY?","textShapes":6}
+{"kind":"shape","id":"sh/8zit4fix","slide":3,"name":"Google Shape;57;p3","bbox":[0,0,14,720]}
+{"kind":"shape","id":"sh/7utcne1g","slide":3,"name":"Google Shape;58;p3","bbox":[14,0,1266,8]}
+{"kind":"shape","id":"sh/6tkve90v","slide":3,"name":"Google Shape;59;p3","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/2p4f6dk3","slide":3,"name":"Google Shape;60;p3","bbox":[58,28,7,28]}
+{"kind":"textbox","id":"sh/3qxwfilo","slide":3,"textChars":16,"textLines":1}
+{"kind":"textbox","id":"sh/or6x8329","slide":3,"textChars":35,"textLines":1}
+{"kind":"shape","id":"sh/psfeh83u","slide":3,"name":"Google Shape;63;p3","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/qtofadkf","slide":3,"name":"Google Shape;64;p3","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/bexwjil0","slide":3,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/cf6xcn2l","slide":3,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/dgfyls3q","slide":3,"textChars":78,"textLines":1}
+{"kind":"textbox","id":"sh/7idw7ylg","slide":3,"textChars":19,"textLines":1}
+{"kind":"image","id":"im/6pkr2pov","slide":3,"name":"Google Shape;68;p3","bbox":[58,214.15,1164,413.7]}
+{"kind":"notes","id":"nt/ofy9wn61","slide":3,"text":"Blockly es una biblioteca que permite crear editores de bloques en una página..."}
+{"kind":"slide","id":"sl/jyx0ra1s","slide":4,"title":"PROBLEMA","textShapes":11}
+{"kind":"shape","id":"sh/velcrqpk","slide":4,"name":"Google Shape;75;p4","bbox":[0,0,14.02,720]}
+{"kind":"shape","id":"sh/gfudkvq5","slide":4,"name":"Google Shape;76;p4","bbox":[14,0,1266.02,8]}
+{"kind":"shape","id":"sh/hg3et07q","slide":4,"name":"Google Shape;77;p4","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/ihcvml8b","slide":4,"name":"Google Shape;78;p4","bbox":[58,28,6.99,28]}
+{"kind":"textbox","id":"sh/3ilwvqpw","slide":4,"textChars":8,"textLines":1}
+{"kind":"textbox","id":"sh/na18b2tc","slide":4,"textChars":38,"textLines":1}
+{"kind":"shape","id":"sh/29srixcr","slide":4,"name":"Google Shape;81;p4","bbox":[58,664,1164,1.01]}
+{"kind":"shape","id":"sh/pcjadsb2","slide":4,"name":"Google Shape;82;p4","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/oba9k7uh","slide":4,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/bylsf2t8","slide":4,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/x03ahcbe","slide":4,"textChars":7,"textLines":1}
+{"kind":"textbox","id":"sh/czu9o7ut","slide":4,"textChars":10,"textLines":1}
+{"kind":"textbox","id":"sh/z2lsjmtk","slide":4,"textChars":6,"textLines":1}
+{"kind":"textbox","id":"sh/y1crqhcz","slide":4,"textChars":15,"textLines":1}
+{"kind":"textbox","id":"sh/w7e9grqx","slide":4,"textChars":5,"textLines":1}
+{"kind":"textbox","id":"sh/h8nq9wri","slide":4,"textChars":40,"textLines":2}
+{"kind":"textbox","id":"sh/u5wreh8r","slide":4,"textChars":57,"textLines":1}
+{"kind":"image","id":"im/4r2h8z2l","slide":4,"name":"Google Shape;85;p4","bbox":[172.5,158,320,460]}
+{"kind":"notes","id":"nt/jyx0ra1s","slide":4,"text":"Por ejemplo, si queremos describir una aplicación y sus páginas con bloques, ..."}
+{"kind":"slide","id":"sl/i107q5of","slide":5,"title":"PROBLEMA DE INGENIERÍA","textShapes":18}
+{"kind":"shape","id":"sh/o3yp4vel","slide":5,"name":"Google Shape;98;p5","bbox":[0,0,1280,8]}
+{"kind":"shape","id":"sh/po7qd0f6","slide":5,"name":"Google Shape;99;p5","bbox":[14,0,10,720]}
+{"kind":"shape","id":"sh/e1w7y5w7","slide":5,"name":"Google Shape;100;p5","bbox":[1084,22,164,120]}
+{"kind":"shape","id":"sh/f25oraxs","slide":5,"name":"Google Shape;101;p5","bbox":[58,28,7,28]}
+{"kind":"textbox","id":"sh/g3ep0fed","slide":5,"textChars":22,"textLines":1}
+{"kind":"textbox","id":"sh/14n6tkfy","slide":5,"textChars":62,"textLines":1}
+{"kind":"shape","id":"sh/25w725wj","slide":5,"name":"Google Shape;104;p5","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/36povax4","slide":5,"name":"Google Shape;105;p5","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/o7yp4fe9","slide":5,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/ps76xkfu","slide":5,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/i9cnqlwz","slide":5,"name":"Google Shape;108;p5","bbox":[58,166,476,382]}
+{"kind":"textbox","id":"sh/lorapoz2","slide":5,"textChars":29,"textLines":1}
+{"kind":"shape","id":"sh/0ni9wjyh","slide":5,"name":"Google Shape;111;p5","bbox":[600,176,218,56]}
+{"kind":"textbox","id":"sh/zm98nehc","slide":5,"textChars":17,"textLines":1}
+{"kind":"textbox","id":"sh/y10ru9gr","slide":5,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/9sbatoze","slide":5,"name":"Google Shape;114;p5","bbox":[888,176,292,56]}
+{"kind":"textbox","id":"sh/8r2903yt","slide":5,"textChars":30,"textLines":1}
+{"kind":"shape","id":"sh/nqtsryh8","slide":5,"name":"Google Shape;116;p5","bbox":[600,252,218,56]}
+{"kind":"textbox","id":"sh/mp0rytgn","slide":5,"textChars":21,"textLines":1}
+{"kind":"textbox","id":"sh/pw7qx4zu","slide":5,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/ovy9ozyp","slide":5,"name":"Google Shape;119;p5","bbox":[888,252,292,56]}
+{"kind":"textbox","id":"sh/grm103ah","slide":5,"textChars":42,"textLines":1}
+{"kind":"shape","id":"sh/1cvit8b2","slide":5,"name":"Google Shape;121;p5","bbox":[600,328,218,56]}
+{"kind":"textbox","id":"sh/ep4zytsb","slide":5,"textChars":20,"textLines":1}
+{"kind":"textbox","id":"sh/fqd0rytw","slide":5,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/ofm143at","slide":5,"name":"Google Shape;124;p5","bbox":[888,328,292,56]}
+{"kind":"textbox","id":"sh/pgfix8be","slide":5,"textChars":42,"textLines":1}
+{"kind":"shape","id":"sh/2d4j2dsn","slide":5,"name":"Google Shape;126;p5","bbox":[600,404,218,56]}
+{"kind":"textbox","id":"sh/3ed0vyt8","slide":5,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/cj618nap","slide":5,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/dkfi1sba","slide":5,"name":"Google Shape;129;p5","bbox":[888,404,292,56]}
+{"kind":"textbox","id":"sh/7eh4rmdc","slide":5,"textChars":31,"textLines":1}
+{"kind":"shape","id":"sh/md83yhcr","slide":5,"name":"Google Shape;131;p5","bbox":[610,494,560,38]}
+{"kind":"shape","id":"sh/9gjmtwvi","slide":5,"name":"Google Shape;132;p5","bbox":[174,574,932,62]}
+{"kind":"textbox","id":"sh/8fql0rux","slide":5,"textChars":41,"textLines":1}
+{"kind":"image","id":"im/yl0fy9gb","slide":5,"name":"Google Shape;109;p5","bbox":[95.29,184,401.43,302]}
+{"kind":"notes","id":"nt/i107q5of","slide":5,"text":"Aquí aplicamos una idea de la ingeniería dirigida por modelos. | Partimos de ..."}
+{"kind":"slide","id":"sl/x8f69ofe","slide":6,"title":"OBJETIVO","textShapes":5}
+{"kind":"shape","id":"sh/xcb2hcna","slide":6,"name":"Google Shape;139;p6","bbox":[0,0,1280,8]}
+{"kind":"shape","id":"sh/hkj2xsra","slide":6,"name":"Google Shape;140;p6","bbox":[14,0,10,720]}
+{"kind":"shape","id":"sh/gjal47qp","slide":6,"name":"Google Shape;141;p6","bbox":[1084,22,164,120]}
+{"kind":"shape","id":"sh/vi1kv294","slide":6,"name":"Google Shape;142;p6","bbox":[58,28,7,28]}
+{"kind":"textbox","id":"sh/uhs32x8z","slide":6,"textChars":8,"textLines":1}
+{"kind":"textbox","id":"sh/tgj2tsre","slide":6,"textChars":59,"textLines":1}
+{"kind":"shape","id":"sh/8fal0nqt","slide":6,"name":"Google Shape;145;p6","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/7ehkri98","slide":6,"name":"Google Shape;146;p6","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/6t83yd8n","slide":6,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/dc3m5wri","slide":6,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/sbulcrqx","slide":6,"name":"Google Shape;149;p6","bbox":[98,288.42,1084,218.02]}
+{"kind":"textbox","id":"sh/axoz69of","slide":6,"textChars":106,"textLines":2}
+{"kind":"shape","id":"sh/byx0zep0","slide":6,"name":"Google Shape;151;p6","bbox":[192.25,448.5,308,44]}
+{"kind":"notes","id":"nt/x8f69ofe","slide":6,"text":"Después de ver esta idea, el objetivo de mi trabajo es facilitar la creación ..."}
+{"kind":"slide","id":"sl/gnmp4jqx","slide":7,"title":"TRABAJOS RELACIONADOS","textShapes":23}
+{"kind":"shape","id":"sh/zq5ori58","slide":7,"name":"Google Shape;157;p7","bbox":[0,0,14,720]}
+{"kind":"shape","id":"sh/gvu5ojmp","slide":7,"name":"Google Shape;158;p7","bbox":[14,0,1266,8]}
+{"kind":"shape","id":"sh/1w3mhona","slide":7,"name":"Google Shape;159;p7","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/hsv2lkfy","slide":7,"name":"Google Shape;160;p7","bbox":[58,28,7,28]}
+{"kind":"textbox","id":"sh/wrmlsfed","slide":7,"textChars":21,"textLines":1}
+{"kind":"textbox","id":"sh/vqdkjaxs","slide":7,"textChars":53,"textLines":1}
+{"kind":"shape","id":"sh/up43q5w7","slide":7,"name":"Google Shape;163;p7","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/5gf2pkfu","slide":7,"name":"Google Shape;164;p7","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/4fmlwfep","slide":7,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/judknax4","slide":7,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/it43upwj","slide":7,"textChars":7,"textLines":1}
+{"kind":"textbox","id":"sh/dkfmt4f6","slide":7,"textChars":7,"textLines":1}
+{"kind":"textbox","id":"sh/sj6l0zel","slide":7,"textChars":6,"textLines":1}
+{"kind":"shape","id":"sh/ap0ze1c3","slide":7,"name":"Google Shape;170;p7","bbox":[74,210,332,82]}
+{"kind":"textbox","id":"sh/bq90nmdo","slide":7,"textChars":27,"textLines":2}
+{"kind":"textbox","id":"sh/crihgru9","slide":7,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/xsripwve","slide":7,"name":"Google Shape;173;p7","bbox":[484,210,312,82]}
+{"kind":"textbox","id":"sh/yt0zi1cz","slide":7,"textChars":4,"textLines":1}
+{"kind":"textbox","id":"sh/zu90r6dk","slide":7,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/kvi1kbu5","slide":7,"name":"Google Shape;176;p7","bbox":[874,210,332,82]}
+{"kind":"textbox","id":"sh/lwritgvq","slide":7,"textChars":18,"textLines":2}
+{"kind":"shape","id":"sh/mxkjmlcb","slide":7,"name":"Google Shape;178;p7","bbox":[74,322,332,82]}
+{"kind":"textbox","id":"sh/7yt0vqdw","slide":7,"textChars":37,"textLines":2}
+{"kind":"textbox","id":"sh/rqpwrihc","slide":7,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/6pgvidgr","slide":7,"name":"Google Shape;181;p7","bbox":[484,322,312,82]}
+{"kind":"textbox","id":"sh/tcretsz2","slide":7,"textChars":12,"textLines":1}
+{"kind":"textbox","id":"sh/srixknyh","slide":7,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/fe9wvih8","slide":7,"name":"Google Shape;184;p7","bbox":[874,322,332,82]}
+{"kind":"textbox","id":"sh/ed0fmxgn","slide":7,"textChars":23,"textLines":2}
+{"kind":"shape","id":"sh/1grexsze","slide":7,"name":"Google Shape;186;p7","bbox":[74,434,332,82]}
+{"kind":"textbox","id":"sh/gfixonyt","slide":7,"textChars":21,"textLines":2}
+{"kind":"textbox","id":"sh/3itwz2h4","slide":7,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/2h0fqxgz","slide":7,"name":"Google Shape;189;p7","bbox":[484,434,312,82]}
+{"kind":"textbox","id":"sh/0n2dg7ex","slide":7,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/lobepcvi","slide":7,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/ylkvexwr","slide":7,"name":"Google Shape;192;p7","bbox":[874,434,332,82]}
+{"kind":"textbox","id":"sh/zmtwn2dc","slide":7,"textChars":18,"textLines":2}
+{"kind":"shape","id":"sh/cj2dcne1","slide":7,"name":"Google Shape;194;p7","bbox":[287.08,586,928,58.02]}
+{"kind":"textbox","id":"sh/dkbelsv6","slide":7,"textChars":128,"textLines":2}
+{"kind":"notes","id":"nt/gnmp4jqx","slide":7,"text":"Antes de explicar cómo funciona Model2Blockly, quiero compararlo brevemente c..."}
+{"kind":"slide","id":"sl/fu1gfa1s","slide":8,"title":"ARQUITECTURA","textShapes":16}
+{"kind":"shape","id":"sh/obe1cnat","slide":8,"name":"Google Shape;201;p8","bbox":[0,0,1280,8]}
+{"kind":"shape","id":"sh/na50ji98","slide":8,"name":"Google Shape;202;p8","bbox":[14,0,10,720]}
+{"kind":"shape","id":"sh/m9wjads3","slide":8,"name":"Google Shape;203;p8","bbox":[1084,22,164,120]}
+{"kind":"shape","id":"sh/18nih8ri","slide":8,"name":"Google Shape;204;p8","bbox":[58,28,7,28]}
+{"kind":"textbox","id":"sh/07e183ax","slide":8,"textChars":12,"textLines":1}
+{"kind":"textbox","id":"sh/z650fy9c","slide":8,"textChars":40,"textLines":1}
+{"kind":"shape","id":"sh/e5cj6tsr","slide":8,"name":"Google Shape;207;p8","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/d43idor6","slide":8,"name":"Google Shape;208;p8","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/c3u143al","slide":8,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/29sfep8j","slide":8,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/3a1gnup4","slide":8,"name":"Google Shape;211;p8","bbox":[58,164,476,444]}
+{"kind":"textbox","id":"sh/4baxgzqp","slide":8,"textChars":20,"textLines":1}
+{"kind":"shape","id":"sh/pcjyp47a","slide":8,"name":"Google Shape;213;p8","bbox":[88,242,130,76]}
+{"kind":"textbox","id":"sh/ul8fap8n","slide":8,"textChars":5,"textLines":1}
+{"kind":"shape","id":"sh/fmhgjup8","slide":8,"name":"Google Shape;215;p8","bbox":[88,352,130,76]}
+{"kind":"textbox","id":"sh/gnaxczqd","slide":8,"textChars":4,"textLines":1}
+{"kind":"textbox","id":"sh/hojyl47y","slide":8,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/6h8f658b","slide":8,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/7ihgfapw","slide":8,"name":"Google Shape;219;p8","bbox":[284,242,190,186]}
+{"kind":"textbox","id":"sh/bmdc765o","slide":8,"textChars":10,"textLines":1}
+{"kind":"textbox","id":"sh/al4velo3","slide":8,"textChars":43,"textLines":3}
+{"kind":"textbox","id":"sh/xofu9gnu","slide":8,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/wn6dgb69","slide":8,"textChars":9,"textLines":1}
+{"kind":"shape","id":"sh/jqxwbq50","slide":8,"name":"Google Shape;224;p8","bbox":[252,470,254,82]}
+{"kind":"textbox","id":"sh/ypovilof","slide":8,"textChars":28,"textLines":1}
+{"kind":"shape","id":"sh/lsfed0nq","slide":8,"name":"Google Shape;226;p8","bbox":[574,164,648,444]}
+{"kind":"shape","id":"sh/kr6dkv65","slide":8,"name":"Google Shape;227;p8","bbox":[574,164,7,444]}
+{"kind":"shape","id":"sh/etkv6hov","slide":8,"name":"Google Shape;229;p8","bbox":[589,562,618,38]}
+{"kind":"textbox","id":"sh/4ny1k3ih","slide":8,"textChars":44,"textLines":1}
+{"kind":"shape","id":"sh/5o7it8z2","slide":8,"name":"Google Shape;231;p8","bbox":[322,620,636,34]}
+{"kind":"textbox","id":"sh/ilgjit0r","slide":8,"textChars":66,"textLines":1}
+{"kind":"image","id":"im/ylorixcb","slide":8,"name":"Google Shape;228;p8","bbox":[589,185.55,618,362.9]}
+{"kind":"notes","id":"nt/fu1gfa1s","slide":8,"text":"Model2Blockly admite dos entradas: Ecore y .m2b. | .m2b es un DSL textual def..."}
+{"kind":"slide","id":"sl/udsvah03","slide":9,"title":"TRANSFORMACIÓN","textShapes":25}
+{"kind":"shape","id":"sh/cre10zat","slide":9,"name":"Google Shape;238;p9","bbox":[0,0,14,720]}
+{"kind":"shape","id":"sh/ds7i94by","slide":9,"name":"Google Shape;239;p9","bbox":[14,0,1266,8]}
+{"kind":"shape","id":"sh/58ja9kbi","slide":9,"name":"Google Shape;240;p9","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/47qt0zax","slide":9,"name":"Google Shape;241;p9","bbox":[58,28,7,28]}
+{"kind":"textbox","id":"sh/j6hs7utc","slide":9,"textChars":14,"textLines":1}
+{"kind":"textbox","id":"sh/i58bypsr","slide":9,"textChars":54,"textLines":1}
+{"kind":"shape","id":"sh/h4za5kb6","slide":9,"name":"Google Shape;244;p9","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/wjqtwfa1","slide":9,"name":"Google Shape;245;p9","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/vihs3atg","slide":9,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/uh8bu5sv","slide":9,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/9gza10ba","slide":9,"textChars":20,"textLines":1}
+{"kind":"textbox","id":"sh/8f69sfap","slide":9,"textChars":29,"textLines":1}
+{"kind":"shape","id":"sh/yl47218n","slide":9,"name":"Google Shape;250;p9","bbox":[74,210,430,48]}
+{"kind":"textbox","id":"sh/zmd8b698","slide":9,"textChars":15,"textLines":1}
+{"kind":"textbox","id":"sh/knmp4bqt","slide":9,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/lovqdgry","slide":9,"name":"Google Shape;253;p9","bbox":[588,210,618,48]}
+{"kind":"textbox","id":"sh/ah47y18b","slide":9,"textChars":14,"textLines":1}
+{"kind":"shape","id":"sh/bid8769w","slide":9,"name":"Google Shape;255;p9","bbox":[74,270,430,48]}
+{"kind":"textbox","id":"sh/cjmp0bqh","slide":9,"textChars":10,"textLines":1}
+{"kind":"textbox","id":"sh/xkvq9gr2","slide":9,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/2tk7uh8f","slide":9,"name":"Google Shape;258;p9","bbox":[588,270,618,48]}
+{"kind":"textbox","id":"sh/nut83m90","slide":9,"textChars":12,"textLines":1}
+{"kind":"shape","id":"sh/ry94bips","slide":9,"name":"Google Shape;260;p9","bbox":[74,330,430,48]}
+{"kind":"textbox","id":"sh/6xgn2do7","slide":9,"textChars":24,"textLines":1}
+{"kind":"textbox","id":"sh/t0rmds7y","slide":9,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/szi54n6d","slide":9,"name":"Google Shape;263;p9","bbox":[588,330,618,48]}
+{"kind":"textbox","id":"sh/fm94f2po","slide":9,"textChars":26,"textLines":1}
+{"kind":"shape","id":"sh/el0n6xo3","slide":9,"name":"Google Shape;265;p9","bbox":[74,390,430,48]}
+{"kind":"textbox","id":"sh/1ormhc7u","slide":9,"textChars":23,"textLines":1}
+{"kind":"textbox","id":"sh/0ni58769","slide":9,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/vq543ypk","slide":9,"name":"Google Shape;268;p9","bbox":[588,390,618,48]}
+{"kind":"textbox","id":"sh/upw3utoz","slide":9,"textChars":30,"textLines":1}
+{"kind":"shape","id":"sh/kvu14zmx","slide":9,"name":"Google Shape;270;p9","bbox":[74,450,430,48]}
+{"kind":"textbox","id":"sh/lw32d4ni","slide":9,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/y9cj294r","slide":9,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/zalkbu5c","slide":9,"name":"Google Shape;273;p9","bbox":[588,450,618,48]}
+{"kind":"textbox","id":"sh/c7u10zml","slide":9,"textChars":20,"textLines":1}
+{"kind":"shape","id":"sh/x83294n6","slide":9,"name":"Google Shape;275;p9","bbox":[74,510,430.02,48]}
+{"kind":"textbox","id":"sh/a5sjyp4v","slide":9,"textChars":12,"textLines":1}
+{"kind":"textbox","id":"sh/b61k7u50","slide":9,"textChars":1,"textLines":1}
+{"kind":"shape","id":"sh/w3elcjm5","slide":9,"name":"Google Shape;278;p9","bbox":[588,510,618.02,48]}
+{"kind":"textbox","id":"sh/h4n25onq","slide":9,"textChars":19,"textLines":1}
+{"kind":"shape","id":"sh/p47y50vu","slide":9,"name":"Google Shape;280;p9","bbox":[126,588,1028,52]}
+{"kind":"textbox","id":"sh/43yxcve9","slide":9,"textChars":87,"textLines":1}
+{"kind":"notes","id":"nt/udsvah03","slide":9,"text":"Una vez tenemos claro el papel de EditorSpec, podemos ver cómo se hace la tra..."}
+{"kind":"slide","id":"sl/m90b6t0r","slide":10,"title":"10","textShapes":5}
+{"kind":"textbox","id":"sh/290ba50n","slide":10,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/5gna90ju","slide":10,"textChars":13,"textLines":1}
+{"kind":"shape","id":"sh/kfet0v29","slide":10,"name":"Google Shape;289;p10","bbox":[58,678,48,4]}
+{"kind":"shape","id":"sh/alc7a1g7","slide":10,"name":"Google Shape;290;p10","bbox":[58,664,1164,1]}
+{"kind":"textbox","id":"sh/bml8jmhs","slide":10,"textChars":30,"textLines":1}
+{"kind":"textbox","id":"sh/wnupcryx","slide":10,"textChars":22,"textLines":1}
+{"kind":"shape","id":"sh/xo3qlwzi","slide":10,"name":"Google Shape;293;p10","bbox":[58,28,7,28]}
+{"kind":"shape","id":"sh/ipw7e1g3","slide":10,"name":"Google Shape;294;p10","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/jq58n6ho","slide":10,"name":"Google Shape;295;p10","bbox":[14,0,1266,8]}
+{"kind":"shape","id":"sh/kre9gby9","slide":10,"name":"Google Shape;296;p10","bbox":[0,0,14,720]}
+{"kind":"textbox","id":"sh/ets72h0z","slide":10,"textChars":82,"textLines":1}
+{"kind":"table","id":"tb/6pk3ep8r","slide":10,"name":"Google Shape;297;p10","rows":8,"cols":3,"preview":"Función principal | Soporte | Resultado o límite","bbox":[58,165,314.96,314.96]}
+{"kind":"notes","id":"nt/m90b6t0r","slide":10,"text":"Ahora bien, estas reglas no cubren todo Ecore. | La herramienta soporta princ..."}
+{"kind":"slide","id":"sl/jetc3ut0","slide":11,"title":"Model2Blockly","textShapes":11}
+{"kind":"shape","id":"sh/w3ip0byt","slide":11,"name":"Google Shape;304;p11","bbox":[0,0,14.02,720]}
+{"kind":"shape","id":"sh/xorqtgze","slide":11,"name":"Google Shape;305;p11","bbox":[14,0,1266.02,8]}
+{"kind":"shape","id":"sh/a107y1gn","slide":11,"name":"Google Shape;306;p11","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/b298r6h8","slide":11,"name":"Google Shape;307;p11","bbox":[58,28,6.99,28]}
+{"kind":"shape","id":"sh/ozipwbyh","slide":11,"name":"Google Shape;308;p11","bbox":[58,664,1164,1.01]}
+{"kind":"shape","id":"sh/90r6pwz2","slide":11,"name":"Google Shape;309;p11","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/rup8z614","slide":11,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/qtgr61kj","slide":11,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/dw7q1wju","slide":11,"textChars":20,"textLines":1}
+{"kind":"textbox","id":"sh/cvy98r29","slide":11,"textChars":30,"textLines":1}
+{"kind":"textbox","id":"sh/ex0ra1kf","slide":11,"textChars":24,"textLines":1}
+{"kind":"textbox","id":"sh/10rq5gj6","slide":11,"textChars":33,"textLines":1}
+{"kind":"textbox","id":"sh/0zi9cb2l","slide":11,"textChars":20,"textLines":1}
+{"kind":"textbox","id":"sh/nm987q1c","slide":11,"textChars":46,"textLines":2}
+{"kind":"shape","id":"sh/m10relkr","slide":11,"name":"Google Shape;319;p11","bbox":[768.08,395.19,470.02,40]}
+{"kind":"shape","id":"sh/ih4b6p4z","slide":11,"name":"Google Shape;320;p11","bbox":[758.76,435.93,470.02,36]}
+{"kind":"textbox","id":"sh/jidczalk","slide":11,"textChars":18,"textLines":1}
+{"kind":"textbox","id":"sh/kjmt8fmp","slide":11,"textChars":50,"textLines":2}
+{"kind":"textbox","id":"sh/5kvu1k3a","slide":11,"textChars":38,"textLines":1}
+{"kind":"image","id":"im/v2lwn2hc","slide":11,"name":"Google Shape;314;p11","bbox":[58,177,650,450.39]}
+{"kind":"notes","id":"nt/jetc3ut0","slide":11,"text":"| El uso de Model2Blockly es bastante sencillo y se puede resumir en tres pas..."}
+{"kind":"slide","id":"sl/8f2psfyx","slide":12,"title":"PRODUCTO","textShapes":7}
+{"kind":"shape","id":"sh/va1ofihw","slide":12,"name":"Google Shape;329;p12","bbox":[0,0,14,720]}
+{"kind":"shape","id":"sh/p4nq5cje","slide":12,"name":"Google Shape;330;p12","bbox":[14,0,1266,8]}
+{"kind":"shape","id":"sh/43u9w72t","slide":12,"name":"Google Shape;331;p12","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/32l83218","slide":12,"name":"Google Shape;332;p12","bbox":[58,28,7,28]}
+{"kind":"textbox","id":"sh/21cruxkn","slide":12,"textChars":8,"textLines":1}
+{"kind":"textbox","id":"sh/h03q1sj2","slide":12,"textChars":40,"textLines":1}
+{"kind":"shape","id":"sh/gzu9sn2h","slide":12,"name":"Google Shape;335;p12","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/fyl8z21c","slide":12,"name":"Google Shape;336;p12","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/udcrqxkr","slide":12,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/1w7adwjm","slide":12,"textChars":2,"textLines":1}
+{"kind":"shape","id":"sh/0ve94ri1","slide":12,"name":"Google Shape;339;p12","bbox":[205,150,870,500]}
+{"kind":"shape","id":"sh/8329o7yl","slide":12,"name":"Google Shape;340;p12","bbox":[205,150,7,500]}
+{"kind":"shape","id":"sh/m10rmxgf","slide":12,"name":"Google Shape;342;p12","bbox":[226,590,190,34]}
+{"kind":"textbox","id":"sh/n2t8f2x0","slide":12,"textChars":22,"textLines":1}
+{"kind":"shape","id":"sh/wr29c7eh","slide":12,"name":"Google Shape;344;p12","bbox":[538,590,204,34]}
+{"kind":"textbox","id":"sh/hsbqlcf2","slide":12,"textChars":20,"textLines":1}
+{"kind":"shape","id":"sh/a5kraxwb","slide":12,"name":"Google Shape;346;p12","bbox":[805,590,242,34]}
+{"kind":"textbox","id":"sh/v6t8j2xw","slide":12,"textChars":21,"textLines":1}
+{"kind":"image","id":"im/p0vup4bm","slide":12,"name":"Google Shape;341;p12","bbox":[220.44,164,839.11,472]}
+{"kind":"notes","id":"nt/8f2psfyx","slide":12,"text":"Esta pantalla muestra un editor generado por Model2Blockly. | El usuario elig..."}
+{"kind":"slide","id":"sl/hgzapcr6","slide":13,"title":"EVALUACIÓN","textShapes":18}
+{"kind":"shape","id":"sh/v6dgj658","slide":13,"name":"Google Shape;353;p13","bbox":[0,0,14.02,720]}
+{"kind":"shape","id":"sh/83mx8bmh","slide":13,"name":"Google Shape;354;p13","bbox":[14,0,1266.02,8]}
+{"kind":"shape","id":"sh/t4vyhwn2","slide":13,"name":"Google Shape;355;p13","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/61kf614b","slide":13,"name":"Google Shape;356;p13","bbox":[58,28,6.99,28]}
+{"kind":"textbox","id":"sh/72dgf65w","slide":13,"textChars":10,"textLines":1}
+{"kind":"textbox","id":"sh/sz6hkvm1","slide":13,"textChars":25,"textLines":1}
+{"kind":"shape","id":"sh/d0fyt036","slide":13,"name":"Google Shape;359;p13","bbox":[58,664,1164,1.01]}
+{"kind":"shape","id":"sh/14b6hwre","slide":13,"name":"Google Shape;360;p13","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/032porat","slide":13,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/f2tofm98","slide":13,"textChars":2,"textLines":1}
+{"kind":"shape","id":"sh/e107m1sn","slide":13,"name":"Google Shape;363;p13","bbox":[57.6,160.32,561.6,446.4]}
+{"kind":"textbox","id":"sh/d0r6dwr2","slide":13,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/sfipkrah","slide":13,"textChars":27,"textLines":1}
+{"kind":"shape","id":"sh/re9obm9c","slide":13,"name":"Google Shape;366;p13","bbox":[86.4,245.76,504,71.04]}
+{"kind":"textbox","id":"sh/qd07ihsr","slide":13,"textChars":35,"textLines":1}
+{"kind":"textbox","id":"sh/5cr69cb6","slide":13,"textChars":42,"textLines":1}
+{"kind":"textbox","id":"sh/4bi5g7al","slide":13,"textChars":28,"textLines":1}
+{"kind":"textbox","id":"sh/uhw3qd8j","slide":13,"textChars":45,"textLines":2}
+{"kind":"textbox","id":"sh/vi54jip4","slide":13,"textChars":40,"textLines":1}
+{"kind":"shape","id":"sh/gjylsnq9","slide":13,"name":"Google Shape;372;p13","bbox":[658.56,160.32,562.56,446.4]}
+{"kind":"textbox","id":"sh/hk7mls7u","slide":13,"textChars":1,"textLines":1}
+{"kind":"textbox","id":"sh/6dw3md87","slide":13,"textChars":31,"textLines":1}
+{"kind":"shape","id":"sh/7e54fy9s","slide":13,"name":"Google Shape;375;p13","bbox":[688.32,245.76,503.04,71.04]}
+{"kind":"textbox","id":"sh/8felo3qd","slide":13,"textChars":21,"textLines":1}
+{"kind":"textbox","id":"sh/tgnmh87y","slide":13,"textChars":56,"textLines":2}
+{"kind":"textbox","id":"sh/ypc3it8b","slide":13,"textChars":8,"textLines":1}
+{"kind":"textbox","id":"sh/jql4by9w","slide":13,"textChars":74,"textLines":2}
+{"kind":"textbox","id":"sh/nepwz65o","slide":13,"textChars":42,"textLines":1}
+{"kind":"notes","id":"nt/hgzapcr6","slide":13,"text":"Hago dos pruebas porque quiero comprobar dos cosas. | Primero, si Model2Block..."}
+{"kind":"slide","id":"sl/6lsnupw7","slide":14,"title":"RESULTADO 1","textShapes":22}
+{"kind":"shape","id":"sh/ax0nupcj","slide":14,"name":"Google Shape;386;p14","bbox":[0,0,14,720]}
+{"kind":"shape","id":"sh/by9onut4","slide":14,"name":"Google Shape;387;p14","bbox":[14,0,1266,8]}
+{"kind":"shape","id":"sh/s3y5kvul","slide":14,"name":"Google Shape;388;p14","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/t47md0b6","slide":14,"name":"Google Shape;389;p14","bbox":[58,28,7,28]}
+{"kind":"textbox","id":"sh/vyx8jydo","slide":14,"textChars":11,"textLines":1}
+{"kind":"textbox","id":"sh/ux47qtw3","slide":14,"textChars":27,"textLines":1}
+{"kind":"shape","id":"sh/hkfql8ve","slide":14,"name":"Google Shape;392;p14","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/wz6ps3et","slide":14,"name":"Google Shape;393;p14","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/7ud8fydc","slide":14,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/mt47mtwr","slide":14,"textChars":2,"textLines":1}
+{"kind":"shape","id":"sh/9wvqh8vi","slide":14,"name":"Google Shape;396;p14","bbox":[57.6,163.2,292.8,451.2]}
+{"kind":"textbox","id":"sh/8vmpo3ex","slide":14,"textChars":7,"textLines":1}
+{"kind":"textbox","id":"sh/zqd8redg","slide":14,"textChars":21,"textLines":1}
+{"kind":"textbox","id":"sh/ypk7i9wv","slide":14,"textChars":15,"textLines":1}
+{"kind":"textbox","id":"sh/76dcjexw","slide":14,"textChars":31,"textLines":2}
+{"kind":"textbox","id":"sh/65kva9gb","slide":14,"textChars":13,"textLines":1}
+{"kind":"shape","id":"sh/t8vulof2","slide":14,"name":"Google Shape;402;p14","bbox":[386.88,170.88,374.4,102.72]}
+{"kind":"textbox","id":"sh/s7mdcjyh","slide":14,"textChars":5,"textLines":1}
+{"kind":"textbox","id":"sh/j2tcfux0","slide":14,"textChars":16,"textLines":1}
+{"kind":"textbox","id":"sh/i1kv69gf","slide":14,"textChars":17,"textLines":1}
+{"kind":"shape","id":"sh/54buh4f6","slide":14,"name":"Google Shape;406;p14","bbox":[785.28,170.88,374.4,102.72]}
+{"kind":"textbox","id":"sh/k32d8zyl","slide":14,"textChars":5,"textLines":1}
+{"kind":"textbox","id":"sh/vytcbuxo","slide":14,"textChars":9,"textLines":1}
+{"kind":"textbox","id":"sh/ad0v2pg3","slide":14,"textChars":8,"textLines":1}
+{"kind":"shape","id":"sh/0jy9cve1","slide":14,"name":"Google Shape;410;p14","bbox":[386.88,295.68,374.4,102.72]}
+{"kind":"textbox","id":"sh/lk7a50vm","slide":14,"textChars":5,"textLines":1}
+{"kind":"textbox","id":"sh/yhgralwv","slide":14,"textChars":12,"textLines":1}
+{"kind":"textbox","id":"sh/zips3qdg","slide":14,"textChars":21,"textLines":1}
+{"kind":"shape","id":"sh/87i9gved","slide":14,"name":"Google Shape;414;p14","bbox":[785.28,295.68,374.4,102.72]}
+{"kind":"textbox","id":"sh/98ra90vy","slide":14,"textChars":5,"textLines":1}
+{"kind":"textbox","id":"sh/m5gre5w7","slide":14,"textChars":11,"textLines":1}
+{"kind":"textbox","id":"sh/n69s7qds","slide":14,"textChars":12,"textLines":1}
+{"kind":"shape","id":"sh/obe94bet","slide":14,"name":"Google Shape;418;p14","bbox":[386.88,439.68,772.8,111.36]}
+{"kind":"textbox","id":"sh/pcnaxgve","slide":14,"textChars":54,"textLines":1}
+{"kind":"shape","id":"sh/5wvyl8j6","slide":14,"name":"Google Shape;420;p14","bbox":[412.8,495.36,720,26.49]}
+{"kind":"notes","id":"nt/6lsnupw7","slide":14,"text":"En los siete metamodelos se convirtieron todos los elementos estructurales es..."}
+{"kind":"slide","id":"sl/vaxsvy10","slide":15,"title":"RESULTADO 2","textShapes":23}
+{"kind":"shape","id":"sh/n2xoze5k","slide":15,"name":"Google Shape;426;p15","bbox":[0,0,14,720]}
+{"kind":"shape","id":"sh/m147694z","slide":15,"name":"Google Shape;427;p15","bbox":[14,0,1266,8]}
+{"kind":"shape","id":"sh/x8fq5onm","slide":15,"name":"Google Shape;428;p15","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/w76pc3m1","slide":15,"name":"Google Shape;429;p15","bbox":[58,28,7,28]}
+{"kind":"textbox","id":"sh/ud03qlkj","slide":15,"textChars":11,"textLines":1}
+{"kind":"textbox","id":"sh/fe94zql4","slide":15,"textChars":31,"textLines":1}
+{"kind":"shape","id":"sh/gfilsv2p","slide":15,"name":"Google Shape;432;p15","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/hgrm103a","slide":15,"name":"Google Shape;433;p15","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/2h0nu5kv","slide":15,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/3it43al0","slide":15,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/4j25wf2l","slide":15,"textChars":4,"textLines":1}
+{"kind":"textbox","id":"sh/pkbm5036","slide":15,"textChars":22,"textLines":1}
+{"kind":"textbox","id":"sh/q5kny5kr","slide":15,"textChars":12,"textLines":1}
+{"kind":"shape","id":"sh/r6t47alc","slide":15,"name":"Google Shape;439;p15","bbox":[59.52,190.08,756.48,86.4]}
+{"kind":"textbox","id":"sh/zq5cv694","slide":15,"textChars":5,"textLines":1}
+{"kind":"textbox","id":"sh/epwv2l8j","slide":15,"textChars":10,"textLines":1}
+{"kind":"textbox","id":"sh/1s7uxgra","slide":15,"textChars":6,"textLines":1}
+{"kind":"shape","id":"sh/0red4bqp","slide":15,"name":"Google Shape;443;p15","bbox":[59.52,304.32,756.48,86.4]}
+{"kind":"textbox","id":"sh/nepwzq9g","slide":15,"textChars":4,"textLines":1}
+{"kind":"textbox","id":"sh/mtgv6l8v","slide":15,"textChars":10,"textLines":1}
+{"kind":"textbox","id":"sh/9g7e10r6","slide":15,"textChars":6,"textLines":1}
+{"kind":"shape","id":"sh/ofyd8vq1","slide":15,"name":"Google Shape;447;p15","bbox":[59.52,418.56,756.48,86.4]}
+{"kind":"textbox","id":"sh/3ilcnm9w","slide":15,"textChars":6,"textLines":1}
+{"kind":"textbox","id":"sh/2xcvu18b","slide":15,"textChars":11,"textLines":1}
+{"kind":"textbox","id":"sh/s3a94n69","slide":15,"textChars":6,"textLines":1}
+{"kind":"shape","id":"sh/tojaxs7u","slide":15,"name":"Google Shape;451;p15","bbox":[852.48,167.04,351.36,385.92]}
+{"kind":"textbox","id":"sh/61sr2xo3","slide":15,"textChars":7,"textLines":1}
+{"kind":"textbox","id":"sh/721sv2po","slide":15,"textChars":6,"textLines":1}
+{"kind":"textbox","id":"sh/kzq90n6d","slide":15,"textChars":12,"textLines":1}
+{"kind":"textbox","id":"sh/50zats7y","slide":15,"textChars":7,"textLines":1}
+{"kind":"textbox","id":"sh/ix8rydo7","slide":15,"textChars":24,"textLines":1}
+{"kind":"textbox","id":"sh/jyhsrips","slide":15,"textChars":3,"textLines":1}
+{"kind":"textbox","id":"sh/4vutc76h","slide":15,"textChars":12,"textLines":1}
+{"kind":"shape","id":"sh/pw3a5c72","slide":15,"name":"Google Shape;459;p15","bbox":[59.52,544.32,1144.32,59.52]}
+{"kind":"shape","id":"sh/dczapcz6","slide":15,"name":"Google Shape;460;p15","bbox":[80.64,554.88,1102.08,26.49]}
+{"kind":"shape","id":"sh/cbq9g7yl","slide":15,"name":"Google Shape;461;p15","bbox":[76.8,610.56,1113.61,26.49]}
+{"kind":"notes","id":"nt/vaxsvy10","slide":15,"text":"En los tres ejemplos, .m2b utiliza un 75,3 por ciento menos líneas. | La coin..."}
+{"kind":"slide","id":"sl/gny5sjyp","slide":16,"title":"TRABAJO FUTURO","textShapes":9}
+{"kind":"shape","id":"sh/3upgr2ho","slide":16,"name":"Google Shape;467;p16","bbox":[0,0,14,720]}
+{"kind":"shape","id":"sh/gryxg7yx","slide":16,"name":"Google Shape;468;p16","bbox":[14,0,1266,8]}
+{"kind":"shape","id":"sh/hs7epczi","slide":16,"name":"Google Shape;469;p16","bbox":[1100,16,164,120]}
+{"kind":"shape","id":"sh/jm5gz21k","slide":16,"name":"Google Shape;470;p16","bbox":[58,28,7,28]}
+{"kind":"textbox","id":"sh/ilwz6xkz","slide":16,"textChars":14,"textLines":1}
+{"kind":"textbox","id":"sh/5ony1cja","slide":16,"textChars":43,"textLines":1}
+{"kind":"shape","id":"sh/kneh872p","slide":16,"name":"Google Shape;473;p16","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/7qpg321g","slide":16,"name":"Google Shape;474;p16","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/6pgzaxkv","slide":16,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/ts7y5cjm","slide":16,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/sryhc7i1","slide":16,"textChars":42,"textLines":1}
+{"kind":"textbox","id":"sh/fupg7m1c","slide":16,"textChars":2,"textLines":1}
+{"kind":"shape","id":"sh/utgzeh07","slide":16,"name":"Google Shape;479;p16","bbox":[149,298.71,1040,80]}
+{"kind":"shape","id":"sh/21wj21gb","slide":16,"name":"Google Shape;480;p16","bbox":[149,298.71,10.02,80]}
+{"kind":"textbox","id":"sh/n25kv6xw","slide":16,"textChars":28,"textLines":1}
+{"kind":"shape","id":"sh/o3e14byh","slide":16,"name":"Google Shape;482;p16","bbox":[521,315.71,628,46.02]}
+{"kind":"textbox","id":"sh/p472xgf2","slide":16,"textChars":2,"textLines":1}
+{"kind":"shape","id":"sh/a5g36lg7","slide":16,"name":"Google Shape;484;p16","bbox":[149,394.71,1040,80]}
+{"kind":"shape","id":"sh/b6pkzqxs","slide":16,"name":"Google Shape;485;p16","bbox":[149,394.71,10.02,80]}
+{"kind":"textbox","id":"sh/c7yl8vyd","slide":16,"textChars":21,"textLines":1}
+{"kind":"shape","id":"sh/x87210fy","slide":16,"name":"Google Shape;487;p16","bbox":[521,411.71,628,46.02]}
+{"kind":"notes","id":"nt/gny5sjyp","slide":16,"text":"El núcleo de Model2Blockly ya está implementado. | Como posibles ampliaciones..."}
+{"kind":"slide","id":"sl/14bup87q","slide":17,"title":"CONCLUSIÓN","textShapes":10}
+{"kind":"shape","id":"sh/zmhcrup0","slide":17,"name":"Google Shape;493;p17","bbox":[0,0,1280,8]}
+{"kind":"shape","id":"sh/cj6dgf69","slide":17,"name":"Google Shape;494;p17","bbox":[14,0,10,720]}
+{"kind":"shape","id":"sh/dkzupk7u","slide":17,"name":"Google Shape;495;p17","bbox":[1084,22,164,120]}
+{"kind":"textbox","id":"sh/qxovepo3","slide":17,"textChars":10,"textLines":1}
+{"kind":"shape","id":"sh/ryxcnapo","slide":17,"name":"Google Shape;497;p17","bbox":[58,664,1164,1]}
+{"kind":"shape","id":"sh/4v6tcf6x","slide":17,"name":"Google Shape;498;p17","bbox":[58,678,48,4]}
+{"kind":"textbox","id":"sh/pwfulk7i","slide":17,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/u1wbelgz","slide":17,"textChars":2,"textLines":1}
+{"kind":"textbox","id":"sh/v25c7qxk","slide":17,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/w3etgvyp","slide":17,"textChars":9,"textLines":1}
+{"kind":"textbox","id":"sh/h47u90fa","slide":17,"textChars":82,"textLines":2}
+{"kind":"textbox","id":"sh/ipgbi5gv","slide":17,"textChars":13,"textLines":1}
+{"kind":"textbox","id":"sh/jqpcbaxg","slide":17,"textChars":79,"textLines":2}
+{"kind":"textbox","id":"sh/4rytkfy1","slide":17,"textChars":9,"textLines":1}
+{"kind":"textbox","id":"sh/5s7ud0fm","slide":17,"textChars":54,"textLines":1}
+{"kind":"notes","id":"nt/14bup87q","slide":17,"text":"Para terminar, vuelvo al problema inicial. | En Blockly, mucha información de..."}
+{"kind":"slide","id":"sl/y5wne50z","slide":18,"title":"PREGUNTAS","textShapes":3}
+{"kind":"shape","id":"sh/nutc7qt8","slide":18,"name":"Google Shape;513;p18","bbox":[0,0,14,720]}
+{"kind":"shape","id":"sh/wzmt4fap","slide":18,"name":"Google Shape;514;p18","bbox":[14,0,1266,8]}
+{"kind":"shape","id":"sh/xkvud0ra","slide":18,"name":"Google Shape;515;p18","bbox":[58,46,150,34]}
+{"kind":"textbox","id":"sh/axkb25sj","slide":18,"textChars":9,"textLines":1}
+{"kind":"textbox","id":"sh/bydcbat4","slide":18,"textChars":11,"textLines":1}
+{"kind":"textbox","id":"sh/knmt8fa1","slide":18,"textChars":13,"textLines":1}
+{"kind":"notes","id":"nt/y5wne50z","slide":18,"text":"Muchas gracias por su atención."}
+{"kind":"notice","message":"Truncated: omitted 0 lines. Increase maxChars or narrow target."}
