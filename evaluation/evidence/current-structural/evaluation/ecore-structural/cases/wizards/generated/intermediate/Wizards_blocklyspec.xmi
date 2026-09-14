@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="https://plortinus.github.io/model2blockly/ns/blockly-editor-spec" domainName="Wizards" nsURI="http://example.com/wizards" nsPrefix="Wiz" codeLanguage="text" codeFileExtension="txt">
+  <categories name="Wizard" label="Wizard" colour="0">
+    <blockTypes typeName="Wizard" label="Wizard" connectionType="NONE">
+      <orderedInputNames>title</orderedInputNames>
+      <orderedInputNames>pages</orderedInputNames>
+      <orderedInputNames>initialPage</orderedInputNames>
+      <fields name="title" required="true" lowerBound="1"/>
+      <statementInputs name="pages" checkType="Page" lowerBound="1"/>
+      <referenceFields name="initialPage" targetType="//@categories.1/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <categories name="Page" label="Page" colour="72">
+    <blockTypes typeName="Page" label="Page" connectionType="TYPED" connectionTypeName="Page">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>wizard</orderedInputNames>
+      <orderedInputNames>fields</orderedInputNames>
+      <orderedInputNames>buttons</orderedInputNames>
+      <orderedInputNames>checkbox</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <statementInputs name="fields" checkType="Field"/>
+      <statementInputs name="buttons" checkType="Button" lowerBound="1"/>
+      <statementInputs name="checkbox" checkType="Checkbox" upperBound="1"/>
+      <referenceFields name="wizard" targetType="//@categories.0/@blockTypes.0" required="true" lowerBound="1" oppositeName="pages" referenceLabelField="title"/>
+    </blockTypes>
+  </categories>
+  <categories name="Field" label="Field" colour="144">
+    <blockTypes typeName="Field" label="Field" connectionType="TYPED" connectionTypeName="Field">
+      <orderedInputNames>label</orderedInputNames>
+      <orderedInputNames>minLength</orderedInputNames>
+      <orderedInputNames>maxLength</orderedInputNames>
+      <orderedInputNames>anyLength</orderedInputNames>
+      <orderedInputNames>isPassword</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+      <fields name="minLength" fieldType="INTEGER" required="true" lowerBound="1"/>
+      <fields name="maxLength" fieldType="INTEGER" required="true" lowerBound="1"/>
+      <fields name="anyLength" fieldType="BOOLEAN"/>
+      <fields name="isPassword" fieldType="BOOLEAN"/>
+    </blockTypes>
+  </categories>
+  <categories name="Checkbox" label="Checkbox" colour="216">
+    <blockTypes typeName="Checkbox" label="Checkbox" connectionType="TYPED" connectionTypeName="Checkbox">
+      <orderedInputNames>checked</orderedInputNames>
+      <orderedInputNames>label</orderedInputNames>
+      <fields name="checked" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+      <fields name="label" required="true" lowerBound="1"/>
+    </blockTypes>
+  </categories>
+  <categories name="Button" label="Button" colour="288">
+    <blockTypes typeName="Button" label="Button" abstract="true" connectionType="TYPED" connectionTypeName="Button">
+      <orderedInputNames>label</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+    </blockTypes>
+    <blockTypes typeName="NavigateButton" label="NavigateButton" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
+      <orderedInputNames>label</orderedInputNames>
+      <orderedInputNames>toPage</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+      <referenceFields name="toPage" targetType="//@categories.1/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+    <blockTypes typeName="BackButton" label="BackButton" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
+      <orderedInputNames>label</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+    </blockTypes>
+    <blockTypes typeName="ShowMessageButton" label="ShowMessageButton" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
+      <orderedInputNames>label</orderedInputNames>
+      <orderedInputNames>messageText</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+      <fields name="messageText" required="true" lowerBound="1"/>
+    </blockTypes>
+    <blockTypes typeName="CloseWizardButton" label="CloseWizardButton" superTypeName="Button" connectionType="TYPED" connectionTypeName="Button">
+      <orderedInputNames>label</orderedInputNames>
+      <fields name="label" required="true" lowerBound="1"/>
+    </blockTypes>
+  </categories>
+  <validations type="CARDINALITY" name="Wizard_pages" ownerType="Wizard" containmentName="pages" lowerBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="Wizard"/>
+      <fields name="INPUT" value="pages"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="unbounded"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="GTE">
+      <children kind="INPUT_COUNT" fieldName="pages"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="Page_buttons" ownerType="Page" containmentName="buttons" lowerBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="Page"/>
+      <fields name="INPUT" value="buttons"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="unbounded"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="GTE">
+      <children kind="INPUT_COUNT" fieldName="buttons"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="Page_checkbox" ownerType="Page" containmentName="checkbox" upperBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="Page"/>
+      <fields name="INPUT" value="checkbox"/>
+      <fields name="MIN" value="0"/>
+      <fields name="MAX" value="1"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="LTE">
+      <children kind="INPUT_COUNT" fieldName="checkbox"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="REQUIRED" name="Wizard_title_required" ownerType="Wizard" fieldName="title" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Wizard"/>
+      <fields name="FIELD" value="title"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="title"/>
+  </validations>
+  <validations type="REQUIRED" name="Wizard_initialPage_required" ownerType="Wizard" fieldName="initialPage" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Wizard"/>
+      <fields name="FIELD" value="initialPage"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="initialPage"/>
+  </validations>
+  <validations type="REQUIRED" name="Page_name_required" ownerType="Page" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Page"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="Page_wizard_required" ownerType="Page" fieldName="wizard" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Page"/>
+      <fields name="FIELD" value="wizard"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="wizard"/>
+  </validations>
+  <validations type="REQUIRED" name="Field_label_required" ownerType="Field" fieldName="label" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Field"/>
+      <fields name="FIELD" value="label"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="label"/>
+  </validations>
+  <validations type="REQUIRED" name="Field_minLength_required" ownerType="Field" fieldName="minLength" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Field"/>
+      <fields name="FIELD" value="minLength"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="minLength"/>
+  </validations>
+  <validations type="REQUIRED" name="Field_maxLength_required" ownerType="Field" fieldName="maxLength" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Field"/>
+      <fields name="FIELD" value="maxLength"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="maxLength"/>
+  </validations>
+  <validations type="REQUIRED" name="Checkbox_checked_required" ownerType="Checkbox" fieldName="checked" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Checkbox"/>
+      <fields name="FIELD" value="checked"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="checked"/>
+  </validations>
+  <validations type="REQUIRED" name="Checkbox_label_required" ownerType="Checkbox" fieldName="label" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Checkbox"/>
+      <fields name="FIELD" value="label"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="label"/>
+  </validations>
+  <validations type="REQUIRED" name="NavigateButton_label_required" ownerType="NavigateButton" fieldName="label" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="NavigateButton"/>
+      <fields name="FIELD" value="label"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="label"/>
+  </validations>
+  <validations type="REQUIRED" name="NavigateButton_toPage_required" ownerType="NavigateButton" fieldName="toPage" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="NavigateButton"/>
+      <fields name="FIELD" value="toPage"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="toPage"/>
+  </validations>
+  <validations type="REQUIRED" name="BackButton_label_required" ownerType="BackButton" fieldName="label" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="BackButton"/>
+      <fields name="FIELD" value="label"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="label"/>
+  </validations>
+  <validations type="REQUIRED" name="ShowMessageButton_label_required" ownerType="ShowMessageButton" fieldName="label" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ShowMessageButton"/>
+      <fields name="FIELD" value="label"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="label"/>
+  </validations>
+  <validations type="REQUIRED" name="ShowMessageButton_messageText_required" ownerType="ShowMessageButton" fieldName="messageText" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ShowMessageButton"/>
+      <fields name="FIELD" value="messageText"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="messageText"/>
+  </validations>
+  <validations type="REQUIRED" name="CloseWizardButton_label_required" ownerType="CloseWizardButton" fieldName="label" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="CloseWizardButton"/>
+      <fields name="FIELD" value="label"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="label"/>
+  </validations>
+</blocklyspec:EditorSpec>

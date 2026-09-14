@@ -1,0 +1,25 @@
+Loaded EPackage: HierarchicalStateMachine (http://statemachines/0.1)
+Transformed to intermediate EditorSpec: 8 concrete block types, 6 categories
+Reloaded intermediate XMI for HTML generation.
+  -> html/HierarchicalStateMachine_blocks.js
+  -> html/HierarchicalStateMachine_toolbox.js
+  -> html/HierarchicalStateMachine_generators.js
+  -> html/HierarchicalStateMachine_validations.js
+  -> html/HierarchicalStateMachine_editor.html
+  -> html/HierarchicalStateMachine_standalone.html
+  -> html/validation_workspace.html
+  -> html/validation_blocks.json
+  -> html/validation_runtime.js
+  -> html/sample_model.json
+  -> intermediate/HierarchicalStateMachine_blocklyspec.xmi
+  -> README.md
+  -> generation_report.html
+
+Generation complete.
+Output directory: /Users/wxy/model2blockly/.cache/pruebas-eval/out/StateMachines
+Report: /Users/wxy/model2blockly/.cache/pruebas-eval/out/StateMachines/generation_report.html
+Editor: /Users/wxy/model2blockly/.cache/pruebas-eval/out/StateMachines/html/HierarchicalStateMachine_standalone.html
+Intermediate EMF/XMI: /Users/wxy/model2blockly/.cache/pruebas-eval/out/StateMachines/intermediate/HierarchicalStateMachine_blocklyspec.xmi
+Validation workspace: /Users/wxy/model2blockly/.cache/pruebas-eval/out/StateMachines/html/validation_workspace.html
+Next step: open generation_report.html, then open the standalone editor or validation workspace.
+Files generated: 13

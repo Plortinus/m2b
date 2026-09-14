@@ -1,0 +1,102 @@
+{
+  "capturedAt": "2026-09-13T20:29:07.353072+00:00",
+  "historicalCommit": "408d02ca43495e73e02416c3c721988a8026ff14",
+  "cases": [
+    {
+      "caseId": "E01_graph",
+      "officialLoc": 329,
+      "m2bLoc": 28,
+      "editor": {
+        "totalObserved": 91,
+        "applicable": 91,
+        "matches": 77,
+        "partial": 0,
+        "mismatches": 0,
+        "unsupported": 14,
+        "errors": 0,
+        "excluded": 0,
+        "differences": 14,
+        "parityPercent": 84.62,
+        "classification": "partial"
+      },
+      "generators": {
+        "totalObserved": 8,
+        "applicable": 8,
+        "matches": 7,
+        "partial": 0,
+        "mismatches": 0,
+        "unsupported": 1,
+        "errors": 0,
+        "excluded": 0,
+        "differences": 1,
+        "parityPercent": 87.5
+      },
+      "routeExistingSectionsEqual": true,
+      "browserRerun": false
+    },
+    {
+      "caseId": "E03_maze",
+      "officialLoc": 178,
+      "m2bLoc": 73,
+      "editor": {
+        "totalObserved": 137,
+        "applicable": 137,
+        "matches": 111,
+        "partial": 0,
+        "mismatches": 0,
+        "unsupported": 26,
+        "errors": 0,
+        "excluded": 0,
+        "differences": 26,
+        "parityPercent": 81.02,
+        "classification": "partial"
+      },
+      "generators": {
+        "totalObserved": 20,
+        "applicable": 15,
+        "matches": 15,
+        "partial": 0,
+        "mismatches": 0,
+        "unsupported": 0,
+        "errors": 0,
+        "excluded": 5,
+        "differences": 5,
+        "parityPercent": 100
+      },
+      "routeExistingSectionsEqual": true,
+      "browserRerun": false
+    },
+    {
+      "caseId": "E07_turtle",
+      "officialLoc": 669,
+      "m2bLoc": 190,
+      "editor": {
+        "totalObserved": 427,
+        "applicable": 427,
+        "matches": 349,
+        "partial": 7,
+        "mismatches": 0,
+        "unsupported": 71,
+        "errors": 0,
+        "excluded": 0,
+        "differences": 78,
+        "parityPercent": 81.73,
+        "classification": "partial"
+      },
+      "generators": {
+        "totalObserved": 48,
+        "applicable": 40,
+        "matches": 30,
+        "partial": 0,
+        "mismatches": 0,
+        "unsupported": 10,
+        "errors": 0,
+        "excluded": 8,
+        "differences": 18,
+        "parityPercent": 75
+      },
+      "routeExistingSectionsEqual": true,
+      "browserRerun": false
+    }
+  ]
+}

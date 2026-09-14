@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="https://plortinus.github.io/model2blockly/ns/blockly-editor-spec" domainName="SecurityPolicy" nsURI="http://securityPolicy/1.0" nsPrefix="SecurityPolicy" codeLanguage="text" codeFileExtension="txt">
+  <categories name="SecurityPolicy" label="SecurityPolicy" colour="0">
+    <blockTypes typeName="SecurityPolicy" label="SecurityPolicy" connectionType="NONE">
+      <orderedInputNames>policyTypes</orderedInputNames>
+      <orderedInputNames>policies</orderedInputNames>
+      <statementInputs name="policyTypes" checkType="PolicyType"/>
+      <statementInputs name="policies" checkType="Policy"/>
+    </blockTypes>
+  </categories>
+  <categories name="PolicyType" label="PolicyType" colour="51">
+    <blockTypes typeName="PolicyType" label="PolicyType" connectionType="TYPED" connectionTypeName="PolicyType">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>ruleTypes</orderedInputNames>
+      <orderedInputNames>elementTypes</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <statementInputs name="ruleTypes" checkType="RuleType" lowerBound="1"/>
+      <statementInputs name="elementTypes" checkType="ElementType" lowerBound="1"/>
+    </blockTypes>
+  </categories>
+  <categories name="RuleType" label="RuleType" colour="102">
+    <blockTypes typeName="RuleType" label="RuleType" connectionType="TYPED" connectionTypeName="RuleType">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>parameters</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <referenceFields name="parameters" targetType="//@categories.3/@blockTypes.0" required="true" lowerBound="1" upperBound="0" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <categories name="ElementType" label="ElementType" colour="153">
+    <blockTypes typeName="ElementType" label="ElementType" connectionType="TYPED" connectionTypeName="ElementType">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>hierarchy</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <fields name="hierarchy" fieldType="BOOLEAN" required="true" lowerBound="1"/>
+    </blockTypes>
+  </categories>
+  <categories name="Policy" label="Policy" colour="204">
+    <blockTypes typeName="Policy" label="Policy" connectionType="TYPED" connectionTypeName="Policy">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>rules</orderedInputNames>
+      <orderedInputNames>elements</orderedInputNames>
+      <orderedInputNames>type</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <statementInputs name="rules" checkType="Rule"/>
+      <statementInputs name="elements" checkType="Parameter"/>
+      <referenceFields name="type" targetType="//@categories.1/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <categories name="Rule" label="Rule" colour="255">
+    <blockTypes typeName="Rule" label="Rule" connectionType="TYPED" connectionTypeName="Rule">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>parameters</orderedInputNames>
+      <orderedInputNames>type</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <referenceFields name="parameters" targetType="//@categories.6/@blockTypes.0" required="true" lowerBound="1" upperBound="0" referenceLabelField="name"/>
+      <referenceFields name="type" targetType="//@categories.2/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <categories name="Parameter" label="Parameter" colour="306">
+    <blockTypes typeName="Parameter" label="Parameter" connectionType="TYPED" connectionTypeName="Parameter">
+      <orderedInputNames>name</orderedInputNames>
+      <orderedInputNames>children</orderedInputNames>
+      <orderedInputNames>type</orderedInputNames>
+      <fields name="name" required="true" lowerBound="1"/>
+      <statementInputs name="children" checkType="Parameter"/>
+      <referenceFields name="type" targetType="//@categories.3/@blockTypes.0" required="true" lowerBound="1" referenceLabelField="name"/>
+    </blockTypes>
+  </categories>
+  <validations type="CARDINALITY" name="PolicyType_ruleTypes" ownerType="PolicyType" containmentName="ruleTypes" lowerBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="PolicyType"/>
+      <fields name="INPUT" value="ruleTypes"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="unbounded"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="GTE">
+      <children kind="INPUT_COUNT" fieldName="ruleTypes"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="CARDINALITY" name="PolicyType_elementTypes" ownerType="PolicyType" containmentName="elementTypes" lowerBound="1">
+    <visualBlock blocklyBlockType="validation_statement_cardinality">
+      <fields name="TYPE" value="PolicyType"/>
+      <fields name="INPUT" value="elementTypes"/>
+      <fields name="MIN" value="1"/>
+      <fields name="MAX" value="unbounded"/>
+    </visualBlock>
+    <visualExpression kind="LOGIC_COMPARE" operator="GTE">
+      <children kind="INPUT_COUNT" fieldName="elementTypes"/>
+      <children kind="NUMBER_LITERAL" literal="1"/>
+    </visualExpression>
+  </validations>
+  <validations type="REQUIRED" name="PolicyType_name_required" ownerType="PolicyType" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="PolicyType"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="RuleType_name_required" ownerType="RuleType" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="RuleType"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="RuleType_parameters_required" ownerType="RuleType" fieldName="parameters" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="RuleType"/>
+      <fields name="FIELD" value="parameters"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="parameters"/>
+  </validations>
+  <validations type="REQUIRED" name="ElementType_name_required" ownerType="ElementType" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ElementType"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="ElementType_hierarchy_required" ownerType="ElementType" fieldName="hierarchy" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="ElementType"/>
+      <fields name="FIELD" value="hierarchy"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="hierarchy"/>
+  </validations>
+  <validations type="REQUIRED" name="Policy_name_required" ownerType="Policy" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Policy"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="Policy_type_required" ownerType="Policy" fieldName="type" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Policy"/>
+      <fields name="FIELD" value="type"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="type"/>
+  </validations>
+  <validations type="REQUIRED" name="Rule_name_required" ownerType="Rule" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Rule"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="Rule_parameters_required" ownerType="Rule" fieldName="parameters" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Rule"/>
+      <fields name="FIELD" value="parameters"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="parameters"/>
+  </validations>
+  <validations type="REQUIRED" name="Rule_type_required" ownerType="Rule" fieldName="type" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Rule"/>
+      <fields name="FIELD" value="type"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="type"/>
+  </validations>
+  <validations type="REQUIRED" name="Parameter_name_required" ownerType="Parameter" fieldName="name" fieldKind="attribute">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Parameter"/>
+      <fields name="FIELD" value="name"/>
+      <fields name="FIELD_KIND" value="attribute"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="name"/>
+  </validations>
+  <validations type="REQUIRED" name="Parameter_type_required" ownerType="Parameter" fieldName="type" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_required_field">
+      <fields name="TYPE" value="Parameter"/>
+      <fields name="FIELD" value="type"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_EXISTS" fieldName="type"/>
+  </validations>
+  <validations type="UNIQUE" name="RuleType_parameters_unique" ownerType="RuleType" fieldName="parameters" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="RuleType"/>
+      <fields name="FIELD" value="parameters"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="parameters"/>
+  </validations>
+  <validations type="UNIQUE" name="Rule_parameters_unique" ownerType="Rule" fieldName="parameters" fieldKind="reference">
+    <visualBlock blocklyBlockType="validation_field_unique">
+      <fields name="TYPE" value="Rule"/>
+      <fields name="FIELD" value="parameters"/>
+      <fields name="FIELD_KIND" value="reference"/>
+    </visualBlock>
+    <visualExpression kind="FIELD_UNIQUE" fieldName="parameters"/>
+  </validations>
+</blocklyspec:EditorSpec>

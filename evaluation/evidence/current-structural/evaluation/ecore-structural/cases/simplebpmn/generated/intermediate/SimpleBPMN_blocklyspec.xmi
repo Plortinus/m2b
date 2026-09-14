@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<blocklyspec:EditorSpec xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:blocklyspec="https://plortinus.github.io/model2blockly/ns/blockly-editor-spec" domainName="SimpleBPMN" nsURI="http://eclipse.org/eugenia/simplebpmn" nsPrefix="sbpmn" codeLanguage="text" codeFileExtension="txt">
+  <categories name="BusinessProcess" label="BusinessProcess" colour="0">
+    <blockTypes typeName="BusinessProcess" label="BusinessProcess" connectionType="NONE">
+      <orderedInputNames>elements</orderedInputNames>
+      <statementInputs name="elements" checkType="BPMNElement"/>
+    </blockTypes>
+  </categories>
+  <categories name="BPMNElement" label="BPMNElement" colour="180">
+    <children name="ConnectingObject" label="ConnectingObject" colour="180">
+      <blockTypes typeName="ConnectingObject" label="ConnectingObject" abstract="true" superTypeName="BPMNElement" connectionType="TYPED" connectionTypeName="BPMNElement">
+        <orderedInputNames>name</orderedInputNames>
+        <orderedInputNames>from</orderedInputNames>
+        <orderedInputNames>to</orderedInputNames>
+        <fields name="name"/>
+        <referenceFields name="from" targetType="//@categories.1/@children.1/@blockTypes.0" referenceLabelField="name"/>
+        <referenceFields name="to" targetType="//@categories.1/@children.1/@blockTypes.0" referenceLabelField="name"/>
+      </blockTypes>
+      <blockTypes typeName="Message" label="Message" superTypeName="ConnectingObject" connectionType="TYPED" connectionTypeName="BPMNElement">
+        <orderedInputNames>name</orderedInputNames>
+        <orderedInputNames>from</orderedInputNames>
+        <orderedInputNames>to</orderedInputNames>
+        <fields name="name"/>
+        <referenceFields name="from" targetType="//@categories.1/@children.1/@blockTypes.0" referenceLabelField="name"/>
+        <referenceFields name="to" targetType="//@categories.1/@children.1/@blockTypes.0" referenceLabelField="name"/>
+      </blockTypes>
+      <blockTypes typeName="Sequence" label="Sequence" superTypeName="ConnectingObject" connectionType="TYPED" connectionTypeName="BPMNElement">
+        <orderedInputNames>name</orderedInputNames>
+        <orderedInputNames>from</orderedInputNames>
+        <orderedInputNames>to</orderedInputNames>
+        <fields name="name"/>
+        <referenceFields name="from" targetType="//@categories.1/@children.1/@blockTypes.0" referenceLabelField="name"/>
+        <referenceFields name="to" targetType="//@categories.1/@children.1/@blockTypes.0" referenceLabelField="name"/>
+      </blockTypes>
+      <blockTypes typeName="Association" label="Association" superTypeName="ConnectingObject" connectionType="TYPED" connectionTypeName="BPMNElement">
+        <orderedInputNames>name</orderedInputNames>
+        <orderedInputNames>from</orderedInputNames>
+        <orderedInputNames>to</orderedInputNames>
+        <fields name="name"/>
+        <referenceFields name="from" targetType="//@categories.1/@children.1/@blockTypes.0" referenceLabelField="name"/>
+        <referenceFields name="to" targetType="//@categories.1/@children.1/@blockTypes.0" referenceLabelField="name"/>
+      </blockTypes>
+    </children>
+    <children name="FlowObject" label="FlowObject" colour="180">
+      <children name="Gateway" label="Gateway" colour="180">
+        <blockTypes typeName="Gateway" label="Gateway" abstract="true" superTypeName="FlowObject" connectionType="TYPED" connectionTypeName="BPMNElement">
+          <orderedInputNames>name</orderedInputNames>
+          <fields name="name"/>
+        </blockTypes>
+        <blockTypes typeName="XOR" label="XOR" superTypeName="Gateway" connectionType="TYPED" connectionTypeName="BPMNElement">
+          <orderedInputNames>name</orderedInputNames>
+          <fields name="name"/>
+        </blockTypes>
+        <blockTypes typeName="OR" label="OR" superTypeName="Gateway" connectionType="TYPED" connectionTypeName="BPMNElement">
+          <orderedInputNames>name</orderedInputNames>
+          <fields name="name"/>
+        </blockTypes>
+        <blockTypes typeName="AND" label="AND" superTypeName="Gateway" connectionType="TYPED" connectionTypeName="BPMNElement">
+          <orderedInputNames>name</orderedInputNames>
+          <fields name="name"/>
+        </blockTypes>
+      </children>
+      <blockTypes typeName="FlowObject" label="FlowObject" abstract="true" superTypeName="BPMNElement" connectionType="TYPED" connectionTypeName="BPMNElement">
+        <orderedInputNames>name</orderedInputNames>
+        <fields name="name"/>
+      </blockTypes>
+      <blockTypes typeName="StartEv" label="StartEv" superTypeName="FlowObject" connectionType="TYPED" connectionTypeName="BPMNElement">
+        <orderedInputNames>name</orderedInputNames>
+        <fields name="name"/>
+      </blockTypes>
+      <blockTypes typeName="IntermediateEv" label="IntermediateEv" superTypeName="FlowObject" connectionType="TYPED" connectionTypeName="BPMNElement">
+        <orderedInputNames>name</orderedInputNames>
+        <fields name="name"/>
+      </blockTypes>
+      <blockTypes typeName="EndEv" label="EndEv" superTypeName="FlowObject" connectionType="TYPED" connectionTypeName="BPMNElement">
+        <orderedInputNames>name</orderedInputNames>
+        <fields name="name"/>
+      </blockTypes>
+      <blockTypes typeName="Activity" label="Activity" superTypeName="FlowObject" connectionType="TYPED" connectionTypeName="BPMNElement">
+        <orderedInputNames>name</orderedInputNames>
+        <fields name="name"/>
+      </blockTypes>
+    </children>
+    <blockTypes typeName="BPMNElement" label="BPMNElement" abstract="true" connectionType="TYPED" connectionTypeName="BPMNElement">
+      <orderedInputNames>name</orderedInputNames>
+      <fields name="name"/>
+    </blockTypes>
+    <blockTypes typeName="DataObject" label="DataObject" superTypeName="BPMNElement" connectionType="TYPED" connectionTypeName="BPMNElement">
+      <orderedInputNames>name</orderedInputNames>
+      <fields name="name"/>
+    </blockTypes>
+  </categories>
+</blocklyspec:EditorSpec>
